@@ -493,11 +493,28 @@ function healthCard(scene, data) {
   return el("article", { className: `card scene-${scene}` }, children);
 }
 
+// Accepts per-scene summaries, or the core's flat source list tagged with `scene`.
+function sceneHealth(id) {
+  const summary = entries(state.health?.scenes, "scene").find((item) => (item.scene || item.id) === id);
+  const sources = entries(state.health?.sources, "id").filter((source) => source.scene === id);
+  if (summary) return { sources, ...summary };
+  if (!sources.length) return null;
+  const failed = sources.filter((source) => source.status === "failed").length;
+  let status = "ok";
+  if (failed) status = failed === sources.length ? "failed" : "degraded";
+  else if (sources.some((source) => source.status === "cached-fallback")) status = "cached-fallback";
+  return {
+    status,
+    sources,
+    eventCount: sources.reduce((sum, source) => sum + (source.eventCount || 0), 0),
+    lastSuccessAt: sources.map((source) => source.lastSuccessAt || "").sort().pop(),
+  };
+}
+
 function renderHealth() {
-  const scenes = new Map(entries(state.health?.scenes, "scene").map((item) => [item.scene || item.id, item]));
   byId("panel-health").replaceChildren(
     el("h2", { text: "Source health" }),
-    el("div", { className: "health-grid" }, SCENE_IDS.map((id) => healthCard(id, scenes.get(id)))),
+    el("div", { className: "health-grid" }, SCENE_IDS.map((id) => healthCard(id, sceneHealth(id)))),
   );
 }
 

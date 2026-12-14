@@ -21,4 +21,4 @@ python3 -m unittest discover -s tests -v && node --check site/app.js
 - `events.json`: `{lastUpdated, events: [...]}`; each event carries `scene` (`burlesque`, `dance`, `figure-drawing`), `venueKey`, `verticalUrl`.
 - `venues.json`: `{<venue key>: {lat, lng, address}}`.
 - `feeds.json`: `[{slug, name, file, count}]`; `file` must match `calendar(-name)?.ics`.
-- `health.json`: `{scenes: {<scene>: {status, lastSuccessAt, lastUpdated, eventCount, sources: [{source, status, eventCount, lastSuccessAt, error}]}}}`. Timestamps only; ages are computed in the browser.
+- `health.json`: `{scenes: {<scene>: {status, lastSuccessAt, lastUpdated, eventCount, sources: [{source, status, eventCount, lastSuccessAt, error}]}}}`. A flat `{sources: [{scene, id, ...}]}` list is also accepted. Timestamps only; ages are computed in the browser.

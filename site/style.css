@@ -94,7 +94,7 @@ a.button.primary { background: var(--accent); border-color: var(--accent); color
 .scene-burlesque { --scene: var(--burlesque); }
 .scene-dance { --scene: var(--dance); }
 .scene-figure-drawing { --scene: var(--figure-drawing); }
-.scene-shared { --scene: var(--ink); }
+.pill.scene-shared { background: #1d1a17; color: #ffffff; }
 
 .chip { border: 2px solid var(--scene); color: var(--scene); border-radius: 999px; font-weight: 600; }
 .chip[aria-pressed="true"] { background: var(--scene); color: var(--on-scene); }
