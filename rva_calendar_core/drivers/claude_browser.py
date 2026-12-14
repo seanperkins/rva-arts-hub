@@ -24,7 +24,10 @@ BROWSER_TOOL_ARGS = ("--tools", "Bash", "--allowedTools", "Bash(agent-browser:*)
 
 ACTION_POLICY = {
     "default": "deny",
-    "allow": ["launch", "close", "navigate", "snapshot", "click", "scroll", "wait", "get"],
+    "allow": [
+        "launch", "close", "navigate", "snapshot", "click", "scroll",
+        "wait", "waitforloadstate", "get", "url", "getattribute", "gettext",
+    ],
     "deny": ["eval", "upload", "download", "network", "state", "cookies", "auth", "clipboard"],
 }
 

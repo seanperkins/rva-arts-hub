@@ -110,7 +110,10 @@ class ClaudeBrowserTests(SandboxAssertions):
         self.assertEqual(call["env"]["AGENT_BROWSER_CONTENT_BOUNDARIES"], "1")
         self.assertNotIn("AGENT_BROWSER_AUTO_CONNECT", call["env"])
         self.assertEqual(call["policy"]["default"], "deny")
-        for required in ("launch", "close", "navigate", "snapshot", "click", "scroll", "wait", "get"):
+        for required in (
+            "launch", "close", "navigate", "snapshot", "click", "scroll",
+            "wait", "waitforloadstate", "get", "url", "getattribute", "gettext",
+        ):
             self.assertIn(required, call["policy"]["allow"])
         for blocked in ("eval", "upload", "download", "state", "cookies", "auth", "clipboard"):
             self.assertIn(blocked, call["policy"]["deny"])
