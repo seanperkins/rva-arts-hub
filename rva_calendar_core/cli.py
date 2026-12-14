@@ -114,18 +114,15 @@ def _feeds(args, config) -> int:
 def _dispatch(args, config, scrape) -> int:
     if args.command == "validate":
         return _validate(args, config)
-    if args.command == "geocode" and args.events and args.venues:
-        update_venues(load_events_file(args.events)["events"], args.venues, Geocoder())
+    if args.command == "geocode" and (config or (args.events and args.venues)):
+        events_path = args.events or config.data_dir / "events.json"
+        venues_path = args.venues or config.data_dir / "venues.json"
+        update_venues(load_events_file(events_path)["events"], venues_path, Geocoder())
         return 0
     if config is None:
         raise ValueError(f"'{args.command}' needs a VerticalConfig: call main(config=...)")
     if args.command in ("ics", "rss"):
         return _feeds(args, config)
-    if args.command == "geocode":
-        events = load_events_file(args.events or config.data_dir / "events.json")
-        update_venues(events["events"], args.venues or config.data_dir / "venues.json",
-                      Geocoder())
-        return 0
     sources = _sources(config.sources_path)
     if args.command == "merge":
         atomic_write_json(config.data_dir / "events.json", {

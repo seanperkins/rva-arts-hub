@@ -85,6 +85,9 @@ class CacheTests(TempDirTest):
     def test_fallback_age_cap(self):
         ok = resolve_fallback([FUTURE, PAST], "2026-12-01T17:00:00Z", NOW)
         self.assertEqual(ok, ("cached-fallback", [FUTURE]))
+        # Exact 14-day boundary (<= 14 days) succeeds; 1 second over fails
+        exact = resolve_fallback([FUTURE], "2026-11-30T17:00:00Z", NOW)
+        self.assertEqual(exact, ("cached-fallback", [FUTURE]))
         for stamp in (None, "", "garbage", "2026-11-30T16:59:59Z"):
             self.assertEqual(resolve_fallback([FUTURE], stamp, NOW), ("failed", []), stamp)
         self.assertEqual(resolve_fallback([PAST], "2026-12-13T00:00:00Z", NOW), ("failed", []))
@@ -135,6 +138,20 @@ class LockTests(TempDirTest):
             self.assertTrue(pid_alive(1))
         with mock.patch("os.kill", side_effect=ProcessLookupError):
             self.assertFalse(pid_alive(1))
+
+    def test_stale_takeover_and_old_owner_release_cannot_break_replacement(self):
+        # Owner A acquires at t=100; B takes over stale lock at t=3701; A releases; C must fail at t=3702
+        owner_a = self.lock(clock=lambda: 100.0, is_alive=lambda pid: True)
+        owner_b = self.lock(clock=lambda: 3701.0, is_alive=lambda pid: True)
+        owner_c = self.lock(clock=lambda: 3702.0, is_alive=lambda pid: True)
+        owner_a.acquire()
+        owner_b.acquire()
+        owner_a.release()
+        with self.assertRaises(LockHeldError):
+            owner_c.acquire()
+        owner_b.release()
+        owner_c.acquire()
+        owner_c.release()
 
 
 class PipelineTests(TempDirTest):
@@ -222,6 +239,44 @@ class PipelineTests(TempDirTest):
         result = self.run_with(lambda s: [], force=True)
         self.assertFalse(result.ok)
         self.assertEqual(self.snapshot(), before)
+
+    def test_dance_losing_all_projections_fails_merged_regression_guard(self):
+        dance_base = self.row(
+            description="d", danceStyles=["contra"], eventType="social", level="all-levels",
+            status="confirmed", recurring=True, recurringSchedule="every-sunday")
+        first = self.run_with(lambda s: [dance_base], profile="dance")
+        self.assertTrue(first.ok)
+        self.assertGreaterEqual(len(first.events), 4)
+        no_recur = {**dance_base, "recurring": False, "recurringSchedule": None}
+        second = self.run_with(lambda s: [no_recur], profile="dance",
+                               when=NOW + timedelta(minutes=5))
+        self.assertFalse(second.ok)
+
+    def test_burlesque_bad_tba_and_cross_profile_fields_do_not_crash_pipeline(self):
+        bad_tba = self.row(date=None, dateTBA=True, startTime=["20:00"])
+        bad_styles = self.row(danceStyles=1)
+        good_rows = [
+            self.row(title="Show 1", startTime="19:00"),
+            self.row(title="Show 2", startTime="20:00"),
+            self.row(title="Show 3", startTime="21:00"),
+        ]
+        result = self.run_with(lambda s: good_rows + [bad_tba, bad_styles], profile="burlesque")
+        self.assertTrue(result.ok)
+        self.assertEqual(len(result.events), 3)
+        self.assertEqual(result.sources[0]["quarantined"], 2)
+
+    def test_mid_batch_publish_error_rolls_back_previous_generation(self):
+        self.run_with(lambda s: [self.row(title="Old")])
+        old_ics = self.data("calendar.ics").read_text()
+        old_events = self.data("events.json").read_text()
+        # Force a directory collision on feed.xml so replacement fails mid-batch
+        self.data("feed.xml").unlink()
+        self.data("feed.xml").mkdir()
+        with self.assertRaises(IsADirectoryError):
+            self.run_with(lambda s: [self.row(title="New")], force=True,
+                          when=NOW + timedelta(minutes=5))
+        self.assertEqual(self.data("calendar.ics").read_text(), old_ics)
+        self.assertEqual(self.data("events.json").read_text(), old_events)
 
     def test_source_cannot_claim_another_source(self):
         other = {"id": "b", "url": "https://b.test/"}

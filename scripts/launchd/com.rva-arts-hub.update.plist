@@ -30,8 +30,8 @@
     <integer>30</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/tmp/com.rva-arts-hub.update.log</string>
+  <string>/Users/sean/Library/Logs/com.rva-arts-hub.update.log</string>
   <key>StandardErrorPath</key>
-  <string>/tmp/com.rva-arts-hub.update.log</string>
+  <string>/Users/sean/Library/Logs/com.rva-arts-hub.update.log</string>
 </dict>
 </plist>

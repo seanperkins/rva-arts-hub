@@ -66,11 +66,11 @@ def _has_coords(entry) -> bool:
             and entry.get("lng") is not None)
 
 
-def merge_venues(existing: dict, incoming: dict, key=normalize_venue_key) -> dict:
+def merge_venues(existing: dict, incoming: dict) -> dict:
     """Overlay incoming venues without ever replacing coordinates with nulls."""
-    merged = {key(k): v for k, v in existing.items()}
+    merged = {normalize_venue_key(k): v for k, v in existing.items()}
     for address, entry in incoming.items():
-        name = key(address)
+        name = normalize_venue_key(address)
         if _has_coords(entry) or name not in merged:
             merged[name] = entry
     return merged

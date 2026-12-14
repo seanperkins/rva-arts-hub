@@ -72,16 +72,26 @@ class UidTests(unittest.TestCase):
         self.assertEqual(second[1], first.items[0][1])
         self.assertNotEqual(second[0], second[1])
 
-    def test_title_edit_keeps_simple_uid(self):
-        first = assign([ev()])
-        self.assertEqual(uids([ev(title="Renamed")], uid_registry=first.registry),
-                         [first.items[0][1]])
+    def test_absent_owner_uid_stays_reserved_across_refreshes(self):
+        # [A] -> [B] -> [A, B]: A keeps base UID; B gets a stable suffixed UID on run 2 and keeps it on run 3
+        a = ev(location="A", address="1 Main St")
+        b = ev(location="B", address="2 Main St")
+        run1 = assign([a])
+        run2 = assign([b], uid_registry=run1.registry)
+        run3 = assign([a, b], uid_registry=run2.registry)
+        a_uid = run1.items[0][1]
+        b_uid = run2.items[0][1]
+        self.assertEqual(a_uid, "2026-12-20-2000-gallery5@rvaburlesque")
+        self.assertNotEqual(b_uid, a_uid)
+        self.assertEqual([u for _, u in run3.items], [a_uid, b_uid])
 
     def test_returning_event_never_shares_a_registered_uid(self):
         original = assign([ev()])
         renamed = assign([ev(title="Renamed")], uid_registry=original.registry)
         both = uids([ev(), ev(title="Renamed")], uid_registry=renamed.registry)
         self.assertEqual(len(set(both)), 2)
+        self.assertEqual(both[0], original.items[0][1])
+        self.assertEqual(both[1], renamed.items[0][1])
 
     def test_registry_input_is_not_modified_and_duplicates_differ(self):
         registry = {}
@@ -162,6 +172,13 @@ class IcsTests(unittest.TestCase):
         self.assertIn("SUMMARY:[CANCELLED] Show\r\n", out)
         self.assertIn("STATUS:CANCELLED\r\n", out)
         self.assertNotIn("javascript", out)
+
+    def test_unicode_line_separators_stripped(self):
+        out = ics([ev(title="A\u0085B\u2028C\u2029D", description="X\u2028Y",
+                      url="https://x.test/e\u2028Z")])
+        for ch in ("\u0085", "\u2028", "\u2029"):
+            self.assertNotIn(ch, out)
+        self.assertNotIn("URL:", out)
 
 
 class RssTests(unittest.TestCase):

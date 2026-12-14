@@ -7,12 +7,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .cache import (
-    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_text, dump_json, load_uid_registry,
-    read_json, resolve_fallback, safe_path, save_uid_registry, validate_source_id,
+    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, load_uid_registry,
+    prune_uid_registry, read_json, resolve_fallback, safe_path, validate_source_id,
 )
 from .geocode import Geocoder, update_venues
 from .health import (
-    build_health, last_success_at, load_health, source_health, write_health,
+    build_health, last_success_at, load_health, source_health,
 )
 from .ics import FeedSpec, assign_canonical_uids, render_feeds, required_timestamp
 from .lock import PipelineLock
@@ -104,7 +104,6 @@ class _Run:
     def __init__(self, config, sources, now_utc, allow_regression):
         self.config = config
         self.profile = get_profile(config.profile)
-        self.sources = sources
         self.now = now_utc
         self.allow_regression = allow_regression
         for source in sources:
@@ -148,12 +147,13 @@ class _Run:
             result = self.validate(
                 source_id, raw, allow_empty=allow_empty,
                 previous_events=prior_rows if dance else None,
-                allow_regression=self.allow_regression)
+                allow_regression=self.allow_regression,
+                compare_projected=False)
             quarantined = len(result.quarantined)
             if not result.ok:
-                error = "; ".join(result.errors)
+                error = "validation failed"
         except Exception as exc:  # any driver failure falls back for this source only
-            error = f"{type(exc).__name__}: {exc}"
+            error = f"scrape failed ({type(exc).__name__})"
 
         if error is None:
             rows = result.events
@@ -209,7 +209,8 @@ def run_pipeline(
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,
-            allow_empty=run.profile.allow_empty, allow_regression=allow_regression)
+            allow_empty=run.profile.allow_empty, allow_regression=allow_regression,
+            compare_projected=True)
 
         entries = [
             source_health(
@@ -229,15 +230,19 @@ def run_pipeline(
         outputs["events.json"] = dump_json(events_data)
         health = build_health(entries, now_utc, run.health)
 
+        batch: dict[Path, str] = {}
         for source_id, rows in run.snapshots.items():
-            atomic_write_text(_snapshot_path(config, source_id), dump_json(rows))
+            batch[_snapshot_path(config, source_id)] = dump_json(rows)
         for name, text in outputs.items():
-            atomic_write_text(config.data_dir / name, text)
-        write_health(config.data_dir / "health.json", health)
+            batch[config.data_dir / name] = text
+        health_path = config.data_dir / "health.json"
+        if read_json(health_path) != health:
+            batch[health_path] = dump_json(health)
+        batch[registry_path] = dump_json(prune_uid_registry(registry, now_utc), sort_keys=True)
+        atomic_write_batch(batch)
         if geocoder:
             update_venues(result.events, config.data_dir / "venues.json", geocoder)
         run.cache.save()
-        save_uid_registry(registry_path, registry, now_utc)
 
         warnings = [
             f"quarantined: {'; '.join(row['errors'])}" for row in result.quarantined]

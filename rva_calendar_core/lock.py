@@ -1,11 +1,14 @@
-"""Directory lock with PID liveness and TTL stale recovery."""
+"""Ownership-bound directory lock with serialized PID/TTL stale recovery."""
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import secrets
 import shutil
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 STALE_SECONDS = 3600
@@ -32,39 +35,65 @@ class PipelineLock:
         self.stale_seconds = stale_seconds
         self.is_alive = is_alive
         self.clock = clock
+        self._token: str | None = None
+
+    def _guard_path(self) -> Path:
+        return self.lock_dir.with_name(f"{self.lock_dir.name}.guard")
+
+    @contextmanager
+    def _serialized(self):
+        self.lock_dir.parent.mkdir(parents=True, exist_ok=True)
+        with open(self._guard_path(), "a+", encoding="utf-8") as guard:
+            fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(guard.fileno(), fcntl.LOCK_UN)
+
+    def _read_meta(self) -> dict | None:
+        try:
+            data = json.loads((self.lock_dir / "meta.json").read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else None
+        except (OSError, ValueError):
+            return None
 
     def _is_stale(self) -> bool:
-        try:
-            meta = json.loads((self.lock_dir / "meta.json").read_text(encoding="utf-8"))
-            pid, started = int(meta["pid"]), float(meta["started_at"])
-        except (OSError, ValueError, KeyError, TypeError):
-            # The owner may not have written meta.json yet: rely on the TTL only.
+        meta = self._read_meta()
+        if meta is None:
             try:
                 return self.clock() - self.lock_dir.stat().st_mtime > self.stale_seconds
             except FileNotFoundError:
                 return True
+        try:
+            pid, started = int(meta["pid"]), float(meta["started_at"])
+        except (ValueError, KeyError, TypeError):
+            return True
         return not self.is_alive(pid) or self.clock() - started > self.stale_seconds
 
     def acquire(self) -> None:
-        self.lock_dir.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            os.mkdir(self.lock_dir)
-        except FileExistsError:
-            if not self._is_stale():
-                raise LockHeldError(f"another run holds {self.lock_dir}") from None
-            # Rename first so only one contender removes the stale directory.
-            doomed = self.lock_dir.with_name(f"{self.lock_dir.name}.stale-{os.getpid()}")
+        token = secrets.token_hex(16)
+        with self._serialized():
+            if self.lock_dir.exists():
+                if not self._is_stale():
+                    raise LockHeldError(f"another run holds {self.lock_dir}")
+                shutil.rmtree(self.lock_dir, ignore_errors=True)
             try:
-                os.rename(self.lock_dir, doomed)
-                shutil.rmtree(doomed, ignore_errors=True)
                 os.mkdir(self.lock_dir)
-            except OSError:
+            except FileExistsError:
                 raise LockHeldError(f"lost the race for {self.lock_dir}") from None
-        meta = {"pid": os.getpid(), "started_at": self.clock()}
-        (self.lock_dir / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+            meta = {"pid": os.getpid(), "started_at": self.clock(), "token": token}
+            (self.lock_dir / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+            self._token = token
 
     def release(self) -> None:
-        shutil.rmtree(self.lock_dir, ignore_errors=True)
+        token = self._token
+        self._token = None
+        if not token:
+            return
+        with self._serialized():
+            meta = self._read_meta()
+            if meta is not None and meta.get("token") == token:
+                shutil.rmtree(self.lock_dir, ignore_errors=True)
 
     def __enter__(self):
         self.acquire()

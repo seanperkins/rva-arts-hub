@@ -31,6 +31,57 @@ def atomic_write_text(target, text: str) -> None:
         raise
 
 
+def atomic_write_batch(files: dict) -> None:
+    """Stage every file in its target directory, then swap with rollback on error."""
+    staged: list[tuple[Path, Path]] = []
+    backups: list[tuple[Path, bytes | None]] = []
+    replaced: list[tuple[Path, bytes | None]] = []
+    try:
+        for raw_target, text in files.items():
+            target = Path(raw_target)
+            if target.is_dir():
+                raise IsADirectoryError(f"target path is a directory: {target}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            previous = target.read_bytes() if target.exists() else None
+            handle, tmp = tempfile.mkstemp(dir=target.parent, prefix=".rva-tmp-", suffix=".tmp")
+            tmp_path = Path(tmp)
+            try:
+                with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
+                    stream.write(text)
+                    stream.flush()
+                os.chmod(tmp_path, 0o644)
+            except BaseException:
+                tmp_path.unlink(missing_ok=True)
+                raise
+            staged.append((target, tmp_path))
+            backups.append((target, previous))
+
+        for (target, tmp_path), (_, previous) in zip(staged, backups):
+            os.replace(tmp_path, target)
+            replaced.append((target, previous))
+    except BaseException:
+        for _, tmp_path in staged:
+            tmp_path.unlink(missing_ok=True)
+        for target, previous in reversed(replaced):
+            try:
+                if previous is None:
+                    target.unlink(missing_ok=True)
+                else:
+                    handle, rb_tmp = tempfile.mkstemp(
+                        dir=target.parent, prefix=".rva-rb-", suffix=".tmp")
+                    try:
+                        with os.fdopen(handle, "wb") as stream:
+                            stream.write(previous)
+                            stream.flush()
+                        os.chmod(rb_tmp, 0o644)
+                        os.replace(rb_tmp, target)
+                    except BaseException:
+                        Path(rb_tmp).unlink(missing_ok=True)
+            except OSError:
+                pass
+        raise
+
+
 def dump_json(data, sort_keys: bool = False) -> str:
     return json.dumps(data, indent=2, sort_keys=sort_keys, ensure_ascii=False) + "\n"
 
@@ -177,10 +228,6 @@ class ScraperCache:
             entry.last_good_at = previous.last_good_at
         self.cache[source] = entry
         if self.autosave:
-            self.save()
-
-    def invalidate(self, source: str) -> None:
-        if self.cache.pop(source, None) and self.autosave:
             self.save()
 
     def invalidate_all(self) -> None:

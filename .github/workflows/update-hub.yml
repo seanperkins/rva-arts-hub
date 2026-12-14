@@ -22,8 +22,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/aggregate.py --mode remote
-        env:
-          PYTHONPATH: ${{ github.workspace }}
       - id: commit
         run: |
           if [ -z "$(git status --porcelain -- site/data)" ]; then

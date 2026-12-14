@@ -223,7 +223,27 @@ class RegressionGuardTests(unittest.TestCase):
             for i in range(4)
         ]
         self.assertTrue(validate_events(
-            [dance()], "dance", previous_events=previous, now_utc=NOW).ok)
+            [dance()], "dance", previous_events=previous, now_utc=NOW,
+            compare_projected=False).ok)
+        self.assertFalse(validate_events(
+            [dance()], "dance", previous_events=previous, now_utc=NOW,
+            compare_projected=True).ok)
+
+    def test_chaos_tba_bad_types_cross_profile_dst_gap_and_slug_newline(self):
+        # Unhashable startTime on dateTBA and invalid cross-profile danceStyles rejected strictly
+        bad_tba = arts(date=None, dateTBA=True, startTime=["20:00"])
+        self.assertFalse(validate_events([bad_tba], "burlesque", strict=True, now_utc=NOW).ok)
+        bad_styles = arts(danceStyles=1)
+        self.assertFalse(validate_events([bad_styles], "burlesque", strict=True, now_utc=NOW).ok)
+        # Spring-forward DST gap producing non-positive UTC interval rejected
+        dst_gap = arts(date="2027-03-14", startTime="02:30", endTime="03:00")
+        self.assertFalse(validate_events([dst_gap], "burlesque", strict=True, now_utc=NOW).ok)
+        # Trailing newline in source slug rejected (fullmatch, not match)
+        bad_slug = arts(source="gallery5\n")
+        self.assertFalse(validate_events([bad_slug], "burlesque", strict=True, now_utc=NOW).ok)
+        # Unicode line separators rejected in URLs
+        bad_url = arts(url="https://gallery5arts.org/e\u2028X-EVIL:1")
+        self.assertFalse(validate_events([bad_url], "burlesque", strict=True, now_utc=NOW).ok)
 
 
 if __name__ == "__main__":

@@ -31,8 +31,10 @@ MAX_HTML_CHARS = 50_000
 REPAIR_TOOL_ARGS = ("--tools", "")
 
 _DENY_PATTERNS = tuple(re.compile(p) for p in (
-    r"\b(window|document|self|globalThis)\.location\b",
+    r"\b(window|document|self|globalThis|top|parent)\.location\b",
+    r"\b(window|document|self|globalThis|top|parent)\s*\[\s*['\"]location['\"]\s*\]",
     r"\blocation\.(href|assign|replace)\b",
+    r"\bnew\s+Image\s*\(",
     r"\bXMLHttpRequest\b",
     r"\bsendBeacon\b",
     r"\bimport\s*\(",
@@ -142,33 +144,44 @@ class PlaywrightSession:
         if self.clock() >= deadline:
             raise ScrapeError("source deadline exceeded")
 
-    def _goto(self, page, url: str) -> None:
+    def _remaining_ms(self, deadline: float, cap_ms: int) -> int:
+        remaining = deadline - self.clock()
+        if remaining <= 0:
+            raise ScrapeError("source deadline exceeded")
+        return max(1, min(cap_ms, int(remaining * 1000)))
+
+    def _goto(self, page, url: str, deadline: float) -> None:
+        timeout = self._remaining_ms(deadline, NAV_TIMEOUT_MS)
         try:
-            page.goto(url, wait_until="networkidle", timeout=NAV_TIMEOUT_MS)
+            page.goto(url, wait_until="networkidle", timeout=timeout)
         except Exception:  # long polling pages never reach networkidle
-            page.goto(url, wait_until="domcontentloaded", timeout=NAV_TIMEOUT_MS)
+            timeout = self._remaining_ms(deadline, NAV_TIMEOUT_MS)
+            page.goto(url, wait_until="domcontentloaded", timeout=timeout)
 
     def _navigate(self, page, steps: list, deadline: float) -> None:
         for step in steps:
             self._check(deadline)
             action = step["action"]
             if action == "goto":
-                self._goto(page, step["url"])
+                self._goto(page, step["url"], deadline)
             elif action == "click":
-                page.click(step["selector"], timeout=NAV_TIMEOUT_MS)
+                page.click(step["selector"], timeout=self._remaining_ms(deadline, NAV_TIMEOUT_MS))
             elif action == "scroll":
                 page.evaluate("(amount) => window.scrollBy(0, amount)",
                               int(step.get("amount", 500)))
             elif action == "wait" and "selector" in step:
-                page.wait_for_selector(step["selector"], timeout=NAV_TIMEOUT_MS)
+                page.wait_for_selector(
+                    step["selector"], timeout=self._remaining_ms(deadline, NAV_TIMEOUT_MS))
             elif action == "wait":
-                page.wait_for_timeout(step.get("ms", 0))
+                page.wait_for_timeout(self._remaining_ms(deadline, int(step.get("ms", 0))))
             else:
                 raise ScrapeError(f"unknown navigation action {action!r}")
 
-    def _evaluate(self, page, body: str, defaults: dict):
+    def _evaluate(self, page, body: str, defaults: dict, deadline: float):
         handle = page.wait_for_function(
-            wrap_extractor(body), arg=defaults, timeout=EVAL_TIMEOUT_MS)
+            wrap_extractor(body), arg=defaults,
+            timeout=self._remaining_ms(deadline, EVAL_TIMEOUT_MS))
+        self._check(deadline)
         return handle.json_value().get("value")
 
     def _detail_events(self, page, source: dict, body: str, defaults: dict,
@@ -182,9 +195,11 @@ class PlaywrightSession:
                 continue
             self._check(deadline)
             try:
-                self._goto(page, link)
-                found = self._evaluate(page, body, {**defaults, "sourceUrl": link})
+                self._goto(page, link, deadline)
+                found = self._evaluate(page, body, {**defaults, "sourceUrl": link}, deadline)
             except Exception as exc:  # one broken detail page is not fatal
+                if self.clock() >= deadline:
+                    raise ScrapeError("source deadline exceeded") from exc
                 print(f"  [{source['id']}] skipping {link}: {exc}")
                 continue
             if isinstance(found, list):
@@ -197,10 +212,11 @@ class PlaywrightSession:
         html = None
         try:
             page = context.new_page()
-            page.set_default_timeout(NAV_TIMEOUT_MS)
+            page.set_default_timeout(self._remaining_ms(deadline, NAV_TIMEOUT_MS))
             install_containment(page, source["startUrl"])
             steps = source.get("navigation") or [{"action": "goto", "url": source["startUrl"]}]
             self._navigate(page, steps, deadline)
+            self._check(deadline)
             html = page.content()
             defaults = {
                 "source": source["id"],
@@ -210,7 +226,7 @@ class PlaywrightSession:
             }
             if source.get("pageType") == "detail" and source.get("eventLinkSelector"):
                 return self._detail_events(page, source, body, defaults, deadline), html
-            return self._evaluate(page, body, defaults), html
+            return self._evaluate(page, body, defaults, deadline), html
         except Exception as exc:
             raise ExtractionError(f"{type(exc).__name__}: {exc}", html) from exc
         finally:
@@ -307,6 +323,9 @@ class PlaywrightJsDriver:
             except (ScrapeError, OSError, subprocess.TimeoutExpired) as exc:
                 error = f"repair call failed: {type(exc).__name__}"
                 continue
+            if self.clock() > attempt_deadline or self.clock() > deadline:
+                error = "repair attempt deadline exceeded"
+                continue
             syntax = node_check(candidate, self.node_path)
             if syntax:
                 error = f"not valid JavaScript: {syntax}"
@@ -318,6 +337,9 @@ class PlaywrightJsDriver:
             events, _, failure = self._attempt(session, source, candidate, attempt_deadline)
             if failure:
                 current, error = candidate, failure
+                continue
+            if self.clock() > attempt_deadline or self.clock() > deadline:
+                error = "repair attempt deadline exceeded"
                 continue
             atomic_write_text(path, candidate + "\n")
             self._record_learned(source["id"])

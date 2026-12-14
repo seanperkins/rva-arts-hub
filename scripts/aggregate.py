@@ -18,10 +18,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from rva_calendar_core.cache import (  # noqa: E402
-    atomic_write_text, dump_json, format_utc, parse_timestamp, read_json,
+    atomic_write_batch, dump_json, format_utc, parse_timestamp, read_json,
 )
 from rva_calendar_core.geocode import merge_venues  # noqa: E402
-from rva_calendar_core.health import write_health  # noqa: E402
 from rva_calendar_core.ics import (  # noqa: E402
     HUB_DOMAIN, FeedSpec, assign_canonical_uids, render_feeds,
 )
@@ -402,9 +401,11 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
     outputs["events.json"] = dump_json(
         {"lastUpdated": last_updated, "scenes": summaries, "events": events})
     outputs["venues.json"] = dump_json(venues, sort_keys=True)
-    for name, text in outputs.items():
-        atomic_write_text(output_dir / name, text)
-    write_health(output_dir / "health.json", health)
+    batch = {output_dir / name: text for name, text in outputs.items()}
+    health_path = output_dir / "health.json"
+    if read_json(health_path) != health:
+        batch[health_path] = dump_json(health)
+    atomic_write_batch(batch)
 
     for scene, result in scenes.items():
         print(f"{scene}: {result.status}, {len(result.events)} events, "

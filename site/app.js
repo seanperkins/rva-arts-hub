@@ -350,25 +350,17 @@ function shiftMonth(delta) {
 
 /* ---------- Map view ---------- */
 
-function addressKey(address) {
-  return String(address || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
 function indexVenues(data) {
   const venues = new Map();
   for (const [key, venue] of Object.entries(data || {})) {
     if (!venue || !Number.isFinite(venue.lat) || !Number.isFinite(venue.lng)) continue;
     venues.set(key, venue);
-    venues.set(addressKey(venue.address || key), venue);
   }
   return venues;
 }
 
 function venueFor(event) {
-  return state.venues.get(event.venueKey) || state.venues.get(addressKey(event.address));
+  return state.venues.get(event.venueKey);
 }
 
 function popupEvent(event) {
@@ -443,14 +435,9 @@ function relativeAge(timestamp) {
 function statusText(status) {
   const value = String(status || "unknown");
   let tone = "warn";
-  if (["ok", "success", "fresh", "empty"].includes(value)) tone = "ok";
-  if (["failed", "error"].includes(value)) tone = "bad";
+  if (["ok", "empty"].includes(value)) tone = "ok";
+  if (value === "failed") tone = "bad";
   return el("span", { className: `status-${tone}`, text: value });
-}
-
-function entries(value, idKey) {
-  if (Array.isArray(value)) return value.filter(Boolean);
-  return Object.entries(value || {}).map(([id, item]) => ({ [idKey]: id, ...item }));
 }
 
 function sourceTable(sources) {
@@ -458,9 +445,9 @@ function sourceTable(sources) {
   const rows = sources.map((source) => {
     const age = relativeAge(source.lastSuccessAt);
     return el("tr", {}, [
-      el("td", { text: source.source || source.id || "?" }),
+      el("td", { text: source.source }),
       el("td", {}, [statusText(source.status), source.error ? el("div", { text: String(source.error) }) : null]),
-      el("td", { text: String(source.eventCount ?? source.count ?? "–") }),
+      el("td", { text: String(source.eventCount) }),
       el("td", { className: age.stale ? "status-warn" : "", text: age.text }),
     ]);
   });
@@ -474,16 +461,15 @@ function healthCard(scene, data) {
   const info = SCENES[scene];
   const children = [el("h3", {}, [scenePill(scene)])];
   if (data) {
-    const age = relativeAge(data.lastSuccessAt || data.lastUpdated);
-    const count = data.eventCount ?? data.count;
-    const sources = entries(data.sources, "id");
+    const age = relativeAge(data.lastSuccessAt);
+    const sources = data.sources || [];
     children.push(
       el("p", {}, ["Status: ", statusText(data.status)]),
       el("p", { text: `Last success: ${age.text}` }),
       age.stale
         ? el("p", { className: "status-warn", text: `Stale: no successful refresh in over ${STALE_DAYS} days.` })
         : null,
-      count === undefined ? null : el("p", { text: `Events: ${count}` }),
+      data.eventCount === undefined ? null : el("p", { text: `Events: ${data.eventCount}` }),
       sources.length ? sourceTable(sources) : null,
     );
   } else {
@@ -493,28 +479,10 @@ function healthCard(scene, data) {
   return el("article", { className: `card scene-${scene}` }, children);
 }
 
-// Accepts per-scene summaries, or the core's flat source list tagged with `scene`.
-function sceneHealth(id) {
-  const summary = entries(state.health?.scenes, "scene").find((item) => (item.scene || item.id) === id);
-  const sources = entries(state.health?.sources, "id").filter((source) => source.scene === id);
-  if (summary) return { sources, ...summary };
-  if (!sources.length) return null;
-  const failed = sources.filter((source) => source.status === "failed").length;
-  let status = "ok";
-  if (failed) status = failed === sources.length ? "failed" : "degraded";
-  else if (sources.some((source) => source.status === "cached-fallback")) status = "cached-fallback";
-  return {
-    status,
-    sources,
-    eventCount: sources.reduce((sum, source) => sum + (source.eventCount || 0), 0),
-    lastSuccessAt: sources.map((source) => source.lastSuccessAt || "").sort().pop(),
-  };
-}
-
 function renderHealth() {
   byId("panel-health").replaceChildren(
     el("h2", { text: "Source health" }),
-    el("div", { className: "health-grid" }, SCENE_IDS.map((id) => healthCard(id, sceneHealth(id)))),
+    el("div", { className: "health-grid" }, SCENE_IDS.map((id) => healthCard(id, state.health?.scenes?.[id]))),
   );
 }
 

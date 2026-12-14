@@ -202,7 +202,6 @@ class FetchResult:
     status_code: int
     etag: Optional[str] = None
     last_modified: Optional[str] = None
-    from_cache: bool = False
     not_modified: bool = False
 
 

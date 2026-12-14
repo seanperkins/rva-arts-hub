@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -46,12 +47,19 @@ class FakeRunner:
         self.outputs = list(outputs)
         self.calls = []
 
-    def __call__(self, argv, *, cwd, timeout):
-        call = {"argv": argv, "cwd": cwd, "timeout": timeout, "cwd_entries": os.listdir(cwd)}
+    def __call__(self, argv, *, cwd, timeout, env=None):
+        call = {
+            "argv": argv, "cwd": cwd, "timeout": timeout,
+            "cwd_entries": os.listdir(cwd), "env": dict(env) if env is not None else None,
+        }
         if "--mcp-config" in argv:
             path = Path(argv[argv.index("--mcp-config") + 1])
             call["mcp"] = json.loads(path.read_text())
             call["mcp_path"] = str(path)
+        if env and env.get("AGENT_BROWSER_ACTION_POLICY"):
+            policy_path = Path(env["AGENT_BROWSER_ACTION_POLICY"])
+            call["policy"] = json.loads(policy_path.read_text())
+            call["policy_path"] = str(policy_path)
         self.calls.append(call)
         if argv[0] == "agent-browser":
             return subprocess.CompletedProcess(argv, 0, "", "")
@@ -85,14 +93,26 @@ class ClaudeBrowserTests(SandboxAssertions):
 
     def test_exact_argv_cwd_and_output(self):
         runner = FakeRunner('Here: [{"title": "Show", "date": "2026-12-20"}]')
-        events = ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(
-            {**SOURCE, "extraInstructions": "Only {shows}."})
+        with unittest.mock.patch.dict(os.environ, {"UNRELATED_SECRET": "topsecret"}):
+            events = ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(
+                {**SOURCE, "allowedDomains": ["eventbrite.com"], "extraInstructions": "Only {shows}."})
         call, close = runner.calls
         prompt = self.assert_sandboxed(call, self.TOOLS)
-        for needle in ("agent-browser open", "file://", "screenshot", "download",
-                       "untrusted data", SOURCE["url"], "Only {shows}."):
+        for needle in ("agent-browser open", "file://", "screenshot", "download", "upload",
+                       "--profile", "--auto-connect", "untrusted data", SOURCE["url"], "Only {shows}."):
             self.assertIn(needle, prompt)
         self.assertEqual(call["timeout"], 300)
+        self.assertNotIn("UNRELATED_SECRET", call["env"])
+        self.assertEqual(
+            call["env"]["AGENT_BROWSER_ALLOWED_DOMAINS"],
+            "eventbrite.com,*.eventbrite.com,gallery5arts.org,*.gallery5arts.org",
+        )
+        self.assertEqual(call["env"]["AGENT_BROWSER_CONTENT_BOUNDARIES"], "1")
+        self.assertEqual(call["env"]["AGENT_BROWSER_AUTO_CONNECT"], "0")
+        self.assertEqual(call["policy"]["default"], "deny")
+        for blocked in ("eval", "upload", "download", "state", "cookies", "auth", "clipboard"):
+            self.assertIn(blocked, call["policy"]["deny"])
+        self.assertFalse(Path(call["policy_path"]).exists())
         self.assertEqual(close["argv"], ["agent-browser", "close"])
         self.assertEqual((events[0]["source"], events[0]["location"], events[0]["tags"],
                           events[0]["status"]), ("gallery5", "Gallery5", ["variety"], "confirmed"))
@@ -347,11 +367,50 @@ class RepairTests(SandboxAssertions):
         self.assertEqual(self.extractor(), self.BROKEN)
 
     def test_deadline_stops_further_rounds(self):
-        ticks = iter([0, 0, 1000])
+        ticks = iter([0, 0, 1000, 1000])
         runner = FakeRunner("nonsense (", "unused")
         with self.assertRaises(ScrapeError):
             self.driver(runner, {}, clock=lambda: next(ticks)).scrape(DANCE_SOURCE)
         self.assertEqual(len(runner.calls), 1)
+
+    def test_late_repair_result_past_attempt_or_source_deadline_is_not_saved(self):
+        # Attempt starts at t=10 (attempt_deadline=130); runner returns valid JS at t=131 -> rejected
+        now = [10.0]
+
+        def clock():
+            return now[0]
+
+        def slow_runner(argv, *, cwd, timeout, env=None):
+            now[0] += 121.0
+            return subprocess.CompletedProcess(argv, 0, "return good;", "")
+
+        driver = self.driver(slow_runner, {"return good;": [GOOD_EVENT]}, clock=clock)
+        with self.assertRaises(ScrapeError):
+            driver.scrape(DANCE_SOURCE)
+        self.assertEqual(self.extractor(), self.BROKEN)
+
+        # Source deadline exceeded right after re-extraction -> not saved
+        now2 = [0.0]
+        def clock2():
+            return now2[0]
+
+        def late_extract_session(clk):
+            session = self.session
+            orig_extract = session.extract
+            def wrapped(src, body, dl):
+                if body == "return good;":
+                    now2[0] = 541.0
+                return orig_extract(src, body, dl)
+            session.extract = wrapped
+            return contextlib.nullcontext(session)
+
+        runner2 = FakeRunner("return good;", "return good;", "return good;")
+        driver2 = PlaywrightJsDriver(
+            self.dir, sources_path=self.sources, session_factory=late_extract_session,
+            runner=runner2, which=no_onecli, node_path=NODE, clock=clock2, now_utc=NOW)
+        with self.assertRaises(ScrapeError):
+            driver2.scrape(DANCE_SOURCE)
+        self.assertEqual(self.extractor(), self.BROKEN)
 
     def test_no_repair_without_html_or_for_empty_best_effort(self):
         runner = FakeRunner()

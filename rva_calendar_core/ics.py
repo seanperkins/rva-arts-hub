@@ -16,8 +16,8 @@ from .schema import (
 HUB_DOMAIN = "rva-arts-hub"
 MAX_LINE_OCTETS = 75
 
-_C0_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
-_UID_UNSAFE_RE = re.compile(r"[\x00-\x20\x7f]")
+_C0_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u0085\u2028\u2029]")
+_UID_UNSAFE_RE = re.compile(r"[\x00-\x20\x7f\u0085\u2028\u2029]")
 
 _VTIMEZONE = (
     "BEGIN:VTIMEZONE",
@@ -53,7 +53,10 @@ class FeedSpec:
     def includes(self, event: dict) -> bool:
         if self.scene is not None and event.get("scene") != self.scene:
             return False
-        return self.styles is None or bool(set(self.styles) & set(event.get("danceStyles") or []))
+        styles = event.get("danceStyles")
+        if self.styles is None:
+            return True
+        return isinstance(styles, list) and bool(set(self.styles) & set(styles))
 
 
 @dataclass
@@ -127,7 +130,15 @@ def assign_canonical_uids(
         if repeat:
             keys[index] = f"{key}|{repeat + 1}"
 
-    uids, used = [], set()
+    current_keys = set(keys)
+    # Reserve retained registry UIDs for their owners even when an owner is absent
+    # on a refresh, so a peer cannot claim its base UID and mutate on reappearance.
+    used = {
+        entry["uid"]
+        for reg_key, entry in registry.items()
+        if reg_key not in current_keys and isinstance(entry, dict) and entry.get("uid")
+    }
+    uids = []
     for key in keys:
         uid = (registry.get(key) or {}).get("uid")
         uids.append(None if uid in used else uid)
@@ -195,8 +206,8 @@ def _description(event: dict) -> str:
     meta = []
     if event.get("eventType"):
         meta.append(str(event["eventType"]).title())
-    styles = event.get("danceStyles") or []
-    if styles:
+    styles = event.get("danceStyles")
+    if isinstance(styles, list) and styles:
         meta.append(", ".join(str(s).replace("-", " ").title() for s in styles))
     if event.get("level") and event["level"] != "all-levels":
         meta.append(str(event["level"]).title())

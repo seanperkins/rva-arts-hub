@@ -68,7 +68,7 @@ def _event_errors(raw: dict, event: dict, profile: Profile, domains, now_utc) ->
             errors.append(f"missing required field '{name}'")
 
     source = event["source"]
-    if not isinstance(source, str) or not SLUG_RE.match(source):
+    if not isinstance(source, str) or not SLUG_RE.fullmatch(source):
         errors.append(f"source {source!r} is not a valid slug")
     if not isinstance(event["title"], str) or not event["title"]:
         errors.append("title is empty")
@@ -133,6 +133,8 @@ def _event_errors(raw: dict, event: dict, profile: Profile, domains, now_utc) ->
             errors.append(f"address {event['address']!r} is not in the Richmond area")
     elif event.get("tags") is not None and not _is_text_list(event["tags"]):
         errors.append("tags must be a list of strings")
+    if profile.name != "dance" and event.get("danceStyles") is not None and not _is_text_list(event["danceStyles"]):
+        errors.append("danceStyles must be a list of strings")
 
     if domains is not None:
         allowed = domains.get(source) if isinstance(source, str) else None
@@ -147,7 +149,8 @@ def _event_errors(raw: dict, event: dict, profile: Profile, domains, now_utc) ->
     return errors
 
 
-def _regression_errors(previous, events, now_utc, allow_empty, allow_regression) -> list:
+def _regression_errors(previous, events, now_utc, allow_empty, allow_regression,
+                       compare_projected: bool | None = None) -> list:
     def active(rows, skip_projected):
         return sum(
             1 for row in rows
@@ -155,9 +158,12 @@ def _regression_errors(previous, events, now_utc, allow_empty, allow_regression)
             and not (skip_projected and row.get("status") == "projected")
         )
 
-    pre_projection = not any(row.get("status") == "projected" for row in events)
-    before = active(previous, pre_projection)
-    after = active(events, pre_projection)
+    if compare_projected is None:
+        skip_projected = not any(row.get("status") == "projected" for row in events)
+    else:
+        skip_projected = not compare_projected
+    before = active(previous, skip_projected)
+    after = active(events, skip_projected)
     if before > 0 and after == 0 and not (allow_empty and allow_regression):
         return [f"active events dropped from {before} to 0"]
     if before >= 2 and after < before // 2 and not allow_regression:
@@ -175,6 +181,7 @@ def validate_events(
     allow_empty: bool = False,
     allow_regression: bool = False,
     strict: bool = False,
+    compare_projected: bool | None = None,
 ) -> ValidationResult:
     profile = get_profile(profile)
     now_utc = now_utc or datetime.now(timezone.utc)
@@ -203,6 +210,7 @@ def validate_events(
         result.errors.append("no valid events")
     if previous_events is not None:
         result.errors.extend(_regression_errors(
-            previous_events, result.events, now_utc, allow_empty, allow_regression))
+            previous_events, result.events, now_utc, allow_empty, allow_regression,
+            compare_projected=compare_projected))
     result.ok = not result.errors
     return result

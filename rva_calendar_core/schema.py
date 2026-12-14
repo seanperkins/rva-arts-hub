@@ -14,8 +14,8 @@ NY = ZoneInfo("America/New_York")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
-_CONTROL_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
-_URL_FORBIDDEN_RE = re.compile(r"[\x00-\x20\x7f\\]")
+_CONTROL_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u0085\u2028\u2029]")
+_URL_FORBIDDEN_RE = re.compile(r"[\x00-\x20\x7f\\\u0085\u2028\u2029]")
 
 REGISTRATION_STATUSES = frozenset({"available", "waitlist", "closed", "sold-out", "unknown"})
 
@@ -214,6 +214,9 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
     with the UTC values only: same-zone datetimes ignore ``fold``.
     """
     if event.get("dateTBA") or not event.get("date"):
+        for field_name, parser in (("endDate", parse_date), ("startTime", _parse_time), ("endTime", _parse_time)):
+            if event.get(field_name) is not None:
+                parser(event[field_name])
         return None
     start_date = parse_date(event["date"])
     end_date = parse_date(event["endDate"]) if event.get("endDate") else None
@@ -224,6 +227,8 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
         return datetime.combine(day, clock, tz).replace(fold=fold).astimezone(timezone.utc)
 
     if not event.get("startTime"):
+        if event.get("endTime") is not None:
+            _parse_time(event["endTime"])
         start_utc = instant(start_date, time(0, 0))
         end_utc = instant(end_date or start_date, time(23, 59, 59))
     else:
@@ -238,10 +243,14 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
             end_utc = instant(end_date or start_date, end_clock)
             if end_utc <= start_utc:
                 end_utc = instant(end_date or start_date, end_clock, fold=1)
+            if end_utc <= start_utc:
+                raise ValueError("effective end is not after start")
         elif end_date and end_date > start_date:
             end_utc = instant(end_date, time(23, 59, 59))
         else:
             end_utc = start_utc + timedelta(hours=default_duration_hours)
+    if end_utc <= start_utc:
+        raise ValueError("effective end is not after start")
     return start_utc.astimezone(tz), end_utc.astimezone(tz), start_utc, end_utc
 
 
