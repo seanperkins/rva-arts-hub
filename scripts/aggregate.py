@@ -338,61 +338,61 @@ def build_feeds(events: list, last_updated: str, now_utc: datetime) -> dict:
 def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetime,
               include_past: bool = False, fetcher=fetch_https) -> int:
     """Run one refresh. Returns non-zero, writing nothing, when no scene has any data."""
-    previous = load_previous(output_dir)
-    readers = {
-        scene: make_reader(vertical, mode, sites_root, fetcher)
-        for scene, vertical in VERTICALS.items()
-    }
-    scenes = {
-        scene: ingest_scene(vertical, readers[scene], previous[scene], now_utc, include_past)
-        for scene, vertical in VERTICALS.items()
-    }
-    events = sorted(
-        (event for result in scenes.values() for event in result.events),
-        key=lambda e: (*sort_key(e), e["scene"], e["id"]))
-    if not events and all(r.status in FAILED_INGEST for r in scenes.values()):
-        print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
-        return 1
-
-    last_updated = max(
-        (r.last_updated for r in scenes.values() if r.last_updated), default=None)
-    if last_updated is None:
-        old = _dict(read_json(output_dir / "events.json")).get("lastUpdated")
-        last_updated = _timestamp(old, now_utc) or format_utc(now_utc)
-
-    summaries = {
-        scene: {
-            "label": VERTICALS[scene].label,
-            "siteUrl": VERTICALS[scene].site_url,
-            "lastUpdated": result.last_updated,
-            "eventCount": len(result.events),
-            "status": result.status,
+    with PipelineLock(output_dir.parent / f".{output_dir.name}.lock") as lock:
+        previous = load_previous(output_dir)
+        readers = {
+            scene: make_reader(vertical, mode, sites_root, fetcher)
+            for scene, vertical in VERTICALS.items()
         }
-        for scene, result in scenes.items()
-    }
-    health = {
-        "lastUpdated": last_updated,
-        "scenes": {
+        scenes = {
+            scene: ingest_scene(vertical, readers[scene], previous[scene], now_utc, include_past)
+            for scene, vertical in VERTICALS.items()
+        }
+        events = sorted(
+            (event for result in scenes.values() for event in result.events),
+            key=lambda e: (*sort_key(e), e["scene"], e["id"]))
+        if not events and all(r.status in FAILED_INGEST for r in scenes.values()):
+            print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
+            return 1
+
+        last_updated = max(
+            (r.last_updated for r in scenes.values() if r.last_updated), default=None)
+        if last_updated is None:
+            old = _dict(read_json(output_dir / "events.json")).get("lastUpdated")
+            last_updated = _timestamp(old, now_utc) or format_utc(now_utc)
+
+        summaries = {
             scene: {
-                **summaries[scene],
-                "lastSuccessAt": result.last_updated,
-                "quarantined": result.quarantined,
-                "sources": result.sources,
+                "label": VERTICALS[scene].label,
+                "siteUrl": VERTICALS[scene].site_url,
+                "lastUpdated": result.last_updated,
+                "eventCount": len(result.events),
+                "status": result.status,
             }
             for scene, result in scenes.items()
-        },
-    }
-    venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
+        }
+        health = {
+            "lastUpdated": last_updated,
+            "scenes": {
+                scene: {
+                    **summaries[scene],
+                    "lastSuccessAt": result.last_updated,
+                    "quarantined": result.quarantined,
+                    "sources": result.sources,
+                }
+                for scene, result in scenes.items()
+            },
+        }
+        venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
 
-    outputs = build_feeds(events, last_updated, now_utc)
-    outputs["events.json"] = dump_json(
-        {"lastUpdated": last_updated, "scenes": summaries, "events": events})
-    outputs["venues.json"] = dump_json(venues, sort_keys=True)
-    batch = {output_dir / name: text for name, text in outputs.items()}
-    health_path = output_dir / "health.json"
-    if read_json(health_path) != health:
-        batch[health_path] = dump_json(health)
-    with PipelineLock(output_dir.parent / f".{output_dir.name}.lock") as lock:
+        outputs = build_feeds(events, last_updated, now_utc)
+        outputs["events.json"] = dump_json(
+            {"lastUpdated": last_updated, "scenes": summaries, "events": events})
+        outputs["venues.json"] = dump_json(venues, sort_keys=True)
+        batch = {output_dir / name: text for name, text in outputs.items()}
+        health_path = output_dir / "health.json"
+        if read_json(health_path) != health:
+            batch[health_path] = dump_json(health)
         lock.run_fenced(lambda: atomic_write_batch(batch))
 
     for scene, result in scenes.items():

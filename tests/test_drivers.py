@@ -414,7 +414,7 @@ class RepairTests(SandboxAssertions):
 
     def test_node_check_timeout_bounded_by_remaining_budget(self):
         # At t=539 with deadline=540, node_check must receive timeout <= 1.0 (not 10s)
-        ticks = iter([0.0, 539.0, 539.0, 539.0, 540.0])
+        ticks = iter([0.0, 539.0, 539.0, 540.0])
         runner = FakeRunner("return good;")
         seen_timeouts = []
 

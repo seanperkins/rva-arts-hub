@@ -349,24 +349,49 @@ class DegradationTests(HubTest):
         self.write_all()
         self.assertEqual(self.run_hub(), 0)
         before = {p.name: p.read_bytes() for p in self.out.iterdir() if p.is_file()}
-        self.write_vertical("burlesque", events=[make_event("New Show")], stamp=NOW)
+        self.write_vertical("burlesque", events=[make_event(title="New Show")], stamp=NOW)
         real_replace = os.replace
         swaps = [0]
+        changed_first = [False]
 
         def fail_second_swap(src, dst):
-            if swaps[0] == 1:
-                swaps[0] += 1
-                raise OSError("injected failure after first real swap")
             swaps[0] += 1
+            if swaps[0] == 2:
+                raise OSError("injected failure after first real swap")
+            new_bytes = Path(src).read_bytes()
+            if swaps[0] == 1:
+                changed_first[0] = new_bytes != before.get(Path(dst).name)
             return real_replace(src, dst)
 
         with mock.patch("rva_calendar_core.cache.os.replace", side_effect=fail_second_swap):
             with self.assertRaises(OSError):
                 self.run_hub()
         self.assertGreaterEqual(swaps[0], 2)
+        self.assertTrue(changed_first[0], "first swap must mutate bytes so rollback is exercised")
         after = {p.name: p.read_bytes() for p in self.out.iterdir() if p.is_file()}
         self.assertEqual(after, before)
         self.assertEqual([p for p in self.out.iterdir() if p.name.startswith(".rva-")], [])
+
+    def test_overlapping_hub_refresh_is_rejected_while_first_holds_lock(self):
+        from rva_calendar_core.lock import LockHeldError
+
+        self.write_all()
+        self.assertEqual(self.run_hub(), 0)
+        original_load = agg.load_previous
+        inner_errors = []
+
+        def interleaved_load(output_dir):
+            prev = original_load(output_dir)
+            if not inner_errors:
+                try:
+                    self.run_hub()
+                except LockHeldError as exc:
+                    inner_errors.append(exc)
+            return prev
+
+        with mock.patch.object(agg, "load_previous", side_effect=interleaved_load):
+            self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(len(inner_errors), 1)
 
 
 class FakeResponse(io.BytesIO):

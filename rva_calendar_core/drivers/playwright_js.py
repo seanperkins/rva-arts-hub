@@ -323,9 +323,6 @@ class PlaywrightJsDriver:
             except (ScrapeError, OSError, subprocess.TimeoutExpired) as exc:
                 error = f"repair call failed: {type(exc).__name__}"
                 continue
-            if self.clock() > attempt_deadline:
-                error = "repair attempt deadline exceeded"
-                continue
             node_budget = attempt_deadline - self.clock()
             if node_budget <= 0:
                 error = "repair attempt deadline exceeded"
