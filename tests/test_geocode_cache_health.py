@@ -434,6 +434,50 @@ class PipelineTests(TempDirTest):
                         self.assertEqual((a_h7["status"], a_h7["eventCount"]), ("failed", 0))
                         self.assertEqual(sorted(e["title"] for e in r7.events), ["B1", "B5"])
 
+    def test_dance_skipped_ok_snapshot_enforces_14_day_projection_cap(self):
+        other = {"id": "b", "url": "https://b.test/"}
+        sources = [self.SOURCE, other]
+        dance_extra = {
+            "description": "Social", "danceStyles": ["salsa"], "eventType": "social",
+            "level": "all-levels", "status": "confirmed",
+        }
+        recurring_b = self.row(
+            source="b", sourceUrl="https://b.test/", url="https://b.test/e",
+            title="Weekly B", location="Studio B", date="2027-01-06",
+            recurring=True, recurringSchedule="every-wednesday", **dance_extra,
+        )
+        row_a = self.row(title="A1", date="2027-01-20", **dance_extra)
+        with tempfile.TemporaryDirectory() as td:
+            cfg = VerticalConfig(**{**self.config(profile="dance").__dict__, "root": Path(td)})
+            cfg.data_dir.mkdir(parents=True, exist_ok=True)
+            r0 = run_pipeline(
+                cfg, sources,
+                lambda s: [row_a] if s["id"] == "a" else [recurring_b],
+                now_utc=NOW, force=True,
+            )
+            self.assertTrue(r0.ok)
+
+            # At exactly 14 days, skipped ok snapshot of B is still fresh and seeds projections
+            r14 = run_pipeline(
+                cfg, sources,
+                lambda s: [{**row_a, "title": "A14"}],
+                now_utc=NOW + timedelta(days=14), force=True, only_sources={"a"},
+            )
+            self.assertTrue(r14.ok)
+            self.assertTrue(any(e["source"] == "b" for e in r14.events))
+
+            # At 15 days, skipped ok snapshot of B exceeds the 14-day cap and must not project
+            r15 = run_pipeline(
+                cfg, sources,
+                lambda s: [{**row_a, "title": "A15"}],
+                now_utc=NOW + timedelta(days=15), force=True, only_sources={"a"},
+                allow_regression=True,
+            )
+            self.assertTrue(r15.ok)
+            self.assertFalse(any(e["source"] == "b" for e in r15.events))
+            b_h15 = next(s for s in r15.sources if s["id"] == "b")
+            self.assertEqual((b_h15["status"], b_h15["eventCount"]), ("failed", 0))
+
     @contextlib.contextmanager
     def quiet(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

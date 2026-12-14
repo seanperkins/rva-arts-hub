@@ -190,9 +190,15 @@ class _Run:
 
         if self.profile.name == "dance":
             rows = _rows(read_json(_snapshot_path(self.config, source_id)))
-        else:
-            rows = [r for r in self.previous if r.get("source") == source_id]
+            status, capped_rows = resolve_fallback(rows, recorded, self.now)
+            if capped_rows:
+                capped_rows = self.validate(source_id, capped_rows, allow_empty=True).events
+                status = status if capped_rows else "failed"
+            if status == "failed":
+                return "failed", [], recorded, prev_error, prev_quarantined
+            return prev_status or "cached-fallback", capped_rows, recorded, prev_error, prev_quarantined
 
+        rows = [r for r in self.previous if r.get("source") == source_id]
         if prev_status == "ok":
             return "ok", rows, recorded, prev_error, prev_quarantined
 
