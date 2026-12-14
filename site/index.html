@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/; style-src 'self' https://unpkg.com/leaflet@1.9.4/; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burlesque, social dance and figure drawing in Richmond, VA, on one calendar.">
+  <title>RVA Indie Arts Hub</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="RVA Indie Arts Hub" href="data/feed.xml">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="kicker">Richmond, Virginia</p>
+      <h1>RVA Indie Arts Hub</h1>
+      <p class="dek">Burlesque, social dance and figure drawing on one calendar.</p>
+      <p class="updated" id="updated"></p>
+    </div>
+    <button type="button" id="theme-toggle" class="button">Dark mode</button>
+  </header>
+
+  <main>
+    <form class="filters" id="filters" aria-label="Filter events">
+      <div class="chips" id="scene-chips" role="group" aria-label="Scenes"></div>
+      <div class="fields">
+        <label>When
+          <select id="when">
+            <option value="all">All upcoming</option>
+            <option value="tonight">Tonight</option>
+            <option value="weekend">This weekend</option>
+            <option value="week">Next 7 days</option>
+            <option value="month">This month</option>
+          </select>
+        </label>
+        <label>Cost
+          <select id="cost">
+            <option value="all">Any cost</option>
+            <option value="free">Free</option>
+            <option value="paid">Paid</option>
+          </select>
+        </label>
+        <label class="search">Search
+          <input type="search" id="q" maxlength="100" placeholder="Title, venue, style" autocomplete="off">
+        </label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </form>
+
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">List</button>
+      <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1">Calendar</button>
+      <button type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
+      <button type="button" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">Source health</button>
+    </div>
+
+    <section role="tabpanel" id="panel-list" aria-labelledby="tab-list" tabindex="0">
+      <p>Loading events…</p>
+    </section>
+    <section role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" tabindex="0" hidden>
+      <div class="month-nav">
+        <button type="button" class="button" id="prev-month">Previous</button>
+        <h2 id="month-title" aria-live="polite"></h2>
+        <button type="button" class="button" id="next-month">Next</button>
+      </div>
+      <div class="month" id="month-grid"></div>
+      <div id="day-events"></div>
+    </section>
+    <section role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0" hidden>
+      <p class="note" id="map-note"></p>
+      <div id="map"></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+    <section role="tabpanel" id="panel-health" aria-labelledby="tab-health" tabindex="0" hidden></section>
+
+    <section class="subscribe" aria-labelledby="subscribe-title">
+      <h2 id="subscribe-title">Subscribe</h2>
+      <p>Add a feed to your calendar app and new events show up on their own.</p>
+      <div class="subscribe-row">
+        <label>Calendar feed
+          <select id="feed" disabled></select>
+        </label>
+        <a class="button primary" id="webcal" hidden>Subscribe</a>
+        <button type="button" class="button" id="copy-url" disabled>Copy HTTPS URL</button>
+      </div>
+      <input type="text" id="feed-url" class="feed-url" readonly aria-label="Calendar feed URL" hidden>
+      <p class="note" id="feed-status" aria-live="polite"></p>
+      <h3>RSS</h3>
+      <ul class="links">
+        <li><a href="data/feed.xml">Everything</a></li>
+        <li><a href="data/feed-burlesque.xml">Burlesque</a></li>
+        <li><a href="data/feed-dance.xml">Social dance</a></li>
+        <li><a href="data/feed-figure-drawing.xml">Figure drawing</a></li>
+      </ul>
+      <h3>The individual calendars</h3>
+      <ul class="links">
+        <li><a href="https://seanperkins.github.io/rva-burlesque-calendar/" target="_blank" rel="noopener noreferrer">RVA Burlesque Calendar</a></li>
+        <li><a href="https://seanperkins.github.io/rva-dance-calendar/" target="_blank" rel="noopener noreferrer">RVA Dance Calendar</a></li>
+        <li><a href="https://seanperkins.github.io/rva-figure-drawing/" target="_blank" rel="noopener noreferrer">RVA Figure Drawing</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Listings are gathered automatically. Confirm details with the venue before you go.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
