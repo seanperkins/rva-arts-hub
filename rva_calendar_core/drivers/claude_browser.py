@@ -24,7 +24,7 @@ BROWSER_TOOL_ARGS = ("--tools", "Bash", "--allowedTools", "Bash(agent-browser:*)
 
 ACTION_POLICY = {
     "default": "deny",
-    "allow": ["navigate", "snapshot", "click", "scroll", "wait", "get"],
+    "allow": ["launch", "close", "navigate", "snapshot", "click", "scroll", "wait", "get"],
     "deny": ["eval", "upload", "download", "network", "state", "cookies", "auth", "clipboard"],
 }
 
@@ -227,7 +227,6 @@ class ClaudeBrowserDriver:
                     "AGENT_BROWSER_ACTION_POLICY": str(policy_path),
                     "AGENT_BROWSER_CONTENT_BOUNDARIES": "1",
                     "AGENT_BROWSER_MAX_OUTPUT": "50000",
-                    "AGENT_BROWSER_AUTO_CONNECT": "0",
                 }
                 result = run_sandboxed_claude(
                     prompt, BROWSER_TOOL_ARGS, runner=self.runner, which=self.which,
