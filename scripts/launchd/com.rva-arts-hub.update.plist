@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daily hub refresh at 09:30 local time. Not loaded automatically. To install:
+    cp scripts/launchd/com.rva-arts-hub.update.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.rva-arts-hub.update.plist
+  Edit the paths below if the checkout lives somewhere else.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.rva-arts-hub.update</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/sean/sites/rva-arts-hub/scripts/update_hub.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/sean/sites/rva-arts-hub</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/sean/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/tmp/com.rva-arts-hub.update.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/com.rva-arts-hub.update.log</string>
+</dict>
+</plist>
