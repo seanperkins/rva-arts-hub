@@ -5,7 +5,6 @@ Playwright is imported only when a browser session is opened.
 
 from __future__ import annotations
 
-import json
 import re
 import shutil
 import subprocess
