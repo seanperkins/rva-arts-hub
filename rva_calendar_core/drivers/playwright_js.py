@@ -323,10 +323,14 @@ class PlaywrightJsDriver:
             except (ScrapeError, OSError, subprocess.TimeoutExpired) as exc:
                 error = f"repair call failed: {type(exc).__name__}"
                 continue
-            if self.clock() > attempt_deadline or self.clock() > deadline:
+            if self.clock() > attempt_deadline:
                 error = "repair attempt deadline exceeded"
                 continue
-            syntax = node_check(candidate, self.node_path)
+            node_budget = attempt_deadline - self.clock()
+            if node_budget <= 0:
+                error = "repair attempt deadline exceeded"
+                continue
+            syntax = node_check(candidate, self.node_path, timeout=min(10.0, node_budget))
             if syntax:
                 error = f"not valid JavaScript: {syntax}"
                 continue
@@ -338,7 +342,7 @@ class PlaywrightJsDriver:
             if failure:
                 current, error = candidate, failure
                 continue
-            if self.clock() > attempt_deadline or self.clock() > deadline:
+            if self.clock() > attempt_deadline:
                 error = "repair attempt deadline exceeded"
                 continue
             atomic_write_text(path, candidate + "\n")

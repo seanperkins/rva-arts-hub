@@ -47,8 +47,8 @@ def _description(event: dict) -> str:
     if where:
         parts.append(paragraph("Where", where))
     what = [str(event["eventType"]).title()] if event.get("eventType") else []
-    styles = event.get("danceStyles") or []
-    if styles:
+    styles = event.get("danceStyles")
+    if isinstance(styles, list) and styles:
         what.append(", ".join(str(s).replace("-", " ").title() for s in styles))
     if event.get("level") and event["level"] != "all-levels":
         what.append(str(event["level"]).title())
@@ -67,7 +67,9 @@ def _item(event: dict, uid: str, site_url: str) -> str:
         title = f"[CANCELLED] {title}"
     link = event["url"] if is_safe_http_url(event.get("url")) else site_url
     published = resolve_effective_window(event)[2]
-    categories = [*(event.get("danceStyles") or []), *(event.get("tags") or [])]
+    styles = event.get("danceStyles") if isinstance(event.get("danceStyles"), list) else []
+    tags = event.get("tags") if isinstance(event.get("tags"), list) else []
+    categories = [*styles, *tags]
     if event.get("eventType"):
         categories.append(event["eventType"])
     return (

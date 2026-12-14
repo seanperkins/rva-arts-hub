@@ -33,9 +33,8 @@ def atomic_write_text(target, text: str) -> None:
 
 def atomic_write_batch(files: dict) -> None:
     """Stage every file in its target directory, then swap with rollback on error."""
-    staged: list[tuple[Path, Path]] = []
-    backups: list[tuple[Path, bytes | None]] = []
-    replaced: list[tuple[Path, bytes | None]] = []
+    staged: list[tuple[Path, Path, bytes | None]] = []
+    done = 0
     try:
         for raw_target, text in files.items():
             target = Path(raw_target)
@@ -45,24 +44,19 @@ def atomic_write_batch(files: dict) -> None:
             previous = target.read_bytes() if target.exists() else None
             handle, tmp = tempfile.mkstemp(dir=target.parent, prefix=".rva-tmp-", suffix=".tmp")
             tmp_path = Path(tmp)
-            try:
-                with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
-                    stream.write(text)
-                    stream.flush()
-                os.chmod(tmp_path, 0o644)
-            except BaseException:
-                tmp_path.unlink(missing_ok=True)
-                raise
-            staged.append((target, tmp_path))
-            backups.append((target, previous))
+            staged.append((target, tmp_path, previous))
+            with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
+                stream.write(text)
+                stream.flush()
+            os.chmod(tmp_path, 0o644)
 
-        for (target, tmp_path), (_, previous) in zip(staged, backups):
+        for target, tmp_path, _ in staged:
             os.replace(tmp_path, target)
-            replaced.append((target, previous))
+            done += 1
     except BaseException:
-        for _, tmp_path in staged:
+        for _, tmp_path, _ in staged:
             tmp_path.unlink(missing_ok=True)
-        for target, previous in reversed(replaced):
+        for target, _, previous in reversed(staged[:done]):
             try:
                 if previous is None:
                     target.unlink(missing_ok=True)
@@ -189,8 +183,11 @@ class ScraperCache:
         loaded = {s: _load_entry(s, d) for s, d in (data if isinstance(data, dict) else {}).items()}
         self.cache: dict[str, CacheEntry] = {s: e for s, e in loaded.items() if e}
 
+    def dumps(self) -> str:
+        return dump_json({s: asdict(e) for s, e in self.cache.items()})
+
     def save(self) -> None:
-        atomic_write_json(self.path, {s: asdict(e) for s, e in self.cache.items()})
+        atomic_write_text(self.path, self.dumps())
 
     def _ttl(self, source: str) -> float:
         return self.ttls.get(source, self.default_ttl)

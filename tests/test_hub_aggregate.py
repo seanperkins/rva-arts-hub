@@ -228,14 +228,18 @@ class UntrustedInputTests(HubTest):
             make_event(title="Bad styles", danceStyles=5),
             make_event(title="Bad tba", date=None, dateTBA=True, startTime=7, endDate=3),
         ])
-        self.write_vertical("dance", events=[dance_event(tags="nope")])
+        self.write_vertical("dance", events=[
+            dance_event(title="Good Dance"),
+            dance_event(title="Bad Tags Dance", tags="nope"),
+        ])
         self.assertEqual(self.run_hub(), 0)
         text = (self.out / "events.json").read_text(encoding="utf-8")
         self.assertNotIn("NaN", text)
         events = self.scene_events("figure-drawing")
         self.assertEqual(len(events), 2)
         self.assertEqual(self.load("health.json")["scenes"]["figure-drawing"]["quarantined"], 2)
-        self.assertNotIn("tags", self.scene_events("dance")[0])
+        self.assertEqual([e["title"] for e in self.scene_events("dance")], ["Good Dance"])
+        self.assertEqual(self.load("health.json")["scenes"]["dance"]["quarantined"], 1)
 
     def test_source_health_is_whitelisted_and_has_no_ages(self):
         self.write_all()
@@ -341,6 +345,29 @@ class DegradationTests(HubTest):
         self.assertEqual(self.run_hub(mode="remote", fetcher=fetcher), 0)
         self.assertEqual(len(self.load("events.json")["events"]), 4)
 
+    def test_hub_mid_batch_publish_error_rolls_back_previous_generation(self):
+        self.write_all()
+        self.assertEqual(self.run_hub(), 0)
+        before = {p.name: p.read_bytes() for p in self.out.iterdir() if p.is_file()}
+        self.write_vertical("burlesque", events=[make_event("New Show")], stamp=NOW)
+        real_replace = os.replace
+        swaps = [0]
+
+        def fail_second_swap(src, dst):
+            if swaps[0] == 1:
+                swaps[0] += 1
+                raise OSError("injected failure after first real swap")
+            swaps[0] += 1
+            return real_replace(src, dst)
+
+        with mock.patch("rva_calendar_core.cache.os.replace", side_effect=fail_second_swap):
+            with self.assertRaises(OSError):
+                self.run_hub()
+        self.assertGreaterEqual(swaps[0], 2)
+        after = {p.name: p.read_bytes() for p in self.out.iterdir() if p.is_file()}
+        self.assertEqual(after, before)
+        self.assertEqual([p for p in self.out.iterdir() if p.name.startswith(".rva-")], [])
+
 
 class FakeResponse(io.BytesIO):
     def __init__(self, body, headers=None):
@@ -400,34 +427,6 @@ class RemoteSecurityTests(unittest.TestCase):
 class WrapperTests(unittest.TestCase):
     def test_update_script_is_executable(self):
         self.assertTrue(os.access(ROOT / "scripts" / "update_hub.sh", os.X_OK))
-
-    def test_hub_mid_batch_publish_error_rolls_back_previous_generation(self):
-        from rva_calendar_core.cache import atomic_write_json
-        from datetime import datetime, timezone
-        clock = datetime(2026, 12, 14, 17, 0, tzinfo=timezone.utc)
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            sites = root / "sites"
-            out = root / "out"
-            atomic_write_json(sites / "rva-burlesque-calendar" / "site" / "data" / "events.json",
-                              {"lastUpdated": "2026-12-14T10:00:00Z", "events": [make_event("Old")]})
-            atomic_write_json(sites / "rva-dance-calendar" / "site" / "data" / "events.json",
-                              {"lastUpdated": "2026-12-14T10:00:00Z", "events": []})
-            atomic_write_json(sites / "rva-figure-drawing-calendar" / "site" / "data" / "events.json",
-                              {"lastUpdated": "2026-12-14T10:00:00Z", "events": []})
-            self.assertEqual(agg.aggregate(mode="local", sites_root=sites, output_dir=out,
-                                           now_utc=clock), 0)
-            old_ics = (out / "calendar.ics").read_text()
-            old_events = (out / "events.json").read_text()
-            # Sabotage feed.xml into a directory, then refresh with new data
-            (out / "feed.xml").unlink()
-            (out / "feed.xml").mkdir()
-            atomic_write_json(sites / "rva-burlesque-calendar" / "site" / "data" / "events.json",
-                              {"lastUpdated": "2026-12-14T11:00:00Z", "events": [make_event("New")]})
-            with self.assertRaises(IsADirectoryError):
-                agg.aggregate(mode="local", sites_root=sites, output_dir=out, now_utc=clock)
-            self.assertEqual((out / "calendar.ics").read_text(), old_ics)
-            self.assertEqual((out / "events.json").read_text(), old_events)
 
 
 if __name__ == "__main__":

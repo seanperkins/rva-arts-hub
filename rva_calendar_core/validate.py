@@ -131,9 +131,13 @@ def _event_errors(raw: dict, event: dict, profile: Profile, domains, now_utc) ->
             errors.append("recurringSchedule must be a string or null")
         if isinstance(event.get("address"), str) and not _in_richmond(event, profile):
             errors.append(f"address {event['address']!r} is not in the Richmond area")
-    elif event.get("tags") is not None and not _is_text_list(event["tags"]):
+    if event.get("tags") is not None and not _is_text_list(event["tags"]):
         errors.append("tags must be a list of strings")
-    if profile.name != "dance" and event.get("danceStyles") is not None and not _is_text_list(event["danceStyles"]):
+    if (
+        profile.name != "dance"
+        and event.get("danceStyles") is not None
+        and not _is_text_list(event["danceStyles"])
+    ):
         errors.append("danceStyles must be a list of strings")
 
     if domains is not None:

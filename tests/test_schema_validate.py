@@ -229,12 +229,17 @@ class RegressionGuardTests(unittest.TestCase):
             [dance()], "dance", previous_events=previous, now_utc=NOW,
             compare_projected=True).ok)
 
-    def test_chaos_tba_bad_types_cross_profile_dst_gap_and_slug_newline(self):
-        # Unhashable startTime on dateTBA and invalid cross-profile danceStyles rejected strictly
+    def test_tba_bad_types_cross_profile_dst_gap_and_slug_newline(self):
+        # Unhashable startTime on dateTBA and invalid cross-profile fields rejected strictly
         bad_tba = arts(date=None, dateTBA=True, startTime=["20:00"])
         self.assertFalse(validate_events([bad_tba], "burlesque", strict=True, now_utc=NOW).ok)
         bad_styles = arts(danceStyles=1)
         self.assertFalse(validate_events([bad_styles], "burlesque", strict=True, now_utc=NOW).ok)
+        bad_dance_tags = dance(tags=1)
+        self.assertFalse(validate_events([bad_dance_tags], "dance", strict=True, now_utc=NOW).ok)
+        # Falsey container endpoints on timed Dance events rejected strictly
+        self.assertFalse(validate_events([dance(startTime=[])], "dance", strict=True, now_utc=NOW).ok)
+        self.assertFalse(validate_events([dance(endTime={})], "dance", strict=True, now_utc=NOW).ok)
         # Spring-forward DST gap producing non-positive UTC interval rejected
         dst_gap = arts(date="2027-03-14", startTime="02:30", endTime="03:00")
         self.assertFalse(validate_events([dst_gap], "burlesque", strict=True, now_utc=NOW).ok)

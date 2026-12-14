@@ -213,20 +213,22 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
     Raises ValueError for malformed or contradictory endpoints. Compare instants
     with the UTC values only: same-zone datetimes ignore ``fold``.
     """
-    if event.get("dateTBA") or not event.get("date"):
-        for field_name, parser in (("endDate", parse_date), ("startTime", _parse_time), ("endTime", _parse_time)):
-            if event.get(field_name) is not None:
-                parser(event[field_name])
+    if event.get("dateTBA") or event.get("date") is None:
+        for name, parser in (
+            ("endDate", parse_date), ("startTime", _parse_time), ("endTime", _parse_time),
+        ):
+            if event.get(name) is not None:
+                parser(event[name])
         return None
     start_date = parse_date(event["date"])
-    end_date = parse_date(event["endDate"]) if event.get("endDate") else None
+    end_date = parse_date(event["endDate"]) if event.get("endDate") is not None else None
     if end_date and end_date < start_date:
         raise ValueError("endDate is before date")
 
     def instant(day: date, clock: time, fold: int = 0) -> datetime:
         return datetime.combine(day, clock, tz).replace(fold=fold).astimezone(timezone.utc)
 
-    if not event.get("startTime"):
+    if event.get("startTime") is None:
         if event.get("endTime") is not None:
             _parse_time(event["endTime"])
         start_utc = instant(start_date, time(0, 0))
@@ -234,7 +236,7 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
     else:
         start_clock = _parse_time(event["startTime"])
         start_utc = instant(start_date, start_clock)
-        if event.get("endTime"):
+        if event.get("endTime") is not None:
             end_clock = _parse_time(event["endTime"])
             if end_clock <= start_clock:
                 if end_date == start_date:
@@ -243,8 +245,6 @@ def resolve_effective_window(event: dict, tz: ZoneInfo = NY, default_duration_ho
             end_utc = instant(end_date or start_date, end_clock)
             if end_utc <= start_utc:
                 end_utc = instant(end_date or start_date, end_clock, fold=1)
-            if end_utc <= start_utc:
-                raise ValueError("effective end is not after start")
         elif end_date and end_date > start_date:
             end_utc = instant(end_date, time(23, 59, 59))
         else:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from .cache import atomic_write_json, format_utc, read_json
+from .cache import format_utc, read_json
 
 
 def source_health(source_id: str, status: str, event_count: int,
@@ -40,11 +40,3 @@ def last_success_at(health: dict, source_id: str) -> str | None:
         if isinstance(entry, dict) and entry.get("id") == source_id:
             return entry.get("lastSuccessAt")
     return None
-
-
-def write_health(path, report: dict) -> bool:
-    """Write only when the content differs from what is on disk."""
-    if read_json(path) == report:
-        return False
-    atomic_write_json(path, report)
-    return True

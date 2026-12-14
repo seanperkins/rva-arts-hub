@@ -76,8 +76,8 @@ def merge_venues(existing: dict, incoming: dict) -> dict:
     return merged
 
 
-def update_venues(events: list, venues_path, geocoder: Geocoder) -> dict:
-    """Geocode addresses missing from venues.json and write it if it changed."""
+def compute_venues(events: list, venues_path, geocoder: Geocoder) -> tuple[dict, bool]:
+    """Geocode addresses missing from venues.json; return (venues, changed)."""
     stored = read_json(venues_path, {})
     venues = dict(stored) if isinstance(stored, dict) else {}
     for event in events:
@@ -92,6 +92,12 @@ def update_venues(events: list, venues_path, geocoder: Geocoder) -> dict:
             continue
         lat, lng = found or (None, None)
         venues[address] = {"location": location, "address": address, "lat": lat, "lng": lng}
-    if venues != stored:
+    return venues, venues != stored
+
+
+def update_venues(events: list, venues_path, geocoder: Geocoder) -> dict:
+    """Geocode addresses missing from venues.json and write it if it changed."""
+    venues, changed = compute_venues(events, venues_path, geocoder)
+    if changed:
         atomic_write_json(venues_path, venues, sort_keys=True)
     return venues

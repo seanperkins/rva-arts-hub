@@ -11,3 +11,5 @@ logs/
 .DS_Store
 *.tmp
 .update.lock
+*.lock
+*.lock.guard

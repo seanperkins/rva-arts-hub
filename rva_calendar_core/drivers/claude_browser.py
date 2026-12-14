@@ -1,15 +1,8 @@
 """Claude CLI scraper restricted to a policy-hardened agent-browser command.
 
-Enforced controls:
-- Minimal allowlisted environment (no full host env inheritance).
-- AGENT_BROWSER_ALLOWED_DOMAINS derived from the source's allowed hosts.
-- AGENT_BROWSER_ACTION_POLICY default-deny JSON restricting agent-browser to
-  read-only browsing (denying upload, download, eval, network, state, cookies,
-  auth, clipboard).
-- AGENT_BROWSER_CONTENT_BOUNDARIES=1, AGENT_BROWSER_MAX_OUTPUT=50000,
-  AGENT_BROWSER_AUTO_CONNECT=0.
-- Empty temporary cwd, --tools "Bash", --allowedTools "Bash(agent-browser:*)",
-  --strict-mcp-config with empty mcpServers, --setting-sources local.
+Residual risk: agent-browser CLI flags override env vars, so an injected page
+that bypasses prompt framing could attempt flag overrides; the empty temp cwd,
+minimal env, default-deny policy, and strict output validation limit the impact.
 """
 
 from __future__ import annotations
@@ -76,11 +69,10 @@ Only future events with a date visible on the page. Times are 24-hour Eastern.
 """
 
 
-def minimal_env(extra: dict | None = None, *, base: dict | None = None) -> dict:
+def minimal_env(extra: dict | None = None) -> dict:
     """Build an explicit minimal environment instead of inheriting host secrets."""
-    source = os.environ if base is None else base
     env = {
-        k: v for k, v in source.items()
+        k: v for k, v in os.environ.items()
         if k in _ENV_ALLOWLIST or k.startswith(_ENV_PREFIXES)
     }
     if extra:
@@ -91,6 +83,8 @@ def minimal_env(extra: dict | None = None, *, base: dict | None = None) -> dict:
 def allowed_domains_env(source: dict) -> str:
     """Format a source's allowed hosts for AGENT_BROWSER_ALLOWED_DOMAINS."""
     hosts = sorted(build_source_allowed_domains([source]).get(source["id"], set()))
+    if not hosts:
+        raise ScrapeError("source has no parsable allowed domain")
     patterns = []
     for host in hosts:
         patterns.append(host)
@@ -201,6 +195,7 @@ class ClaudeBrowserDriver:
                 pass
 
     def scrape(self, source: dict) -> list:
+        domains = allowed_domains_env(source)
         prompt = (self.prompt_template
                   .replace("{url}", source["url"])
                   .replace("{extra_instructions}", source.get("extraInstructions") or ""))
@@ -210,7 +205,7 @@ class ClaudeBrowserDriver:
                 policy_path = Path(policy_dir) / "action-policy.json"
                 policy_path.write_text(json.dumps(ACTION_POLICY), encoding="utf-8")
                 browser_env = {
-                    "AGENT_BROWSER_ALLOWED_DOMAINS": allowed_domains_env(source),
+                    "AGENT_BROWSER_ALLOWED_DOMAINS": domains,
                     "AGENT_BROWSER_ACTION_POLICY": str(policy_path),
                     "AGENT_BROWSER_CONTENT_BOUNDARIES": "1",
                     "AGENT_BROWSER_MAX_OUTPUT": "50000",

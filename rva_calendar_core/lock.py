@@ -1,4 +1,4 @@
-"""Ownership-bound directory lock with serialized PID/TTL stale recovery."""
+"""Ownership-bound directory lock with serialized PID/TTL stale recovery and fenced publish."""
 
 from __future__ import annotations
 
@@ -45,10 +45,7 @@ class PipelineLock:
         self.lock_dir.parent.mkdir(parents=True, exist_ok=True)
         with open(self._guard_path(), "a+", encoding="utf-8") as guard:
             fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
-            try:
-                yield
-            finally:
-                fcntl.flock(guard.fileno(), fcntl.LOCK_UN)
+            yield
 
     def _read_meta(self) -> dict | None:
         try:
@@ -84,6 +81,14 @@ class PipelineLock:
             meta = {"pid": os.getpid(), "started_at": self.clock(), "token": token}
             (self.lock_dir / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
             self._token = token
+
+    def run_fenced(self, action):
+        """Run ``action()`` serialized under the guard only if this owner still holds the lock."""
+        with self._serialized():
+            meta = self._read_meta()
+            if not self._token or meta is None or meta.get("token") != self._token:
+                raise LockHeldError(f"lock {self.lock_dir} was lost before publish")
+            return action()
 
     def release(self) -> None:
         token = self._token

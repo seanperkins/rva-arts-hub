@@ -14,7 +14,7 @@ from rva_calendar_core.cache import (
     save_uid_registry, validate_source_id,
 )
 from rva_calendar_core.geocode import Geocoder, merge_venues, update_venues
-from rva_calendar_core.health import build_health, source_health, write_health
+from rva_calendar_core.health import build_health, source_health
 from rva_calendar_core.cli import main
 from rva_calendar_core.lock import LockHeldError, PipelineLock, pid_alive
 from rva_calendar_core.pipeline import VerticalConfig, merge_snapshots, run_pipeline
@@ -101,17 +101,13 @@ class CacheTests(TempDirTest):
 
 class HealthTests(TempDirTest):
     def test_timestamps_only_and_stable(self):
-        path = self.dir / "health.json"
         sources = [source_health("b", "ok", 2, "2026-12-14T17:00:00Z"),
                    source_health("a", "failed", 0, None, "boom")]
         first = build_health(sources, NOW)
         self.assertEqual([s["id"] for s in first["sources"]], ["a", "b"])
-        self.assertTrue(write_health(path, first))
-        before = path.read_bytes()
         again = build_health(sources, NOW + timedelta(days=3), first)
-        self.assertFalse(write_health(path, again))
-        self.assertEqual(path.read_bytes(), before)
-        self.assertNotIn("ageHours", path.read_text())
+        self.assertEqual(again, first)
+        self.assertNotIn("ageHours", json.dumps(first))
 
 
 class LockTests(TempDirTest):
@@ -140,15 +136,21 @@ class LockTests(TempDirTest):
             self.assertFalse(pid_alive(1))
 
     def test_stale_takeover_and_old_owner_release_cannot_break_replacement(self):
-        # Owner A acquires at t=100; B takes over stale lock at t=3701; A releases; C must fail at t=3702
+        # Owner A acquires at t=100; B takes over stale lock at t=3701; A cannot fenced-publish or release B
         owner_a = self.lock(clock=lambda: 100.0, is_alive=lambda pid: True)
         owner_b = self.lock(clock=lambda: 3701.0, is_alive=lambda pid: True)
         owner_c = self.lock(clock=lambda: 3702.0, is_alive=lambda pid: True)
         owner_a.acquire()
         owner_b.acquire()
+        ran = []
+        with self.assertRaises(LockHeldError):
+            owner_a.run_fenced(lambda: ran.append("stale-write"))
+        self.assertEqual(ran, [])
         owner_a.release()
         with self.assertRaises(LockHeldError):
             owner_c.acquire()
+        owner_b.run_fenced(lambda: ran.append("live-write"))
+        self.assertEqual(ran, ["live-write"])
         owner_b.release()
         owner_c.acquire()
         owner_c.release()
@@ -265,18 +267,50 @@ class PipelineTests(TempDirTest):
         self.assertEqual(len(result.events), 3)
         self.assertEqual(result.sources[0]["quarantined"], 2)
 
+    def test_dance_bad_tags_and_falsey_endpoints_quarantined_in_mixed_batch(self):
+        dance_ok = lambda title, start="19:00": self.row(
+            title=title, startTime=start, description="d", danceStyles=["contra"],
+            eventType="social", level="all-levels", status="confirmed")
+        batch = [
+            dance_ok("Good 1", "18:00"),
+            dance_ok("Good 2", "19:00"),
+            dance_ok("Good 3", "20:00"),
+            {**dance_ok("Bad tags", "21:00"), "tags": 1},
+            {**dance_ok("Bad end", "22:00"), "endTime": {}},
+        ]
+        result = self.run_with(lambda s: batch, profile="dance")
+        self.assertTrue(result.ok)
+        self.assertEqual(len(result.events), 3)
+        self.assertEqual(result.sources[0]["quarantined"], 2)
+
     def test_mid_batch_publish_error_rolls_back_previous_generation(self):
         self.run_with(lambda s: [self.row(title="Old")])
-        old_ics = self.data("calendar.ics").read_text()
-        old_events = self.data("events.json").read_text()
-        # Force a directory collision on feed.xml so replacement fails mid-batch
-        self.data("feed.xml").unlink()
-        self.data("feed.xml").mkdir()
+        before = self.snapshot()
+        real_replace = os.replace
+        swaps = [0]
+
+        def fail_second_swap(src, dst):
+            if swaps[0] == 1:
+                swaps[0] += 1
+                raise OSError("injected failure after first real swap")
+            swaps[0] += 1
+            return real_replace(src, dst)
+
+        with mock.patch("rva_calendar_core.cache.os.replace", side_effect=fail_second_swap):
+            with self.assertRaises(OSError):
+                self.run_with(lambda s: [self.row(title="New")], force=True,
+                              when=NOW + timedelta(minutes=5))
+        self.assertGreaterEqual(swaps[0], 2)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual([p for p in (self.dir / "site" / "data").iterdir() if p.name.startswith(".rva-")], [])
+
+        # Venues directory collision also rolls back cleanly without writing events.json or cache
+        geocoder = Geocoder(lambda url, headers: [{"lat": "37.5", "lon": "-77.4"}], sleep=lambda _: None)
+        self.data("venues.json").mkdir()
         with self.assertRaises(IsADirectoryError):
-            self.run_with(lambda s: [self.row(title="New")], force=True,
-                          when=NOW + timedelta(minutes=5))
-        self.assertEqual(self.data("calendar.ics").read_text(), old_ics)
-        self.assertEqual(self.data("events.json").read_text(), old_events)
+            self.run_with(lambda s: [self.row(title="New")], force=True, geocoder=geocoder,
+                          when=NOW + timedelta(minutes=10))
+        self.assertEqual(self.data("events.json").read_bytes(), before["events.json"])
 
     def test_source_cannot_claim_another_source(self):
         other = {"id": "b", "url": "https://b.test/"}

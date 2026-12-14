@@ -24,10 +24,11 @@ from rva_calendar_core.geocode import merge_venues  # noqa: E402
 from rva_calendar_core.ics import (  # noqa: E402
     HUB_DOMAIN, FeedSpec, assign_canonical_uids, render_feeds,
 )
+from rva_calendar_core.lock import PipelineLock  # noqa: E402
 from rva_calendar_core.merge import sort_key  # noqa: E402
 from rva_calendar_core.rss import render_rss  # noqa: E402
 from rva_calendar_core.schema import (  # noqa: E402
-    NY, SLUG_RE, TIME_RE, clean_text, is_active_at, normalize_address, normalize_venue_key,
+    NY, SLUG_RE, clean_text, is_active_at, normalize_address, normalize_venue_key,
     occurrence_discriminator, parse_date,
 )
 from rva_calendar_core.validate import validate_events  # noqa: E402
@@ -163,22 +164,8 @@ def _timestamp(value, now_utc: datetime) -> str | None:
 
 
 def hub_event(event: dict, vertical: Vertical) -> dict:
-    """Drop fields validation does not cover, then apply Hub-owned metadata."""
+    """Apply Hub-owned metadata to a validated event."""
     out = dict(event)
-    for key in ("tags", "danceStyles"):
-        value = out.get(key)
-        if key in out and not (isinstance(value, list) and all(isinstance(i, str) for i in value)):
-            del out[key]
-    # Date-TBA rows skip time validation, so their endpoints can hold anything.
-    for key in ("startTime", "endTime"):
-        if not (isinstance(out[key], str) and TIME_RE.match(out[key])):
-            out[key] = None
-    if out["endDate"] is not None:
-        try:
-            parse_date(out["endDate"])
-        except ValueError:
-            out["endDate"] = None
-
     scene, source = vertical.scene, out["source"]
     digest = hashlib.sha1("|".join((
         scene, source, str(out["date"]), str(out["startTime"]), occurrence_discriminator(out),
@@ -405,7 +392,8 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
     health_path = output_dir / "health.json"
     if read_json(health_path) != health:
         batch[health_path] = dump_json(health)
-    atomic_write_batch(batch)
+    with PipelineLock(output_dir.parent / f".{output_dir.name}.lock") as lock:
+        lock.run_fenced(lambda: atomic_write_batch(batch))
 
     for scene, result in scenes.items():
         print(f"{scene}: {result.status}, {len(result.events)} events, "

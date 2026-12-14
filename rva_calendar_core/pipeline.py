@@ -10,7 +10,7 @@ from .cache import (
     DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, load_uid_registry,
     prune_uid_registry, read_json, resolve_fallback, safe_path, validate_source_id,
 )
-from .geocode import Geocoder, update_venues
+from .geocode import Geocoder, compute_venues
 from .health import (
     build_health, last_success_at, load_health, source_health,
 )
@@ -203,7 +203,7 @@ def run_pipeline(
     On a failed merged-feed validation nothing under the project is modified.
     """
     now_utc = now_utc or datetime.now(timezone.utc)
-    with PipelineLock(config.cache_dir / "pipeline.lock"):
+    with PipelineLock(config.cache_dir / "pipeline.lock") as lock:
         run = _Run(config, sources, now_utc, allow_regression)
         outcomes = {s["id"]: run.source(s, scrape, force) for s in sources}
         result = validate_events(
@@ -238,11 +238,14 @@ def run_pipeline(
         health_path = config.data_dir / "health.json"
         if read_json(health_path) != health:
             batch[health_path] = dump_json(health)
-        batch[registry_path] = dump_json(prune_uid_registry(registry, now_utc), sort_keys=True)
-        atomic_write_batch(batch)
         if geocoder:
-            update_venues(result.events, config.data_dir / "venues.json", geocoder)
-        run.cache.save()
+            venues_path = config.data_dir / "venues.json"
+            venues, venues_changed = compute_venues(result.events, venues_path, geocoder)
+            if venues_changed:
+                batch[venues_path] = dump_json(venues, sort_keys=True)
+        batch[run.cache.path] = run.cache.dumps()
+        batch[registry_path] = dump_json(prune_uid_registry(registry, now_utc), sort_keys=True)
+        lock.run_fenced(lambda: atomic_write_batch(batch))
 
         warnings = [
             f"quarantined: {'; '.join(row['errors'])}" for row in result.quarantined]

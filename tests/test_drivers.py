@@ -93,7 +93,7 @@ class ClaudeBrowserTests(SandboxAssertions):
 
     def test_exact_argv_cwd_and_output(self):
         runner = FakeRunner('Here: [{"title": "Show", "date": "2026-12-20"}]')
-        with unittest.mock.patch.dict(os.environ, {"UNRELATED_SECRET": "topsecret"}):
+        with mock.patch.dict(os.environ, {"UNRELATED_SECRET": "topsecret"}):
             events = ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(
                 {**SOURCE, "allowedDomains": ["eventbrite.com"], "extraInstructions": "Only {shows}."})
         call, close = runner.calls
@@ -411,6 +411,28 @@ class RepairTests(SandboxAssertions):
         with self.assertRaises(ScrapeError):
             driver2.scrape(DANCE_SOURCE)
         self.assertEqual(self.extractor(), self.BROKEN)
+
+    def test_node_check_timeout_bounded_by_remaining_budget(self):
+        # At t=539 with deadline=540, node_check must receive timeout <= 1.0 (not 10s)
+        ticks = iter([0.0, 539.0, 539.0, 539.0, 540.0])
+        runner = FakeRunner("return good;")
+        seen_timeouts = []
+
+        def fake_node_check(body, node_path, timeout=10):
+            seen_timeouts.append(timeout)
+            return "syntax error"
+
+        with mock.patch("rva_calendar_core.drivers.playwright_js.node_check", side_effect=fake_node_check):
+            with self.assertRaises(ScrapeError):
+                self.driver(runner, {}, clock=lambda: next(ticks)).scrape(DANCE_SOURCE)
+        self.assertEqual(seen_timeouts, [1.0])
+
+    def test_empty_allowed_domain_raises_before_browser_launch(self):
+        runner = FakeRunner("[]")
+        with self.assertRaisesRegex(ScrapeError, "no parsable allowed domain"):
+            ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(
+                {"id": "bad", "url": "not-a-url"})
+        self.assertEqual(runner.calls, [])
 
     def test_no_repair_without_html_or_for_empty_best_effort(self):
         runner = FakeRunner()
