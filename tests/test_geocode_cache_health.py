@@ -1,0 +1,179 @@
+import json
+import os
+import stat
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from rva_calendar_core.cache import (
+    ScraperCache, atomic_write_text, load_uid_registry, resolve_fallback, safe_path,
+    save_uid_registry, validate_source_id,
+)
+from rva_calendar_core.geocode import Geocoder, merge_venues, update_venues
+from rva_calendar_core.health import build_health, source_health, write_health
+from rva_calendar_core.lock import LockHeldError, PipelineLock, pid_alive
+
+NOW = datetime(2026, 12, 14, 17, 0, tzinfo=timezone.utc)
+FUTURE = {"source": "a", "title": "T", "date": "2026-12-20", "startTime": "20:00"}
+PAST = {"source": "a", "title": "Old", "date": "2026-05-20", "startTime": "20:00"}
+
+
+class TempDirTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+
+class AtomicTests(TempDirTest):
+    def test_write_mode_newlines_and_cleanup(self):
+        target = self.dir / "a" / "out.ics"
+        atomic_write_text(target, "A\r\nB\r\n")
+        self.assertEqual(target.read_bytes(), b"A\r\nB\r\n")
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o644)
+        with mock.patch("os.replace", side_effect=OSError("boom")):
+            with self.assertRaises(OSError):
+                atomic_write_text(target, "C")
+        self.assertEqual(os.listdir(target.parent), ["out.ics"])
+        self.assertEqual(target.read_bytes(), b"A\r\nB\r\n")
+
+    def test_path_safety(self):
+        self.assertEqual(validate_source_id("a_b-1"), "a_b-1")
+        for bad in ("../x", "A", "", "-a", "a/b", "a\n", None):
+            with self.assertRaises(ValueError):
+                validate_source_id(bad)
+        with self.assertRaises(ValueError):
+            safe_path(self.dir, "..", "x")
+        os.symlink("/", self.dir / "link")
+        with self.assertRaises(ValueError):
+            safe_path(self.dir, "link", "etc")
+
+
+class CacheTests(TempDirTest):
+    def test_legacy_naive_local_time_is_converted(self):
+        path = self.dir / "scraper_cache.json"
+        path.write_text(json.dumps({"a": {
+            "source": "a", "events": [FUTURE], "scraped_at": "2026-12-10T12:00:00.123456",
+            "etag": "e1", "last_modified": "lm", "url": "https://a.test/",
+        }, "junk": []}))
+        entry = ScraperCache(path).cache["a"]
+        self.assertEqual(entry.scraped_at, "2026-12-10T17:00:00Z")
+        self.assertEqual(entry.last_good_at, "2026-12-10T17:00:00Z")
+        self.assertEqual(entry.last_good_events, [FUTURE])
+        cache = ScraperCache(path)
+        self.assertEqual(cache.get_http_headers("a"),
+                         {"If-None-Match": "e1", "If-Modified-Since": "lm"})
+        self.assertIsNotNone(cache.get("a", NOW))
+        self.assertIsNone(cache.get("a", NOW + timedelta(days=30)))
+
+    def test_empty_result_does_not_poison_last_good(self):
+        cache = ScraperCache(self.dir / "c.json")
+        cache.set("a", [FUTURE], now_utc=NOW)
+        cache.set("a", [], now_utc=NOW + timedelta(days=1))
+        entry = ScraperCache(self.dir / "c.json").cache["a"]
+        self.assertEqual((entry.events, entry.last_good_events), ([], [FUTURE]))
+        self.assertEqual(entry.last_good_at, "2026-12-14T17:00:00Z")
+        cache.set("a", [], now_utc=NOW + timedelta(days=30))
+        self.assertEqual(cache.cache["a"].last_good_events, [])
+
+    def test_fallback_age_cap(self):
+        ok = resolve_fallback([FUTURE, PAST], "2026-12-01T17:00:00Z", NOW)
+        self.assertEqual(ok, ("cached-fallback", [FUTURE]))
+        for stamp in (None, "", "garbage", "2026-11-30T16:59:59Z"):
+            self.assertEqual(resolve_fallback([FUTURE], stamp, NOW), ("failed", []), stamp)
+        self.assertEqual(resolve_fallback([PAST], "2026-12-13T00:00:00Z", NOW), ("failed", []))
+
+    def test_uid_registry_round_trip_prunes_old_entries(self):
+        path = self.dir / "uid.json"
+        save_uid_registry(path, {"new": {"uid": "1", "lastSeen": "2026-12-01"},
+                                 "old": {"uid": "2", "lastSeen": "2026-09-01"}}, NOW)
+        self.assertEqual(list(load_uid_registry(path)), ["new"])
+
+
+class HealthTests(TempDirTest):
+    def test_timestamps_only_and_stable(self):
+        path = self.dir / "health.json"
+        sources = [source_health("b", "ok", 2, "2026-12-14T17:00:00Z"),
+                   source_health("a", "failed", 0, None, "boom")]
+        first = build_health(sources, NOW)
+        self.assertEqual([s["id"] for s in first["sources"]], ["a", "b"])
+        self.assertTrue(write_health(path, first))
+        before = path.read_bytes()
+        again = build_health(sources, NOW + timedelta(days=3), first)
+        self.assertFalse(write_health(path, again))
+        self.assertEqual(path.read_bytes(), before)
+        self.assertNotIn("ageHours", path.read_text())
+
+
+class LockTests(TempDirTest):
+    def lock(self, **kw):
+        return PipelineLock(self.dir / "run.lock", **kw)
+
+    def test_exclusive_then_released(self):
+        with self.lock():
+            meta = json.loads((self.dir / "run.lock" / "meta.json").read_text())
+            self.assertEqual(meta["pid"], os.getpid())
+            with self.assertRaises(LockHeldError):
+                self.lock().acquire()
+        self.assertFalse((self.dir / "run.lock").exists())
+
+    def test_dead_pid_or_expired_ttl_is_recovered(self):
+        self.lock(clock=lambda: 1000.0).acquire()
+        with self.assertRaises(LockHeldError):
+            self.lock(clock=lambda: 1001.0, is_alive=lambda pid: True).acquire()
+        self.lock(clock=lambda: 1001.0, is_alive=lambda pid: False).acquire()
+        self.lock(clock=lambda: 9000.0, is_alive=lambda pid: True).acquire()
+
+    def test_permission_error_means_alive(self):
+        with mock.patch("os.kill", side_effect=PermissionError):
+            self.assertTrue(pid_alive(1))
+        with mock.patch("os.kill", side_effect=ProcessLookupError):
+            self.assertFalse(pid_alive(1))
+
+
+class GeocodeTests(TempDirTest):
+    def geocoder(self, answers):
+        self.queries, self.slept = [], []
+
+        def fetch(url, headers):
+            from urllib.parse import parse_qs, urlsplit
+            query = parse_qs(urlsplit(url).query)["q"][0]
+            self.queries.append(query)
+            answer = answers.get(query)
+            if isinstance(answer, Exception):
+                raise answer
+            return [{"lat": answer[0], "lon": answer[1]}] if answer else []
+
+        return Geocoder(fetch, sleep=self.slept.append)
+
+    def test_richmond_fallback_rate_limit_and_unescape(self):
+        geocoder = self.geocoder({"1 Tom & Jerry Way, Richmond, VA": ("37.5", "-77.4")})
+        events = [{"address": "1 Tom &amp; Jerry  Way", "location": "A &#8217; B"}]
+        venues = update_venues(events, self.dir / "venues.json", geocoder)
+        entry = venues["1 Tom & Jerry Way"]
+        self.assertEqual((entry["lat"], entry["lng"], entry["location"]), (37.5, -77.4, "A ’ B"))
+        self.assertEqual(self.queries, ["1 Tom & Jerry Way", "1 Tom & Jerry Way, Richmond, VA"])
+        self.assertEqual(self.slept, [1.1])
+
+    def test_errors_are_skipped_and_known_coords_kept(self):
+        path = self.dir / "venues.json"
+        path.write_text(json.dumps({"z": {"lat": 1, "lng": 2}}))
+        geocoder = self.geocoder({"b": OSError("down"), "a": ("1", "2")})
+        venues = update_venues([{"address": "b"}, {"address": "a"}, {"address": "z"}],
+                               path, geocoder)
+        self.assertEqual(sorted(venues), ["a", "z"])
+        self.assertEqual(list(json.loads(path.read_text())), ["a", "z"])
+        self.assertNotIn("z", self.queries)
+
+    def test_merge_never_overwrites_coords_with_none(self):
+        merged = merge_venues({"1 Main Street": {"lat": 1, "lng": 2}},
+                              {"1 Main St": {"lat": None, "lng": None},
+                               "2 Main St": {"lat": None, "lng": None}})
+        self.assertEqual(merged["1 main st"], {"lat": 1, "lng": 2})
+        self.assertIn("2 main st", merged)
+
+
+if __name__ == "__main__":
+    unittest.main()
