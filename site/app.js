@@ -5,19 +5,16 @@ const SCENES = {
     label: "Burlesque",
     short: "Burl",
     marker: "#9b1b3f",
-    url: "https://seanperkins.github.io/rva-burlesque-calendar/",
   },
   dance: {
     label: "Social Dance",
     short: "Dance",
     marker: "#5b3cc4",
-    url: "https://seanperkins.github.io/rva-dance-calendar/",
   },
   "figure-drawing": {
     label: "Figure Drawing",
     short: "Draw",
     marker: "#1d5bbf",
-    url: "https://seanperkins.github.io/rva-figure-drawing/",
   },
 };
 const SCENE_IDS = Object.keys(SCENES);
@@ -155,7 +152,8 @@ function hasEnded(event, now) {
 
 function parseFilters(search) {
   const params = new URLSearchParams(search);
-  const scenes = (params.get("scenes") || "").split(",").filter((id) => SCENE_IDS.includes(id));
+  const rawScenes = params.get("scenes") || params.get("scene") || "";
+  const scenes = rawScenes.split(",").filter((id) => SCENE_IDS.includes(id));
   return {
     scenes: new Set(scenes.length ? scenes : SCENE_IDS),
     when: WHEN.includes(params.get("when")) ? params.get("when") : "all",
@@ -237,7 +235,6 @@ function eventCard(event) {
   const title = cancelled ? `[CANCELLED] ${event.title}` : event.title;
   const place = [event.location, event.address].filter(Boolean).join(" · ");
   const tags = eventTags(event);
-  const scene = SCENES[event.scene];
   return el("article", { className: `card scene-${event.scene}${cancelled ? " cancelled" : ""}` }, [
     el("div", { className: "row meta" }, [
       scenePill(event.scene),
@@ -250,16 +247,13 @@ function eventCard(event) {
     place ? el("p", { className: "meta", text: place }) : null,
     tags.length ? el("div", { className: "row" }, tags.map((tag) => el("span", { className: "tag", text: tag }))) : null,
     event.description ? el("p", { text: event.description }) : null,
-    el("p", { className: "row" }, [
-      safeHref(event.url) ? externalLink(event.url, "Event details") : null,
-      externalLink(safeHref(event.verticalUrl) || scene.url, `${scene.label} calendar`),
-    ]),
+    safeHref(event.url) ? el("p", { className: "row" }, [externalLink(event.url, "Event details")]) : null,
   ]);
 }
 
 function emptyMessage() {
   return state.loadError
-    ? "Event data could not be loaded. Try again later, or use the individual calendars below."
+    ? "Event data could not be loaded. Try again later."
     : "No events match these filters.";
 }
 
@@ -458,7 +452,6 @@ function sourceTable(sources) {
 }
 
 function healthCard(scene, data) {
-  const info = SCENES[scene];
   const children = [el("h3", {}, [scenePill(scene)])];
   if (data) {
     const age = relativeAge(data.lastSuccessAt);
@@ -475,7 +468,6 @@ function healthCard(scene, data) {
   } else {
     children.push(el("p", { className: "status-warn", text: "No health data for this scene." }));
   }
-  children.push(el("p", {}, [externalLink(info.url, `${info.label} calendar`)]));
   return el("article", { className: `card scene-${scene}` }, children);
 }
 
@@ -510,6 +502,11 @@ function setupFeeds(feeds) {
       return option;
     }),
   );
+  if (state.filters.scenes.size === 1) {
+    const [onlyScene] = state.filters.scenes;
+    const match = usable.find((feed) => feed.file === `calendar-${onlyScene}.ics`);
+    if (match) select.value = match.file;
+  }
   select.disabled = false;
   byId("copy-url").disabled = false;
   byId("webcal").hidden = false;

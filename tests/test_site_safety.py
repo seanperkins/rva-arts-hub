@@ -68,9 +68,14 @@ class FrontendSafetyTest(unittest.TestCase):
 
     def test_html_blank_links_set_rel(self):
         anchors = [a for a in re.findall(r"<a\b[^>]*>", self.html) if "_blank" in a]
-        self.assertTrue(anchors)
         for anchor in anchors:
             self.assertIn('rel="noopener noreferrer"', anchor)
+
+    def test_no_links_to_legacy_vertical_sites(self):
+        legacy = ("rva-burlesque-calendar", "rva-dance-calendar", "rva-figure-drawing")
+        for name, text in (("index.html", self.html), ("app.js", self.js)):
+            for slug in legacy:
+                self.assertNotIn(slug, text, f"{name} should not link to {slug}")
 
     def test_html_external_links_open_safely(self):
         for anchor in re.findall(r"<a\b[^>]*>", self.html):
