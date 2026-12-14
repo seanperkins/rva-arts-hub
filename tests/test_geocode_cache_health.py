@@ -321,6 +321,33 @@ class PipelineTests(TempDirTest):
         self.assertEqual((result.events, result.sources[0]["status"],
                           result.sources[0]["quarantined"]), ([], "failed", 1))
 
+    def test_only_sources_skips_unselected_and_rejects_unknown(self):
+        from rva_calendar_core import clear_cache
+        other = {"id": "b", "url": "https://b.test/"}
+        sources = [self.SOURCE, other]
+        row_b = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e",
+                         title="B1", location="Studio B")
+        initial = self.run_with(
+            lambda s: [self.row(title="A1")] if s["id"] == "a" else [row_b],
+            sources=sources)
+        self.assertTrue(initial.ok)
+
+        visited = []
+        updated = run_pipeline(
+            self.config(), sources,
+            lambda s: visited.append(s["id"]) or [self.row(title="A2")],
+            now_utc=NOW + timedelta(days=2), force=True, only_sources={"a"})
+        self.assertTrue(updated.ok)
+        self.assertEqual(visited, ["a"])
+        self.assertEqual(sorted(e["title"] for e in updated.events), ["A2", "B1"])
+
+        with self.assertRaises(ValueError):
+            run_pipeline(self.config(), sources, lambda s: [], now_utc=NOW, only_sources={"nope"})
+        clear_cache(self.config(), ["a"], known_sources=sources)
+        cache_data = json.loads((self.dir / ".cache" / "scraper_cache.json").read_text())
+        self.assertNotIn("a", cache_data)
+        self.assertIn("b", cache_data)
+
     @contextlib.contextmanager
     def quiet(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

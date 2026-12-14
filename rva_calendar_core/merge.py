@@ -84,13 +84,22 @@ def tentative_promote(
         covered_sources = {event.get("source") for event in incoming}
     promoted = {
         (event.get("source"), event["date"][:7])
-        for event in incoming if event.get("date") and not is_tentative(event)
+        for event in incoming
+        if event.get("date")
+        and not is_tentative(event)
+        and event.get("source") in covered_sources
+        and is_active_at(event, now_utc)
     }
     survivors = []
     for event in existing:
         if is_tentative(event):
             month = (event.get("source"), (event.get("date") or "")[:7])
-            if not event.get("dateTBA") and month in promoted:
+            if (
+                not event.get("dateTBA")
+                and event.get("source") in covered_sources
+                and is_active_at(event, now_utc)
+                and month in promoted
+            ):
                 continue
         elif (
             event.get("status", "confirmed") == "confirmed"

@@ -174,18 +174,40 @@ class _Run:
 
     def merge(self, outcomes: dict) -> list:
         fresh = [r for o in outcomes.values() if o[0] in _FRESH for r in o[1]]
+        preserved = [r for o in outcomes.values() if o[0] == "skipped" for r in o[1]]
         fallback = [r for o in outcomes.values() if o[0] == "cached-fallback" for r in o[1]]
         if self.profile.name == "dance":
-            return dance_merge(fresh + fallback, now_utc=self.now)
+            return dance_merge(fresh + preserved + fallback, now_utc=self.now)
         aliases = self.config.venue_aliases
         if self.profile.name == "figure-drawing":
-            return replace_dedup(fresh + fallback, now_utc=self.now, venue_aliases=aliases)
+            return replace_dedup(fresh + preserved + fallback, now_utc=self.now, venue_aliases=aliases)
         merged = tentative_promote(
             self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
             covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
         present = {dedup_key(r, aliases) for r in merged}
-        merged += [r for r in fallback if dedup_key(r, aliases) not in present]
+        merged += [r for r in preserved + fallback if dedup_key(r, aliases) not in present]
         return sorted(merged, key=sort_key)
+
+
+def clear_cache(config: VerticalConfig, source_ids: list[str] | set[str] | None = None,
+                *, known_sources: list[dict] | None = None) -> None:
+    """Clear all or named cache entries under PipelineLock with a fenced atomic write."""
+    selected = None if source_ids is None else set(source_ids)
+    if selected is not None:
+        if not selected:
+            raise ValueError("source_ids must not be empty")
+        if known_sources is not None:
+            unknown = sorted(selected - {s["id"] for s in known_sources})
+            if unknown:
+                raise ValueError(f"unknown source id(s): {', '.join(unknown)}")
+    with PipelineLock(config.cache_dir / "pipeline.lock") as lock:
+        cache = ScraperCache(config.cache_dir / "scraper_cache.json", autosave=False)
+        if selected is None:
+            cache.cache.clear()
+        else:
+            for source_id in selected:
+                cache.cache.pop(source_id, None)
+        lock.run_fenced(lambda: atomic_write_batch({cache.path: cache.dumps()}))
 
 
 def run_pipeline(
@@ -197,28 +219,56 @@ def run_pipeline(
     geocoder: Geocoder | None = None,
     force: bool = False,
     allow_regression: bool = False,
+    only_sources: list[str] | set[str] | None = None,
 ) -> PipelineResult:
     """Run one atomic refresh. ``scrape(source)`` returns rows or raises.
 
+    When ``only_sources`` is given, only those source IDs are scraped; all other
+    sources keep their prior rows and cache entries untouched inside the lock.
     On a failed merged-feed validation nothing under the project is modified.
     """
+    selected_ids = None if only_sources is None else set(only_sources)
+    if selected_ids is not None:
+        if not selected_ids:
+            raise ValueError("only_sources must not be empty")
+        unknown = sorted(selected_ids - {s["id"] for s in sources})
+        if unknown:
+            raise ValueError(f"unknown source id(s): {', '.join(unknown)}")
+
     now_utc = now_utc or datetime.now(timezone.utc)
     with PipelineLock(config.cache_dir / "pipeline.lock") as lock:
         run = _Run(config, sources, now_utc, allow_regression)
-        outcomes = {s["id"]: run.source(s, scrape, force) for s in sources}
+        prior_health_by_id = {
+            e["id"]: e for e in (run.health or {}).get("sources", []) if isinstance(e, dict) and "id" in e
+        }
+        outcomes = {}
+        for s in sources:
+            if selected_ids is None or s["id"] in selected_ids:
+                outcomes[s["id"]] = run.source(s, scrape, force)
+            else:
+                prior_rows, recorded = run.prior(s["id"])
+                outcomes[s["id"]] = ("skipped", prior_rows, recorded, None, 0)
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,
             allow_empty=run.profile.allow_empty, allow_regression=allow_regression,
             compare_projected=True)
 
-        entries = [
-            source_health(
-                source_id, status,
-                sum(1 for e in result.events if e["source"] == source_id),
-                recorded, error, quarantined)
-            for source_id, (status, _, recorded, error, quarantined) in outcomes.items()
-        ]
+        entries = []
+        for source_id, (status, prior_rows, recorded, error, quarantined) in outcomes.items():
+            count = sum(1 for e in result.events if e["source"] == source_id)
+            if status == "skipped":
+                prev = prior_health_by_id.get(source_id)
+                if prev:
+                    entries.append(source_health(
+                        source_id, prev.get("status") or ("ok" if count else "empty"),
+                        count, prev.get("lastSuccessAt") or recorded,
+                        prev.get("error"), prev.get("quarantined", 0)))
+                else:
+                    entries.append(source_health(
+                        source_id, "ok" if count else "empty", count, recorded, None, 0))
+            else:
+                entries.append(source_health(source_id, status, count, recorded, error, quarantined))
         if not result.ok:
             return PipelineResult(False, result.events, entries, result.errors)
 

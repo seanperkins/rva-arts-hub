@@ -126,11 +126,21 @@ class ClaudeBrowserTests(SandboxAssertions):
         self.assertEqual(runner.calls[0]["timeout"], 42)
 
     def test_failures_raise_and_still_close(self):
-        for output in (subprocess.TimeoutExpired, "no json here", "[1, 2]"):
+        for output in (
+            subprocess.TimeoutExpired,
+            "no json here",
+            "[1, 2]",
+            '{"blocked": true, "reason": "login wall"}',
+            'Unable to load {"blocked": true, "reason": "saw [] behind captcha"}',
+        ):
             runner = FakeRunner(output)
             with self.assertRaises(ScrapeError):
                 ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(SOURCE)
             self.assertEqual(runner.calls[-1]["argv"], ["agent-browser", "close"])
+
+    def test_clean_empty_array_still_returns_empty_list(self):
+        runner = FakeRunner("[]")
+        self.assertEqual(ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(SOURCE), [])
 
     def test_timeout_kills_the_process_group(self):
         with tempfile.TemporaryDirectory() as tmp:

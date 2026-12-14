@@ -52,10 +52,17 @@ class BurlesqueTests(unittest.TestCase):
         self.assertEqual(self.merge([running], [], covered_sources={"gallery5"}), [])
 
     def test_tentative_dropped_for_scraped_month(self):
-        tentative = ev(title="tbd", date="2026-12-05", status="tentative", tentative=True)
+        ended_tentative = ev(title="past-tbd", date="2026-12-05", status="tentative", tentative=True)
+        upcoming_tentative = ev(title="tbd", date="2026-12-18", status="tentative", tentative=True)
         january = ev(title="jan", date="2027-01-05", status="tentative", tentative=True)
-        titles = [e["title"] for e in self.merge([tentative, january], [ev(title="real")])]
-        self.assertEqual(titles, ["real", "jan"])
+        titles = [e["title"] for e in self.merge(
+            [ended_tentative, upcoming_tentative, january], [ev(title="real")])]
+        self.assertEqual(titles, ["past-tbd", "real", "jan"])
+
+    def test_uncovered_source_never_promotes_tentative(self):
+        upcoming_tentative = ev(title="tbd", date="2026-12-18", status="tentative", tentative=True)
+        merged = self.merge([upcoming_tentative], [ev(title="cached")], covered_sources=set())
+        self.assertEqual([e["title"] for e in merged], ["tbd", "cached"])
 
     def test_confirmed_wins_and_aliases_collapse(self):
         confirmed = ev(source="a", location="Basic City Beer Co.", title="real")

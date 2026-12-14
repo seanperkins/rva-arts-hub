@@ -55,9 +55,11 @@ Rules you must not break:
 
 Visit: {url}
 
-Report only what you actually saw rendered. If the page did not load, was blocked
-by a login wall or bot check, or showed no event details, return []. Never
-reconstruct events from alt text, link slugs, memory or a venue's usual schedule.
+Report only what you actually saw rendered. If the page loaded cleanly and has
+no matching upcoming events, return []. If the page did not load, was blocked
+by a login wall or bot check, or showed an error page, return
+{"blocked": true, "reason": "<short reason>"} instead of []. Never reconstruct
+events from alt text, link slugs, memory or a venue's usual schedule.
 
 Output only a JSON array (no prose, no markdown fences):
 [{"title": "", "date": "YYYY-MM-DD", "startTime": "HH:MM", "endTime": "HH:MM",
@@ -142,14 +144,28 @@ def run_sandboxed_claude(prompt: str, tool_args: tuple, *, runner, which, timeou
 
 
 def extract_json_array(text: str) -> list:
-    start, end = text.find("["), text.rfind("]")
-    for candidate in (text, text[start:end + 1] if 0 <= start < end else ""):
+    stripped = text.strip()
+    candidates = [stripped]
+    obj_start, obj_end = stripped.find("{"), stripped.rfind("}")
+    arr_start, arr_end = stripped.find("["), stripped.rfind("]")
+    obj_slice = stripped[obj_start:obj_end + 1] if 0 <= obj_start < obj_end else ""
+    arr_slice = stripped[arr_start:arr_end + 1] if 0 <= arr_start <= arr_end else ""
+    if obj_slice and (not arr_slice or obj_start < arr_start):
+        candidates.extend([obj_slice, arr_slice])
+    else:
+        candidates.extend([arr_slice, obj_slice])
+    for candidate in candidates:
+        if not candidate:
+            continue
         try:
             data = json.loads(candidate)
         except json.JSONDecodeError:
             continue
         if isinstance(data, list) and all(isinstance(item, dict) for item in data):
             return data
+        if isinstance(data, dict) and (data.get("blocked") is True or data.get("error")):
+            reason = str(data.get("reason") or data.get("error") or "page unavailable").strip()
+            raise ScrapeError(f"page blocked or unavailable: {reason[:200]}")
     raise ScrapeError("no JSON array of events in Claude output")
 
 
