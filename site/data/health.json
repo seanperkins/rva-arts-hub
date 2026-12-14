@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T13:06:14Z",
+  "lastUpdated": "2026-12-14T16:59:58Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
@@ -14,12 +14,104 @@
     "dance": {
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "lastUpdated": "2026-05-26T19:49:24Z",
-      "eventCount": 0,
-      "status": "empty",
-      "lastSuccessAt": "2026-05-26T19:49:24Z",
+      "lastUpdated": "2026-12-14T16:59:58Z",
+      "eventCount": 77,
+      "status": "ok",
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
       "quarantined": 0,
-      "sources": []
+      "sources": [
+        {
+          "id": "arthurmurray",
+          "source": "arthurmurray",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 11,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "dancespace",
+          "source": "dancespace",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 34,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "eventbrite",
+          "source": "eventbrite",
+          "scene": "dance",
+          "status": "failed",
+          "eventCount": 0,
+          "lastSuccessAt": null,
+          "error": "scrape failed (ScrapeError)"
+        },
+        {
+          "id": "parkrva-line",
+          "source": "parkrva-line",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 5,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "parkrva-salsa",
+          "source": "parkrva-salsa",
+          "scene": "dance",
+          "status": "failed",
+          "eventCount": 0,
+          "lastSuccessAt": null,
+          "error": "scrape failed (ScrapeError)"
+        },
+        {
+          "id": "rigbysjig",
+          "source": "rigbysjig",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 4,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "rvadance-fridays",
+          "source": "rvadance-fridays",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 4,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "rvadance-saturdays",
+          "source": "rvadance-saturdays",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 4,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "rvaswing",
+          "source": "rvaswing",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 7,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "tadams",
+          "source": "tadams",
+          "scene": "dance",
+          "status": "ok",
+          "eventCount": 8,
+          "lastSuccessAt": "2026-12-14T16:59:58Z"
+        },
+        {
+          "id": "westendballroom",
+          "source": "westendballroom",
+          "scene": "dance",
+          "status": "failed",
+          "eventCount": 0,
+          "lastSuccessAt": null,
+          "error": "scrape failed (ScrapeError)"
+        }
+      ]
     },
     "figure-drawing": {
       "label": "Figure Drawing",

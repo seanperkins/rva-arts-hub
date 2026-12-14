@@ -125,6 +125,12 @@
     "lng": -77.6013298,
     "location": "ALOFT Richmond"
   },
+  "3983 deep rock rd richmond va 23233": {
+    "address": "3983 Deep Rock Rd, Richmond, VA 23233",
+    "lat": 37.644542,
+    "lng": -77.5716729,
+    "location": "Arthur Murray Richmond"
+  },
   "4811 bethlehem rd richmond va 23230": {
     "address": "4811 Bethlehem Rd, Richmond, VA 23230",
     "lat": 37.5916736,
@@ -136,6 +142,12 @@
     "lat": 37.7524,
     "lng": -77.4801,
     "location": "Hanover Arts & Activities Center"
+  },
+  "6004 w broad st richmond va 23230": {
+    "address": "6004 West Broad St, Richmond, VA 23230",
+    "lat": 37.5756531,
+    "lng": -77.4863219,
+    "location": "The Dance Space"
   },
   "6114 lakeside ave ste c henrico va 23228": {
     "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
