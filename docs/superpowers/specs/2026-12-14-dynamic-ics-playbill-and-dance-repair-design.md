@@ -1,7 +1,7 @@
 # Dynamic Filtered ICS, Richmond Playbill Redesign, Deep-Linking & Dance Scraper Repair
 
-**Date:** 2026-12-14 (Rev 4 — resolves all Round 3 debate findings)
-**Status:** Spec revision 4 for final panel verification
+**Date:** 2026-12-14 (Rev 5 — closes final URL authority check & deploy SHA verification)
+**Status:** Spec revision 5 for final sign-off
 **Primary Repos:** `rva-arts-hub` (Netlify Hub + shared core), `rva-dance-calendar` (Playwright scraper repair + `breezy` scheduling), `rva-burlesque-calendar` & `rva-figure-drawing-calendar` (Hub banner URL update + `breezy` alignment), `personal-site` (manifest sync)
 
 ---
@@ -82,7 +82,7 @@ A single zero-dependency ES module (`site/filter-engine.mjs`) is imported by `si
 - `extractTags(event)` (single source of truth for both tag filtering and the UI dropdown: normalized lowercase values from `tags`, `danceStyles`, `eventType`, and `level`)
 - `normalizeVenueText(text)`, `canonicalVenueParam(event)`, & `matchesVenue(event, venueParam, allEvents)`
 - `parseQueryState(search)` & `buildCanonicalQuery(state, { forIcs })` → returns `{ query, byteLength, exceedsLimit }` (never silently truncates; `byteLength` is `new TextEncoder().encode(query).length`, `exceedsLimit = byteLength > MAX_QUERY_BYTES`)
-- `isSafeHttpUrl(url)` (exact parity with Python `rva_calendar_core/schema.py:is_safe_http_url`)
+- `isSafeHttpUrl(url)` (explicit raw `^https?://[^/?#]+` authority check before WHATWG `new URL()`, rejecting controls/space/backslash/missing host/invalid port; deliberately rejects WHATWG-invalid hostnames like `https://%ZZ.example/`)
 - `filterEvents(events, state, { nowMs, forIcs })`
 
 ### 3.2 Shared Effective-Window & DST Parity (`resolveEffectiveWindow`)
@@ -140,7 +140,7 @@ All parameter names are matched **strictly case-sensitively** to stay 1-to-1 wit
   1. `DTSTAMP`: derived deterministically from `events.json`'s `lastUpdated` formatted as `YYYYMMDDTHHMMSSZ` (identical to `ics.py:251–254`).
   2. Exact `VEVENT` property order matching `ics.py:222–248`: `BEGIN:VEVENT`, `UID`, `DTSTAMP`, `DTSTART`, `DTEND`, `SUMMARY` (prefixed `[CANCELLED] ` when `status === "cancelled"`), `LOCATION` (joining non-empty `location` and `address` with `", "`), `DESCRIPTION` (matching `ics.py:204–219`: description, `eventType • danceStyles • level` when non-`all-levels`, `Cost: …`, `More info: …` joined by `\n\n`), `URL` (safe `http:`/`https:` URI), `STATUS:CANCELLED` (when cancelled) or `STATUS:TENTATIVE` (when `status === "projected"`), `END:VEVENT`.
   3. `TEXT` escaping matching `ics.py:167–172`: replace `\r\n` → `\n` FIRST, then strip all remaining C0 controls including lone `\r` (`[\x00-\x08\x0b-\x1f\x7f\u0085\u2028\u2029]`, preserving `\n`), then escape `\` → `\\`, `;` → `\;`, `,` → `\,`, `\n` → `\\n`.
-  4. `URL` property (RFC 5545 §3.3.13 URI, exact parity with `rva_calendar_core/schema.py:is_safe_http_url` and `ics.py:217–218, 241–242`): **reject** the entire URL (omitting both `URL:` and `More info:` in `DESCRIPTION`, never salvaging/stripping) if it is not a string, contains any control character (`[\x00-\x1f\x7f\u0085\u2028\u2029]`), ASCII space (`0x20`), or backslash (`\`), fails `new URL()` parsing, lacks an `http:` or `https:` scheme, or lacks a valid hostname/port. Valid URLs are emitted verbatim without TEXT escaping.
+  4. `URL` property (RFC 5545 §3.3.13 URI, matching `rva_calendar_core/schema.py:is_safe_http_url` and `ics.py:217–218, 241–242` with an explicit raw `^https?://[^/?#]+` authority check before WHATWG `new URL()`): **reject** the entire URL (omitting both `URL:` and `More info:` in `DESCRIPTION`, never salvaging/stripping) if it is not a string, contains any control character (`[\x00-\x1f\x7f\u0085\u2028\u2029]`), ASCII space (`0x20`), or backslash (`\`), lacks a raw `http://` or `https://` authority (`^https?://[^/?#]+`, rejecting `http:example.com` and `https:///example.com` just like Python `urlsplit`), fails `new URL()` parsing, or lacks a valid hostname/port. Valid URLs are emitted verbatim without TEXT escaping. *(Deliberate documented strictness: WHATWG `new URL()` also rejects malformed hostnames like `https://%ZZ.example/` that Python `urlsplit` accepts; cross-language fixtures test `http:example.com`, `https:///example.com`, CRLF URLs, and valid URLs for parity, and separately test WHATWG invalid-host rejection.)*
   5. Line folding (RFC 5545 §3.1): fold every complete content line to **75 UTF-8 octets** without splitting multi-byte code points; continuation lines start with a single ` ` (0x20) counted within the 75 octets (at most 74 payload octets per continuation line), joined with `\r\n`.
   6. Zero matching events on a valid collection query returns `200 OK` with a valid `BEGIN:VCALENDAR` … `VTIMEZONE` … `END:VCALENDAR` document.
   7. `?download=1` filename: `<safe-slug>.ics` derived from `event.title` (ASCII lowercase `[a-z0-9-]+`, collapsed hyphens, max 60 chars) when `?event=` is matched; falls back to `rva-indie-arts.ics` if slug is empty or `?event=` is absent.
@@ -262,7 +262,7 @@ All parameter names are matched **strictly case-sensitively** to stay 1-to-1 wit
    - Claim/create the Netlify site (`rva-arts-hub.netlify.app`, confirming the exact hostname before finalizing canonical URLs) and link it to `seanperkins/rva-arts-hub`.
    - Build and test `rva-arts-hub` locally (Playbill UI, shared filter/ICS engine, Netlify Function, cross-language ICS parity test, CI loop) **without** changing `_deploy-pages.yml` yet.
    - Deploy the candidate build directly to `https://rva-arts-hub.netlify.app` (`netlify deploy --prod`) and verify cold + warm `GET`/`HEAD` on `/calendar.ics` (including `?scenes=figure-drawing&maxCost=20`, `?scenes=burlesque&venue=<venueKey>`, `?event=<uid>&download=1`, repeated scalar ordering, `400`, `404`, `405`, `X-Robots-Tag`, `Netlify-Vary`) **before** pushing the new UI to `main`.
-   - Push to `main` (GitHub Pages continues serving full Hub + `/data/*`, now pointing to an already-live, verified `https://rva-arts-hub.netlify.app/calendar.ics`) and trigger `update-hub.yml` via `workflow_dispatch` (or verify Git auto-deploy) to confirm automated pushes redeploy Netlify cleanly.
+   - Push to `main` (GitHub Pages continues serving full Hub + `/data/*`, now pointing to an already-live, verified `https://rva-arts-hub.netlify.app/calendar.ics`) and confirm Netlify Git auto-deploy builds that exact pushed `main` commit SHA (and when `update-hub.yml` pushes a changed `site/data` commit, verify Netlify auto-deploys that bot commit SHA too).
 2. **Stage 2 — Dance repair & `breezy` verified:**
    - Repair `rva-dance-calendar` extractors + 2026→2027 rollover tests, push fresh dance data, re-aggregate `rva-arts-hub` (confirming live Netlify Hub displays fresh Social Dance events and GitHub Pages `/data/*` updates cleanly), and provision + `launchctl`-verify `breezy`.
 3. **Stage 3 — GitHub Pages redirect, vertical banners & portfolio sync:**
