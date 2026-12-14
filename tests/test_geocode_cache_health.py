@@ -443,7 +443,7 @@ class PipelineTests(TempDirTest):
         }
         recurring_b = self.row(
             source="b", sourceUrl="https://b.test/", url="https://b.test/e",
-            title="Weekly B", location="Studio B", date="2027-01-06",
+            title="Weekly B", location="Studio B", date="2026-12-16",
             recurring=True, recurringSchedule="every-wednesday", **dance_extra,
         )
         row_a = self.row(title="A1", date="2027-01-20", **dance_extra)
@@ -457,7 +457,17 @@ class PipelineTests(TempDirTest):
             )
             self.assertTrue(r0.ok)
 
-            # At exactly 14 days, skipped ok snapshot of B is still fresh and seeds projections
+            # At day 3 (seed date 2026-12-16 already passed), skipped ok snapshot STILL projects weekly occurrences
+            r3 = run_pipeline(
+                cfg, sources,
+                lambda s: [{**row_a, "title": "A3"}],
+                now_utc=NOW + timedelta(days=3), force=True, only_sources={"a"},
+            )
+            self.assertTrue(r3.ok)
+            b_dates_3 = [e["date"] for e in r3.events if e["source"] == "b"]
+            self.assertIn("2026-12-23", b_dates_3)
+
+            # At exactly 14 days, skipped ok snapshot of B is still fresh and seeds future projections
             r14 = run_pipeline(
                 cfg, sources,
                 lambda s: [{**row_a, "title": "A14"}],

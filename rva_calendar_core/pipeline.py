@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .cache import (
-    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, load_uid_registry,
-    prune_uid_registry, read_json, resolve_fallback, safe_path, validate_source_id,
+    DEFAULT_TTL_HOURS, MAX_FALLBACK_AGE_DAYS, ScraperCache, atomic_write_batch, dump_json,
+    load_uid_registry, parse_timestamp, prune_uid_registry, read_json, resolve_fallback,
+    safe_path, validate_source_id,
 )
 from .geocode import Geocoder, compute_venues
 from .health import (
@@ -190,6 +191,14 @@ class _Run:
 
         if self.profile.name == "dance":
             rows = _rows(read_json(_snapshot_path(self.config, source_id)))
+            if prev_status == "ok":
+                ts = parse_timestamp(recorded, timezone.utc)
+                if ts is None or self.now - ts > timedelta(days=MAX_FALLBACK_AGE_DAYS) or not rows:
+                    return "failed", [], recorded, prev_error, prev_quarantined
+                valid = self.validate(source_id, rows, allow_empty=True).events
+                if not valid:
+                    return "failed", [], recorded, prev_error, prev_quarantined
+                return "ok", valid, recorded, prev_error, prev_quarantined
             status, capped_rows = resolve_fallback(rows, recorded, self.now)
             if capped_rows:
                 capped_rows = self.validate(source_id, capped_rows, allow_empty=True).events
