@@ -170,6 +170,48 @@ class LocalAggregationTests(HubTest):
         feed = (self.out / "calendar-burlesque.ics").read_text(encoding="utf-8")
         self.assertNotIn("BEGIN:VEVENT", feed)
 
+    def test_uids_match_active_feeds_and_retain_same_day_history(self):
+        self.write_all()
+        duplicate = make_event(title="Three occurrences", uid="forged-duplicate")
+        self.write_vertical("burlesque", events=[
+            make_event(title="Date TBA", date="2026-12-14", dateTBA=True, uid="forged-tba"),
+            make_event(title="Tentative", date="2026-12-15", status="tentative", uid="forged"),
+            make_event(title="Ended this morning", date="2026-12-14",
+                       startTime="01:00", endTime="05:00", uid="forged-ended"),
+            make_event(title="At Richmond midnight", date="2026-12-13",
+                       startTime="22:00", endTime="00:00"),
+            make_event(title="Before Richmond midnight", date="2026-12-13",
+                       startTime="21:00", endTime="23:59"),
+            duplicate, duplicate, duplicate,
+        ])
+        self.assertEqual(self.run_hub(), 0)
+        events = self.scene_events("burlesque")
+        by_title = {event["title"]: event for event in events}
+        self.assertNotIn("Before Richmond midnight", by_title)
+        self.assertNotIn("uid", by_title["Date TBA"])
+        self.assertNotIn("uid", by_title["Tentative"])
+        for title in ("At Richmond midnight", "Ended this morning"):
+            self.assertTrue(by_title[title]["uid"].endswith("@rva-arts-hub"))
+        duplicates = [event for event in events if event["title"] == "Three occurrences"]
+        first_id = duplicates[0]["id"]
+        self.assertEqual([event["id"] for event in duplicates],
+                         [first_id, f"{first_id}:2", f"{first_id}:3"])
+        self.assertEqual(len({event["uid"] for event in duplicates}), 3)
+        ics = (self.out / "calendar-burlesque.ics").read_text().replace("\n ", "")
+        self.assertEqual(re.findall(r"^UID:(.+)$", ics, re.M),
+                         [event["uid"] for event in duplicates])
+        rss = (self.out / "feed-burlesque.xml").read_text()
+        self.assertIn("https://rva-arts-hub.netlify.app/data/feed-burlesque.xml", rss)
+        self.assertEqual(agg.HUB_SITE_URL, "https://rva-arts-hub.netlify.app/")
+
+        self.write_vertical("burlesque", events="unavailable")
+        cached = self.load("events.json")
+        cached_tba = next(event for event in cached["events"] if event.get("dateTBA"))
+        cached_tba["uid"] = "forged-cache"
+        (self.out / "events.json").write_text(json.dumps(cached))
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(self.scene_events("burlesque"), events)
+
     def test_today_pins_the_clock(self):
         self.write_vertical("burlesque", events=[make_event(date="2026-12-20")])
         for scene in SCENES[1:]:

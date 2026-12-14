@@ -35,7 +35,7 @@ from rva_calendar_core.validate import validate_events  # noqa: E402
 
 PAGES_HOST = "seanperkins.github.io"
 HUB_NAME = "RVA Indie Arts Hub"
-HUB_SITE_URL = f"https://{PAGES_HOST}/rva-arts-hub/"
+HUB_SITE_URL = "https://rva-arts-hub.netlify.app/"
 HUB_DESCRIPTION = "Burlesque, social dance and figure drawing events in Richmond, VA."
 PRODID = "-//RVA Indie Arts Hub//Calendar//EN"
 USER_AGENT = "RVAArtsHub/1.0 (+https://github.com/seanperkins/rva-arts-hub)"
@@ -292,13 +292,14 @@ def ingest_scene(vertical: Vertical, read, previous: SceneResult, now_utc: datet
         except Exception as exc:
             warn(f"{scene}: health.json unavailable ({type(exc).__name__}: {exc})")
 
-    active = [event for event in events if is_active_at(event, now_utc)]
+    day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
+    retained = [event for event in events if is_active_at(event, day_start)]
     if failed:
-        status = "cached-fallback" if active else "failed"
+        status = "cached-fallback" if retained else "failed"
     else:
-        status = "ok" if active else "empty"
+        status = "ok" if retained else "empty"
     return SceneResult(
-        status, events if include_past else active, last_updated, sources, quarantined)
+        status, events if include_past else retained, last_updated, sources, quarantined)
 
 
 def ingest_venues(readers: dict, existing: dict) -> dict:
@@ -313,23 +314,44 @@ def ingest_venues(readers: dict, existing: dict) -> dict:
 
 # ── Outputs ─────────────────────────────────────────────────────────────────
 
-def build_feeds(events: list, last_updated: str, now_utc: datetime) -> dict:
-    """Return the ICS files, RSS files and ``feeds.json``."""
+def assign_event_uids(events: list, now_utc: datetime) -> list:
+    reserved_ids = {event["id"] for event in events}
+    occurrences = {}
+    for event in events:
+        event.pop("uid", None)
+        base = event["id"]
+        occurrence = occurrences.get(base, 0) + 1
+        if occurrence > 1:
+            while f"{base}:{occurrence}" in reserved_ids:
+                occurrence += 1
+            event["id"] = f"{base}:{occurrence}"
+        occurrences[base] = occurrence
+
     assigned = assign_canonical_uids(
-        events, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=True)
+        events, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=False)
+    uid_by_id = {norm["id"]: uid for norm, uid in assigned.items}
+    assert len(uid_by_id) == len(assigned.items)
+    for event in events:
+        if event["id"] in uid_by_id:
+            event["uid"] = uid_by_id[event["id"]]
+    return [(event, uid) for event, uid in assigned.items if is_active_at(event, now_utc)]
+
+
+def build_feeds(active_assigned: list, last_updated: str) -> dict:
+    """Return the ICS files, RSS files and ``feeds.json``."""
     feeds = (
         FeedSpec(None, "All RVA Indie Arts", "calendar.ics"),
         *(FeedSpec(v.scene, v.label, f"calendar-{v.scene}.ics", scene=v.scene)
           for v in VERTICALS.values()),
     )
     outputs = render_feeds(
-        assigned.items, feeds, prodid=PRODID, calendar_name=HUB_NAME,
+        active_assigned, feeds, prodid=PRODID, calendar_name=HUB_NAME,
         calendar_description=HUB_DESCRIPTION, last_updated=last_updated)
     for feed in feeds:
         name = "feed.xml" if feed.slug is None else f"feed-{feed.slug}.xml"
         title = HUB_NAME if feed.slug is None else f"{HUB_NAME} — {feed.name}"
         outputs[name] = render_rss(
-            [(event, uid) for event, uid in assigned.items if feed.includes(event)],
+            [(event, uid) for event, uid in active_assigned if feed.includes(event)],
             title=title, site_url=HUB_SITE_URL, feed_url=f"{HUB_SITE_URL}data/{name}",
             description=HUB_DESCRIPTION, last_updated=last_updated)
     return outputs
@@ -385,7 +407,8 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
         }
         venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
 
-        outputs = build_feeds(events, last_updated, now_utc)
+        active_assigned = assign_event_uids(events, now_utc)
+        outputs = build_feeds(active_assigned, last_updated)
         outputs["events.json"] = dump_json(
             {"lastUpdated": last_updated, "scenes": summaries, "events": events})
         outputs["venues.json"] = dump_json(venues, sort_keys=True)
