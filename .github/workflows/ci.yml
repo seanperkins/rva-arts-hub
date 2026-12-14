@@ -20,4 +20,8 @@ jobs:
         with:
           node-version: "22"
       - run: python3 -m unittest discover -s tests -v
-      - run: node --check site/app.js
+      - run: node --test tests/*.mjs
+      - run: |
+          for f in site/app.mjs site/filter-engine.mjs netlify/lib/ics-render.mjs netlify/functions/calendar-ics.mjs; do
+            node --check "$f" || exit 1
+          done

@@ -12,6 +12,7 @@ SITE = ROOT / "site"
 WORKFLOWS = ROOT / ".github" / "workflows"
 TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 LEAFLET = "https://unpkg.com/leaflet@1.9.4/"
+FRONTEND_MODULES = ("app.mjs", "filter-engine.mjs")
 DEPLOY_PERMISSIONS = {"contents": "read", "pages": "write", "id-token": "write"}
 
 
@@ -42,21 +43,24 @@ def mapping(text, key, indent):
 class FrontendSafetyTest(unittest.TestCase):
     def setUp(self):
         self.html = read(SITE / "index.html")
-        self.js = read(SITE / "app.js")
+        self.modules = {name: read(SITE / name) for name in FRONTEND_MODULES}
+        self.js = self.modules["app.mjs"]
 
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
-    def test_app_js_parses(self):
-        result = subprocess.run(
-            ["node", "--check", str(SITE / "app.js")], capture_output=True, text=True
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
+    def test_frontend_modules_parse(self):
+        for name in FRONTEND_MODULES:
+            with self.subTest(name=name):
+                result = subprocess.run(
+                    ["node", "--check", str(SITE / name)], capture_output=True, text=True
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_no_html_string_sinks(self):
         banned = re.compile(
             r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|onclick|\beval\s*\(|divIcon",
             re.I,
         )
-        for name, text in (("index.html", self.html), ("app.js", self.js)):
+        for name, text in {"index.html": self.html, **self.modules}.items():
             self.assertEqual(banned.findall(text), [], name)
 
     def test_no_inline_script_or_style(self):
@@ -64,7 +68,8 @@ class FrontendSafetyTest(unittest.TestCase):
             self.assertIn("src=", tag)
         self.assertNotRegex(self.html, r"<style\b")
         self.assertNotRegex(self.html, r"<[^>]+\sstyle\s*=")
-        self.assertNotRegex(self.js, r"setAttribute\(\s*['\"]style['\"]")
+        for text in self.modules.values():
+            self.assertNotRegex(text, r"setAttribute\(\s*['\"]style['\"]")
 
     def test_html_blank_links_set_rel(self):
         anchors = [a for a in re.findall(r"<a\b[^>]*>", self.html) if "_blank" in a]
@@ -73,7 +78,7 @@ class FrontendSafetyTest(unittest.TestCase):
 
     def test_no_links_to_legacy_vertical_sites(self):
         legacy = ("rva-burlesque-calendar", "rva-dance-calendar", "rva-figure-drawing")
-        for name, text in (("index.html", self.html), ("app.js", self.js)):
+        for name, text in {"index.html": self.html, **self.modules}.items():
             for slug in legacy:
                 self.assertNotIn(slug, text, f"{name} should not link to {slug}")
 
@@ -103,11 +108,12 @@ class FrontendSafetyTest(unittest.TestCase):
             None,
         ]
         script = (
+            f'import {{ isSafeHttpUrl }} from {(SITE / "filter-engine.mjs").as_uri()!r};\n'
             f"{source.group(0)}\n"
             f"console.log(JSON.stringify({json.dumps(cases)}.map(safeHref)));"
         )
         result = subprocess.run(
-            ["node", "-e", script], capture_output=True, text=True, check=True
+            ["node", "--input-type=module", "-e", script], capture_output=True, text=True, check=True
         )
         self.assertEqual(
             json.loads(result.stdout),
@@ -136,12 +142,32 @@ class FrontendSafetyTest(unittest.TestCase):
         }
         self.assertEqual(policy["default-src"], ["'self'"])
         self.assertEqual(policy["script-src"], ["'self'", LEAFLET])
-        self.assertEqual(policy["style-src"], ["'self'", LEAFLET])
+        self.assertEqual(policy["style-src"], ["'self'", LEAFLET, "https://fonts.googleapis.com"])
+        self.assertEqual(policy["font-src"], ["'self'", "https://fonts.gstatic.com"])
         self.assertEqual(policy["connect-src"], ["'self'"])
         self.assertEqual(policy["object-src"], ["'none'"])
         self.assertEqual(policy["base-uri"], ["'none'"])
         self.assertIn(f'"{TILE_URL}"', self.js)
-        self.assertIn(TILE_URL.split("/{z}")[0], policy["img-src"])
+        self.assertEqual(policy["img-src"], [
+            "'self'", "data:", TILE_URL.split("/{z}")[0],
+            "https://*.tile.openstreetmap.org", LEAFLET,
+        ])
+
+    def test_canonical_link_and_module_entry(self):
+        self.assertIn('<link rel="canonical" href="https://rva-arts-hub.netlify.app/">', self.html)
+        self.assertIn('<script type="module" src="app.mjs"></script>', self.html)
+
+    def test_calendar_links_are_nofollow(self):
+        self.assertRegex(self.html, r'<a\b[^>]*id="webcal"[^>]*rel="nofollow"')
+        download = re.search(r"^function downloadLink\(.*?^}", self.js, re.M | re.S)
+        self.assertIsNotNone(download)
+        self.assertIn("/calendar.ics?event=", download.group(0))
+        self.assertIn('link.rel = "nofollow"', download.group(0))
+
+    def test_robots_allows_calendar(self):
+        robots = SITE / "robots.txt"
+        if robots.exists():
+            self.assertNotRegex(read(robots), r"(?im)^\s*disallow:\s*/calendar\.ics")
 
 
 class WorkflowTest(unittest.TestCase):
