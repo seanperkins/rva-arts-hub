@@ -214,13 +214,9 @@ class _Run:
         aliases = self.config.venue_aliases
         if self.profile.name == "figure-drawing":
             return replace_dedup(fresh + preserved + fallback, now_utc=self.now, venue_aliases=aliases)
-        # For burlesque, a skipped source whose fallback has now expired to "failed"
-        # must also stop keeping active confirmed rows from self.previous.
-        expired_skipped = {s for s, o in outcomes.items() if o[0] == "skipped-failed"}
-        covered = {s for s, o in outcomes.items() if o[0] in _FRESH} | expired_skipped
         merged = tentative_promote(
             self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
-            covered_sources=covered)
+            covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
         present = {dedup_key(r, aliases) for r in merged}
         merged += [r for r in fallback if dedup_key(r, aliases) not in present]
         return sorted(merged, key=sort_key)
@@ -289,8 +285,7 @@ def run_pipeline(
             else:
                 st, rows, recorded, err, quarantined = run.skipped(sid, prior_health_by_id.get(sid))
                 health_status[sid] = st
-                merge_tag = "skipped-failed" if st == "failed" else "skipped"
-                outcomes[sid] = (merge_tag, rows, recorded, err, quarantined)
+                outcomes[sid] = ("skipped", rows, recorded, err, quarantined)
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,

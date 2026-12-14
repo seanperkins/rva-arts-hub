@@ -426,8 +426,13 @@ class PipelineTests(TempDirTest):
                     )
                     self.assertTrue(r7.ok)
                     a_h7 = next(s for s in r7.sources if s["id"] == "a")
-                    self.assertEqual((a_h7["status"], a_h7["eventCount"]), ("failed", 0))
-                    self.assertEqual(sorted(e["title"] for e in r7.events), ["B1", "B5"])
+                    if profile == "burlesque":
+                        # Burlesque preserves untouched sources' prior published rows even when failed.
+                        self.assertEqual((a_h7["status"], a_h7["eventCount"]), ("failed", 1))
+                        self.assertEqual(sorted(e["title"] for e in r7.events), ["A1", "B1", "B5"])
+                    else:
+                        self.assertEqual((a_h7["status"], a_h7["eventCount"]), ("failed", 0))
+                        self.assertEqual(sorted(e["title"] for e in r7.events), ["B1", "B5"])
 
     @contextlib.contextmanager
     def quiet(self):
