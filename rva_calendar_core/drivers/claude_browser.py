@@ -61,7 +61,11 @@ def _kill_group(process: subprocess.Popen, grace: float) -> None:
             process.wait(timeout=grace)
         except subprocess.TimeoutExpired:
             continue
-    process.communicate()
+    try:
+        process.communicate(timeout=grace)
+    except subprocess.TimeoutExpired:  # a detached grandchild still holds the pipes
+        process.stdout.close()
+        process.stderr.close()
 
 
 def run_process(argv: list, *, cwd: str, timeout: float, kill_grace: float = 5):

@@ -127,8 +127,12 @@ def assign_canonical_uids(
         if repeat:
             keys[index] = f"{key}|{repeat + 1}"
 
-    uids = [(registry.get(key) or {}).get("uid") for key in keys]
-    used = {uid for uid in uids if uid}
+    uids, used = [], set()
+    for key in keys:
+        uid = (registry.get(key) or {}).get("uid")
+        uids.append(None if uid in used else uid)
+        if uid:
+            used.add(uid)
     for index, event in enumerate(eligible):
         if uids[index]:
             continue

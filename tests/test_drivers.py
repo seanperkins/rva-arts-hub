@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -396,9 +398,10 @@ class BaseScraperTests(unittest.TestCase):
             self.assertEqual(scraper.default_tags, ["x"])
             self.assertEqual(len(scraper.run()), 1)
             scraper.fail = True
-            self.assertEqual(len(scraper.run()), 1)
-            cache.cache["a"].last_good_at = "2000-01-01T00:00:00Z"
-            self.assertEqual(scraper.run(), [])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(len(scraper.run()), 1)
+                cache.cache["a"].last_good_at = "2000-01-01T00:00:00Z"
+                self.assertEqual(scraper.run(), [])
 
 
 if __name__ == "__main__":

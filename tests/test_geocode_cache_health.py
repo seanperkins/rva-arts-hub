@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import os
 import stat
@@ -13,7 +15,9 @@ from rva_calendar_core.cache import (
 )
 from rva_calendar_core.geocode import Geocoder, merge_venues, update_venues
 from rva_calendar_core.health import build_health, source_health, write_health
+from rva_calendar_core.cli import main
 from rva_calendar_core.lock import LockHeldError, PipelineLock, pid_alive
+from rva_calendar_core.pipeline import VerticalConfig, merge_snapshots, run_pipeline
 
 NOW = datetime(2026, 12, 14, 17, 0, tzinfo=timezone.utc)
 FUTURE = {"source": "a", "title": "T", "date": "2026-12-20", "startTime": "20:00"}
@@ -133,6 +137,123 @@ class LockTests(TempDirTest):
             self.assertFalse(pid_alive(1))
 
 
+class PipelineTests(TempDirTest):
+    SOURCE = {"id": "a", "url": "https://a.test/", "startUrl": "https://a.test/"}
+
+    def config(self, profile="figure-drawing"):
+        return VerticalConfig(
+            profile=profile, root=self.dir, uid_domain="rvafiguredrawing", prodid="p",
+            calendar_name="C", calendar_description="D", site_url="https://s.test/",
+            feed_url="https://s.test/feed.xml")
+
+    def row(self, **over):
+        return {"source": "a", "sourceUrl": "https://a.test/", "title": "T",
+                "date": "2026-12-20", "startTime": "18:00", "location": "Studio",
+                "address": "1 Main St, Richmond, VA 23220", "url": "https://a.test/e", **over}
+
+    def run_with(self, scrape, when=NOW, profile="figure-drawing", sources=None, **kw):
+        return run_pipeline(self.config(profile), sources or [self.SOURCE], scrape,
+                            now_utc=when, **kw)
+
+    def data(self, name):
+        return self.dir / "site" / "data" / name
+
+    def snapshot(self):
+        return {p.name: p.read_bytes() for p in self.data("").iterdir() if p.is_file()}
+
+    def test_publishes_every_output_and_is_idempotent(self):
+        result = self.run_with(lambda s: [self.row()])
+        self.assertTrue(result.ok, result.errors)
+        first = self.snapshot()
+        self.assertEqual(sorted(first),
+                         ["calendar.ics", "events.json", "feed.xml", "health.json"])
+        self.assertTrue((self.dir / ".cache" / "uid_registry.json").exists())
+        self.assertFalse((self.dir / ".cache" / "pipeline.lock").exists())
+        self.run_with(lambda s: self.fail("fresh cache must be used"))
+        self.assertEqual(self.snapshot(), first)
+
+    def test_fallback_keeps_original_success_time_then_fails(self):
+        self.run_with(lambda s: [self.row()])
+
+        def boom(source):
+            raise OSError("down")
+
+        for days in (1, 2):
+            result = self.run_with(boom, NOW + timedelta(days=days), force=True)
+            [entry] = result.sources
+            self.assertEqual((entry["status"], entry["eventCount"], entry["lastSuccessAt"]),
+                             ("cached-fallback", 1, "2026-12-14T17:00:00Z"))
+        late = self.run_with(boom, NOW + timedelta(days=15), force=True)
+        self.assertEqual((late.ok, late.sources[0]["status"], late.events), (True, "failed", []))
+        self.assertEqual(late.sources[0]["lastSuccessAt"], "2026-12-14T17:00:00Z")
+
+    def test_missing_metadata_rejects_fresh_files(self):
+        self.data("sources").mkdir(parents=True)
+        (self.data("sources") / "a.json").write_text(json.dumps([self.row()]))
+        self.assertEqual(merge_snapshots(self.config("dance"), [self.SOURCE], now_utc=NOW), [])
+
+        def boom(source):
+            raise OSError("down")
+
+        result = self.run_with(boom, profile="dance")
+        self.assertEqual((result.ok, result.sources[0]["status"], result.events),
+                         (False, "failed", []))
+        self.assertFalse(self.data("events.json").exists())
+
+    def test_snapshot_merge_drops_expired_seeds_and_is_dance_only(self):
+        dance = {"danceStyles": ["contra"], "eventType": "social", "level": "all-levels",
+                 "status": "confirmed", "description": "d", "recurring": True}
+        expired = self.row(title="Old", date="2026-12-09", recurringSchedule="every-wednesday",
+                           **dance)
+        upcoming = self.row(title="New", recurring=False, **{
+            k: v for k, v in dance.items() if k != "recurring"})
+        self.data("sources").mkdir(parents=True)
+        (self.data("sources") / "a.json").write_text(json.dumps([expired, upcoming]))
+        self.data("health.json").write_text(json.dumps(
+            {"sources": [{"id": "a", "lastSuccessAt": "2026-12-13T00:00:00Z"}]}))
+        merged = merge_snapshots(self.config("dance"), [self.SOURCE], now_utc=NOW)
+        self.assertEqual([e["title"] for e in merged], ["New"])
+        with self.assertRaises(ValueError):
+            merge_snapshots(self.config(), [self.SOURCE], now_utc=NOW)
+
+    def test_regression_leaves_published_files_untouched(self):
+        self.run_with(lambda s: [self.row()])
+        before = self.snapshot()
+        result = self.run_with(lambda s: [], force=True)
+        self.assertFalse(result.ok)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_source_cannot_claim_another_source(self):
+        other = {"id": "b", "url": "https://b.test/"}
+        result = self.run_with(
+            lambda s: [self.row(source="b", sourceUrl="https://b.test/",
+                                url="https://b.test/x")] if s["id"] == "a" else [],
+            sources=[self.SOURCE, other])
+        self.assertEqual((result.events, result.sources[0]["status"],
+                          result.sources[0]["quarantined"]), ([], "failed", 1))
+
+    @contextlib.contextmanager
+    def quiet(self):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            yield
+
+    def test_cli_validate_and_positional_ics(self):
+        with self.quiet():
+            self.check_cli()
+
+    def check_cli(self):
+        events = self.dir / "events.json"
+        events.write_text(json.dumps({"lastUpdated": "2026-12-14T17:00:00Z",
+                                      "events": [self.row()]}))
+        self.assertEqual(main(["validate", str(events), "--profile", "figure-drawing"]), 0)
+        self.assertEqual(main(["validate", str(events), "--require-array", "--profile", "dance"]),
+                         1)
+        out = self.dir / "out.ics"
+        self.assertEqual(main(["ics", str(events), str(out)], config=self.config()), 0)
+        self.assertIn(b"@rvafiguredrawing\r\n", out.read_bytes())
+        self.assertEqual(main(["rss", str(events)]), 1)
+
+
 class GeocodeTests(TempDirTest):
     def geocoder(self, answers):
         self.queries, self.slept = [], []
@@ -161,8 +282,9 @@ class GeocodeTests(TempDirTest):
         path = self.dir / "venues.json"
         path.write_text(json.dumps({"z": {"lat": 1, "lng": 2}}))
         geocoder = self.geocoder({"b": OSError("down"), "a": ("1", "2")})
-        venues = update_venues([{"address": "b"}, {"address": "a"}, {"address": "z"}],
-                               path, geocoder)
+        with self.assertLogs("rva_calendar_core.geocode", "WARNING"):
+            venues = update_venues([{"address": "b"}, {"address": "a"}, {"address": "z"}],
+                                   path, geocoder)
         self.assertEqual(sorted(venues), ["a", "z"])
         self.assertEqual(list(json.loads(path.read_text())), ["a", "z"])
         self.assertNotIn("z", self.queries)

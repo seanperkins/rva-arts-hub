@@ -77,6 +77,12 @@ class UidTests(unittest.TestCase):
         self.assertEqual(uids([ev(title="Renamed")], uid_registry=first.registry),
                          [first.items[0][1]])
 
+    def test_returning_event_never_shares_a_registered_uid(self):
+        original = assign([ev()])
+        renamed = assign([ev(title="Renamed")], uid_registry=original.registry)
+        both = uids([ev(), ev(title="Renamed")], uid_registry=renamed.registry)
+        self.assertEqual(len(set(both)), 2)
+
     def test_registry_input_is_not_modified_and_duplicates_differ(self):
         registry = {}
         result = assign([ev(), ev()], uid_registry=registry)

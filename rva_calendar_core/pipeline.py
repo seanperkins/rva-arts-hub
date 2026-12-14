@@ -1,0 +1,259 @@
+"""Vertical pipeline: lock, scrape or fall back, merge, validate, stage, write."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .cache import (
+    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_text, dump_json, load_uid_registry,
+    read_json, resolve_fallback, safe_path, save_uid_registry, validate_source_id,
+)
+from .geocode import Geocoder, update_venues
+from .health import (
+    build_health, last_success_at, load_health, source_health, write_health,
+)
+from .ics import FeedSpec, assign_canonical_uids, render_feeds, required_timestamp
+from .lock import PipelineLock
+from .merge import dance_merge, dedup_key, replace_dedup, sort_key, tentative_promote
+from .rss import render_rss
+from .schema import get_profile, is_active_at
+from .validate import build_source_allowed_domains, validate_events
+
+_FRESH = ("ok", "empty")
+
+
+@dataclass(frozen=True)
+class VerticalConfig:
+    """Everything that differs between the vertical calendars."""
+
+    profile: str
+    root: Path
+    uid_domain: str
+    prodid: str
+    calendar_name: str
+    calendar_description: str
+    site_url: str
+    feed_url: str
+    rss_file: str = "feed.xml"
+    feeds: tuple = (FeedSpec(None, "All events", "calendar.ics"),)
+    write_feeds_manifest: bool = False
+    future_only: bool = False
+    venue_aliases: dict = field(default_factory=dict)
+
+    @property
+    def data_dir(self) -> Path:
+        return Path(self.root) / "site" / "data"
+
+    @property
+    def cache_dir(self) -> Path:
+        return Path(self.root) / ".cache"
+
+    @property
+    def sources_path(self) -> Path:
+        return Path(self.root) / "scripts" / "sources.json"
+
+    @property
+    def uid_mode(self) -> str:
+        return "dance" if self.profile == "dance" else "simple"
+
+
+@dataclass
+class PipelineResult:
+    ok: bool
+    events: list
+    sources: list
+    errors: list = field(default_factory=list)
+
+
+def render_outputs(config: VerticalConfig, events_data: dict, uid_registry: dict | None = None,
+                   now_utc: datetime | None = None) -> tuple:
+    """Return ({file: text}, updated_uid_registry) for every ICS and RSS output."""
+    last_updated = events_data.get("lastUpdated")
+    assigned = assign_canonical_uids(
+        events_data.get("events", []), domain=config.uid_domain, mode=config.uid_mode,
+        uid_registry=uid_registry, future_only=config.future_only,
+        now_utc=now_utc or required_timestamp(last_updated))
+    outputs = render_feeds(
+        assigned.items, config.feeds, prodid=config.prodid,
+        calendar_name=config.calendar_name,
+        calendar_description=config.calendar_description, last_updated=last_updated)
+    if not config.write_feeds_manifest:
+        del outputs["feeds.json"]
+    outputs[config.rss_file] = render_rss(
+        assigned.items, title=config.calendar_name, site_url=config.site_url,
+        feed_url=config.feed_url, description=config.calendar_description,
+        last_updated=last_updated)
+    return outputs, assigned.registry
+
+
+def _rows(data) -> list:
+    if isinstance(data, dict):
+        data = data.get("events")
+    return [row for row in data if isinstance(row, dict)] if isinstance(data, list) else []
+
+
+def _snapshot_path(config: VerticalConfig, source_id: str) -> Path:
+    return safe_path(config.data_dir, "sources", f"{source_id}.json")
+
+
+class _Run:
+    """State of one pipeline run. Nothing is persisted until the merge passes."""
+
+    def __init__(self, config, sources, now_utc, allow_regression):
+        self.config = config
+        self.profile = get_profile(config.profile)
+        self.sources = sources
+        self.now = now_utc
+        self.allow_regression = allow_regression
+        for source in sources:
+            validate_source_id(source["id"])
+        self.domains = build_source_allowed_domains(sources)
+        self.previous = _rows(read_json(config.data_dir / "events.json"))
+        self.health = load_health(config.data_dir / "health.json")
+        self.cache = ScraperCache(
+            config.cache_dir / "scraper_cache.json",
+            ttls={s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in sources},
+            autosave=False)
+        self.snapshots: dict = {}
+
+    def prior(self, source_id: str) -> tuple:
+        """Return (last good rows, recorded lastSuccessAt)."""
+        entry = self.cache.cache.get(source_id)
+        recorded = (entry and entry.last_good_at) or last_success_at(self.health, source_id)
+        if self.profile.name == "dance":
+            rows = _rows(read_json(_snapshot_path(self.config, source_id)))
+        elif entry:
+            rows = entry.last_good_events or []
+        else:  # fresh checkout: the committed feed is the only snapshot
+            rows = [r for r in self.previous if r.get("source") == source_id]
+        return rows, recorded
+
+    def validate(self, source_id: str, rows, **kw):
+        return validate_events(
+            rows, self.profile,
+            source_allowed_domains={source_id: self.domains[source_id]}, now_utc=self.now, **kw)
+
+    def source(self, source: dict, scrape, force: bool) -> tuple:
+        """Return (status, rows, lastSuccessAt, error, quarantined count)."""
+        source_id = source["id"]
+        allow_empty = self.profile.allow_empty or bool(source.get("bestEffort"))
+        prior_rows, recorded = self.prior(source_id)
+        dance = self.profile.name == "dance"
+        cached = None if force or dance else self.cache.get(source_id, self.now)
+        error, quarantined = None, 0
+        try:
+            raw = cached.events if cached else scrape(source)
+            result = self.validate(
+                source_id, raw, allow_empty=allow_empty,
+                previous_events=prior_rows if dance else None,
+                allow_regression=self.allow_regression)
+            quarantined = len(result.quarantined)
+            if not result.ok:
+                error = "; ".join(result.errors)
+        except Exception as exc:  # any driver failure falls back for this source only
+            error = f"{type(exc).__name__}: {exc}"
+
+        if error is None:
+            rows = result.events
+            status = "ok" if rows else "empty"
+            if cached:
+                return status, rows, cached.scraped_at, None, quarantined
+            self.cache.set(source_id, rows, url=source.get("url") or source.get("startUrl"),
+                           now_utc=self.now)
+            if dance and (rows or not any(is_active_at(r, self.now) for r in prior_rows)):
+                self.snapshots[source_id] = rows
+            return status, rows, self.cache.cache[source_id].scraped_at, None, quarantined
+
+        status, rows = resolve_fallback(prior_rows, recorded, self.now)
+        if rows:
+            rows = self.validate(source_id, rows, allow_empty=True).events
+            status = status if rows else "failed"
+        return status, rows, recorded, error, quarantined
+
+    def merge(self, outcomes: dict) -> list:
+        fresh = [r for o in outcomes.values() if o[0] in _FRESH for r in o[1]]
+        fallback = [r for o in outcomes.values() if o[0] == "cached-fallback" for r in o[1]]
+        if self.profile.name == "dance":
+            return dance_merge(fresh + fallback, now_utc=self.now)
+        aliases = self.config.venue_aliases
+        if self.profile.name == "figure-drawing":
+            return replace_dedup(fresh + fallback, now_utc=self.now, venue_aliases=aliases)
+        merged = tentative_promote(
+            self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
+            covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
+        present = {dedup_key(r, aliases) for r in merged}
+        merged += [r for r in fallback if dedup_key(r, aliases) not in present]
+        return sorted(merged, key=sort_key)
+
+
+def run_pipeline(
+    config: VerticalConfig,
+    sources: list,
+    scrape,
+    *,
+    now_utc: datetime | None = None,
+    geocoder: Geocoder | None = None,
+    force: bool = False,
+    allow_regression: bool = False,
+) -> PipelineResult:
+    """Run one atomic refresh. ``scrape(source)`` returns rows or raises.
+
+    On a failed merged-feed validation nothing under the project is modified.
+    """
+    now_utc = now_utc or datetime.now(timezone.utc)
+    with PipelineLock(config.cache_dir / "pipeline.lock"):
+        run = _Run(config, sources, now_utc, allow_regression)
+        outcomes = {s["id"]: run.source(s, scrape, force) for s in sources}
+        result = validate_events(
+            run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
+            previous_events=run.previous, now_utc=now_utc,
+            allow_empty=run.profile.allow_empty, allow_regression=allow_regression)
+
+        entries = [
+            source_health(
+                source_id, status,
+                sum(1 for e in result.events if e["source"] == source_id),
+                recorded, error, quarantined)
+            for source_id, (status, _, recorded, error, quarantined) in outcomes.items()
+        ]
+        if not result.ok:
+            return PipelineResult(False, result.events, entries, result.errors)
+
+        events_data = {
+            "lastUpdated": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "events": result.events}
+        registry_path = config.cache_dir / "uid_registry.json"
+        outputs, registry = render_outputs(
+            config, events_data, load_uid_registry(registry_path), now_utc)
+        outputs["events.json"] = dump_json(events_data)
+        health = build_health(entries, now_utc, run.health)
+
+        for source_id, rows in run.snapshots.items():
+            atomic_write_text(_snapshot_path(config, source_id), dump_json(rows))
+        for name, text in outputs.items():
+            atomic_write_text(config.data_dir / name, text)
+        write_health(config.data_dir / "health.json", health)
+        if geocoder:
+            update_venues(result.events, config.data_dir / "venues.json", geocoder)
+        run.cache.save()
+        save_uid_registry(registry_path, registry, now_utc)
+
+        warnings = [
+            f"quarantined: {'; '.join(row['errors'])}" for row in result.quarantined]
+        return PipelineResult(True, result.events, entries, warnings)
+
+
+def merge_snapshots(config: VerticalConfig, sources: list, *,
+                    now_utc: datetime | None = None) -> list:
+    """Dance standalone merge with the same recorded-timestamp age cap."""
+    if config.profile != "dance":
+        raise ValueError("snapshot merge applies to the dance profile only")
+    now_utc = now_utc or datetime.now(timezone.utc)
+    run = _Run(config, sources, now_utc, False)
+    rows = []
+    for source in sources:
+        prior_rows, recorded = run.prior(source["id"])
+        active = resolve_fallback(prior_rows, recorded, now_utc)[1]
+        rows += run.validate(source["id"], active, allow_empty=True).events
+    return dance_merge(rows, now_utc=now_utc)
