@@ -172,15 +172,38 @@ class _Run:
             status = status if rows else "failed"
         return status, rows, recorded, error, quarantined
 
-    def published_for(self, source_id: str) -> tuple:
-        """Return currently published rows and recorded timestamp for a skipped source."""
+    def skipped(self, source_id: str, prev_health: dict | None) -> tuple:
+        """Return (status, rows, recorded, error, quarantined) for an unselected source.
+
+        Enforces the 14-day fallback cap and never resurrects rows from a source
+        whose prior published status was empty or failed.
+        """
         entry = self.cache.cache.get(source_id)
-        recorded = (entry and entry.last_good_at) or last_success_at(self.health, source_id)
+        recorded = (prev_health and prev_health.get("lastSuccessAt")) or (
+            entry and entry.last_good_at) or last_success_at(self.health, source_id)
+        prev_status = prev_health.get("status") if prev_health else None
+        prev_error = prev_health.get("error") if prev_health else None
+        prev_quarantined = (prev_health.get("quarantined") or 0) if prev_health else 0
+
+        if prev_status in ("empty", "failed"):
+            return prev_status, [], recorded, prev_error, prev_quarantined
+
         if self.profile.name == "dance":
             rows = _rows(read_json(_snapshot_path(self.config, source_id)))
         else:
             rows = [r for r in self.previous if r.get("source") == source_id]
-        return rows, recorded
+
+        if prev_status == "ok":
+            return "ok", rows, recorded, prev_error, prev_quarantined
+
+        # Prior cached-fallback or unknown health: enforce the 14-day fallback age cap.
+        status, capped_rows = resolve_fallback(rows, recorded, self.now)
+        if capped_rows:
+            capped_rows = self.validate(source_id, capped_rows, allow_empty=True).events
+            status = status if capped_rows else "failed"
+        if prev_status is None and status == "failed" and not rows:
+            status = "empty"
+        return status, capped_rows, recorded, prev_error, prev_quarantined
 
     def merge(self, outcomes: dict) -> list:
         fresh = [r for o in outcomes.values() if o[0] in _FRESH for r in o[1]]
@@ -191,9 +214,13 @@ class _Run:
         aliases = self.config.venue_aliases
         if self.profile.name == "figure-drawing":
             return replace_dedup(fresh + preserved + fallback, now_utc=self.now, venue_aliases=aliases)
+        # For burlesque, a skipped source whose fallback has now expired to "failed"
+        # must also stop keeping active confirmed rows from self.previous.
+        expired_skipped = {s for s, o in outcomes.items() if o[0] == "skipped-failed"}
+        covered = {s for s, o in outcomes.items() if o[0] in _FRESH} | expired_skipped
         merged = tentative_promote(
             self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
-            covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
+            covered_sources=covered)
         present = {dedup_key(r, aliases) for r in merged}
         merged += [r for r in fallback if dedup_key(r, aliases) not in present]
         return sorted(merged, key=sort_key)
@@ -252,33 +279,35 @@ def run_pipeline(
             e["id"]: e for e in (run.health or {}).get("sources", []) if isinstance(e, dict) and "id" in e
         }
         outcomes = {}
+        health_status: dict[str, str] = {}
         for s in sources:
-            if selected_ids is None or s["id"] in selected_ids:
-                outcomes[s["id"]] = run.source(s, scrape, force)
+            sid = s["id"]
+            if selected_ids is None or sid in selected_ids:
+                outcome = run.source(s, scrape, force)
+                outcomes[sid] = outcome
+                health_status[sid] = outcome[0]
             else:
-                published_rows, recorded = run.published_for(s["id"])
-                outcomes[s["id"]] = ("skipped", published_rows, recorded, None, 0)
+                st, rows, recorded, err, quarantined = run.skipped(sid, prior_health_by_id.get(sid))
+                health_status[sid] = st
+                merge_tag = "skipped-failed" if st == "failed" else "skipped"
+                outcomes[sid] = (merge_tag, rows, recorded, err, quarantined)
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,
             allow_empty=run.profile.allow_empty, allow_regression=allow_regression,
             compare_projected=True)
 
-        entries = []
-        for source_id, (status, prior_rows, recorded, error, quarantined) in outcomes.items():
-            count = sum(1 for e in result.events if e["source"] == source_id)
-            if status == "skipped":
-                prev = prior_health_by_id.get(source_id)
-                if prev:
-                    entries.append(source_health(
-                        source_id, prev.get("status") or ("ok" if count else "empty"),
-                        count, prev.get("lastSuccessAt") or recorded,
-                        prev.get("error"), prev.get("quarantined", 0)))
-                else:
-                    entries.append(source_health(
-                        source_id, "ok" if count else "empty", count, recorded, None, 0))
-            else:
-                entries.append(source_health(source_id, status, count, recorded, error, quarantined))
+        entries = [
+            source_health(
+                source_id,
+                health_status[source_id],
+                sum(1 for e in result.events if e["source"] == source_id),
+                recorded,
+                error,
+                quarantined,
+            )
+            for source_id, (_, _, recorded, error, quarantined) in outcomes.items()
+        ]
         if not result.ok:
             return PipelineResult(False, result.events, entries, result.errors)
 

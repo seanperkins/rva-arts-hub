@@ -64,6 +64,10 @@ class BurlesqueTests(unittest.TestCase):
         merged = self.merge([upcoming_tentative], [ev(title="cached")], covered_sources=set())
         self.assertEqual([e["title"] for e in merged], ["tbd", "cached"])
 
+        ended_confirmed = ev(title="past", date="2026-12-01")
+        merged_ended = self.merge([upcoming_tentative], [ended_confirmed])
+        self.assertEqual([e["title"] for e in merged_ended], ["past", "tbd"])
+
     def test_confirmed_wins_and_aliases_collapse(self):
         confirmed = ev(source="a", location="Basic City Beer Co.", title="real")
         tentative = ev(source="b", location="Basic City RVA", status="tentative")

@@ -61,7 +61,7 @@ by a login wall or bot check, or showed an error page, return
 {"blocked": true, "reason": "<short reason>"} instead of []. Never reconstruct
 events from alt text, link slugs, memory or a venue's usual schedule.
 
-Output only a JSON array (no prose, no markdown fences):
+Otherwise output only a JSON array (no prose, no markdown fences):
 [{"title": "", "date": "YYYY-MM-DD", "startTime": "HH:MM", "endTime": "HH:MM",
   "location": "", "address": "", "cost": "", "costValue": null, "url": "",
   "description": "", "tags": [], "registrationStatus": "available|waitlist|closed|sold-out|unknown"}]
@@ -148,12 +148,12 @@ def extract_json_array(text: str) -> list:
     candidates = [stripped]
     obj_start, obj_end = stripped.find("{"), stripped.rfind("}")
     arr_start, arr_end = stripped.find("["), stripped.rfind("]")
-    obj_slice = stripped[obj_start:obj_end + 1] if 0 <= obj_start < obj_end else ""
-    arr_slice = stripped[arr_start:arr_end + 1] if 0 <= arr_start <= arr_end else ""
-    if obj_slice and (not arr_slice or obj_start < arr_start):
-        candidates.extend([obj_slice, arr_slice])
-    else:
-        candidates.extend([arr_slice, obj_slice])
+    if 0 <= obj_start < obj_end:
+        candidates.append(stripped[obj_start:obj_end + 1])
+    if 0 <= arr_start <= arr_end:
+        candidates.append(stripped[arr_start:arr_end + 1])
+
+    parsed_array = None
     for candidate in candidates:
         if not candidate:
             continue
@@ -161,11 +161,13 @@ def extract_json_array(text: str) -> list:
             data = json.loads(candidate)
         except json.JSONDecodeError:
             continue
-        if isinstance(data, list) and all(isinstance(item, dict) for item in data):
-            return data
         if isinstance(data, dict) and (data.get("blocked") is True or data.get("error")):
             reason = str(data.get("reason") or data.get("error") or "page unavailable").strip()
             raise ScrapeError(f"page blocked or unavailable: {reason[:200]}")
+        if parsed_array is None and isinstance(data, list) and all(isinstance(item, dict) for item in data):
+            parsed_array = data
+    if parsed_array is not None:
+        return parsed_array
     raise ScrapeError("no JSON array of events in Claude output")
 
 
@@ -241,4 +243,4 @@ class ClaudeBrowserDriver:
             if detail:
                 print(f"  [{source['id']}] claude stderr: {detail}", file=sys.stderr)
             raise ScrapeError(f"Claude CLI exited {result.returncode}")
-        return [_to_event(data, source) for data in extract_json_array(result.stdout.strip())]
+        return [_to_event(data, source) for data in extract_json_array(result.stdout)]

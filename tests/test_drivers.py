@@ -132,6 +132,7 @@ class ClaudeBrowserTests(SandboxAssertions):
             "[1, 2]",
             '{"blocked": true, "reason": "login wall"}',
             'Unable to load {"blocked": true, "reason": "saw [] behind captcha"}',
+            'I will not return [] here. {"blocked": true, "reason": "cloudflare"}',
         ):
             runner = FakeRunner(output)
             with self.assertRaises(ScrapeError):

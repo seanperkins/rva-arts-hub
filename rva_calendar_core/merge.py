@@ -94,12 +94,7 @@ def tentative_promote(
     for event in existing:
         if is_tentative(event):
             month = (event.get("source"), (event.get("date") or "")[:7])
-            if (
-                not event.get("dateTBA")
-                and event.get("source") in covered_sources
-                and is_active_at(event, now_utc)
-                and month in promoted
-            ):
+            if not event.get("dateTBA") and is_active_at(event, now_utc) and month in promoted:
                 continue
         elif (
             event.get("status", "confirmed") == "confirmed"

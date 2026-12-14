@@ -351,31 +351,39 @@ class PipelineTests(TempDirTest):
     def test_only_sources_does_not_resurrect_authoritatively_emptied_source(self):
         other = {"id": "b", "url": "https://b.test/"}
         sources = [self.SOURCE, other]
-        row_b = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e",
-                         title="B1", location="Studio B")
-        row_b2 = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e2",
-                          title="B2", location="Studio B2")
-        for profile in ("figure-drawing", "burlesque"):
+        dance_extra = {
+            "description": "Social", "danceStyles": ["salsa"], "eventType": "social",
+            "level": "all-levels", "status": "confirmed",
+        }
+        for profile in ("figure-drawing", "burlesque", "dance"):
             with self.subTest(profile=profile):
+                extra = dance_extra if profile == "dance" else {}
+                row_a = self.row(title="A1", date="2027-02-01", **extra)
+                row_b = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e",
+                                 title="B1", location="Studio B", date="2027-02-02", **extra)
+                row_b2 = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e2",
+                                  title="B2", location="Studio B2", date="2027-02-03", **extra)
                 with tempfile.TemporaryDirectory() as td:
                     cfg = self.config(profile=profile)
                     cfg = VerticalConfig(**{**cfg.__dict__, "root": Path(td)})
                     cfg.data_dir.mkdir(parents=True, exist_ok=True)
+                    src_a = {**self.SOURCE, "bestEffort": True} if profile == "dance" else self.SOURCE
+                    prof_sources = [src_a, other]
                     r1 = run_pipeline(
-                        cfg, sources,
-                        lambda s: [self.row(title="A1")] if s["id"] == "a" else [row_b, row_b2],
+                        cfg, prof_sources,
+                        lambda s: [row_a] if s["id"] == "a" else [row_b, row_b2],
                         now_utc=NOW, force=True,
                     )
                     self.assertTrue(r1.ok)
                     r2 = run_pipeline(
-                        cfg, sources,
+                        cfg, prof_sources,
                         lambda s: [] if s["id"] == "a" else [row_b, row_b2],
-                        now_utc=NOW + timedelta(days=2), force=True,
+                        now_utc=NOW + timedelta(days=2), force=True, allow_regression=True,
                     )
                     self.assertTrue(r2.ok)
                     self.assertEqual(sorted(e["title"] for e in r2.events), ["B1", "B2"])
                     r3 = run_pipeline(
-                        cfg, sources,
+                        cfg, prof_sources,
                         lambda s: [row_b, {**row_b2, "title": "B3"}],
                         now_utc=NOW + timedelta(days=3), force=True, only_sources={"b"},
                     )
@@ -383,6 +391,43 @@ class PipelineTests(TempDirTest):
                     self.assertEqual(sorted(e["title"] for e in r3.events), ["B1", "B3"])
                     a_health = next(s for s in r3.sources if s["id"] == "a")
                     self.assertEqual((a_health["status"], a_health["eventCount"]), ("empty", 0))
+
+                    # Fallback age cap: source a fails with cached-fallback at day 10 (keeps error+quarantined),
+                    # then targeted refresh of b at day 20 must expire a past the 14-day cap!
+                    r4 = run_pipeline(
+                        cfg, prof_sources,
+                        lambda s: [row_a] if s["id"] == "a" else [row_b, row_b2],
+                        now_utc=NOW + timedelta(days=4), force=True,
+                    )
+                    self.assertTrue(r4.ok)
+                    r5 = run_pipeline(
+                        cfg, prof_sources,
+                        lambda s: (_ for _ in ()).throw(RuntimeError("down")) if s["id"] == "a" else [row_b, row_b2],
+                        now_utc=NOW + timedelta(days=10), force=True,
+                    )
+                    self.assertTrue(r5.ok)
+                    a_h5 = next(s for s in r5.sources if s["id"] == "a")
+                    self.assertEqual(a_h5["status"], "cached-fallback")
+                    self.assertIsNotNone(a_h5["error"])
+
+                    r6 = run_pipeline(
+                        cfg, prof_sources,
+                        lambda s: [row_b, {**row_b2, "title": "B4"}],
+                        now_utc=NOW + timedelta(days=12), force=True, only_sources={"b"},
+                    )
+                    self.assertTrue(r6.ok)
+                    a_h6 = next(s for s in r6.sources if s["id"] == "a")
+                    self.assertEqual((a_h6["status"], a_h6["error"]), ("cached-fallback", a_h5["error"]))
+
+                    r7 = run_pipeline(
+                        cfg, prof_sources,
+                        lambda s: [row_b, {**row_b2, "title": "B5"}],
+                        now_utc=NOW + timedelta(days=25), force=True, only_sources={"b"},
+                    )
+                    self.assertTrue(r7.ok)
+                    a_h7 = next(s for s in r7.sources if s["id"] == "a")
+                    self.assertEqual((a_h7["status"], a_h7["eventCount"]), ("failed", 0))
+                    self.assertEqual(sorted(e["title"] for e in r7.events), ["B1", "B5"])
 
     @contextlib.contextmanager
     def quiet(self):
