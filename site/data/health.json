@@ -1,0 +1,35 @@
+{
+  "lastUpdated": "2026-12-13T13:06:14Z",
+  "scenes": {
+    "burlesque": {
+      "label": "Burlesque",
+      "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "lastUpdated": "2026-12-11T13:00:03Z",
+      "eventCount": 3,
+      "status": "ok",
+      "lastSuccessAt": "2026-12-11T13:00:03Z",
+      "quarantined": 0,
+      "sources": []
+    },
+    "dance": {
+      "label": "Social Dance",
+      "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "lastUpdated": "2026-05-26T19:49:24Z",
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": "2026-05-26T19:49:24Z",
+      "quarantined": 0,
+      "sources": []
+    },
+    "figure-drawing": {
+      "label": "Figure Drawing",
+      "siteUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "lastUpdated": "2026-12-13T13:06:14Z",
+      "eventCount": 10,
+      "status": "ok",
+      "lastSuccessAt": "2026-12-13T13:06:14Z",
+      "quarantined": 0,
+      "sources": []
+    }
+  }
+}

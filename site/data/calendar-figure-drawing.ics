@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RVA Indie Arts Hub//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RVA Indie Arts Hub — Figure Drawing
+X-WR-CALDESC:Burlesque\, social dance and figure drawing events in Richmond
+ \, VA.
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:figure-drawing-2026-12-20-1300-eventbrite-35de9dd1@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20261220T130000
+DTEND;TZID=America/New_York:20261220T160000
+SUMMARY:Figure Drawing Open Session - December 20\, 2026
+LOCATION:Art Works Inc\, 320 Hull Street\, Richmond\, VA 23224
+DESCRIPTION:Open Figure Drawing Session\n\nCost: Paid (price not shown in p
+ age data)\n\nMore info: https://www.eventbrite.com/e/figure-drawing-open-s
+ ession-december-20-2026-tickets-1979903053330
+URL:https://www.eventbrite.com/e/figure-drawing-open-session-december-20-20
+ 26-tickets-1979903053330
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-01-12-1830-visarts-a8411544@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270112T183000
+DTEND;TZID=America/New_York:20270112T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 1 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-01-19-1830-visarts-6e191aa9@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270119T183000
+DTEND;TZID=America/New_York:20270119T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 2 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-01-26-1830-visarts-105415c1@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270126T183000
+DTEND;TZID=America/New_York:20270126T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 3 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-02-1830-visarts-f68b924f@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270202T183000
+DTEND;TZID=America/New_York:20270202T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 4 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-09-1830-visarts-6c722d38@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270209T183000
+DTEND;TZID=America/New_York:20270209T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 5 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-16-1830-visarts-d27ecca8@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270216T183000
+DTEND;TZID=America/New_York:20270216T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 6 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-23-1830-visarts-01c5b0ad@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270223T183000
+DTEND;TZID=America/New_York:20270223T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 7 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-03-02-1830-visarts-cf48f3a8@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270302T183000
+DTEND;TZID=America/New_York:20270302T210000
+SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 8 of 8)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
+ Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
+ es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
+ p/programs/138667
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
+ 67
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-04-03-1000-vmfa-be791fb6@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270403T100000
+DTEND;TZID=America/New_York:20270403T160000
+SUMMARY:[31] Figure Drawing Workshop
+LOCATION:VMFA Studio School\, 200 N Arthur Ashe Boulevard\, Richmond\, VA 2
+ 3220
+DESCRIPTION:Explore drawings of the human form by other artists\, then work
+  from a live model to create expressive portraits in charcoal and pencil. 
+ Prerequisite: basic drawing skills. Instructor: Amy Smith.\n\nCost: $95 (M
+ ember $80)\n\nMore info: https://www.vmfa.museum/classes/31-figure-drawing
+ -workshop
+URL:https://www.vmfa.museum/classes/31-figure-drawing-workshop
+END:VEVENT
+END:VCALENDAR

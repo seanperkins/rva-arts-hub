@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>RVA Indie Arts Hub — Burlesque</title>
+  <link>https://seanperkins.github.io/rva-arts-hub/</link>
+  <description>Burlesque, social dance and figure drawing events in Richmond, VA.</description>
+  <atom:link href="https://seanperkins.github.io/rva-arts-hub/data/feed-burlesque.xml" rel="self" type="application/rss+xml" />
+  <language>en-us</language>
+  <lastBuildDate>Sun, 13 Dec 2026 13:06:14 +0000</lastBuildDate>
+  <item>
+    <title>Karaokque - Karaoke Sing &amp; Striptactular</title>
+    <link>https://www.rvacrescentcollective.com/events</link>
+    <guid isPermaLink="false">burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, December 17, 2026 · 7pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St, Richmond, VA 23224</p><p><strong>Cost:</strong> $10</p><p>Karaoke party with burlesque from open to close, hosted by Saffron Soleil &amp; Venessa Chevelle, featuring Kayy Lovely, Catleesi &amp; Nostra Dad Ass. Burlesque-style intermission set to your singing; show at 8PM.</p>]]></description>
+    <category>variety</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>Lovely Holiday Four! | 18+</title>
+    <link>https://gallery5arts.org/calendar</link>
+    <guid isPermaLink="false">burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub</guid>
+    <pubDate>Sun, 20 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 8pm – 11pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA 23220</p><p>Kayy Lovely&#x27;s annual Christmas party show, year four, with a cast including Jo&#x27;Rie Tigerlily, Jungle Julia, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM, show 9 PM.</p>]]></description>
+    <category>variety</category>
+    <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>Burlesque Right Meow</title>
+    <link>https://basiccityrva.com/calendar</link>
+    <guid isPermaLink="false">burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7:30pm – 10pm</p><p><strong>Where:</strong> Basic City RVA, 212 W 6th St, Richmond, VA 23224</p><p>Burlesque Right Meow show listed on the Basic City RVA public events calendar.</p>]]></description>
+    <category>variety</category>
+    <category>adult</category>
+  </item>
+</channel>
+</rss>

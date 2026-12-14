@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RVA Indie Arts Hub//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RVA Indie Arts Hub — Burlesque
+X-WR-CALDESC:Burlesque\, social dance and figure drawing events in Richmond
+ \, VA.
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20261217T190000
+DTEND;TZID=America/New_York:20261217T210000
+SUMMARY:Karaokque - Karaoke Sing & Striptactular
+LOCATION:Crescent Collective\, 1800 Decatur St\, Richmond\, VA 23224
+DESCRIPTION:Karaoke party with burlesque from open to close\, hosted by Saf
+ fron Soleil & Venessa Chevelle\, featuring Kayy Lovely\, Catleesi & Nostra
+  Dad Ass. Burlesque-style intermission set to your singing\; show at 8PM.\
+ n\nCost: $10\n\nMore info: https://www.rvacrescentcollective.com/events
+URL:https://www.rvacrescentcollective.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20261219T200000
+DTEND;TZID=America/New_York:20261219T230000
+SUMMARY:Lovely Holiday Four! | 18+
+LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA 23220
+DESCRIPTION:Kayy Lovely's annual Christmas party show\, year four\, with a 
+ cast including Jo'Rie Tigerlily\, Jungle Julia\, Mx. Casey Camp\, Poppy la
+  Fae\, Qing Blaze\, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM\,
+  show 9 PM.\n\nMore info: https://gallery5arts.org/calendar
+URL:https://gallery5arts.org/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
+DTSTAMP:20261213T130614Z
+DTSTART;TZID=America/New_York:20270129T193000
+DTEND;TZID=America/New_York:20270129T220000
+SUMMARY:Burlesque Right Meow
+LOCATION:Basic City RVA\, 212 W 6th St\, Richmond\, VA 23224
+DESCRIPTION:Burlesque Right Meow show listed on the Basic City RVA public e
+ vents calendar.\n\nMore info: https://basiccityrva.com/calendar
+URL:https://basiccityrva.com/calendar
+END:VEVENT
+END:VCALENDAR
