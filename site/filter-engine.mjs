@@ -1,13 +1,16 @@
 export const SCENES = {
-  burlesque: { label: "Burlesque", short: "Burl", marker: "#9e1b3b" },
-  dance: { label: "Social Dance", short: "Dance", marker: "#552ea6" },
-  "figure-drawing": { label: "Figure Drawing", short: "Draw", marker: "#154ca8" },
+  burlesque: { label: "Burlesque", short: "Burl" },
+  dance: { label: "Social Dance", short: "Dance" },
+  "figure-drawing": { label: "Figure Drawing", short: "Draw" },
 };
 
 export const SCENE_IDS = Object.keys(SCENES);
 export const WHEN_VALUES = ["all", "tonight", "weekend", "week", "month"];
 export const SUPPORTED_ICS_PARAMS = ["scenes", "scene", "maxCost", "cost", "venue", "tag", "q", "event", "download"];
 export const MAX_QUERY_BYTES = 2048;
+export const MAX_VENUE_CHARS = 120;
+export const MAX_TAG_CHARS = 200;
+export const MAX_EVENT_CHARS = 200;
 
 const TIME_ZONE = "America/New_York";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -50,13 +53,12 @@ function utcDay(date) {
 }
 
 function validDate(date) {
-  if (typeof date !== "string" || date.length !== 10 || !DATE.test(date)
-    || date.startsWith("0000")) return false;
+  if (typeof date !== "string" || !DATE.test(date) || date.startsWith("0000")) return false;
   const ms = utcDay(date);
   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === date;
 }
 
-function addDays(date, days) {
+export function addDays(date, days) {
   return new Date(utcDay(date) + days * DAY_MS).toISOString().split("T")[0];
 }
 
@@ -81,7 +83,7 @@ export function resolveEffectiveWindow(event) {
   if (event.dateTBA || !validDate(date)
     || (endDate != null && (!validDate(endDate) || endDate < date))
     || [startTime, endTime].some((clock) => clock != null
-      && (typeof clock !== "string" || clock.length !== 5 || !CLOCK.test(clock)))) return null;
+      && (typeof clock !== "string" || !CLOCK.test(clock)))) return null;
 
   const allDay = startTime == null;
   const [startUtcMs] = localInstants(date, allDay ? "00:00:00" : startTime + ":00");
@@ -162,7 +164,11 @@ export function normalizeVenueText(text) {
 }
 
 export function canonicalVenueParam(event) {
-  return event.venueKey || normalizeVenueText(event.location);
+  if (typeof event.venueKey === "string" && event.venueKey && event.venueKey.length <= MAX_VENUE_CHARS) {
+    return event.venueKey;
+  }
+  const location = normalizeVenueText(event.location);
+  return location.length <= MAX_VENUE_CHARS ? location : "";
 }
 
 function venueMatcher(venueParam, allEvents) {
@@ -200,6 +206,7 @@ export function parseQueryState(search) {
   const maxCost = Number.isFinite(number) && number >= 0 && number <= 10000 ? number : null;
   const rawTags = params.getAll("tag").join(",");
   const tags = normalizedTags(rawTags.split(","));
+  const tagsJoined = tags.join(",");
   const month = scalar("month");
   const day = scalar("day");
   const event = scalar("event");
@@ -207,10 +214,10 @@ export function parseQueryState(search) {
     scenes: new Set(scenes.length ? scenes : SCENE_IDS),
     maxCost,
     cost: maxCost === null ? option("cost", COST_VALUES, "all") : "all",
-    venue: bounded("venue", 120),
-    tags: rawTags.length <= 200 && tags.length <= 10 ? tags : [],
+    venue: bounded("venue", MAX_VENUE_CHARS),
+    tags: rawTags.length <= MAX_TAG_CHARS && tagsJoined.length <= MAX_TAG_CHARS && tags.length <= 10 ? tags : [],
     q: bounded("q", 100),
-    event: event.length <= 200 ? event : null,
+    event: event.length <= MAX_EVENT_CHARS ? event : null,
     download: scalar("download") === "1",
     when: option("when", WHEN_VALUES, "all"),
     view: option("view", VIEWS, "list"),
@@ -266,7 +273,7 @@ export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false
     const eventTags = extractTags(event);
     if (tags.length && !tags.some((tag) => eventTags.includes(tag))) return false;
     if (needle && ![event.title, event.location, event.address, event.description, event.instructor,
-      SCENES[event.scene]?.label ?? event.sceneLabel, ...eventTags].filter(Boolean)
+      SCENES[event.scene].label, ...eventTags].filter(Boolean)
       .join(" ").toLowerCase().includes(needle)) return false;
     if (forIcs) return isIcsEligible(event, nowMs);
     if (!range) return isActiveAt(event, nowMs);

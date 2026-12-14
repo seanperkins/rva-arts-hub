@@ -87,7 +87,8 @@ def _base_uid(event: dict, mode: str, domain: str, scene: str | None) -> str:
         scene = _UID_UNSAFE_RE.sub("", str(event.get("scene") or scene or ""))
         digest = _sha1("|".join(
             (scene, source, day, uid_time, occurrence_discriminator(event))))[:8]
-        return f"{scene}-{day}-{uid_time}-{source}-{digest}@{HUB_DOMAIN}"
+        uid_source = f"{source[:48]}-{_sha1(source)[:8]}" if len(source) > 64 else source
+        return f"{scene}-{day}-{uid_time}-{uid_source}-{digest}@{HUB_DOMAIN}"
     if mode == "dance":
         title = event.get("title") or ""
         slug = re.sub(r"[^a-z0-9]+", "", title.lower())[:24]

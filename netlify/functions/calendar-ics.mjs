@@ -28,7 +28,10 @@ async function readBundledData() {
 }
 
 function loadBundledData() {
-  bundledData ??= readBundledData();
+  bundledData ??= readBundledData().catch((error) => {
+    bundledData = undefined;
+    throw error;
+  });
   return bundledData;
 }
 

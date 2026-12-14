@@ -22,7 +22,7 @@ const VTIMEZONE = [
   "END:VTIMEZONE",
 ];
 
-export function escapeIcsText(value) {
+function escapeIcsText(value) {
   return String(value || "")
     .replaceAll("\r\n", "\n")
     .replace(/[\x00-\x08\x0b-\x1f\x7f\u0085\u2028\u2029]/g, "")
@@ -32,7 +32,7 @@ export function escapeIcsText(value) {
     .replaceAll("\n", "\\n");
 }
 
-export function foldIcsLine(line) {
+function foldIcsLine(line) {
   const lines = [];
   let chunk = "";
   let bytes = 0;
@@ -54,11 +54,11 @@ function utcTimestamp(ms) {
   return new Date(ms).toISOString().slice(0, 19).replace(/[-:]/g, "") + "Z";
 }
 
-export function formatIcsTimestamp(lastUpdated) {
+function formatIcsTimestamp(lastUpdated) {
   const match = typeof lastUpdated === "string" && lastUpdated.match(
     /^(\d{4}-\d{2}-\d{2})(?:[T ]((?:[01]\d|2[0-3]):[0-5]\d)(?::([0-5]\d)(?:[.,]\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/,
   );
-  if (match && match[0] === lastUpdated) {
+  if (match) {
     const [, day, minute = "00:00", second = "00", zone = "Z"] = match;
     const midnight = new Date(day + "T00:00:00Z");
     const ms = Date.parse([day, "T", minute, ":", second, zone].join(""));
@@ -92,7 +92,7 @@ function description(event, url) {
   ].filter(Boolean).join("\n\n");
 }
 
-export function buildVevent(event, stamp) {
+function buildVevent(event, stamp) {
   const window = resolveIcsWindow(event);
   if (!window) return [];
   const lines = ["BEGIN:VEVENT", "UID:" + event.uid, "DTSTAMP:" + stamp];

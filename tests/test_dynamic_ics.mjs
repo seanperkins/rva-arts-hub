@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -7,7 +8,7 @@ import {
   extractTags, filterEvents, googleCalendarUrl, isActiveAt, isIcsEligible, isSafeHttpUrl,
   matchesCost, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
 } from "../site/filter-engine.mjs";
-import { config, createHandler } from "../netlify/functions/calendar-ics.mjs";
+import defaultHandler, { config, createHandler } from "../netlify/functions/calendar-ics.mjs";
 import { renderCalendarIcs, safeDownloadSlug } from "../netlify/lib/ics-render.mjs";
 
 const lastUpdated = "2026-12-14T12:00:00Z";
@@ -315,4 +316,49 @@ test("HTTP errors avoid caching and raw query length is checked even for ignored
   assertHeaders(await broken(request()), 500);
   const badStamp = createHandler({ loadEvents: async () => ({ lastUpdated: "2026-02-30", events: [] }) });
   assertHeaders(await badStamp(request()), 500);
+});
+
+test("default export reads bundled site/data/events.json and resolves real UIDs", async () => {
+  const bundled = JSON.parse(readFileSync(new URL("../site/data/events.json", import.meta.url), "utf8"));
+  const sample = bundled.events.find((event) => typeof event.uid === "string" && event.uid);
+  assert.ok(sample, "bundled events.json must include at least one event with a UID");
+  const single = await defaultHandler(new Request(
+    "https://rva-arts-hub.netlify.app/calendar.ics?event=" + encodeURIComponent(sample.uid),
+  ));
+  assertHeaders(single, 200);
+  const body = await single.text();
+  assert.match(body, /^BEGIN:VCALENDAR\r\n/);
+  assert.ok(body.replaceAll("\r\n ", "").includes("UID:" + sample.uid));
+});
+
+test("unicode tag expansion and oversized venue keys round-trip safely without dropping filters", () => {
+  const expanded = parseQueryState("?tag=" + encodeURIComponent("\u0130".repeat(101)));
+  assert.deepEqual(expanded.tags, []);
+
+  const longKey = "12345 very long richmond studio avenue suite " + "x".repeat(100);
+  assert.ok(longKey.length > 120);
+  const evLongKeyShortName = { ...standard, location: "Art Studio RVA", venueKey: longKey };
+  const param = canonicalVenueParam(evLongKeyShortName);
+  assert.equal(param, "art studio rva");
+  assert.equal(parseQueryState("?" + buildCanonicalQuery({ venue: param }, { forIcs: true }).query).venue, param);
+  assert.equal(matchesVenue(evLongKeyShortName, param, [evLongKeyShortName]), true);
+
+  const evBothOversized = { ...standard, location: "y".repeat(140), venueKey: longKey };
+  assert.equal(canonicalVenueParam(evBothOversized), "");
+});
+
+test("warm handler recovers after a transient load rejection", async () => {
+  let attempts = 0;
+  const recovering = createHandler({
+    loadEvents: async () => {
+      attempts += 1;
+      if (attempts === 1) throw new Error("transient read failure");
+      return { lastUpdated, events: [standard] };
+    },
+    now: () => nowMs,
+  });
+  assertHeaders(await recovering(request()), 500);
+  const ok = await recovering(request());
+  assertHeaders(ok, 200);
+  assert.match(await ok.text(), /UID:event-1@rva-arts-hub/);
 });

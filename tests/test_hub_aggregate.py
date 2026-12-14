@@ -202,7 +202,6 @@ class LocalAggregationTests(HubTest):
                          [event["uid"] for event in duplicates])
         rss = (self.out / "feed-burlesque.xml").read_text()
         self.assertIn("https://rva-arts-hub.netlify.app/data/feed-burlesque.xml", rss)
-        self.assertEqual(agg.HUB_SITE_URL, "https://rva-arts-hub.netlify.app/")
 
         self.write_vertical("burlesque", events="unavailable")
         cached = self.load("events.json")
@@ -211,6 +210,17 @@ class LocalAggregationTests(HubTest):
         (self.out / "events.json").write_text(json.dumps(cached))
         self.assertEqual(self.run_hub(), 0)
         self.assertEqual(self.scene_events("burlesque"), events)
+
+    def test_long_source_slug_stays_within_200_char_event_lookup_limit(self):
+        long_source = "a" * 180
+        self.write_vertical("figure-drawing", events=[make_event(
+            source=long_source, date="2026-12-20", title="Long slug studio")])
+        for scene in ("burlesque", "dance"):
+            self.write_vertical(scene, events=[])
+        self.assertEqual(self.run_hub(), 0)
+        event = self.scene_events("figure-drawing")[0]
+        self.assertLessEqual(len(event["id"]), 200)
+        self.assertLessEqual(len(event["uid"]), 200)
 
     def test_today_pins_the_clock(self):
         self.write_vertical("burlesque", events=[make_event(date="2026-12-20")])

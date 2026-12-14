@@ -1,12 +1,12 @@
 import {
-  SCENES, SCENE_IDS, buildCanonicalQuery, canonicalVenueParam, describeFilterSummary,
-  effectiveCost, eventKey, extractTags, filterEvents, googleCalendarUrl, isActiveAt,
-  isSafeHttpUrl, matchesCost, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
+  MAX_TAG_CHARS, MAX_VENUE_CHARS, SCENES, SCENE_IDS, addDays, buildCanonicalQuery,
+  canonicalVenueParam, describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents,
+  googleCalendarUrl, isActiveAt, isSafeHttpUrl, matchesCost, matchesVenue, parseQueryState,
+  resolveEffectiveWindow, richmondNow,
 } from "./filter-engine.mjs";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const CANONICAL_ORIGIN = "https://rva-arts-hub.netlify.app";
-const DAY_MS = 86400000;
 const STALE_DAYS = 7;
 const RICHMOND = [37.5407, -77.436];
 const PRICE_PRESETS = [10, 20, 35];
@@ -67,10 +67,6 @@ function scenePill(scene) {
 
 function utcDate(iso) {
   return new Date(`${iso}T00:00:00Z`);
-}
-
-function addDays(iso, days) {
-  return new Date(utcDate(iso).getTime() + days * DAY_MS).toISOString().split("T")[0];
 }
 
 function formatDay(iso, options) {
@@ -426,7 +422,7 @@ function renderFilters(nowMs) {
       venues.get(key).count += 1;
     }
     for (const tag of extractTags(event)) {
-      if (!tag.includes(",")) styles.set(tag, tag);
+      if (!tag.includes(",") && tag.length <= MAX_TAG_CHARS) styles.set(tag, tag);
     }
   }
   const venueLabels = new Map([...venues].map(([key, { label, count }]) => [key, `${label} (${count})`]));
@@ -507,9 +503,13 @@ function renderTicket(events, nowMs) {
   const { scenes, maxCost, cost, venue, tags, q, when } = state.filters;
   const filterOnlyState = { scenes, maxCost, cost, venue, tags, q };
   const { query, exceedsLimit } = buildCanonicalQuery(filterOnlyState, { forIcs: true });
+  const unsubscribable = exceedsLimit
+    || venue.length > MAX_VENUE_CHARS
+    || tags.length > 10
+    || tags.join(",").length > MAX_TAG_CHARS;
   const url = `${calendarOrigin()}/calendar.ics${query ? `?${query}` : ""}`;
   const feed = filterEvents(state.events, filterOnlyState, { nowMs, forIcs: true });
-  const enabled = state.loaded && !exceedsLimit;
+  const enabled = state.loaded && !unsubscribable;
   byId("count").textContent = state.loaded ? `${events.length} ${events.length === 1 ? "event" : "events"} shown` : "Loading events…";
   byId("feed-count").textContent = state.loaded
     ? `${feed.length} upcoming calendar ${feed.length === 1 ? "event" : "events"}` : "";
@@ -523,7 +523,7 @@ function renderTicket(events, nowMs) {
   subscribe.setAttribute("aria-disabled", String(!enabled));
   byId("copy-url").disabled = !enabled;
   byId("window-note").hidden = when === "all";
-  byId("feed-limit").hidden = !exceedsLimit;
+  byId("feed-limit").hidden = !unsubscribable;
   byId("rss").href = scenes.size === 1 ? `data/feed-${[...scenes][0]}.xml` : "data/feed.xml";
   byId("copy-status").textContent = "";
   byId("copy-value").hidden = true;
@@ -542,14 +542,6 @@ async function copyLink(url, prefix = "") {
     field.select();
     status.textContent = "Press Ctrl+C or ⌘C to copy the selected URL.";
   }
-}
-
-function venuePosition(venue) {
-  return [venue.lat, venue.lng];
-}
-
-function venuePositionKey(venue) {
-  return venuePosition(venue).join(",");
 }
 
 function renderMap(events, target) {
@@ -577,7 +569,7 @@ function renderMap(events, target) {
       unmapped += 1;
       continue;
     }
-    const key = venuePositionKey(venue);
+    const key = `${venue.lat},${venue.lng}`;
     if (!groups.has(key)) groups.set(key, { venue, events: [] });
     groups.get(key).events.push(event);
   }
@@ -586,7 +578,7 @@ function renderMap(events, target) {
   let targetMarker;
   for (const { venue, events: list } of groups.values()) {
     const scene = list.some((event) => event.scene !== list[0].scene) ? "shared" : list[0].scene;
-    const marker = leaflet.circleMarker(venuePosition(venue), {
+    const marker = leaflet.circleMarker([venue.lat, venue.lng], {
       radius: 10,
       color: "#ffffff",
       weight: 2,
