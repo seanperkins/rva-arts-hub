@@ -69,9 +69,9 @@ def _sha1(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 
-def bounded_slug(value: str, limit: int = 64, prefix: int = 48) -> str:
+def bounded_slug(value: str) -> str:
     """Shorten over-long identifier segments deterministically while keeping normal values intact."""
-    return f"{value[:prefix]}-{_sha1(value)[:8]}" if len(value) > limit else value
+    return f"{value[:48]}-{_sha1(value)[:8]}" if len(value) > 64 else value
 
 
 def feed_eligible(event: dict, now_utc: datetime | None, future_only: bool) -> bool:

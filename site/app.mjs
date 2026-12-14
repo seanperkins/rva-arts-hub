@@ -1,8 +1,8 @@
 import {
   MAX_TAG_CHARS, SCENES, SCENE_IDS, addDays, buildCanonicalQuery, canonicalVenueParam,
   describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents, googleCalendarUrl,
-  isActiveAt, isSafeHttpUrl, matchesCost, matchesVenue, parseQueryState, resolveEffectiveWindow,
-  richmondNow,
+  isActiveAt, isSafeHttpUrl, matchesCost, matchesTags, matchesVenue, parseQueryState,
+  resolveEffectiveWindow, richmondNow,
 } from "./filter-engine.mjs";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -613,8 +613,7 @@ function showOnMap(event) {
     state.customPrice = false;
   }
   if (!matchesVenue(event, filters.venue, state.events)) filters.venue = "";
-  const tags = extractTags(event);
-  if (!filters.tags.some((tag) => tags.includes(tag))) filters.tags = [];
+  if (!matchesTags(event, filters.tags)) filters.tags = [];
   if (!filterEvents([event], { q: filters.q }, { nowMs }).length) filters.q = "";
   if (!filterEvents([event], { when: filters.when }, { nowMs }).length) filters.when = "all";
   state.tab = "map";

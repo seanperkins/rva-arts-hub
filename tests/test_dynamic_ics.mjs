@@ -6,7 +6,7 @@ import test from "node:test";
 import {
   buildCanonicalQuery, canonicalVenueParam, describeFilterSummary, effectiveCost, eventKey,
   extractTags, filterEvents, googleCalendarUrl, isActiveAt, isIcsEligible, isSafeHttpUrl,
-  matchesCost, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
+  matchesCost, matchesTags, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
 } from "../site/filter-engine.mjs";
 import defaultHandler, { config, createHandler } from "../netlify/functions/calendar-ics.mjs";
 import { renderCalendarIcs, safeDownloadSlug } from "../netlify/lib/ics-render.mjs";
@@ -342,6 +342,8 @@ test("unicode tag expansion preserves valid filters and round-trips without wide
 
   const tagged = { ...standard, id: "u1", uid: "u1@rva-arts-hub", tags: [tag101] };
   const untagged = { ...standard, id: "u2", uid: "u2@rva-arts-hub", tags: [], danceStyles: [], eventType: null, level: null };
+  assert.equal(matchesTags(tagged, parsed.tags), true);
+  assert.equal(matchesTags(untagged, parsed.tags), false);
   const custom = createHandler({ loadEvents: async () => ({ lastUpdated, events: [tagged, untagged] }), now: () => nowMs });
   const res = await custom(request("?" + built.query));
   assertHeaders(res, 200);
@@ -350,18 +352,33 @@ test("unicode tag expansion preserves valid filters and round-trips without wide
   assert.doesNotMatch(body, /UID:u2@rva-arts-hub/);
 });
 
-test("oversized venue keys use a bounded token that keeps same-name physical venues distinct", () => {
+test("oversized venue keys stay well-formed across surrogate boundaries and keep physical venues distinct", async () => {
   const longKeyA = "12345 very long richmond studio avenue north wing " + "a".repeat(100);
   const longKeyB = "12345 very long richmond studio avenue south wing " + "b".repeat(100);
+  const surrogateKey = "a".repeat(102) + "\u{10428}" + "b".repeat(25);
   const studioA = { ...standard, id: "sA", uid: "sA@rva-arts-hub", location: "Art Studio", venueKey: longKeyA };
   const studioB = { ...standard, id: "sB", uid: "sB@rva-arts-hub", location: "Art Studio", venueKey: longKeyB };
+  const studioC = { ...standard, id: "sC", uid: "sC@rva-arts-hub", location: "Gallery C", venueKey: surrogateKey };
   const paramA = canonicalVenueParam(studioA);
   const paramB = canonicalVenueParam(studioB);
+  const paramC = canonicalVenueParam(studioC);
   assert.ok(paramA.length > 0 && paramA.length <= 120);
+  assert.ok(paramC.length > 0 && paramC.length <= 120);
+  assert.equal(paramC.isWellFormed(), true);
   assert.notEqual(paramA, paramB);
   assert.equal(parseQueryState("?" + buildCanonicalQuery({ venue: paramA }, { forIcs: true }).query).venue, paramA);
+  const builtC = buildCanonicalQuery({ venue: paramC }, { forIcs: true });
+  assert.equal(builtC.exceedsLimit, false);
+  assert.equal(parseQueryState("?" + builtC.query).venue, paramC);
+
   const matched = filterEvents([studioA, studioB], parseQueryState("?venue=" + encodeURIComponent(paramA)), { nowMs, forIcs: true });
   assert.deepEqual(matched.map((e) => e.id), ["sA"]);
+  const custom = createHandler({ loadEvents: async () => ({ lastUpdated, events: [studioA, studioC] }), now: () => nowMs });
+  const res = await custom(request("?" + builtC.query));
+  assertHeaders(res, 200);
+  const body = await res.text();
+  assert.match(body, /UID:sC@rva-arts-hub/);
+  assert.doesNotMatch(body, /UID:sA@rva-arts-hub/);
 });
 
 test("warm handler memoizes successful reads and recovers after a transient load rejection", async () => {

@@ -152,22 +152,20 @@ function normalizedTags(values) {
 }
 
 function dedupeQueryTags(values) {
-  const seen = new Set();
-  const out = [];
+  const byFolded = new Map();
   for (const value of values) {
-    if (typeof value !== "string") continue;
     const trimmed = value.trim();
     if (!trimmed) continue;
     const folded = trimmed.toLowerCase();
-    if (seen.has(folded)) continue;
-    seen.add(folded);
-    out.push(folded.length <= trimmed.length ? folded : trimmed);
+    if (!byFolded.has(folded)) {
+      byFolded.set(folded, folded.length <= trimmed.length ? folded : trimmed);
+    }
   }
-  return out;
+  return [...byFolded.values()];
 }
 
-function shortToken(text, limit = MAX_VENUE_CHARS) {
-  if (text.length <= limit) return text;
+function shortToken(text) {
+  if (text.length <= MAX_VENUE_CHARS) return text;
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
   for (const byte of encoder.encode(text)) {
@@ -175,7 +173,10 @@ function shortToken(text, limit = MAX_VENUE_CHARS) {
     h2 = Math.imul(h2 ^ (byte + 1), 0x85ebca6b) >>> 0;
   }
   const hash = h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
-  return text.slice(0, limit - hash.length - 1).trimEnd() + "-" + hash;
+  let cut = MAX_VENUE_CHARS - hash.length - 1;
+  const last = text.charCodeAt(cut - 1);
+  if (last >= 0xd800 && last <= 0xdbff) cut -= 1;
+  return text.slice(0, cut).trimEnd() + "-" + hash;
 }
 
 export function extractTags(event) {
@@ -184,6 +185,13 @@ export function extractTags(event) {
     ...(Array.isArray(event.danceStyles) ? event.danceStyles : []),
     event.eventType, event.level,
   ]);
+}
+
+export function matchesTags(event, tags) {
+  const wanted = normalizedTags(tags);
+  if (!wanted.length) return true;
+  const eventTags = extractTags(event);
+  return wanted.some((tag) => eventTags.includes(tag));
 }
 
 export function normalizeVenueText(text) {
@@ -195,7 +203,7 @@ export function canonicalVenueParam(event) {
   const raw = typeof event.venueKey === "string" && event.venueKey
     ? event.venueKey
     : normalizeVenueText(event.location);
-  return raw ? shortToken(raw, MAX_VENUE_CHARS) : "";
+  return shortToken(raw);
 }
 
 function venueMatcher(venueParam, allEvents) {
@@ -204,8 +212,7 @@ function venueMatcher(venueParam, allEvents) {
   const sameName = (event) => Boolean(norm) && normalizeVenueText(event.location) === norm;
   const keys = new Set(allEvents.filter((event) => Boolean(event.venueKey) && sameName(event))
     .map((event) => event.venueKey));
-  return (event) => canonicalVenueParam(event) === venueParam
-    || event.venueKey === venueParam || sameName(event)
+  return (event) => canonicalVenueParam(event) === venueParam || sameName(event)
     || (Boolean(event.venueKey) && (keys.has(event.venueKey)
       || (Boolean(norm) && normalizeVenueText(event.venueKey) === norm)));
 }
@@ -292,16 +299,14 @@ function dateWindow(when, today) {
 export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false } = {}) {
   const { scenes = SCENE_IDS, venue, tags = [], q = "", when = "all" } = state;
   const selected = new Set(scenes);
-  const wantedTags = normalizedTags(tags);
   const needle = q.trim().toLowerCase();
   const range = !forIcs && when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null;
   const atVenue = venueMatcher(venue, events);
   return events.filter((event) => {
     if (!selected.has(event.scene) || !matchesCost(event, state) || !atVenue(event)) return false;
-    const eventTags = extractTags(event);
-    if (wantedTags.length && !wantedTags.some((tag) => eventTags.includes(tag))) return false;
+    if (!matchesTags(event, tags)) return false;
     if (needle && ![event.title, event.location, event.address, event.description, event.instructor,
-      SCENES[event.scene].label, ...eventTags].filter(Boolean)
+      SCENES[event.scene].label, ...extractTags(event)].filter(Boolean)
       .join(" ").toLowerCase().includes(needle)) return false;
     if (forIcs) return isIcsEligible(event, nowMs);
     if (!range) return isActiveAt(event, nowMs);
