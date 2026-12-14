@@ -346,6 +346,13 @@ class RepairTests(SandboxAssertions):
         self.assertIn("untrusted", prompt)
         self.assertLessEqual(runner.calls[0]["timeout"], 120)
 
+    def test_attempt_timeout_does_not_exceed_cap_from_float_rounding(self):
+        # (0.1 + 120.0) - 0.1 == 120.00000000000001 in IEEE 754 float64.
+        runner = FakeRunner("```js\nreturn good;\n```")
+        events = self.driver(runner, {"return good;": [GOOD_EVENT]}, clock=lambda: 0.1).scrape(DANCE_SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertLessEqual(runner.calls[0]["timeout"], 120)
+
     def test_three_failed_rounds_leave_extractor_untouched(self):
         half_broken = [GOOD_EVENT, {**GOOD_EVENT, "url": "https://evil.test/"}]
         runner = FakeRunner("return window.location;", "Sorry, I cannot.", "return half;",

@@ -317,9 +317,10 @@ class PlaywrightJsDriver:
             now = self.clock()
             if now >= deadline:
                 break
-            attempt_deadline = min(deadline, now + ATTEMPT_TIMEOUT_SECONDS)
+            attempt_timeout = min(float(ATTEMPT_TIMEOUT_SECONDS), deadline - now)
+            attempt_deadline = min(deadline, now + attempt_timeout)
             try:
-                candidate = self._ask_for_fix(current, error, html, attempt_deadline - now)
+                candidate = self._ask_for_fix(current, error, html, attempt_timeout)
             except (ScrapeError, OSError, subprocess.TimeoutExpired) as exc:
                 error = f"repair call failed: {type(exc).__name__}"
                 continue
