@@ -6,7 +6,12 @@ import logging
 import re
 from datetime import date, datetime, timedelta
 
-from .schema import NY, is_active_at, is_tentative, normalize_text, parse_date
+from urllib.parse import urlsplit
+
+from .schema import (
+    NY, extract_host, host_allowed, is_active_at, is_safe_http_url, is_tentative,
+    normalize_text, normalize_venue_key, parse_date,
+)
 
 log = logging.getLogger(__name__)
 
@@ -16,7 +21,62 @@ BURLESQUE_VENUE_ALIASES = {
     "basic city beer co": "basic city beer co",
     "basic city beer co southside": "basic city beer co",
     "basic city rva": "basic city beer co",
+    "strangeways brewing": "strangeways brewing",
+    "strangeways brewing scotts addition": "strangeways brewing",
+    "strangeways brewing rva scotts addition": "strangeways brewing",
+    "the veil brewing co": "the veil brewing co",
+    "the veil brewing co scotts addition": "the veil brewing co",
+    "veil brewing": "the veil brewing co",
+    "hardywood park craft brewery": "hardywood park craft brewery",
+    "hardywood park craft brewery richmond": "hardywood park craft brewery",
+    "reveler": "reveler experiences",
+    "reveler experiences": "reveler experiences",
+    "révéler": "reveler experiences",
+    "révéler experiences": "reveler experiences",
 }
+
+AGGREGATOR_SOURCES = frozenset({
+    "brm-linktree",
+    "richmond-cultureworks",
+    "outrva",
+    "visit-richmond-va",
+    "styleweekly-calendar",
+    "rva-burlesque-instagram",
+    "eventbrite",
+})
+
+TICKETING_DOMAINS = frozenset({
+    "eventbrite.com",
+    "buytickets.at",
+    "tickettailor.com",
+    "ticketspice.com",
+    "zeffy.com",
+    "etix.com",
+    "ludus.com",
+    "square.site",
+    "ovationtix.com",
+    "showclix.com",
+    "tixr.com",
+    "eventeny.com",
+    "dice.fm",
+})
+
+_CITY_ONLY_VENUES = frozenset({"", "richmond", "richmond va", "richmond virginia"})
+_GENERIC_LISTING_PATHS = frozenset({
+    "", "/", "/events", "/calendar", "/happenings", "/schedule", "/tickets",
+})
+_TITLE_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "of", "at", "in", "on", "for", "to", "with", "by",
+    "presents", "present", "night", "show", "shows", "rva", "richmond", "18",
+})
+_GENERIC_SCENE_WORDS = frozenset({
+    "burlesque", "cabaret", "variety", "dance", "figure", "drawing", "class",
+    "social", "party", "holiday", "christmas", "halloween", "friday", "saturday",
+    "sunday", "thursday", "monday", "tuesday", "wednesday", "first", "second",
+    "third", "fourth", "annual", "monthly", "weekly", "event", "events", "music",
+    "live", "drag", "comedy", "brunch", "bingo", "festival", "edition", "revue",
+})
+_MAX_TIME_DIFF_MINUTES = 90
 
 SOURCE_PRIORITY = (
     "dancespace", "rvaswing", "rvadance", "tadams", "westendballroom",
@@ -61,14 +121,260 @@ def dedup_key(event: dict, venue_aliases: dict | None = None) -> tuple:
     return key
 
 
-def _dedup(events: list, venue_aliases) -> list:
-    """Later rows win, except a tentative row never replaces a confirmed one."""
-    seen: dict = {}
+def _venue_name(event: dict, venue_aliases: dict | None = None) -> str:
+    location = normalize_text(event.get("location"))
+    location = (venue_aliases or {}).get(location, location)
+    return "" if location in _CITY_ONLY_VENUES else location
+
+
+def _street_key(event: dict) -> str:
+    key = normalize_venue_key(event.get("address"))
+    return key if any(ch.isdigit() for ch in key) else ""
+
+
+def _same_venue(a: dict, b: dict, venue_aliases: dict | None = None) -> bool:
+    va, vb = _venue_name(a, venue_aliases), _venue_name(b, venue_aliases)
+    if not (va and vb):
+        return False
+    if va == vb:
+        return True
+    sa, sb = _street_key(a), _street_key(b)
+    return bool(sa and sb and sa == sb and _titles_match(a, b))
+
+
+def _venues_conflict(a: dict, b: dict, venue_aliases: dict | None = None) -> bool:
+    has_a = bool(_venue_name(a, venue_aliases) or _street_key(a))
+    has_b = bool(_venue_name(b, venue_aliases) or _street_key(b))
+    return has_a and has_b and not _same_venue(a, b, venue_aliases)
+
+
+def _time_minutes(value) -> int | None:
+    match = re.fullmatch(r"(\d{2}):(\d{2})", str(value or "").strip())
+    if not match:
+        return None
+    hour, minute = int(match.group(1)), int(match.group(2))
+    return hour * 60 + minute if 0 <= hour <= 23 and 0 <= minute <= 59 else None
+
+
+def _url_tier(url) -> int:
+    if not is_safe_http_url(url):
+        return 0
+    parts = urlsplit(url)
+    host = extract_host(url)
+    path = (parts.path or "").rstrip("/").lower()
+    if path and host_allowed(host, TICKETING_DOMAINS):
+        return 3
+    if path and path not in _GENERIC_LISTING_PATHS:
+        return 2
+    return 1
+
+
+def _canonical_event_url(url) -> str:
+    if _url_tier(url) < 2:
+        return ""
+    parts = urlsplit(url)
+    host = extract_host(url)
+    path = (parts.path or "").rstrip("/").lower()
+    return f"{host}{path}"
+
+
+def _title_tokens(text: str) -> set[str]:
+    return {
+        tok for tok in normalize_text(text).split()
+        if len(tok) >= 3 and tok not in _TITLE_STOPWORDS and not (len(tok) == 4 and tok.isdigit())
+    }
+
+
+def _titles_match(a: dict, b: dict) -> bool:
+    ta, tb = normalize_text(a.get("title")), normalize_text(b.get("title"))
+    if not ta or not tb:
+        return False
+    if ta == tb:
+        return True
+    if (len(ta) >= 6 and ta in tb) or (len(tb) >= 6 and tb in ta):
+        return True
+    sa, sb = _title_tokens(ta), _title_tokens(tb)
+    if sa and sb:
+        overlap = sa & sb
+        if len(overlap) >= 2 and len(overlap) / min(len(sa), len(sb)) >= 0.5:
+            return True
+        if any(len(tok) >= 5 and tok not in _GENERIC_SCENE_WORDS for tok in overlap):
+            return True
+    da, db = normalize_text(a.get("description")), normalize_text(b.get("description"))
+    if (len(ta) >= 6 and ta in db) or (len(tb) >= 6 and tb in da):
+        return True
+    return False
+
+
+def _is_same_event(a: dict, b: dict, venue_aliases: dict | None = None) -> bool:
+    day_a, day_b = a.get("date"), b.get("date")
+    if not day_a or day_a != day_b:
+        return False
+
+    same_venue = _same_venue(a, b, venue_aliases)
+    ta, tb = a.get("startTime") or "", b.get("startTime") or ""
+    if same_venue and ta == tb:
+        return True
+
+    ma, mb = _time_minutes(ta), _time_minutes(tb)
+    times_close = (ma is None or mb is None) or abs(ma - mb) <= _MAX_TIME_DIFF_MINUTES
+    if not times_close:
+        return False
+
+    if same_venue and _titles_match(a, b):
+        return True
+
+    ua, ub = _canonical_event_url(a.get("url")), _canonical_event_url(b.get("url"))
+    if ua and ua == ub and not _venues_conflict(a, b, venue_aliases) and _titles_match(a, b):
+        return True
+    return False
+
+
+def _richness(event: dict, venue_aliases: dict | None = None) -> tuple:
+    return (
+        0 if is_tentative(event) else 1,
+        0 if event.get("source") in AGGREGATOR_SOURCES else 1,
+        1 if event.get("startTime") else 0,
+        1 if (event.get("cost") or event.get("costValue") is not None) else 0,
+        1 if _street_key(event) else 0,
+        1 if _venue_name(event, venue_aliases) else 0,
+        _url_tier(event.get("url")),
+        len((event.get("description") or "").strip()),
+    )
+
+
+def _url_allowed_for_source(url: str, source_id: str | None,
+                            source_allowed_domains: dict | None) -> bool:
+    if not is_safe_http_url(url):
+        return False
+    if source_allowed_domains is None:
+        return True
+    return host_allowed(extract_host(url), source_allowed_domains.get(source_id or "", set()))
+
+
+def _merge_pair(
+    existing: dict,
+    incoming: dict,
+    *,
+    venue_aliases: dict | None = None,
+    source_allowed_domains: dict | None = None,
+) -> dict:
+    if is_tentative(existing) != is_tentative(incoming):
+        primary, secondary = (incoming, existing) if is_tentative(existing) else (existing, incoming)
+    elif existing.get("source") == incoming.get("source"):
+        primary, secondary = incoming, existing
+    elif _richness(incoming, venue_aliases) > _richness(existing, venue_aliases):
+        primary, secondary = incoming, existing
+    else:
+        primary, secondary = existing, incoming
+
+    merged = dict(primary)
+    primary_source = merged.get("source")
+
+    # Prefer a specific show title over a bare producer name when the venue only listed the producer.
+    pt, st = normalize_text(merged.get("title")), normalize_text(secondary.get("title"))
+    sd = normalize_text(secondary.get("description"))
+    if (not pt and st) or (len(pt) >= 6 and st and pt not in st and pt in sd and len(st) > len(pt)):
+        merged["title"] = secondary["title"]
+
+    if not merged.get("startTime") and secondary.get("startTime"):
+        merged["startTime"] = secondary["startTime"]
+        if not merged.get("endTime") and secondary.get("endTime"):
+            merged["endTime"] = secondary["endTime"]
+    elif (
+        not merged.get("endTime")
+        and secondary.get("endTime")
+        and merged.get("startTime") == secondary.get("startTime")
+    ):
+        merged["endTime"] = secondary["endTime"]
+
+    if not merged.get("cost") and merged.get("costValue") is None:
+        if secondary.get("cost"):
+            merged["cost"] = secondary["cost"]
+        if secondary.get("costValue") is not None:
+            merged["costValue"] = secondary["costValue"]
+    elif merged.get("costValue") is None and secondary.get("costValue") is not None:
+        merged["costValue"] = secondary["costValue"]
+
+    if not _street_key(merged) and _street_key(secondary):
+        merged["address"] = secondary["address"]
+    elif not (merged.get("address") or "").strip() and secondary.get("address"):
+        merged["address"] = secondary["address"]
+
+    if not _venue_name(merged, venue_aliases) and _venue_name(secondary, venue_aliases):
+        merged["location"] = secondary["location"]
+
+    pdesc = (merged.get("description") or "").strip()
+    sdesc = (secondary.get("description") or "").strip()
+    if not pdesc and sdesc:
+        merged["description"] = secondary["description"]
+    elif (
+        sdesc
+        and "listed on the" in pdesc.lower()
+        and "listed on the" not in sdesc.lower()
+        and len(sdesc) >= len(pdesc)
+    ):
+        merged["description"] = secondary["description"]
+
+    if (merged.get("registrationStatus") or "unknown") == "unknown":
+        sec_reg = secondary.get("registrationStatus")
+        if sec_reg and sec_reg != "unknown":
+            merged["registrationStatus"] = sec_reg
+
+    if not merged.get("instructor") and secondary.get("instructor"):
+        merged["instructor"] = secondary["instructor"]
+
+    ptags = list(merged.get("tags") or [])
+    stags = list(secondary.get("tags") or [])
+    if stags:
+        seen_tags = {str(t).lower() for t in ptags}
+        for tag in stags:
+            if str(tag).lower() not in seen_tags:
+                ptags.append(tag)
+                seen_tags.add(str(tag).lower())
+        merged["tags"] = ptags
+
+    purl, surl = merged.get("url") or "", secondary.get("url") or ""
+    if (
+        _url_tier(surl) > _url_tier(purl)
+        and _url_allowed_for_source(surl, primary_source, source_allowed_domains)
+    ):
+        merged["url"] = surl
+
+    return merged
+
+
+def dedup_and_merge(
+    events: list,
+    venue_aliases: dict | None = None,
+    *,
+    source_allowed_domains: dict | None = None,
+) -> list:
+    """Deduplicate same-event rows across sources and merge their richest fields."""
+    merged: list[dict] = []
     for event in events:
-        key = dedup_key(event, venue_aliases)
-        if key not in seen or not is_tentative(event) or is_tentative(seen[key]):
-            seen[key] = event
-    return list(seen.values())
+        match_idx = None
+        for idx, existing in enumerate(merged):
+            if _is_same_event(existing, event, venue_aliases):
+                match_idx = idx
+                break
+        if match_idx is None:
+            merged.append(dict(event))
+        else:
+            merged[match_idx] = _merge_pair(
+                merged[match_idx],
+                event,
+                venue_aliases=venue_aliases,
+                source_allowed_domains=source_allowed_domains,
+            )
+    return merged
+
+
+def _dedup(events: list, venue_aliases, source_allowed_domains: dict | None = None) -> list:
+    """Backwards-compatible alias for ``dedup_and_merge``."""
+    return dedup_and_merge(
+        events, venue_aliases, source_allowed_domains=source_allowed_domains
+    )
 
 
 def tentative_promote(
@@ -78,6 +384,7 @@ def tentative_promote(
     now_utc: datetime,
     covered_sources: set | None = None,
     venue_aliases: dict | None = None,
+    source_allowed_domains: dict | None = None,
 ) -> list:
     """Burlesque merge: replace not-yet-ended rows of covered sources, keep history."""
     if covered_sources is None:
@@ -103,12 +410,33 @@ def tentative_promote(
         ):
             continue
         survivors.append(event)
-    return sorted(_dedup(survivors + list(incoming), venue_aliases), key=sort_key)
+    return sorted(
+        dedup_and_merge(
+            survivors + list(incoming),
+            venue_aliases,
+            source_allowed_domains=source_allowed_domains,
+        ),
+        key=sort_key,
+    )
 
 
-def replace_dedup(events: list, *, now_utc: datetime, venue_aliases: dict | None = None) -> list:
+def replace_dedup(
+    events: list,
+    *,
+    now_utc: datetime,
+    venue_aliases: dict | None = None,
+    source_allowed_domains: dict | None = None,
+) -> list:
     """Figure Drawing merge: clean replace, dedup, prune."""
-    return sorted(prune_expired(_dedup(events, venue_aliases), now_utc), key=sort_key)
+    return sorted(
+        prune_expired(
+            dedup_and_merge(
+                events, venue_aliases, source_allowed_domains=source_allowed_domains
+            ),
+            now_utc,
+        ),
+        key=sort_key,
+    )
 
 
 # ── Dance ───────────────────────────────────────────────────────────────────

@@ -80,6 +80,203 @@ class BurlesqueTests(unittest.TestCase):
                 ev(title="C", location=None), ev(title="D", location=None)]
         self.assertEqual(len(self.merge([], rows)), 4)
 
+    def test_cross_source_merge_combines_venue_details_and_ticket_url(self):
+        firehouse = ev(
+            source="firehouse",
+            title="Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
+            date="2027-01-09",
+            startTime="20:00",
+            endTime=None,
+            location="Firehouse Theatre",
+            address="1609 West Broad Street, Richmond, VA 23220",
+            cost="$20 in advance, $25 day of show; $30 VIP",
+            costValue=20,
+            url="https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-tassels",
+            description="Full show description from Firehouse Theatre.",
+            tags=["themed", "adult"],
+            registrationStatus="available",
+        )
+        linktree = ev(
+            source="brm-linktree",
+            title="Twisted Tassels: A Metal Burlesque Awakening",
+            date="2027-01-09",
+            startTime=None,
+            endTime=None,
+            location="Firehouse Theatre",
+            address="Richmond, VA",
+            cost="",
+            costValue=None,
+            url="https://firehousetheatre.ludus.com/200560922",
+            description="Short linktree blurb.",
+            tags=["variety", "adult"],
+            registrationStatus="unknown",
+        )
+        domains = {
+            "firehouse": {"firehousetheatre.org", "ludus.com"},
+            "brm-linktree": {"linktr.ee", "ludus.com"},
+        }
+        for rows in ([firehouse, linktree], [linktree, firehouse]):
+            merged = self.merge(
+                [], rows, venue_aliases=BURLESQUE_VENUE_ALIASES, source_allowed_domains=domains
+            )
+            self.assertEqual(len(merged), 1)
+            item = merged[0]
+            self.assertEqual(item["source"], "firehouse")
+            self.assertEqual(item["startTime"], "20:00")
+            self.assertEqual(item["cost"], "$20 in advance, $25 day of show; $30 VIP")
+            self.assertEqual(item["costValue"], 20)
+            self.assertEqual(item["address"], "1609 West Broad Street, Richmond, VA 23220")
+            self.assertEqual(item["url"], "https://firehousetheatre.ludus.com/200560922")
+            self.assertEqual(item["registrationStatus"], "available")
+            self.assertEqual(set(item["tags"]), {"themed", "adult", "variety"})
+
+    def test_cross_source_merge_respects_source_allowed_domains_for_url(self):
+        firehouse = ev(
+            source="firehouse",
+            title="Twisted Tassels",
+            date="2027-01-09",
+            startTime="20:00",
+            location="Firehouse Theatre",
+            address="1609 W Broad St, Richmond, VA 23220",
+            cost="$20",
+            costValue=20,
+            url="https://www.firehousetheatre.org/events/twisted-tassels",
+        )
+        linktree = ev(
+            source="brm-linktree",
+            title="Twisted Tassels",
+            date="2027-01-09",
+            startTime=None,
+            location="Firehouse Theatre",
+            address="Richmond, VA",
+            cost="",
+            costValue=None,
+            url="https://firehousetheatre.ludus.com/200560922",
+        )
+        # firehouse does NOT allow ludus.com -> keep firehouse's own URL so validation stays green
+        domains = {
+            "firehouse": {"firehousetheatre.org"},
+            "brm-linktree": {"linktr.ee", "ludus.com"},
+        }
+        merged = self.merge(
+            [], [firehouse, linktree], venue_aliases=BURLESQUE_VENUE_ALIASES, source_allowed_domains=domains
+        )
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["url"], "https://www.firehousetheatre.org/events/twisted-tassels")
+
+    def test_cross_source_merge_collapses_doors_vs_showtime_and_venue_aliases(self):
+        brm = ev(
+            source="burlesque-right-meow",
+            title="Pours and Pasties Burlesque and Variety Show",
+            date="2026-12-19",
+            startTime=None,
+            location="Strangeways Brewing",
+            address="Scott's Addition, Richmond, VA",
+            cost="",
+            costValue=None,
+            url="https://buytickets.at/burlesquerightmeowllc/2512512",
+        )
+        cw = ev(
+            source="richmond-cultureworks",
+            title="Pours and Pasties Burlesque and Variety Show!",
+            date="2026-12-19",
+            startTime="20:30",
+            location="Strangeways Brewing RVA – Scott's Addition",
+            address="3110 W Leigh St, Richmond, VA 23230",
+            cost="$15 - $22",
+            costValue=15,
+            url="https://calendar.richmondcultureworks.org/events/pours-and-pasties/",
+        )
+        merged = self.merge([], [brm, cw], venue_aliases=BURLESQUE_VENUE_ALIASES)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["startTime"], "20:30")
+        self.assertEqual(merged[0]["cost"], "$15 - $22")
+        self.assertEqual(merged[0]["costValue"], 15)
+        self.assertEqual(merged[0]["address"], "3110 W Leigh St, Richmond, VA 23230")
+        self.assertEqual(merged[0]["url"], "https://buytickets.at/burlesquerightmeowllc/2512512")
+
+    def test_same_venue_distinct_shows_same_day_do_not_collapse(self):
+        matinee = ev(
+            source="gallery5",
+            title="Sunday Brunch Comedy",
+            date="2026-12-20",
+            startTime="13:00",
+            endTime="15:00",
+            location="Gallery5",
+            address="200 W Marshall St, Richmond, VA 23220",
+        )
+        evening = ev(
+            source="gallery5",
+            title="Winter Burlesque Revue",
+            date="2026-12-20",
+            startTime="20:00",
+            endTime="23:00",
+            location="Gallery5",
+            address="200 W Marshall St, Richmond, VA 23220",
+        )
+        merged = self.merge([], [matinee, evening], venue_aliases=BURLESQUE_VENUE_ALIASES)
+        self.assertEqual(len(merged), 2)
+
+    def test_doors_vs_showtime_same_title_collapses(self):
+        doors = ev(
+            source="gallery5",
+            title="Briney Brunch Variety Show",
+            date="2026-12-20",
+            startTime="13:00",
+            location="Gallery5",
+            address="200 W Marshall St, Richmond, VA 23220",
+            url="https://gallery5arts.org/calendar/briney-brunch",
+        )
+        show = ev(
+            source="gallery5",
+            title="Briney Brunch Variety Show",
+            date="2026-12-20",
+            startTime="14:00",
+            location="Gallery5",
+            address="200 W Marshall St, Richmond, VA 23220",
+            url="https://www.eventbrite.com/e/briney-brunch-123",
+        )
+        merged = self.merge([], [doors, show], venue_aliases=BURLESQUE_VENUE_ALIASES)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["url"], "https://www.eventbrite.com/e/briney-brunch-123")
+
+    def test_producer_label_at_venue_merges_with_specific_show_title(self):
+        venue_row = ev(
+            source="basic-city",
+            title="Burlesque Right Meow",
+            date="2027-01-29",
+            startTime="19:30",
+            endTime="22:00",
+            location="Basic City RVA",
+            address="212 W 6th St, Richmond, VA 23224",
+            cost="",
+            costValue=None,
+            url="https://basiccityrva.com/calendar",
+            description="Burlesque Right Meow show listed on the Basic City RVA public events calendar.",
+        )
+        brm_row = ev(
+            source="brm-linktree",
+            title="The Reveal Revue: A Night Of Budding Burlesque Performances",
+            date="2027-01-29",
+            startTime=None,
+            endTime=None,
+            location="Basic City Beer Co",
+            address="Richmond, VA",
+            cost="$15",
+            costValue=15,
+            url="https://buytickets.at/burlesquerightmeowllc/2506569",
+            description="A night of budding burlesque performances presented by Burlesque Right Meow.",
+        )
+        merged = self.merge([], [venue_row, brm_row], venue_aliases=BURLESQUE_VENUE_ALIASES)
+        self.assertEqual(len(merged), 1)
+        item = merged[0]
+        self.assertEqual(item["title"], "The Reveal Revue: A Night Of Budding Burlesque Performances")
+        self.assertEqual(item["startTime"], "19:30")
+        self.assertEqual(item["cost"], "$15")
+        self.assertEqual(item["costValue"], 15)
+        self.assertEqual(item["address"], "212 W 6th St, Richmond, VA 23224")
+        self.assertEqual(item["url"], "https://buytickets.at/burlesquerightmeowllc/2506569")
+
     def test_replace_dedup_prunes_in_utc(self):
         late = ev(date="2026-12-13", startTime="23:00", endTime="01:00")
         at_0015 = datetime(2026, 12, 14, 5, 15, tzinfo=timezone.utc)

@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-14T22:59:07Z",
+  "lastUpdated": "2026-12-14T23:29:28Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-14T22:59:07Z",
-      "eventCount": 5,
+      "lastUpdated": "2026-12-14T23:29:28Z",
+      "eventCount": 4,
       "status": "ok"
     },
     "dance": {
@@ -1945,34 +1945,6 @@
       "uid": "dance-2027-01-08-2030-rvadance-fridays-67233eb5@rva-arts-hub"
     },
     {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "Twisted Tassels: A Metal Burlesque Awakening",
-      "date": "2027-01-09",
-      "startTime": null,
-      "endTime": null,
-      "location": "Firehouse Theatre",
-      "address": "Richmond, VA",
-      "cost": "",
-      "costValue": null,
-      "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Metal burlesque show listed on the Burlesque Right Meow link hub. The page gave no time. The ticket page was blocked by a Cloudflare check, so no price was read.",
-      "tags": [
-        "themed",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "burlesque",
-      "sceneLabel": "Burlesque",
-      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "venueKey": "richmond va",
-      "id": "burlesque:brm-linktree:2027-01-09:0000:e52a0134",
-      "uid": "burlesque-2027-01-09-0000-brm-linktree-9b6d6b83@rva-arts-hub"
-    },
-    {
       "source": "firehouse",
       "sourceUrl": "https://www.firehousetheatre.org/events",
       "title": "Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
@@ -1983,7 +1955,7 @@
       "address": "1609 West Broad Street, Richmond, VA 23220",
       "cost": "$20 in advance, $25 day of show; $30 VIP",
       "costValue": 20,
-      "url": "https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-tassels-a-metal-burlesque-awakening",
+      "url": "https://firehousetheatre.ludus.com/200560922",
       "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
       "tags": [
         "themed",

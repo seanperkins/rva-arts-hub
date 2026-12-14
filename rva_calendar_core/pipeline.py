@@ -17,7 +17,7 @@ from .health import (
 )
 from .ics import FeedSpec, assign_canonical_uids, render_feeds, required_timestamp
 from .lock import PipelineLock
-from .merge import dance_merge, dedup_key, replace_dedup, sort_key, tentative_promote
+from .merge import dance_merge, dedup_and_merge, dedup_key, replace_dedup, sort_key, tentative_promote
 from .rss import render_rss
 from .schema import get_profile, is_active_at
 from .validate import build_source_allowed_domains, validate_events
@@ -228,12 +228,22 @@ class _Run:
             return dance_merge(fresh + preserved + fallback, now_utc=self.now)
         aliases = self.config.venue_aliases
         if self.profile.name == "figure-drawing":
-            return replace_dedup(fresh + preserved + fallback, now_utc=self.now, venue_aliases=aliases)
+            return replace_dedup(
+                fresh + preserved + fallback,
+                now_utc=self.now,
+                venue_aliases=aliases,
+                source_allowed_domains=self.domains,
+            )
         merged = tentative_promote(
             self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
-            covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
-        present = {dedup_key(r, aliases) for r in merged}
-        merged += [r for r in fallback if dedup_key(r, aliases) not in present]
+            covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH},
+            source_allowed_domains=self.domains)
+        if fallback:
+            merged = dedup_and_merge(
+                merged + list(fallback),
+                venue_aliases=aliases,
+                source_allowed_domains=self.domains,
+            )
         return sorted(merged, key=sort_key)
 
 
