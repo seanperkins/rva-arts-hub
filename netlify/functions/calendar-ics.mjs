@@ -15,7 +15,6 @@ const headers = {
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
 };
-let bundledData;
 
 async function readBundledData() {
   let raw;
@@ -25,14 +24,6 @@ async function readBundledData() {
     raw = await readFile(fileURLToPath(new URL("../../site/data/events.json", import.meta.url)), "utf8");
   }
   return JSON.parse(raw);
-}
-
-function loadBundledData() {
-  bundledData ??= readBundledData().catch((error) => {
-    bundledData = undefined;
-    throw error;
-  });
-  return bundledData;
 }
 
 function errorResponse(request, status, message, extraHeaders) {
@@ -48,7 +39,15 @@ function errorResponse(request, status, message, extraHeaders) {
   });
 }
 
-export function createHandler({ loadEvents = loadBundledData, now = Date.now } = {}) {
+export function createHandler({ loadEvents = readBundledData, now = Date.now } = {}) {
+  let cached;
+  const getEvents = () => {
+    cached ??= Promise.resolve().then(loadEvents).catch((error) => {
+      cached = undefined;
+      throw error;
+    });
+    return cached;
+  };
   return async function calendarIcs(request) {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return errorResponse(request, 405, "Method Not Allowed", { Allow: "GET, HEAD" });
@@ -60,7 +59,7 @@ export function createHandler({ loadEvents = loadBundledData, now = Date.now } =
     const state = parseQueryState("?" + rawQuery);
     if (state.event === null) return errorResponse(request, 404, "Calendar event not found");
     try {
-      const { events, lastUpdated } = await loadEvents();
+      const { events, lastUpdated } = await getEvents();
       if (!Array.isArray(events) || events.some((event) => !event || typeof event !== "object" || Array.isArray(event))) {
         throw new TypeError("events data needs an events array");
       }

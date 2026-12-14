@@ -1,8 +1,8 @@
 import {
-  MAX_TAG_CHARS, MAX_VENUE_CHARS, SCENES, SCENE_IDS, addDays, buildCanonicalQuery,
-  canonicalVenueParam, describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents,
-  googleCalendarUrl, isActiveAt, isSafeHttpUrl, matchesCost, matchesVenue, parseQueryState,
-  resolveEffectiveWindow, richmondNow,
+  MAX_TAG_CHARS, SCENES, SCENE_IDS, addDays, buildCanonicalQuery, canonicalVenueParam,
+  describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents, googleCalendarUrl,
+  isActiveAt, isSafeHttpUrl, matchesCost, matchesVenue, parseQueryState, resolveEffectiveWindow,
+  richmondNow,
 } from "./filter-engine.mjs";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -503,13 +503,9 @@ function renderTicket(events, nowMs) {
   const { scenes, maxCost, cost, venue, tags, q, when } = state.filters;
   const filterOnlyState = { scenes, maxCost, cost, venue, tags, q };
   const { query, exceedsLimit } = buildCanonicalQuery(filterOnlyState, { forIcs: true });
-  const unsubscribable = exceedsLimit
-    || venue.length > MAX_VENUE_CHARS
-    || tags.length > 10
-    || tags.join(",").length > MAX_TAG_CHARS;
   const url = `${calendarOrigin()}/calendar.ics${query ? `?${query}` : ""}`;
   const feed = filterEvents(state.events, filterOnlyState, { nowMs, forIcs: true });
-  const enabled = state.loaded && !unsubscribable;
+  const enabled = state.loaded && !exceedsLimit;
   byId("count").textContent = state.loaded ? `${events.length} ${events.length === 1 ? "event" : "events"} shown` : "Loading events…";
   byId("feed-count").textContent = state.loaded
     ? `${feed.length} upcoming calendar ${feed.length === 1 ? "event" : "events"}` : "";
@@ -523,7 +519,7 @@ function renderTicket(events, nowMs) {
   subscribe.setAttribute("aria-disabled", String(!enabled));
   byId("copy-url").disabled = !enabled;
   byId("window-note").hidden = when === "all";
-  byId("feed-limit").hidden = !unsubscribable;
+  byId("feed-limit").hidden = !exceedsLimit;
   byId("rss").href = scenes.size === 1 ? `data/feed-${[...scenes][0]}.xml` : "data/feed.xml";
   byId("copy-status").textContent = "";
   byId("copy-value").hidden = true;

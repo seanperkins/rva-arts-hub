@@ -331,23 +331,40 @@ test("default export reads bundled site/data/events.json and resolves real UIDs"
   assert.ok(body.replaceAll("\r\n ", "").includes("UID:" + sample.uid));
 });
 
-test("unicode tag expansion and oversized venue keys round-trip safely without dropping filters", () => {
-  const expanded = parseQueryState("?tag=" + encodeURIComponent("\u0130".repeat(101)));
-  assert.deepEqual(expanded.tags, []);
+test("unicode tag expansion preserves valid filters and round-trips without widening", async () => {
+  const tag101 = "\u0130".repeat(101);
+  const parsed = parseQueryState("?tag=" + encodeURIComponent(tag101));
+  assert.deepEqual(parsed.tags, [tag101]);
+  const built = buildCanonicalQuery({ tags: parsed.tags }, { forIcs: true });
+  assert.equal(built.exceedsLimit, false);
+  const reparsed = parseQueryState("?" + built.query);
+  assert.deepEqual(reparsed.tags, [tag101]);
 
-  const longKey = "12345 very long richmond studio avenue suite " + "x".repeat(100);
-  assert.ok(longKey.length > 120);
-  const evLongKeyShortName = { ...standard, location: "Art Studio RVA", venueKey: longKey };
-  const param = canonicalVenueParam(evLongKeyShortName);
-  assert.equal(param, "art studio rva");
-  assert.equal(parseQueryState("?" + buildCanonicalQuery({ venue: param }, { forIcs: true }).query).venue, param);
-  assert.equal(matchesVenue(evLongKeyShortName, param, [evLongKeyShortName]), true);
-
-  const evBothOversized = { ...standard, location: "y".repeat(140), venueKey: longKey };
-  assert.equal(canonicalVenueParam(evBothOversized), "");
+  const tagged = { ...standard, id: "u1", uid: "u1@rva-arts-hub", tags: [tag101] };
+  const untagged = { ...standard, id: "u2", uid: "u2@rva-arts-hub", tags: [], danceStyles: [], eventType: null, level: null };
+  const custom = createHandler({ loadEvents: async () => ({ lastUpdated, events: [tagged, untagged] }), now: () => nowMs });
+  const res = await custom(request("?" + built.query));
+  assertHeaders(res, 200);
+  const body = await res.text();
+  assert.match(body, /UID:u1@rva-arts-hub/);
+  assert.doesNotMatch(body, /UID:u2@rva-arts-hub/);
 });
 
-test("warm handler recovers after a transient load rejection", async () => {
+test("oversized venue keys use a bounded token that keeps same-name physical venues distinct", () => {
+  const longKeyA = "12345 very long richmond studio avenue north wing " + "a".repeat(100);
+  const longKeyB = "12345 very long richmond studio avenue south wing " + "b".repeat(100);
+  const studioA = { ...standard, id: "sA", uid: "sA@rva-arts-hub", location: "Art Studio", venueKey: longKeyA };
+  const studioB = { ...standard, id: "sB", uid: "sB@rva-arts-hub", location: "Art Studio", venueKey: longKeyB };
+  const paramA = canonicalVenueParam(studioA);
+  const paramB = canonicalVenueParam(studioB);
+  assert.ok(paramA.length > 0 && paramA.length <= 120);
+  assert.notEqual(paramA, paramB);
+  assert.equal(parseQueryState("?" + buildCanonicalQuery({ venue: paramA }, { forIcs: true }).query).venue, paramA);
+  const matched = filterEvents([studioA, studioB], parseQueryState("?venue=" + encodeURIComponent(paramA)), { nowMs, forIcs: true });
+  assert.deepEqual(matched.map((e) => e.id), ["sA"]);
+});
+
+test("warm handler memoizes successful reads and recovers after a transient load rejection", async () => {
   let attempts = 0;
   const recovering = createHandler({
     loadEvents: async () => {
@@ -358,7 +375,10 @@ test("warm handler recovers after a transient load rejection", async () => {
     now: () => nowMs,
   });
   assertHeaders(await recovering(request()), 500);
-  const ok = await recovering(request());
-  assertHeaders(ok, 200);
-  assert.match(await ok.text(), /UID:event-1@rva-arts-hub/);
+  const ok1 = await recovering(request());
+  assertHeaders(ok1, 200);
+  assert.match(await ok1.text(), /UID:event-1@rva-arts-hub/);
+  const ok2 = await recovering(request());
+  assertHeaders(ok2, 200);
+  assert.equal(attempts, 2);
 });

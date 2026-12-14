@@ -22,7 +22,7 @@ from rva_calendar_core.cache import (  # noqa: E402
 )
 from rva_calendar_core.geocode import merge_venues  # noqa: E402
 from rva_calendar_core.ics import (  # noqa: E402
-    HUB_DOMAIN, FeedSpec, assign_canonical_uids, render_feeds,
+    HUB_DOMAIN, FeedSpec, assign_canonical_uids, bounded_slug, render_feeds,
 )
 from rva_calendar_core.lock import PipelineLock  # noqa: E402
 from rva_calendar_core.merge import sort_key  # noqa: E402
@@ -171,16 +171,12 @@ def hub_event(event: dict, vertical: Vertical) -> dict:
         scene, source, str(out["date"]), str(out["startTime"]), occurrence_discriminator(out),
     )).encode("utf-8")).hexdigest()[:8]
     start = (out["startTime"] or "0000").replace(":", "")
-    id_source = (
-        f"{source[:48]}-{hashlib.sha1(source.encode('utf-8')).hexdigest()[:8]}"
-        if len(source) > 64 else source
-    )
     out.update(
         scene=scene,
         sceneLabel=vertical.label,
         verticalUrl=vertical.site_url,
         venueKey=normalize_venue_key(out["address"]),
-        id=f"{scene}:{id_source}:{out['date'] or 'tba'}:{start}:{digest}",
+        id=f"{scene}:{bounded_slug(source)}:{out['date'] or 'tba'}:{start}:{digest}",
     )
     return out
 

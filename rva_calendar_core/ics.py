@@ -69,6 +69,11 @@ def _sha1(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 
+def bounded_slug(value: str, limit: int = 64, prefix: int = 48) -> str:
+    """Shorten over-long identifier segments deterministically while keeping normal values intact."""
+    return f"{value[:prefix]}-{_sha1(value)[:8]}" if len(value) > limit else value
+
+
 def feed_eligible(event: dict, now_utc: datetime | None, future_only: bool) -> bool:
     if event.get("dateTBA") or is_tentative(event) or not event.get("date"):
         return False
@@ -87,8 +92,7 @@ def _base_uid(event: dict, mode: str, domain: str, scene: str | None) -> str:
         scene = _UID_UNSAFE_RE.sub("", str(event.get("scene") or scene or ""))
         digest = _sha1("|".join(
             (scene, source, day, uid_time, occurrence_discriminator(event))))[:8]
-        uid_source = f"{source[:48]}-{_sha1(source)[:8]}" if len(source) > 64 else source
-        return f"{scene}-{day}-{uid_time}-{uid_source}-{digest}@{HUB_DOMAIN}"
+        return f"{scene}-{day}-{uid_time}-{bounded_slug(source)}-{digest}@{HUB_DOMAIN}"
     if mode == "dance":
         title = event.get("title") or ""
         slug = re.sub(r"[^a-z0-9]+", "", title.lower())[:24]

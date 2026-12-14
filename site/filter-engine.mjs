@@ -8,9 +8,10 @@ export const SCENE_IDS = Object.keys(SCENES);
 export const WHEN_VALUES = ["all", "tonight", "weekend", "week", "month"];
 export const SUPPORTED_ICS_PARAMS = ["scenes", "scene", "maxCost", "cost", "venue", "tag", "q", "event", "download"];
 export const MAX_QUERY_BYTES = 2048;
-export const MAX_VENUE_CHARS = 120;
 export const MAX_TAG_CHARS = 200;
-export const MAX_EVENT_CHARS = 200;
+
+const MAX_VENUE_CHARS = 120;
+const MAX_EVENT_CHARS = 200;
 
 const TIME_ZONE = "America/New_York";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -150,6 +151,33 @@ function normalizedTags(values) {
     .map((value) => value.trim().toLowerCase()).filter(Boolean))];
 }
 
+function dedupeQueryTags(values) {
+  const seen = new Set();
+  const out = [];
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    const trimmed = value.trim();
+    if (!trimmed) continue;
+    const folded = trimmed.toLowerCase();
+    if (seen.has(folded)) continue;
+    seen.add(folded);
+    out.push(folded.length <= trimmed.length ? folded : trimmed);
+  }
+  return out;
+}
+
+function shortToken(text, limit = MAX_VENUE_CHARS) {
+  if (text.length <= limit) return text;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (const byte of encoder.encode(text)) {
+    h1 = Math.imul(h1 ^ byte, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (byte + 1), 0x85ebca6b) >>> 0;
+  }
+  const hash = h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+  return text.slice(0, limit - hash.length - 1).trimEnd() + "-" + hash;
+}
+
 export function extractTags(event) {
   return normalizedTags([
     ...(Array.isArray(event.tags) ? event.tags : []),
@@ -164,11 +192,10 @@ export function normalizeVenueText(text) {
 }
 
 export function canonicalVenueParam(event) {
-  if (typeof event.venueKey === "string" && event.venueKey && event.venueKey.length <= MAX_VENUE_CHARS) {
-    return event.venueKey;
-  }
-  const location = normalizeVenueText(event.location);
-  return location.length <= MAX_VENUE_CHARS ? location : "";
+  const raw = typeof event.venueKey === "string" && event.venueKey
+    ? event.venueKey
+    : normalizeVenueText(event.location);
+  return raw ? shortToken(raw, MAX_VENUE_CHARS) : "";
 }
 
 function venueMatcher(venueParam, allEvents) {
@@ -177,7 +204,8 @@ function venueMatcher(venueParam, allEvents) {
   const sameName = (event) => Boolean(norm) && normalizeVenueText(event.location) === norm;
   const keys = new Set(allEvents.filter((event) => Boolean(event.venueKey) && sameName(event))
     .map((event) => event.venueKey));
-  return (event) => event.venueKey === venueParam || sameName(event)
+  return (event) => canonicalVenueParam(event) === venueParam
+    || event.venueKey === venueParam || sameName(event)
     || (Boolean(event.venueKey) && (keys.has(event.venueKey)
       || (Boolean(norm) && normalizeVenueText(event.venueKey) === norm)));
 }
@@ -205,8 +233,7 @@ export function parseQueryState(search) {
   const number = rawMax === "" ? NaN : Number(rawMax);
   const maxCost = Number.isFinite(number) && number >= 0 && number <= 10000 ? number : null;
   const rawTags = params.getAll("tag").join(",");
-  const tags = normalizedTags(rawTags.split(","));
-  const tagsJoined = tags.join(",");
+  const tags = dedupeQueryTags(rawTags.split(","));
   const month = scalar("month");
   const day = scalar("day");
   const event = scalar("event");
@@ -215,7 +242,7 @@ export function parseQueryState(search) {
     maxCost,
     cost: maxCost === null ? option("cost", COST_VALUES, "all") : "all",
     venue: bounded("venue", MAX_VENUE_CHARS),
-    tags: rawTags.length <= MAX_TAG_CHARS && tagsJoined.length <= MAX_TAG_CHARS && tags.length <= 10 ? tags : [],
+    tags: rawTags.length <= MAX_TAG_CHARS && tags.length <= 10 ? tags : [],
     q: bounded("q", 100),
     event: event.length <= MAX_EVENT_CHARS ? event : null,
     download: scalar("download") === "1",
@@ -265,13 +292,14 @@ function dateWindow(when, today) {
 export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false } = {}) {
   const { scenes = SCENE_IDS, venue, tags = [], q = "", when = "all" } = state;
   const selected = new Set(scenes);
+  const wantedTags = normalizedTags(tags);
   const needle = q.trim().toLowerCase();
   const range = !forIcs && when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null;
   const atVenue = venueMatcher(venue, events);
   return events.filter((event) => {
     if (!selected.has(event.scene) || !matchesCost(event, state) || !atVenue(event)) return false;
     const eventTags = extractTags(event);
-    if (tags.length && !tags.some((tag) => eventTags.includes(tag))) return false;
+    if (wantedTags.length && !wantedTags.some((tag) => eventTags.includes(tag))) return false;
     if (needle && ![event.title, event.location, event.address, event.description, event.instructor,
       SCENES[event.scene].label, ...eventTags].filter(Boolean)
       .join(" ").toLowerCase().includes(needle)) return false;
