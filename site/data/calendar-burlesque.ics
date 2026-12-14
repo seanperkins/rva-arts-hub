@@ -26,33 +26,67 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261214T225907Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Karaokque - Karaoke Sing & Striptactular
 LOCATION:Crescent Collective\, 1800 Decatur St\, Richmond\, VA 23224
 DESCRIPTION:Karaoke party with burlesque from open to close\, hosted by Saf
- fron Soleil & Venessa Chevelle\, featuring Kayy Lovely\, Catleesi & Nostra
-  Dad Ass. Burlesque-style intermission set to your singing\; show at 8PM.\
- n\nCost: $10\n\nMore info: https://www.rvacrescentcollective.com/events
-URL:https://www.rvacrescentcollective.com/events
+ fron Soleil & Venessa Chevelle. Featuring Kayy Lovely\, Catleesi & Nostra 
+ Dad Ass. Doors and sign-ups at 7PM\, karaoke at 7:30PM\, show at 8PM. Sobe
+ r friendly.\n\nCost: $10 at the door\n\nMore info: https://www.rvacrescent
+ collective.com/events/karaokque-karaoke-sing-striptactular
+URL:https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-str
+ iptactular
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261214T225907Z
 DTSTART;TZID=America/New_York:20261219T200000
 DTEND;TZID=America/New_York:20261219T230000
 SUMMARY:Lovely Holiday Four! | 18+
 LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA 23220
-DESCRIPTION:Kayy Lovely's annual Christmas party show\, year four\, with a 
- cast including Jo'Rie Tigerlily\, Jungle Julia\, Mx. Casey Camp\, Poppy la
-  Fae\, Qing Blaze\, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM\,
-  show 9 PM.\n\nMore info: https://gallery5arts.org/calendar
-URL:https://gallery5arts.org/calendar
+DESCRIPTION:Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her ho
+ liday misfits throw the Christmas party of the year. Doors 8pm\, show 9pm\
+ , 18+ only. Cast: Jo'Rie Tigerlily\, Jungle Julia\, Kayy Lovely\, Mx. Case
+ y Camp\, Poppy la Fae\, Qing Blaze\, Storm Psycho 6\, and host Venessa Che
+ velle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.\n
+ \nCost: From $23.18\n\nMore info: https://www.eventbrite.com/e/lovely-holi
+ day-four-tickets-1975036048989
+URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2027-01-09-0000-brm-linktree-9b6d6b83@rva-arts-hub
+DTSTAMP:20261214T225907Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Twisted Tassels: A Metal Burlesque Awakening
+LOCATION:Firehouse Theatre\, Richmond\, VA
+DESCRIPTION:Metal burlesque show listed on the Burlesque Right Meow link hu
+ b. The page gave no time. The ticket page was blocked by a Cloudflare chec
+ k\, so no price was read.\n\nMore info: https://firehousetheatre.ludus.com
+ /200560922
+URL:https://firehousetheatre.ludus.com/200560922
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
+DTSTAMP:20261214T225907Z
+DTSTART;TZID=America/New_York:20270109T200000
+DTEND;TZID=America/New_York:20270109T220000
+SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
+LOCATION:Firehouse Theatre\, 1609 West Broad Street\, Richmond\, VA 23220
+DESCRIPTION:A metal-themed burlesque show with thrashing guitars and dark\,
+  heavy beats. Doors at 7:30pm\, show at 8pm. VIP tickets include reserved 
+ seating in the front two rows\, a raffle ticket and a gift from Burlesque 
+ Right Meow.\n\nCost: $20 in advance\, $25 day of show\; $30 VIP\n\nMore in
+ fo: https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-t
+ assels-a-metal-burlesque-awakening
+URL:https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-ta
+ ssels-a-metal-burlesque-awakening
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261214T225907Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow

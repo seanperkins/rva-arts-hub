@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-14T16:59:58Z",
+  "lastUpdated": "2026-12-14T22:59:07Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-11T13:00:03Z",
-      "eventCount": 3,
+      "lastUpdated": "2026-12-14T22:59:07Z",
+      "eventCount": 5,
       "status": "ok"
     },
     "dance": {
@@ -213,16 +213,16 @@
       "endTime": null,
       "location": "Crescent Collective",
       "address": "1800 Decatur St, Richmond, VA 23224",
-      "cost": "$10",
-      "costValue": 10.0,
-      "url": "https://www.rvacrescentcollective.com/events",
-      "description": "Karaoke party with burlesque from open to close, hosted by Saffron Soleil & Venessa Chevelle, featuring Kayy Lovely, Catleesi & Nostra Dad Ass. Burlesque-style intermission set to your singing; show at 8PM.",
+      "cost": "$10 at the door",
+      "costValue": 10,
+      "url": "https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-striptactular",
+      "description": "Karaoke party with burlesque from open to close, hosted by Saffron Soleil & Venessa Chevelle. Featuring Kayy Lovely, Catleesi & Nostra Dad Ass. Doors and sign-ups at 7PM, karaoke at 7:30PM, show at 8PM. Sober friendly.",
       "tags": [
         "variety",
         "adult"
       ],
       "status": "confirmed",
-      "registrationStatus": "available",
+      "registrationStatus": "unknown",
       "instructor": null,
       "endDate": null,
       "scene": "burlesque",
@@ -362,14 +362,14 @@
       "endTime": "23:00",
       "location": "Gallery5",
       "address": "200 West Marshall Street, Richmond, VA 23220",
-      "cost": "",
-      "costValue": null,
-      "url": "https://gallery5arts.org/calendar",
-      "description": "Kayy Lovely's annual Christmas party show, year four, with a cast including Jo'Rie Tigerlily, Jungle Julia, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM, show 9 PM.",
+      "cost": "From $23.18",
+      "costValue": 23.18,
+      "url": "https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989",
+      "description": "Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her holiday misfits throw the Christmas party of the year. Doors 8pm, show 9pm, 18+ only. Cast: Jo'Rie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, and host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
       "tags": [
-        "variety",
         "themed",
-        "adult"
+        "adult",
+        "recurring"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -1943,6 +1943,62 @@
       "venueKey": "3939 duckling dr glen allen va 23060",
       "id": "dance:rvadance-fridays:2027-01-08:2030:2ec3c95f",
       "uid": "dance-2027-01-08-2030-rvadance-fridays-67233eb5@rva-arts-hub"
+    },
+    {
+      "source": "brm-linktree",
+      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
+      "title": "Twisted Tassels: A Metal Burlesque Awakening",
+      "date": "2027-01-09",
+      "startTime": null,
+      "endTime": null,
+      "location": "Firehouse Theatre",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://firehousetheatre.ludus.com/200560922",
+      "description": "Metal burlesque show listed on the Burlesque Right Meow link hub. The page gave no time. The ticket page was blocked by a Cloudflare check, so no price was read.",
+      "tags": [
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:brm-linktree:2027-01-09:0000:e52a0134",
+      "uid": "burlesque-2027-01-09-0000-brm-linktree-9b6d6b83@rva-arts-hub"
+    },
+    {
+      "source": "firehouse",
+      "sourceUrl": "https://www.firehousetheatre.org/events",
+      "title": "Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
+      "date": "2027-01-09",
+      "startTime": "20:00",
+      "endTime": "22:00",
+      "location": "Firehouse Theatre",
+      "address": "1609 West Broad Street, Richmond, VA 23220",
+      "cost": "$20 in advance, $25 day of show; $30 VIP",
+      "costValue": 20,
+      "url": "https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-tassels-a-metal-burlesque-awakening",
+      "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
+      "tags": [
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "1609 w broad st richmond va 23220",
+      "id": "burlesque:firehouse:2027-01-09:2000:bc756021",
+      "uid": "burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub"
     },
     {
       "source": "rvadance-saturdays",

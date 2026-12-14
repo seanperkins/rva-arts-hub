@@ -24,10 +24,16 @@
     "location": "The Veil Brewing Co. (Scott's Addition)"
   },
   "1609 w broad st richmond va 23220": {
-    "address": "1609 W Broad St, Richmond, VA 23220",
+    "address": "1609 West Broad Street, Richmond, VA 23220",
     "lat": 37.5541592,
     "lng": -77.4568289,
     "location": "Firehouse Theatre"
+  },
+  "1800 decatur st richmond va 23224": {
+    "address": "1800 Decatur St, Richmond, VA 23224",
+    "lat": 37.5167182,
+    "lng": -77.4481915,
+    "location": "Crescent Collective"
   },
   "1812 w main st richmond va 23220": {
     "address": "1812 W Main St, Richmond, VA 23220",
@@ -42,7 +48,7 @@
     "location": "VMFA Studio School"
   },
   "200 w marshall st richmond va 23220": {
-    "address": "200 W Marshall St, Richmond, VA 23220",
+    "address": "200 West Marshall Street, Richmond, VA 23220",
     "lat": 37.5476996,
     "lng": -77.4428649,
     "location": "Gallery5"
@@ -100,6 +106,12 @@
     "lat": 37.5546,
     "lng": -77.4804,
     "location": "Révéler Experiences"
+  },
+  "3110 w leigh st richmond va 23230": {
+    "address": "3110 W Leigh St, Richmond, VA 23230",
+    "lat": 37.5678393,
+    "lng": -77.4713878,
+    "location": "Strangeways Brewing RVA – Scotts Addition"
   },
   "320 hull st richmond va 23224": {
     "address": "320 Hull Street, Richmond, VA 23224",
@@ -166,5 +178,11 @@
     "lat": 37.5385087,
     "lng": -77.43428,
     "location": "RVA Burlesque Festival (multiple venues)"
+  },
+  "scott s addition richmond va": {
+    "address": "Scott's Addition, Richmond, VA",
+    "lat": 37.5695912,
+    "lng": -77.4712224,
+    "location": "Strangeways Brewing"
   }
 }
