@@ -348,6 +348,42 @@ class PipelineTests(TempDirTest):
         self.assertNotIn("a", cache_data)
         self.assertIn("b", cache_data)
 
+    def test_only_sources_does_not_resurrect_authoritatively_emptied_source(self):
+        other = {"id": "b", "url": "https://b.test/"}
+        sources = [self.SOURCE, other]
+        row_b = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e",
+                         title="B1", location="Studio B")
+        row_b2 = self.row(source="b", sourceUrl="https://b.test/", url="https://b.test/e2",
+                          title="B2", location="Studio B2")
+        for profile in ("figure-drawing", "burlesque"):
+            with self.subTest(profile=profile):
+                with tempfile.TemporaryDirectory() as td:
+                    cfg = self.config(profile=profile)
+                    cfg = VerticalConfig(**{**cfg.__dict__, "root": Path(td)})
+                    cfg.data_dir.mkdir(parents=True, exist_ok=True)
+                    r1 = run_pipeline(
+                        cfg, sources,
+                        lambda s: [self.row(title="A1")] if s["id"] == "a" else [row_b, row_b2],
+                        now_utc=NOW, force=True,
+                    )
+                    self.assertTrue(r1.ok)
+                    r2 = run_pipeline(
+                        cfg, sources,
+                        lambda s: [] if s["id"] == "a" else [row_b, row_b2],
+                        now_utc=NOW + timedelta(days=2), force=True,
+                    )
+                    self.assertTrue(r2.ok)
+                    self.assertEqual(sorted(e["title"] for e in r2.events), ["B1", "B2"])
+                    r3 = run_pipeline(
+                        cfg, sources,
+                        lambda s: [row_b, {**row_b2, "title": "B3"}],
+                        now_utc=NOW + timedelta(days=3), force=True, only_sources={"b"},
+                    )
+                    self.assertTrue(r3.ok)
+                    self.assertEqual(sorted(e["title"] for e in r3.events), ["B1", "B3"])
+                    a_health = next(s for s in r3.sources if s["id"] == "a")
+                    self.assertEqual((a_health["status"], a_health["eventCount"]), ("empty", 0))
+
     @contextlib.contextmanager
     def quiet(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

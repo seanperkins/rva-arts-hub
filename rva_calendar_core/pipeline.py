@@ -172,6 +172,16 @@ class _Run:
             status = status if rows else "failed"
         return status, rows, recorded, error, quarantined
 
+    def published_for(self, source_id: str) -> tuple:
+        """Return currently published rows and recorded timestamp for a skipped source."""
+        entry = self.cache.cache.get(source_id)
+        recorded = (entry and entry.last_good_at) or last_success_at(self.health, source_id)
+        if self.profile.name == "dance":
+            rows = _rows(read_json(_snapshot_path(self.config, source_id)))
+        else:
+            rows = [r for r in self.previous if r.get("source") == source_id]
+        return rows, recorded
+
     def merge(self, outcomes: dict) -> list:
         fresh = [r for o in outcomes.values() if o[0] in _FRESH for r in o[1]]
         preserved = [r for o in outcomes.values() if o[0] == "skipped" for r in o[1]]
@@ -185,7 +195,7 @@ class _Run:
             self.previous, fresh, now_utc=self.now, venue_aliases=aliases,
             covered_sources={s for s, o in outcomes.items() if o[0] in _FRESH})
         present = {dedup_key(r, aliases) for r in merged}
-        merged += [r for r in preserved + fallback if dedup_key(r, aliases) not in present]
+        merged += [r for r in fallback if dedup_key(r, aliases) not in present]
         return sorted(merged, key=sort_key)
 
 
@@ -246,8 +256,8 @@ def run_pipeline(
             if selected_ids is None or s["id"] in selected_ids:
                 outcomes[s["id"]] = run.source(s, scrape, force)
             else:
-                prior_rows, recorded = run.prior(s["id"])
-                outcomes[s["id"]] = ("skipped", prior_rows, recorded, None, 0)
+                published_rows, recorded = run.published_for(s["id"])
+                outcomes[s["id"]] = ("skipped", published_rows, recorded, None, 0)
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,
