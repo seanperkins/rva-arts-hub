@@ -1,7 +1,7 @@
 # Dynamic Filtered ICS, Richmond Playbill Redesign, Deep-Linking & Dance Scraper Repair
 
-**Date:** 2026-12-14
-**Status:** Design approved; ready for spec debate
+**Date:** 2026-12-14 (Rev 2 — incorporates Phase 0 debate findings)
+**Status:** Spec revision 2 for panel re-verification
 **Primary Repos:** `rva-arts-hub` (Netlify Hub + shared core), `rva-dance-calendar` (Playwright scraper repair + `breezy` scheduling), `rva-burlesque-calendar` & `rva-figure-drawing-calendar` (Hub banner URL update + `breezy` alignment), `personal-site` (manifest sync)
 
 ---
@@ -11,19 +11,20 @@
 Make **RVA Indie Arts Hub** (`https://rva-arts-hub.netlify.app`) a complete, iconic single calendar for Richmond's indie arts scenes (Burlesque, Social Dance, Figure Drawing) with:
 
 1. **Dynamic live-filtered `.ics` calendar subscriptions** served from a Netlify Function at `/calendar.ics` on the same origin as the Hub (e.g. `/calendar.ics?scenes=figure-drawing&maxCost=20`, `/calendar.ics?scenes=burlesque&venue=Gallery5`, `/calendar.ics?scenes=dance&tag=salsa`).
-2. **Inline Subscribe UX right beside the filters** — always visible across List, Calendar, and Map views, updating live as filters change, with one-click `Subscribe` (`webcal://`), `Copy ICS URL`, `Copy view link`, and `RSS`.
-3. **Expanded filters** — Scenes, Max Price (`Any`, `Free`, `Under $10`, `Under $20`, `Under $35`, custom `$`), Venue dropdown, Style/Tag dropdown, UI-only `When` window (`Tonight`, `This weekend`, `Next 7 days`, `This month`), and full-text Search (`q`).
-4. **Full view & event deep-linking** — URL query params persist `?view=list|calendar|map|health`, `?month=YYYY-MM`, `?day=YYYY-MM-DD`, all active filters, and `?event=<uid>` (which opens a focused Event Detail `<dialog>` modal over the active view with `Copy event link`, `Download .ics`, `Add to Google Calendar`, and external venue link).
+2. **Inline Subscribe UX right beside the filters** — always visible across List, Calendar, and Map views, updating live as filters change, with one-click `Subscribe (.ics)` (`webcal://`), `Copy ICS URL`, `Copy view link`, and `RSS`.
+3. **Expanded filters** — Scenes, Max Price (`Any price`, `Free ($0)`, `$10 or less`, `$20 or less`, `$35 or less`, `Paid`, custom max `$`), Venue dropdown, Style/Tag dropdown, UI-only `When` window (`Tonight`, `This weekend`, `Next 7 days`, `This month`), and full-text Search (`q`).
+4. **Full view & event deep-linking** — URL query params persist `?view=list|calendar|map|health`, `?month=YYYY-MM`, `?day=YYYY-MM-DD`, all active filters, and `?event=<key>` (which opens a focused Event Detail `<dialog>` modal over the active view with `Copy event link`, `Download .ics`, `Add to Google Calendar`, `Show on Map`, and external venue link).
 5. **Iconic visual redesign (Style 1 — Richmond Playbill / Risograph Broadsheet)** — warm newsprint paper (`#f6f0e4`), editorial serif masthead (`Fraunces`), crisp mono metadata (`IBM Plex Mono`), clean body (`Instrument Sans`), date-rail day blocks, risograph scene badges, perforated ticket-stub Subscribe strip, and a WCAG AA dark-mode toggle.
-6. **GitHub Pages compatibility & redirect** — `seanperkins.github.io/rva-arts-hub/` redirects browser visits to `https://rva-arts-hub.netlify.app/` preserving query strings while continuing to serve `/data/*`. Legacy vertical site banners update to point to `https://rva-arts-hub.netlify.app/?scenes=<scene>`.
-7. **Repair & re-schedule `rva-dance-calendar` on `breezy`** — diagnose and repair all 11 Playwright extractors against live venue pages, publish fresh December 2026+ dance events, and set up `breezy` (Python 3.12+ venv + Playwright Chromium + `rva-arts-hub` core + `rva-dance-calendar` + `com.rva-dance.update.plist` + pull latest burlesque & figure-drawing checkouts).
+6. **GitHub Pages compatibility & redirect** — `seanperkins.github.io/rva-arts-hub/` redirects browser visits to `https://rva-arts-hub.netlify.app/` (preserving query string and hash via relative `./redirect.js`, with a fixed `<noscript>` `<meta http-equiv="refresh">` and visible link fallback) while continuing to serve `/data/*`. Legacy vertical site banners update to point to `https://rva-arts-hub.netlify.app/?scenes=<scene>`.
+7. **Repair & re-schedule `rva-dance-calendar` on `breezy`** — diagnose and repair the 11 Playwright extractors against live venue pages, add 2026→2027 rollover tests, publish fresh dance events, and provision/verify `breezy` under actual `launchd` execution alongside burlesque and figure drawing.
 
 ---
 
 ## 2. Architecture & Hosting
 
-### 2.1 Netlify Deployment (`rva-arts-hub`)
-- **Site hostname:** `https://rva-arts-hub.netlify.app` (connected to `seanperkins/rva-arts-hub` `main`, so daily `update-hub.yml` data commits trigger automatic redeploys).
+### 2.1 Netlify Target Deployment (`rva-arts-hub`)
+- **Target hostname:** `https://rva-arts-hub.netlify.app` (to be created and linked to `seanperkins/rva-arts-hub` `main` in Rollout Stage 1).
+- **Deploy coupling with daily aggregation:** `.github/workflows/update-hub.yml` commits with `"Update hub events YYYY-MM-DD"` (confirmed: no `[skip ci]`), which triggers Netlify Git auto-deploy on `main`. Rollout Stage 1 verifies an actual push-triggered Netlify deploy updates both static `site/data/events.json` and the bundled `/calendar.ics` function.
 - **`netlify.toml`** at repo root:
   ```toml
   "$schema" = "https://open-api.netlify.com/netlify.schema.json"
@@ -35,185 +36,215 @@ Make **RVA Indie Arts Hub** (`https://rva-arts-hub.netlify.app`) a complete, ico
     directory = "netlify/functions"
     node_bundler = "esbuild"
     included_files = ["site/data/events.json"]
+
+  [[headers]]
+    for = "/*"
+    [headers.values]
+      X-Content-Type-Options = "nosniff"
+      Referrer-Policy = "strict-origin-when-cross-origin"
+      X-Frame-Options = "DENY"
   ```
-  *(Zero build step and zero `node_modules` required: `site/` is static vanilla HTML/CSS/ESM, and Netlify's `esbuild` bundles `.mjs` functions directly.)*
+  *(Zero build step and zero `node_modules` required: `site/` stays vanilla HTML/CSS/ESM, and Netlify's `esbuild` bundles `.mjs` functions directly.)*
+- **Module separation & ESM syntax:**
+  - `site/` contains **only** browser-public assets: `index.html`, `style.css`, `app.mjs` (renamed from `app.js` so `node --check site/app.mjs` parses native ESM without needing a `package.json`), `filter-engine.mjs`, `robots.txt`, and `data/*`.
+  - Server-only ICS rendering lives outside the publish directory at `netlify/lib/ics-render.mjs`, so server code is never published over HTTP.
+  - Legacy static feeds `site/data/calendar*.ics` remain generated by `scripts/aggregate.py` strictly as backward-compatibility static feeds (for existing GitHub Pages `/data/*.ics` subscribers); the Hub UI subscribes exclusively to `/calendar.ics`.
+- **Crawler & canonical SEO controls:**
+  - `site/robots.txt`: `User-agent: *` + `Disallow: /calendar.ics`.
+  - `site/index.html`: `<link rel="canonical" href="https://rva-arts-hub.netlify.app/">`.
+  - All `/calendar.ics` responses include `X-Robots-Tag: noindex, nofollow`.
 - **GitHub Pages backward compatibility:**
-  - `.github/workflows/_deploy-pages.yml` stages a `pages-dist/` directory containing `site/data/*` verbatim plus `scripts/gh-pages-redirect/index.html` and `scripts/gh-pages-redirect/redirect.js`.
-  - Visiting `https://seanperkins.github.io/rva-arts-hub/?scenes=dance` immediately redirects via `redirect.js` (`window.location.replace("https://rva-arts-hub.netlify.app/" + location.search + location.hash)`) with a `<noscript>` `<meta http-equiv="refresh">` and visible link fallback.
-  - Requests to `https://seanperkins.github.io/rva-arts-hub/data/*` continue serving static JSON/ICS/RSS with HTTP 200.
+  - `.github/workflows/_deploy-pages.yml` keeps its existing `ref` input, pinned actions, `concurrency`, and split `build`/`deploy` permissions. In `build`, it stages `pages-dist/` containing `site/data/*` verbatim plus `scripts/gh-pages-redirect/index.html` and `scripts/gh-pages-redirect/redirect.js` (loaded via relative `./redirect.js` so subpath `/rva-arts-hub/` resolves correctly), then uploads `pages-dist/`.
+  - `redirect.js` redirects to the fixed canonical origin `https://rva-arts-hub.netlify.app/` plus `window.location.search + window.location.hash` (no user-controlled host/path interpolation). A `<noscript>` `<meta http-equiv="refresh" content="0; url=https://rva-arts-hub.netlify.app/">` and anchor provide a static fallback (cannot interpolate incoming query/hash without JS).
 - **`HUB_SITE_URL` in `scripts/aggregate.py`:** Updated from `https://seanperkins.github.io/rva-arts-hub/` to `https://rva-arts-hub.netlify.app/` so RSS `<link>` and Atom `self` URLs point to the canonical Netlify host.
 
-### 2.2 Canonical Event UIDs in `site/data/events.json`
-- In `scripts/aggregate.py`:
-  - Run `assign_canonical_uids(events, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=True)` **before** serializing `site/data/events.json` (and persist a lightweight `.cache/uid-registry.json` or deterministic assignment — wait: `aggregate.py` currently uses deterministic `hub` mode without external registry; keeping `assign_canonical_uids` on the sorted `events` list gives deterministic UIDs matching `calendar.ics` byte-for-byte!).
-  - Attach `event["uid"] = uid` onto each feed-eligible event object in `events.json` (matching by exact object identity/index in `events` so duplicates disambiguate identically).
-  - Non-feed-eligible events (TBA or tentative) keep `uid = None` (or omitted) and retain their deterministic `event["id"]`.
-  - Every event's deep-link key (`eventKey(event)`) is `event.uid || event.id`. Query lookup `?event=<key>` matches `event.uid === key || event.id === key`.
+### 2.2 Canonical Event UIDs & Same-Day Retention in `site/data/events.json`
+- **Same-day retention in `aggregate.py`:**
+  - During `ingest_scene`, retain all events whose effective end is `>= today 00:00 America/New_York` (the start of the current Richmond calendar day) unless `--include-past` is set. This keeps same-day events available in `events.json` for `?event=<key>` deep links and single-event `.ics` downloads while still pruning prior days.
+  - Before UID assignment, strip/clear any carried-over or untrusted `uid` field from every event dict (`event.pop("uid", None)`) so stale cached-fallback or vertical payloads can never inject a forged `uid`. Every event always keeps its deterministic `event["id"]`.
+- **Single master UID assignment (no skipped-row index drift):**
+  - Run `assign_canonical_uids(events, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=False)` once on the sorted `events` list.
+  - Because `assign_canonical_uids` normalizes/copies dicts and filters ineligible rows (TBA, tentative, invalid windows), match assigned UIDs back to the original `events` list by computing the exact same eligibility filter (`feed_eligible(normalize_event(raw), now_utc, False)`) to capture original indices `[i for i, raw in enumerate(events) if ...]` and zipping `(orig_index, uid)` 1-to-1 (asserting equal lengths).
+  - Attach `events[orig_index]["uid"] = uid` for every eligible event. Non-eligible events (TBA/tentative) have no `uid` key.
+  - **Reuse** that single assignment (filtered to `is_active_at(event, now_utc)`) to render legacy static `site/data/calendar*.ics` and `feed*.xml` so static feeds and `events.json` always share identical UIDs.
+- **No JS fallback UID generator:** `event.uid` is a **required schema invariant** for every ICS-eligible event in `events.json` (verified by Python unit tests). `netlify/lib/ics-render.mjs` never synthesizes UIDs; it skips any record missing a non-empty `uid`.
+- **Deep-link key contract:** Every event's deep-link key is `event.uid || event.id`. Lookup for `?event=<key>` in **both** the UI modal and `/calendar.ics?event=<key>` matches `event.uid === key || event.id === key` (so a link shared while an event was tentative via `id` continues resolving after it confirms and receives a `uid`).
 
 ---
 
 ## 3. Shared Filter & Dynamic ICS Contract
 
-### 3.1 Single Shared Module (`site/filter-engine.mjs`)
-To guarantee that the Hub UI event count and `/calendar.ics?...` return the **exact same events**, a single zero-dependency ES module (`site/filter-engine.mjs`) provides filter parsing, cost evaluation, venue/tag extraction, URL state building, and event matching. A companion zero-dependency ES module (`site/ics-render.mjs`) renders RFC 5545 `.ics` payloads.
+### 3.1 Single Shared Browser/Server Filter Engine (`site/filter-engine.mjs`)
+A single zero-dependency ES module (`site/filter-engine.mjs`) is imported by `site/app.mjs` (browser), `netlify/functions/calendar-ics.mjs` (Netlify Function), and `tests/test_dynamic_ics.mjs` (`node --test`). It exports:
+- `SCENES`, `SCENE_IDS`, `WHEN_VALUES`, `SUPPORTED_ICS_PARAMS`
+- `richmondNow(date)` & `resolveEffectiveWindow(event)` — exact JS port of `rva_calendar_core/schema.py:resolve_effective_window` pinned to `America/New_York`
+- `isActiveAt(event, nowMs)` & `isIcsEligible(event, nowMs, { includeEnded })`
+- `effectiveCost(event)` & `matchesCost(event, { maxCost, cost })`
+- `extractTags(event)` (single source of truth for both tag filtering and the UI dropdown: normalized lowercase values from `tags`, `danceStyles`, `eventType`, and `level`)
+- `normalizeVenueText(text)` & `matchesVenue(event, venueParam, allEvents)`
+- `parseQueryState(search)` & `buildCanonicalQuery(state, { forIcs })`
+- `filterEvents(events, state, { nowMs, forIcs })`
 
-- **Consumers:**
-  - Browser: `<script type="module" src="app.js">` imports `./filter-engine.mjs` directly (`'self'` under CSP; zero inline scripts).
-  - Netlify Function: `netlify/functions/calendar-ics.mjs` imports `../../site/filter-engine.mjs` and `../../site/ics-render.mjs` (bundled by `esbuild`).
-  - Unit tests: `node --test tests/test_dynamic_ics.mjs` imports both modules directly.
+### 3.2 Shared Effective-Window & DST Parity (`resolveEffectiveWindow`)
+Matches `rva_calendar_core/schema.py:resolve_effective_window` and `rva_calendar_core/ics.py:_time_property` exactly:
+- Rejects missing/malformed `date` (`YYYY-MM-DD`) or `endDate < date` (returns `null`).
+- **All-day (`!startTime`):**
+  - Local start: `date 00:00:00` (`America/New_York`); local end: `(endDate || date) 23:59:59` (`America/New_York`).
+  - ICS: `DTSTART;VALUE=DATE:YYYYMMDD`, `DTEND;VALUE=DATE:(endDate + 1 day)`.
+- **Timed (`startTime` present):**
+  - Converts `(YYYY-MM-DD, HH:MM)` in `America/New_York` to exact UTC epoch ms using `Intl.DateTimeFormat` offset probing:
+    - **Nonexistent spring-forward gap times** (e.g. `02:30` on 2nd Sunday of March): rejected (returns `null`), matching `validate_events`.
+    - **Ambiguous fall-back overlap times** (e.g. `01:30` on 1st Sunday of November): start uses `fold=0` (first occurrence, EDT `-04:00`).
+  - **End resolution:**
+    - If `endTime` is absent and `endDate > date`: ends at `endDate 23:59:59` `America/New_York` (`fold=1` if ambiguous).
+    - If `endTime` is absent and `endDate` is absent or `=== date`: ends at `startUtcMs + 2 * 3600 * 1000` (true 2 elapsed hours, preserving duration across spring-forward and fall-back transitions — recording `endFold = 1` when it lands on the second occurrence of an ambiguous hour).
+    - If `endTime` is present: if `!endDate && endTime <= startTime`, `endDate` rolls over to `date + 1 day` (overnight events like `21:00–01:00`); if `endDate === date && endTime <= startTime`, invalid (`null`). If `endLocal` is ambiguous, pick `fold=0` unless `fold=0` UTC `<= startUtcMs`, in which case pick `fold=1`.
+  - **ICS emission:** Emit `DTSTART;TZID=America/New_York:YYYYMMDDTHHMMSS` (or UTC `YYYYMMDDTHHMMSSZ` whenever `fold === 1`), identical to `rva_calendar_core/ics.py:_time_property`.
+- **Active check (`isActiveAt`):** `endUtcMs >= nowMs` (TBA events remain active in UI list views, excluded from ICS).
 
-### 3.2 Query Parameter Specification
+### 3.3 Query Parameter Specification (Strictly Case-Sensitive)
+All parameter names are matched **strictly case-sensitively** to stay 1-to-1 with `Netlify-Vary`. Length limits count decoded JS characters (`string.length`), and the raw query string cap (`<= 2048` UTF-8 bytes) applies to every request reaching the function (and all UI-generated subscription URLs stay under `2048` bytes). Repeated params: **last non-empty value wins** for scalar params (`maxCost`, `cost`, `venue`, `q`, `event`, `download`, `when`, `view`, `month`, `day`); **comma-merged** for list params (`scenes`/`scene`, `tag`).
 
 | Parameter | Domain / Format | UI Behavior | `/calendar.ics` Behavior |
 |---|---|---|---|
-| `scenes` (alias `scene`) | Comma-separated subset of `burlesque`, `dance`, `figure-drawing` | Filters to selected scenes (omitted or invalid -> all scenes) | Same |
-| `maxCost` | Non-negative number (`0` = Free, `10`, `20`, `35`, any `0 <= n <= 10000`) | Includes events with known `effectiveCost(e) <= maxCost` | Same |
-| `cost` | `all`, `free`, `paid` (legacy alias; overridden if `maxCost` is set) | `free` -> `effectiveCost(e) === 0`; `paid` -> `effectiveCost(e) > 0` or paid text | Same |
-| `venue` | Venue name string (case-insensitive trimmed match against normalized `location`, max 120 chars) | Exact case-insensitive match on event `location` (normalized whitespace) | Same |
-| `tag` | Comma-separated tags (case-insensitive, OR-match across `tags`, `danceStyles`, `eventType`, `level`, max 10 tags) | Matches if event carries at least one listed tag | Same |
-| `q` | Free text (trimmed, max 100 chars) | Case-insensitive substring across title, location, address, description, instructor, scene label, tags | Same |
-| `event` | Single event `uid` or `id` (max 200 chars) | Opens Event Detail `<dialog>` over current view (even if other filters hide it) | Returns a single-event `.ics` containing **only** that event (ignores other filters; returns 404 if not found or TBA/tentative) |
-| `when` | `all`, `tonight`, `weekend`, `week`, `month` | Filters on-page List/Calendar/Map views | **Explicitly ignored** so subscriptions stay evergreen |
+| `scenes` (alias `scene`; `scenes` takes precedence if both present) | Comma-separated subset of `burlesque`, `dance`, `figure-drawing` | Filters to selected scenes (omitted or all invalid → all scenes) | Same |
+| `maxCost` | Finite number `0 <= n <= 10000` (overrides `cost` if valid) | Includes events with `effectiveCost(e) !== null && effectiveCost(e) <= maxCost` | Same |
+| `cost` | `all`, `free`, `paid` (ignored when valid `maxCost` is present) | `free` → `effectiveCost(e) === 0`; `paid` → see §3.4 | Same |
+| `venue` | Normalized venue name or `venueKey` (max 120 chars) | Matches `normalizeVenueText(e.location) === norm` OR `e.venueKey === norm` OR `e.venueKey` matches any event whose normalized `location === norm` | Same |
+| `tag` | Comma-separated tags (max 10 tags, total <= 200 chars; OR-match across `extractTags(e)`) | Matches if `extractTags(e)` contains any listed tag | Same |
+| `q` | Free text (trimmed, max 100 chars) | Case-insensitive substring across title, location, address, description, instructor, scene label, `extractTags(e)` | Same |
+| `event` | Single event `uid` or `id` (max 200 chars) | Opens Event Detail `<dialog>` over current view (even if filters hide it) | Returns single-event `.ics` for matching `uid` or `id` (ignores other filters; returns 404 if not found or not ICS-eligible / missing `uid`) |
+| `download` | `"1"` | Used on modal Download `.ics` link | Sets `Content-Disposition: attachment; filename="<safe-slug>.ics"` |
+| `when` | `all`, `tonight`, `weekend`, `week`, `month` | Filters List/Calendar/Map using `America/New_York` clock | **Explicitly ignored** so subscriptions stay evergreen |
 | `view` | `list`, `calendar`, `map`, `health` | Selects active tab | Ignored |
-| `month` | `YYYY-MM` | Selects calendar grid month | Ignored |
-| `day` | `YYYY-MM-DD` | Selects active calendar day detail | Ignored |
+| `month` / `day` | `YYYY-MM` / `YYYY-MM-DD` | Selects Calendar grid month & day panel | Ignored |
 
-### 3.3 Deterministic Cost Parsing (`effectiveCost(event)`)
+### 3.4 Deterministic Cost Parsing (`effectiveCost` & `cost=paid`)
 1. If `typeof event.costValue === "number" && Number.isFinite(event.costValue) && event.costValue >= 0`, return `event.costValue`.
-2. Otherwise inspect `String(event.cost || "").trim()`:
-   - If empty or matches `see website|tba|unknown|varies|price not shown` without any dollar amount -> return `null` (unknown cost).
-   - If matches `/\bfree\b/i` (and not `"free with $X cover"` where a `$` amount is required — specifically `^\s*free\b` or no `$` figure present) -> return `0`.
-   - Extract all non-negative dollar amounts matching `/\$\s*(\d+(?:\.\d{1,2})?)/g`. If present, return the **minimum** dollar amount (e.g. `"$10–$20"` -> `10`, `"$15 suggested"` -> `15`, `"$300 (8-week series)"` -> `300`), since that is the lowest ticket/entry price to attend.
-   - Otherwise return `null`.
-3. When `maxCost` is active:
-   - `maxCost === 0` matches events where `effectiveCost(e) === 0`.
-   - `maxCost > 0` matches events where `effectiveCost(e) !== null && effectiveCost(e) <= maxCost` (events with unknown cost are **excluded** so *"under $20"* never leaks a $300 class or unknown-price gala!).
+2. Let `text = String(event.cost || "").trim()`. If empty, return `null`.
+3. Remove non-ticket discount/surcharge fragments before scanning dollar prices:
+   - Strip discount phrases matching `/\$\s*\d[\d,]*(?:\.\d{1,2})?\s*off\b/gi` (e.g., `"$25 ($5 off with student ID)"` → `"$25 ( with student ID)"`).
+   - Strip additive fee suffixes matching `/\+\s*\$\s*\d[\d,]*(?:\.\d{1,2})?\s*(?:fee|fees|tax|service\s+fee)\b/gi` (e.g., `"$15 + $3 fee"` → `"$15 "`).
+4. Scan remaining text with `/\$\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?/g`, strip commas, parse as finite non-negative numbers. If one or more ticket prices are found, return `Math.min(...prices)` (e.g. `"$1,200 VIP"` → `1200`, `"$10–$20"` → `10`, `"Free with $15 cover"` → `15`, `"Free for members, $15 general"` → `15`).
+5. **Only when zero `$` ticket prices remain**, test `/\b(free|no\s+cover|no\s+charge|complimentary)\b/i.test(text)` → return `0`.
+6. Otherwise return `null` (unknown cost).
+7. **`cost=paid` predicate:** Returns `true` iff `(effectiveCost(e) !== null && effectiveCost(e) > 0)` OR `(effectiveCost(e) === null && /\bpaid\b/i.test(String(e.cost || "")))`. (`"See website"`, `"Varies"`, `"Free"`, `"No cover"`, `"$0"` are NOT matched by `cost=paid`.)
 
-### 3.4 Netlify Function (`netlify/functions/calendar-ics.mjs`)
-- **Route:** `export const config = { path: "/calendar.ics", method: ["GET", "HEAD"] };`
-- **Data source:** Reads `site/data/events.json` bundled via `included_files = ["site/data/events.json"]`, resolving `path.resolve(process.cwd(), "site/data/events.json")` first (standard Netlify Lambda `/var/task` layout) with fallback to `fileURLToPath(new URL("../../site/data/events.json", import.meta.url))` (local/test), parsed once and memoized per isolate (zero per-request disk I/O or network fetch).
-- **Eligibility & pruning:** Matches `rva_calendar_core/ics.py`:
-  - Excludes `dateTBA === true`, `status === "tentative"`, `tentative === true`, missing/invalid `date`, and events that have already ended relative to current Richmond time (`America/New_York`) — **except** when `?event=<uid>` explicitly requests a specific event present in `events.json` (so single-event downloads still work on the day of an event).
-- **RFC 5545 rendering (`site/ics-render.mjs`):**
-  - Shared pure JS module implementing:
-    - `VTIMEZONE` for `America/New_York` (exact match to `rva_calendar_core/ics.py`)
-    - Deterministic `DTSTAMP` derived from `events.json`'s `lastUpdated`
-    - `UID` from `event.uid` (falling back to deterministic hub UID if ever absent)
-    - `DTSTART` / `DTEND`: all-day `VALUE=DATE` (`endDate + 1 day`), timed `TZID=America/New_York` with UTC `Z` fallback on ambiguous fall-back DST hours (computing exact America/New_York offset via `Intl.DateTimeFormat` and verifying DST transition behavior in unit tests!)
-    - C0 / Unicode line-separator stripping (`\u0085`, `\u2028`, `\u2029`), RFC 5545 escaping (`\\`, `\;`, `\,`, `\n`), CRLF line endings, and **75-octet UTF-8 folding** without splitting multi-byte code points
-    - `STATUS:CANCELLED` + `[CANCELLED]` summary prefix for cancelled events; `STATUS:TENTATIVE` for projected recurring events
-    - Dynamic `X-WR-CALNAME` describing the active filters (e.g. `RVA Indie Arts — Figure Drawing, Under $20`, `RVA Indie Arts — Burlesque, Gallery5`, or `RVA Indie Arts Hub` when unfiltered), capped at 120 chars and RFC-escaped.
-    - Safe `URL` property only for `http:`/`https:` URLs (and control-char stripped).
-- **HTTP Headers & Security:**
-  - `Content-Type: text/calendar; charset=utf-8`
-  - `Content-Disposition: inline; filename="rva-indie-arts.ics"` (or `attachment; filename="<safe-slug>.ics"` when `?download=1` is passed by the single-event Download `.ics` button)
-  - `Cache-Control: public, max-age=300`
-  - `Netlify-CDN-Cache-Control: public, durable, s-maxage=900, stale-while-revalidate=3600` (automatically invalidated on every Netlify deploy)
-  - `Netlify-Vary: query=scenes|scene|maxCost|cost|venue|tag|q|event|download` (explicitly included on **every** response so Netlify's CDN keys cache entries strictly on the 9 supported query params and ignores arbitrary cache-busting params like `utm_*` or `when`)
-  - `X-Content-Type-Options: nosniff`
-  - Reject oversized query strings (`> 2048` chars) with `400 Bad Request` (`text/plain`, `Cache-Control: no-store`, same `Netlify-Vary` header).
-  - `HEAD` requests return status + headers with empty body.
-  - Note on `?event=<uid>`: returns `404 Not Found` (`text/plain`, `Cache-Control: public, max-age=60`, same `Netlify-Vary` header) if UID is not found or not ICS-eligible (TBA/tentative).
+### 3.5 Netlify Function (`netlify/functions/calendar-ics.mjs`) & `netlify/lib/ics-render.mjs`
+- **Route config:** `export const config = { path: "/calendar.ics" };` (path-only config; handler enforces `GET`/`HEAD` explicitly and returns `405 Method Not Allowed` with `Allow: GET, HEAD` for any other method).
+- **Data loading:** Resolves `path.resolve(process.cwd(), "site/data/events.json")` first, falling back to `fileURLToPath(new URL("../../site/data/events.json", import.meta.url))`, parsed once and memoized per isolate. On unreadable/corrupt JSON, returns `500 Internal Server Error` (`text/plain`) with `Cache-Control: no-store` and `Netlify-CDN-Cache-Control: no-store`.
+- **RFC 5545 serialization (`netlify/lib/ics-render.mjs`):**
+  1. `TEXT` fields (`SUMMARY`, `LOCATION`, `DESCRIPTION`, `X-WR-CALNAME`, `X-WR-CALDESC`): normalize `\r\n` and `\r` to `\n`, strip C0 (`\x00-\x08`, `\x0b-\x1f`, `\x7f`) + `\u0085` + `\u2028` + `\u2029` **while preserving intentional `\n`**, then escape `\` → `\\`, `;` → `\;`, `,` → `\,`, `\n` → `\n` literal (`\\n`).
+  2. `URL` property (RFC 5545 §3.3.13 URI): validate `http:` or `https:`, strip control chars (`\x00-\x1f`, `\x7f`, `\u0085`, `\u2028`, `\u2029`), emit verbatim without TEXT escaping.
+  3. Line folding (RFC 5545 §3.1): fold every complete content line to **75 UTF-8 octets** without splitting multi-byte code points; continuation lines start with a single ` ` (0x20) counted within the 75 octets (so at most 74 payload octets per continuation line), joined with `\r\n`.
+  4. Zero matching events on a valid collection query still returns `200 OK` with a valid `BEGIN:VCALENDAR` … `VTIMEZONE` … `END:VCALENDAR` document.
+  5. `?download=1` filename: `<safe-slug>.ics` derived from `event.title` (ASCII lowercase `[a-z0-9-]+`, collapsed hyphens, max 60 chars) when `?event=` is matched; falls back to `rva-indie-arts.ics` if slug is empty or `?event=` is absent.
+- **HTTP headers (every response includes `Netlify-Vary` & `X-Robots-Tag`):**
+  - Constant across all responses (consistency rule):
+    - `Netlify-Vary: query=scenes|scene|maxCost|cost|venue|tag|q|event|download`
+    - `X-Robots-Tag: noindex, nofollow`
+    - `X-Content-Type-Options: nosniff`
+  - **200 OK (valid ICS):**
+    - `Content-Type: text/calendar; charset=utf-8`
+    - `Content-Disposition: inline; filename="rva-indie-arts.ics"` (or `attachment; filename="<safe-slug>.ics"` when `download=1`)
+    - `Cache-Control: public, max-age=300`
+    - `Netlify-CDN-Cache-Control: public, durable, s-maxage=900, stale-while-revalidate=3600` *(note: during the 15-minute CDN window, a cached feed may briefly include an event that just ended until the next revalidation or deploy)*
+  - **400 / 404 / 405 / 500 error responses:**
+    - `Content-Type: text/plain; charset=utf-8`
+    - `Cache-Control: no-store`
+    - `Netlify-CDN-Cache-Control: no-store`
+  - **Oversized query cap (`> 2048` UTF-8 bytes):** Enforced on every request reaching the function (note: if an oversized request adds only characters in an ignored query parameter not listed in `Netlify-Vary`, Netlify's CDN may serve an existing warm entry for the matching 9-param key without invoking the function; this limit bounds function invocation cost and generated URL budgets).
+  - **`HEAD`:** Runs identical validation/routing and returns status + headers with an empty body.
 
 ---
 
 ## 4. Frontend UX, Playbill Visual Design & Deep-Linking
 
 ### 4.1 Visual Direction — Style 1: Richmond Playbill / Risograph Broadsheet
-- **Palette (Light default — WCAG AA 4.5:1+ verified):**
-  - Outer ground: `#ede4d3` (subtle halftone dot texture via CSS `radial-gradient`)
-  - Broadsheet paper: `#f6f0e4`
-  - Card surface: `#fcf9f2`
-  - Primary ink: `#191512`, Secondary ink: `#5a5149`, Hairline: `#d4c8b6`
-  - Scene ink stamps: Burlesque `#9e1b3b`, Social Dance `#552ea6`, Figure Drawing `#154ca8` (all `#fff` text >= 6.5:1 contrast)
-- **Dark mode (`[data-theme="dark"]` — WCAG AA 4.5:1+ verified):**
-  - Outer ground: `#12100e`, Broadsheet: `#1a1714`, Card: `#221e1a`, Ink: `#f4ede2`, Muted: `#beb4a6`, Hairline: `#3b342d`, Scene badges shifted for dark contrast (`#c93357`, `#7c56d9`, `#3273dc` with `#fff` or `#14100d` high-contrast text).
-- **Typography:** `Fraunces` (editorial display headings), `Instrument Sans` (UI/body), `IBM Plex Mono` (dates, prices, tags, live ICS URL) via Google Fonts (`display=swap`) with refined local fallbacks (`"Iowan Old Style", Georgia, serif`, system sans, `ui-monospace`). CSP explicitly pins `style-src 'self' https://unpkg.com/leaflet@1.9.4/ https://fonts.googleapis.com` and `font-src 'self' https://fonts.gstatic.com`.
-- **Layout highlights:**
-  - Broadsheet masthead with edition metadata line (`RICHMOND, VIRGINIA • UPDATED …`), bold `RVA Indie Arts` serif headline, rotated circular RVA ink stamp (hidden on narrow mobile), and Dark/Light toggle.
-  - List view uses **date-rail day groups** (`THU / 17 / DEC` stamp column on desktop, compact inline strip on mobile) with left scene-stripe cards, mono price pills, tag chips, `Share / Details` button, and venue external link.
+- **Palette (WCAG AA 4.5:1+ in both light and dark modes):**
+  - Light (default): outer `#ede4d3` (subtle radial-dot halftone), broadsheet `#f6f0e4`, card `#fcf9f2`, ink `#191512`, muted `#5a5149`, hairline `#d4c8b6`, scene stamps Burlesque `#9e1b3b`, Social Dance `#552ea6`, Figure Drawing `#154ca8`.
+  - Dark (`[data-theme="dark"]`): outer `#12100e`, broadsheet `#1a1714`, card `#221e1a`, ink `#f4ede2`, muted `#beb4a6`, hairline `#3b342d`, scene stamps `#c93357`, `#7c56d9`, `#3273dc`.
+- **Typography & CSP:**
+  - `Fraunces` (display), `Instrument Sans` (UI/body), `IBM Plex Mono` (dates, prices, tags, live ICS URL) via Google Fonts (`display=swap`) with strong local fallbacks (`"Iowan Old Style", Georgia, serif`, system sans, `ui-monospace`).
+  - CSP explicitly preserves existing directives (`default-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'none'`, pinned Leaflet SRI + OpenStreetMap tiles) and adds only `https://fonts.googleapis.com` to `style-src` and `font-src 'self' https://fonts.gstatic.com`.
+- **List layout:** Date-rail day groups (`THU / 17 / DEC` stamp rail on desktop, compact date header on mobile), scene-colored left border, mono price pill, tags, `Share / Details` button, and safe external venue link.
 
 ### 4.2 Filter Bar & Inline Subscribe Ticket-Stub
-- **Filter controls (inside `.control-deck`):**
-  - **Scene chips** with live event counts (`Burlesque`, `Social Dance`, `Figure Drawing`)
-  - **Max price** `<select>` (`Any price`, `Free ($0)`, `Under $10`, `Under $20`, `Under $35`, `Custom…`) — choosing `Custom…` reveals a compact numeric `$` `<input type="number" min="0" max="10000" step="1">` right beside it
-  - **Venue** `<select>` dynamically populated from events matching the active scenes (sorted alphabetically or by count, showing count in parentheses, preserving any URL-supplied venue value)
-  - **Style / Tag** `<select>` dynamically populated from tags/danceStyles/eventType of events matching the active scenes
-  - **When** `<select>` (`All upcoming`, `Tonight`, `This weekend`, `Next 7 days`, `This month`) clearly labeled `page only`
-  - **Search** `<input type="search">`
-  - **Reset filters** button (visible only when any filter is non-default)
-- **Perforated Ticket-Stub Subscribe Bar (directly inside `.control-deck`, beneath a dashed divider):**
-  - Visible across **List**, **Calendar**, and **Map** views (the entire `.control-deck` hides only on the `Source health` tab).
-  - Dynamically renders:
-    - Human-readable feed summary: e.g. `Figure Drawing · Under $20 — 8 upcoming events` (count reflects ICS-eligible upcoming matches, i.e., ignoring `When` and excluding TBA/tentative, so the user knows the exact number of calendar events they're subscribing to!)
-    - Inline note whenever `When` is non-`"all"`: `Date window ("This weekend") applies to this page only; calendar feed stays evergreen.`
-    - Live canonical URL preview: `https://rva-arts-hub.netlify.app/calendar.ics?scenes=figure-drawing&maxCost=20` (with canonical parameter ordering: `scenes`, `maxCost`, `cost`, `venue`, `tag`, `q`)
-    - Action buttons:
-      1. **`Subscribe (.ics)`** (`webcal://rva-arts-hub.netlify.app/calendar.ics?...`)
-      2. **`Copy ICS URL`** (copies `https://...` for Google Calendar "Add by URL", with `Copied.` aria-live confirmation)
-      3. **`Copy view link`** (copies current full browser URL including `?view=...`, `?month=...`, `?day=...`, and all filters!)
-      4. **`RSS`** (links to `data/feed-<scene>.xml` when 1 scene is selected, otherwise `data/feed.xml`)
-  - Remove the legacy bottom `<section class="subscribe">`.
+- **Filter controls (`.control-deck`, hidden only on `Source health`):**
+  - **Scene chips** with live event counts
+  - **Price `<select>`:** `Any price`, `Free ($0)`, `$10 or less`, `$20 or less`, `$35 or less`, `Paid`, `Custom max ($)…` (reveals `<input type="number" min="0" max="10000" step="any">`)
+  - **Venue `<select>`:** populated from events matching the active scenes, collapsing venues that share a `venueKey` while displaying the human venue name + count; preserves unknown URL-supplied `venue` via a synthetic active option
+  - **Style / Tag `<select>`:** populated from `extractTags(event)` across active-scene events; if the URL supplies multiple comma-separated tags (`?tag=salsa,bachata`), preserves `state.filters.tags` and displays a synthetic option (`salsa, bachata`) so `syncUrl` never clobbers multi-tag URLs
+  - **When `<select>`:** `All upcoming`, `Tonight`, `This weekend`, `Next 7 days`, `This month` (labeled `page only`, computed in `America/New_York`)
+  - **Search `<input type="search">`** + **`Reset filters`** button when any filter is active
+- **Perforated Ticket-Stub Subscribe Bar (directly inside `.control-deck`):**
+  - Visible across List, Calendar, and Map views.
+  - Clearly distinguishes the **page count** (e.g. `12 events shown`, which includes TBA/tentative and respects `When`) from the **subscription feed count** (`9 upcoming calendar events`, computed with `filterEvents(..., { forIcs: true })` so it matches `/calendar.ics` exactly; notes `0 upcoming calendar events` gracefully when empty).
+  - Shows inline notice whenever `When !== "all"`: `Date window applies to this page only; calendar feed stays evergreen.`
+  - Origin resolution: uses `location.origin` on `http:`/`https:` origins (so production, Deploy Previews, and `netlify dev` all work identically), falling back to `https://rva-arts-hub.netlify.app` on `file:`.
+  - Actions:
+    1. **`Subscribe (.ics)`** — dedicated trusted same-origin `subscribeHref()` helper converting `https://.../calendar.ics?...` → `webcal://.../calendar.ics?...` (never accepts untrusted URLs)
+    2. **`Copy ICS URL`** — copies `https://.../calendar.ics?...` for Google Calendar
+    3. **`Copy view link`** — copies current browser URL including `?view=...`, `?month=...`, `?day=...`, and all active filters
+    4. **`RSS`** — links to `data/feed-<scene>.xml` when 1 scene is selected, else `data/feed.xml`
+  - Removes the legacy bottom `<section class="subscribe">`.
 
-### 4.3 Full View & Event Deep-Linking
-- **URL State (`parseState` / `syncUrl`):**
-  - Syncs `view` (omitted when `list`), `month` & `day` (when `view === "calendar"`), `scenes`, `maxCost` / `cost`, `venue`, `tag`, `when`, `q`, and `event`.
-  - Listens to `popstate` (and uses `pushState` when opening/closing an event modal or switching tabs, `replaceState` while typing search) so browser Back/Forward works naturally!
-- **Event Detail Modal (`<dialog id="event-modal">`):**
-  - Opens whenever `?event=<key>` is present on load or when clicking **`Share / Details`** on any event card (List view, Calendar day drawer, or Map popup).
-  - Looks up `<key>` across **all loaded events** (`state.events`), not just `filteredEvents()`, so a shared event link always renders even if filters are active. If the UID is not found (e.g. an ended past show), shows a friendly non-fatal notice (`"This event has already ended or is no longer listed."`) with a button to clear and browse upcoming events.
-  - Displays: scene pill, status tags (`Tentative`, `Expected (recurring)`, `Cancelled`), full formatted date & time range, cost, venue + full street address, tags, full description, and action buttons:
-    - **Copy event link** (`https://rva-arts-hub.netlify.app/?...&event=<uid>`)
-    - **Download `.ics`** (`/calendar.ics?event=<uid>&download=1` — hidden for TBA/tentative events)
-    - **Add to Google Calendar** (RFC-safe UTC dates/times matching our verified vertical helper — hidden for TBA/tentative)
-    - **Show on Map** (switches to `?view=map` and opens that venue's marker popup if geocoded!)
-    - **Venue / Tickets link** (`externalLink(event.url)` if safe `http:`/`https:`)
-  - Accessible: native `<dialog>.showModal()`, Escape key closes and removes `event` from URL, backdrop click closes, focus returns cleanly.
+### 4.3 View & Event Deep-Linking + `<dialog>` Modal
+- **URL synchronization:**
+  - Persists `view` (omitted when `list`), `month` & `day` (when `calendar`), all active filters, and `event`.
+  - Listens to `popstate` to restore view/filter/modal state cleanly.
+- **Event Detail `<dialog id="event-modal">`:**
+  - Triggered by `?event=<key>` on load or clicking **`Share / Details`** on any event card (List, Calendar day drawer, Map popup).
+  - Looks up `<key>` across all loaded events (`e.uid === key || e.id === key`), even if filtered out of the current list. If missing, shows a friendly non-fatal notice with a button to close and browse upcoming events.
+  - **History contract:** Opening the modal from an in-app click calls `history.pushState({ eventModal: true }, "", nextUrl)` and sets `state.modalPushed = true`. Closing the modal calls `history.back()` **only** when `state.modalPushed` is true; for direct deep-link visitors (`state.modalPushed === false`), closing clears `event` via `history.replaceState` so it never navigates the visitor off the site.
+  - **Actions inside modal:**
+    - **Copy event link** — canonical filter-free link `${origin}/?event=${encodeURIComponent(eventKey(event))}` (distinct from `Copy view link`)
+    - **Download `.ics`** — `${origin}/calendar.ics?event=${encodeURIComponent(event.uid)}&download=1` (hidden when `!event.uid`)
+    - **Add to Google Calendar** — routed through `externalLink(googleCalendarUrl(event), "Add to Google Calendar")`, using `resolveEffectiveWindow(event)` UTC timestamps for timed events and exclusive `YYYYMMDD` dates for all-day events (hidden when `!event.uid`)
+    - **Show on Map** — if venue coordinates exist in `state.venues`, closes modal, ensures the event is visible (relaxing any active filter that hides it), switches to `?view=map`, and pans to + opens that venue's marker popup
+    - **Event details** — routed through `externalLink(event.url, "Event details")` when `safeHref(event.url)` is non-null
 
 ---
 
-## 5. Dance Scraper Repair & `breezy` Deployment
+## 5. Dance Scraper Repair & `breezy` Provisioning
 
 ### 5.1 Live Repair of `rva-dance-calendar`
-- Inspect all 11 sources in `rva-dance-calendar/scripts/sources.json`:
-  `dancespace`, `rvaswing`, `tadams`, `westendballroom`, `eventbrite`, `arthurmurray`, `rigbysjig`, `parkrva-salsa`, `parkrva-line`, `rvadance-fridays`, `rvadance-saturdays`.
-- Run each extractor against its live venue website using `rva-dance-calendar/.venv/bin/python` (Playwright):
-  - For any broken extractor (DOM/markup changed, URL moved, date parsing bugs from 2026->2027 rollover, or JS syntax/validation issues), diagnose the live page HTML, update the extractor (and `sources.json` `startUrl`/`navigation`/`allowedDomains` if a venue moved pages), and verify it passes `rva_calendar_core` strict validation (`validate_events(..., "dance", strict=True)`).
-  - If any venue permanently shut down or discontinued dance events, verify before disabling/marking `bestEffort` or removing (never silently delete an active venue).
-- Run the full pipeline (`scripts/run_pipeline.py`), verify fresh December 2026+ / January 2027 events, fresh `site/data/health.json`, geocoded `site/data/venues.json`, and updated ICS/RSS feeds; commit and push `rva-dance-calendar`.
-- Re-run `rva-arts-hub/scripts/aggregate.py` so Social Dance immediately populates `rva-arts-hub/site/data/events.json` and `health.json`.
+- Audit all 11 sources in `rva-dance-calendar/scripts/sources.json` via `scripts/scrape.py --source <id>` using local `rva-dance-calendar/.venv/bin/python` (Playwright):
+  - Repair broken extractors (DOM/markup drift, moved URLs, 2026→2027 date rollover bugs) so valid venues pass `validate_events(..., "dance", source_allowed_domains=..., strict=True)`.
+  - **Bot-block / dead-venue policy:** Never attempt to bypass CAPTCHAs or anti-bot challenges. If a source (e.g. `eventbrite`) is bot-gated, keep it marked `bestEffort: true` so it degrades cleanly without blocking `run_pipeline.py` (which publishes whenever non-regressing active sources succeed). If a venue permanently discontinued dance events, verify and remove/document cleanly rather than silently failing forever.
+  - **Acceptance criteria:** Fresh December 2026 / January 2027 confirmed events across active local studios (`>= 6` healthy sources or all non-bot-gated active venues returning fresh events), fresh `site/data/health.json` with `status: "ok"` (not cached-fallback), plus **fixture-pinned 2026→2027 year-rollover unit tests** in `rva-dance-calendar/tests/`.
+- Commit and push fresh `rva-dance-calendar` outputs, then run `rva-arts-hub/scripts/aggregate.py` so Social Dance populates `rva-arts-hub/site/data/events.json` and `health.json`.
 
-### 5.2 Scheduling & Core Alignment on `breezy`
-- Currently on `breezy`:
-  - Only system Python 3.9.6 is installed; `rva-burlesque-calendar` and `rva-figure-drawing-calendar` are older pre-migration checkouts; `rva-arts-hub` and `rva-dance-calendar` are not cloned yet.
-- Provisioning steps on `breezy` (macOS):
-  1. Install Python 3.12+ via Homebrew (`brew install python@3.12` or `python@3.13`) if not already present under Homebrew Cellar.
-  2. Clone `seanperkins/rva-arts-hub` to `/Users/breezy/sites/rva-arts-hub` (provides `rva_calendar_core` sibling package for all three verticals!).
-  3. Clone `seanperkins/rva-dance-calendar` to `/Users/breezy/sites/rva-dance-calendar`, create `/Users/breezy/sites/rva-dance-calendar/.venv` with Python 3.12+, install `requirements.txt` + `playwright install chromium`.
-  4. Pull latest `main` in `/Users/breezy/sites/rva-burlesque-calendar` and `/Users/breezy/sites/rva-figure-drawing-calendar` (preserving/stashing any local untracked JSON artifacts cleanly, verifying `python3` in their LaunchAgents points to Python 3.12+ if needed).
-  5. Install and load `/Users/breezy/Library/LaunchAgents/com.rva-dance.update.plist` (adapted with `/Users/breezy` paths, running Tue & Fri at 08:00, logging to `/Users/breezy/sites/rva-dance-calendar/logs/`).
-  6. Add a `rva-dance-calendar/scripts/launchd/com.rva-dance.update.plist` template (or note `breezy` path) without breaking existing `LaunchdTests`.
-  7. Run a live smoke check on `breezy` verifying all three vertical repos import `rva_calendar_core` cleanly and `rva-dance-calendar` runs headless Chromium successfully.
+### 5.2 `breezy` Runbook & LaunchAgent Verification
+- **Preflight observations (collect on `breezy` before modifying anything):** check installed Homebrew Python versions, git cleanliness of `/Users/breezy/sites/rva-burlesque-calendar` and `/Users/breezy/sites/rva-figure-drawing-calendar`, SSH/git push credentials for `origin`, and existing LaunchAgent `PATH` values.
+- **Provisioning steps (zero breakage to working burlesque/figure-drawing jobs):**
+  1. Ensure Homebrew Python 3.12+ is installed on `breezy` (satisfying `rva-arts-hub`'s `>=3.11` floor).
+  2. Clone `seanperkins/rva-arts-hub` to `/Users/breezy/sites/rva-arts-hub` so sibling `rva_calendar_core` lookup (`scripts/_core_bootstrap.py`) resolves for all three vertical repos.
+  3. Clone `seanperkins/rva-dance-calendar` to `/Users/breezy/sites/rva-dance-calendar`, create `.venv` using Homebrew Python 3.12+, install `requirements.txt`, and run `.venv/bin/playwright install chromium`.
+  4. Update `breezy`'s existing LaunchAgents (`com.rva-burlesque.update.plist`, `com.rva-figure-drawing.update.plist`) to put Homebrew Python 3.12+ ahead of `/usr/bin` in `PATH`, and add a safe `git -C /Users/breezy/sites/rva-arts-hub pull --ff-only || true` step (or dedicated daily `com.rva-arts-hub-core.sync.plist` before 07:45) so `rva_calendar_core` stays synced automatically; only then pull latest `main` in burlesque and figure-drawing on `breezy`.
+  5. Adapt the **existing** `rva-dance-calendar/scripts/launchd/com.rva-dance.update.plist` template (leaving the repo template intact so `LaunchdTests` passes) into `/Users/breezy/Library/LaunchAgents/com.rva-dance.update.plist` with `/Users/breezy` paths, ensuring the log directory exists (`mkdir -p /Users/breezy/sites/rva-dance-calendar/logs`), scheduled Tue & Fri at `08:00` local (`13:00 UTC` EST / `12:00 UTC` EDT — 1–2 hours before `update-hub.yml`'s `14:00 UTC` daily run!).
+  6. **Launchd-level verification (not just interactive SSH):** Reload via `launchctl bootstrap` and test under stripped `launchd` environment (`launchctl kickstart` / `env -i PATH=... HOME=/Users/breezy`), confirming `rva_calendar_core` imports, headless Chromium runs, and non-interactive git push succeeds across all three verticals.
 
 ---
 
-## 6. Testing, Verification & Rollout
+## 6. Testing, Verification & Cutover Order
 
+### 6.1 Automated Tests & CI
 - **Node unit tests (`rva-arts-hub/tests/test_dynamic_ics.mjs` via `node --test`):**
-  - Filter parity: `scenes`, `scene` alias, `maxCost` (`0`, `10`, `20`, fractional, invalid/negative ignored), `cost=free|paid`, `venue` (case/whitespace normalization), `tag` (OR across `tags`/`danceStyles`/`eventType`/`level`), `q`, `when` ignored by ICS, `event` single-UID lookup & 404 on unknown/TBA.
-  - `effectiveCost` parsing: numeric `costValue`, `"Free"`, `"$15"`, `"$10-$20"`, `"$300 (8-week series)"`, `"See website"`, `"Paid (price not shown)"`.
-  - RFC 5545 output: `VTIMEZONE`, CRLF, 75-octet UTF-8 folding with multi-byte emoji/punctuation, escaping, injection payloads (`\r\nBEGIN:VEVENT`), cancelled/projected statuses, all-day multi-day events, DST spring-forward and fall-back ambiguous times, `HEAD` response, oversized query string 400.
-  - URL state round-trip: `parseState` / `buildQuery` for `view`, `month`, `day`, `event`, `scenes`, `maxCost`, `venue`, `tag`, `when`, `q`.
+  - Filter parity: `scenes`, `scene` alias + precedence, repeated params, `maxCost` (`0`, `10`, `20`, fractional `12.50`, negative/NaN ignored), `cost=free|paid`, `venue` (location + `venueKey` matching), `tag` (OR across `tags`/`danceStyles`/`eventType`/`level`, multi-tag preservation), `q`, `when` ignored by ICS, `event` single lookup by `uid` and `id` + 404 on unknown/TBA.
+  - `effectiveCost` fixtures: numeric `costValue`, `"Free"`, `"No cover"`, `"No charge"`, `"Complimentary"`, `"Free with $15 cover"`, `"Free for members, $15 general"`, `"$1,200 VIP table"`, `"$25 ($5 off with student ID)"`, `"$15 + $3 fee"`, `"$10–$20"`, `"$300 (8-week series)"`, `"Paid (price not shown)"`, `"See website"`.
+  - RFC 5545 & HTTP: `VTIMEZONE`, CRLF, 75-octet UTF-8 folding (counting leading continuation space) with multi-byte emoji/punctuation, multiline description round-trip unfolding, URI serialization without TEXT escaping on `URL`, CRLF injection neutralization, cancelled/projected statuses, zero-event valid `VCALENDAR`, `?download=1` safe filename slug + fallback, `HEAD`, `405` on `POST`, `400` on `> 2048`-byte query with `no-store` CDN header, `500` on corrupt JSON with `no-store`.
+  - **Cross-language ICS parity test:** Runs identical fixtures (standard timed, overnight `21:00–01:00`, multi-day missing `endTime`, all-day multi-day, DST spring-forward, DST fall-back `fold=1` UTC emission, cancelled, projected, multiline description, multi-byte folding) through BOTH `rva_calendar_core/ics.py` and `netlify/lib/ics-render.mjs` and asserts exact `VEVENT` equality.
+  - URL state round-trip (`parseQueryState` / `buildCanonicalQuery`).
 - **Python unit tests (`rva-arts-hub/tests/`):**
-  - `test_hub_aggregate.py`: `events.json` persists exact canonical `uid` matching `calendar.ics`; `HUB_SITE_URL` uses `https://rva-arts-hub.netlify.app/`.
-  - `test_site_safety.py`: CSP matches Leaflet + Google Fonts hosts, no inline scripts/styles, no HTML string sinks (`innerHTML` etc.), no links to legacy vertical sites, GitHub Pages redirect workflow stages `site/data/*` + redirect page without modifying `site/index.html`.
-- **CI (`.github/workflows/ci.yml`):** Run `python3 -m unittest discover -s tests -v`, `node --test tests/*.mjs`, and `node --check site/app.js site/filter-engine.mjs site/ics-render.mjs netlify/functions/calendar-ics.mjs`.
-- **Live rollout:**
-  - Create/link Netlify site `rva-arts-hub` -> `https://rva-arts-hub.netlify.app`, deploy, and verify with `curl`:
-    - `GET https://rva-arts-hub.netlify.app/` -> 200 (Playbill Broadsheet HTML)
-    - `GET https://rva-arts-hub.netlify.app/calendar.ics?scenes=figure-drawing&maxCost=20` -> 200 `text/calendar`, valid `BEGIN:VCALENDAR`...`END:VCALENDAR`, only figure-drawing events `<= $20`
-    - `GET https://rva-arts-hub.netlify.app/calendar.ics?scenes=burlesque&venue=Gallery5` -> 200 `text/calendar`, only Gallery5 burlesque events
-    - `GET https://rva-arts-hub.netlify.app/calendar.ics?event=<uid>&download=1` -> 200 single-event `attachment`
-    - `GET https://seanperkins.github.io/rva-arts-hub/` -> 200 redirect HTML to `rva-arts-hub.netlify.app` + `/data/events.json` still 200
-  - Update the 3 vertical sites' Hub banners & footer links from `seanperkins.github.io/rva-arts-hub/?scenes=...` to `https://rva-arts-hub.netlify.app/?scenes=...`.
-  - Update `rva-arts-hub/.site/project.md` (`play: https://rva-arts-hub.netlify.app`) and sync into `personal-site`.
+  - `test_hub_aggregate.py`: `events.json` persists exact canonical `uid` matching `calendar.ics` even when TBA/tentative rows precede duplicate occurrences; carried-over/forged `uid`s are cleared; same-day ended events retain `uid`; `HUB_SITE_URL` is `https://rva-arts-hub.netlify.app/`.
+  - `test_site_safety.py`: extends checks to `site/app.mjs`, `site/filter-engine.mjs`, `scripts/gh-pages-redirect/index.html`, and `scripts/gh-pages-redirect/redirect.js`; verifies CSP (Leaflet + Google Fonts), zero inline scripts/styles, zero HTML string sinks, zero links to legacy vertical sites, `site/robots.txt`, and `_deploy-pages.yml` staging `site/data/*` + redirect assets cleanly.
+- **CI (`.github/workflows/ci.yml`):**
+  - `python3 -m unittest discover -s tests -v`
+  - `node --test tests/*.mjs`
+  - Per-file syntax check loop: `for f in site/app.mjs site/filter-engine.mjs netlify/lib/ics-render.mjs netlify/functions/calendar-ics.mjs scripts/gh-pages-redirect/redirect.js; do node --check "$f"; done`
+
+### 6.2 Strict Rollout Cutover Order
+1. **Stage 1 — Netlify Hub live & verified:** Build and verify `rva-arts-hub` locally + CI, create/link Netlify site `rva-arts-hub` (`https://rva-arts-hub.netlify.app`), deploy, and verify cold + warm `GET`/`HEAD` on `/calendar.ics` (including `?scenes=figure-drawing&maxCost=20`, `?scenes=burlesque&venue=Gallery5`, `?event=<uid>&download=1`, `400`, `404`, `405`, `X-Robots-Tag`, `Netlify-Vary`) AND confirm a push to `main` triggers Netlify auto-redeploy.
+2. **Stage 2 — Dance repair & `breezy` verified:** Repair `rva-dance-calendar` extractors + rollover tests, push fresh dance data, re-aggregate `rva-arts-hub` so live Netlify Hub shows fresh Social Dance events, and provision + `launchctl`-verify `breezy`.
+3. **Stage 3 — Redirects, vertical banners & portfolio sync:** Only after Stage 1 & Stage 2 are verified live, deploy `_deploy-pages.yml` redirect on GitHub Pages (verifying both redirect + `/data/events.json` 200), update the 3 vertical site banners/footers to `https://rva-arts-hub.netlify.app/?scenes=<scene>`, and sync `rva-arts-hub/.site/project.md` into `personal-site`.
