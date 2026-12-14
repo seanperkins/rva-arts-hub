@@ -1,0 +1,405 @@
+"""Offline tests for scripts/aggregate.py. No test touches the network."""
+
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+_SPEC = importlib.util.spec_from_file_location("hub_aggregate", ROOT / "scripts" / "aggregate.py")
+agg = importlib.util.module_from_spec(_SPEC)
+sys.modules[_SPEC.name] = agg
+_SPEC.loader.exec_module(agg)
+
+NOW = "2026-12-14T12:00:00Z"
+SCENES = ("burlesque", "dance", "figure-drawing")
+STAMPS = {
+    "burlesque": "2026-12-11T13:00:03Z",
+    "dance": "2026-12-14T09:00:00Z",
+    "figure-drawing": "2026-12-13T13:06:14Z",
+}
+ADDRESS = "200 W Marshall Street, Richmond, VA 23220"
+OUTPUTS = sorted(
+    ["events.json", "venues.json", "health.json", "feeds.json", "calendar.ics", "feed.xml"]
+    + [f"calendar-{s}.ics" for s in SCENES] + [f"feed-{s}.xml" for s in SCENES])
+
+
+def make_event(source="gallery5", title="Night Show", date="2026-12-20", **extra):
+    event = {
+        "source": source, "sourceUrl": "https://example.org/calendar", "title": title,
+        "date": date, "startTime": "20:00", "endTime": "22:00", "location": "Gallery5",
+        "address": ADDRESS, "cost": "$10", "costValue": 10,
+        "url": "https://example.org/show", "description": "A show.", "status": "confirmed",
+    }
+    event.update(extra)
+    return event
+
+
+def dance_event(**extra):
+    fields = {"source": "eventbrite", "danceStyles": ["salsa"], "eventType": "social",
+              "level": "all-levels"}
+    fields.update(extra)
+    return make_event(**fields)
+
+
+def default_events():
+    return {
+        "burlesque": [make_event()],
+        "dance": [dance_event()],
+        "figure-drawing": [make_event(), make_event(source="eventbrite")],
+    }
+
+
+def venue(lat=37.5, lng=-77.4, address=ADDRESS, location="Gallery5"):
+    return {address: {"location": location, "address": address, "lat": lat, "lng": lng}}
+
+
+class HubTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.sites = Path(tmp.name) / "sites"
+        self.out = Path(tmp.name) / "out"
+        self.stderr = ""
+
+    def write_vertical(self, scene, events=None, stamp=None, venues=None, health=None):
+        data = self.sites / agg.VERTICALS[scene].repo_dir / "site" / "data"
+        data.mkdir(parents=True, exist_ok=True)
+        payload = {"lastUpdated": stamp or STAMPS[scene],
+                   "events": default_events()[scene] if events is None else events}
+        (data / "events.json").write_text(json.dumps(payload), encoding="utf-8")
+        for name, value in (("venues", venues), ("health", health)):
+            if value is not None:
+                (data / f"{name}.json").write_text(json.dumps(value), encoding="utf-8")
+
+    def write_all(self):
+        for scene in SCENES:
+            self.write_vertical(scene)
+
+    def run_hub(self, *extra, now=NOW, mode="local", fetcher=None):
+        argv = ["--mode", mode, "--sites-root", str(self.sites), "--output-dir", str(self.out),
+                "--now", now, *extra]
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = agg.main(argv, fetcher=fetcher or self.no_network)
+        self.stderr = err.getvalue()
+        return code
+
+    def no_network(self, url):
+        raise AssertionError(f"unexpected fetch of {url}")
+
+    def load(self, name):
+        return json.loads((self.out / name).read_text(encoding="utf-8"))
+
+    def snapshot(self):
+        return {p.name: p.read_bytes() for p in sorted(self.out.iterdir())}
+
+    def scene_events(self, scene):
+        return [e for e in self.load("events.json")["events"] if e["scene"] == scene]
+
+
+class LocalAggregationTests(HubTest):
+    def test_merges_three_scenes_into_every_output(self):
+        self.write_all()
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), OUTPUTS)
+
+        data = self.load("events.json")
+        self.assertEqual(data["lastUpdated"], STAMPS["dance"])
+        self.assertEqual(len(data["events"]), 4)
+        self.assertEqual(data["scenes"]["figure-drawing"], {
+            "label": "Figure Drawing",
+            "siteUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+            "lastUpdated": STAMPS["figure-drawing"], "eventCount": 2, "status": "ok",
+        })
+        event = self.scene_events("dance")[0]
+        self.assertEqual(event["sceneLabel"], "Social Dance")
+        self.assertEqual(event["venueKey"], "200 w marshall st richmond va 23220")
+        self.assertRegex(event["id"], r"^dance:eventbrite:2026-12-20:2000:[0-9a-f]{8}$")
+
+        self.assertEqual(self.load("feeds.json"), [
+            {"slug": None, "name": "All RVA Indie Arts", "file": "calendar.ics", "count": 4},
+            {"slug": "burlesque", "name": "Burlesque",
+             "file": "calendar-burlesque.ics", "count": 1},
+            {"slug": "dance", "name": "Social Dance", "file": "calendar-dance.ics", "count": 1},
+            {"slug": "figure-drawing", "name": "Figure Drawing",
+             "file": "calendar-figure-drawing.ics", "count": 2},
+        ])
+
+    def test_second_run_is_byte_identical(self):
+        self.write_all()
+        self.write_vertical("burlesque", venues=venue())
+        self.run_hub()
+        first = self.snapshot()
+        self.run_hub()
+        self.assertEqual(self.snapshot(), first)
+
+    def test_shared_source_slugs_never_collide_across_scenes(self):
+        self.write_all()
+        self.run_hub()
+        ids = [e["id"] for e in self.load("events.json")["events"]]
+        self.assertEqual(len(set(ids)), 4)
+        ics = (self.out / "calendar.ics").read_text(encoding="utf-8").replace("\r\n ", "")
+        uids = re.findall(r"^UID:(.+?)\r?$", ics, re.M)
+        rss = (self.out / "feed.xml").read_text(encoding="utf-8")
+        guids = re.findall(r'<guid isPermaLink="false">(.+?)</guid>', rss)
+        self.assertEqual(len(set(uids)), 4)
+        self.assertEqual(sorted(guids), sorted(uids))
+        self.assertTrue(all(uid.endswith("@rva-arts-hub") for uid in uids))
+
+    def test_ended_events_are_pruned_unless_requested(self):
+        self.write_all()
+        self.write_vertical("burlesque", events=[
+            make_event(title="Old", date="2026-12-01"),
+            make_event(title="Someday", date=None, dateTBA=True),
+        ])
+        self.run_hub()
+        self.assertEqual([e["title"] for e in self.scene_events("burlesque")], ["Someday"])
+        self.run_hub("--include-past")
+        self.assertEqual(
+            [e["title"] for e in self.scene_events("burlesque")], ["Old", "Someday"])
+        feed = (self.out / "calendar-burlesque.ics").read_text(encoding="utf-8")
+        self.assertNotIn("BEGIN:VEVENT", feed)
+
+    def test_today_pins_the_clock(self):
+        self.write_vertical("burlesque", events=[make_event(date="2026-12-20")])
+        for scene in SCENES[1:]:
+            self.write_vertical(scene, events=[])
+        argv = ["--mode", "local", "--sites-root", str(self.sites), "--output-dir",
+                str(self.out), "--today", "2026-12-21"]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(agg.main(argv, fetcher=self.no_network), 0)
+        self.assertEqual(self.load("events.json")["events"], [])
+        self.assertEqual(self.load("events.json")["scenes"]["burlesque"]["status"], "empty")
+
+    def test_auto_mode_fetches_only_the_missing_sibling(self):
+        self.write_vertical("burlesque")
+        self.write_vertical("dance")
+        fetched = []
+
+        def fetcher(url):
+            fetched.append(url)
+            if url.endswith("events.json"):
+                return json.dumps({"lastUpdated": NOW, "events": [make_event()]}).encode()
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+        self.assertEqual(self.run_hub(mode="auto", fetcher=fetcher), 0)
+        base = "https://seanperkins.github.io/rva-figure-drawing/data/"
+        self.assertEqual(
+            sorted(set(fetched)),
+            [f"{base}{n}.json" for n in ("events", "health", "venues")])
+
+
+class UntrustedInputTests(HubTest):
+    def test_hub_metadata_overrides_the_payload_and_bad_events_are_quarantined(self):
+        self.write_all()
+        spoofed = make_event(
+            title="Spoof", scene="dance", sceneLabel="Fake", venueKey="x", id="evil",
+            verticalUrl="https://evil.example/")
+        self.write_vertical("burlesque", events=[
+            spoofed, make_event(title="Bad link", url="javascript:alert(1)")])
+        self.assertEqual(self.run_hub(), 0)
+
+        event = self.scene_events("burlesque")[0]
+        self.assertEqual(event["title"], "Spoof")
+        self.assertEqual(event["sceneLabel"], "Burlesque")
+        self.assertEqual(
+            event["verticalUrl"], "https://seanperkins.github.io/rva-burlesque-calendar/")
+        self.assertTrue(event["id"].startswith("burlesque:gallery5:"))
+        self.assertNotEqual(event["venueKey"], "x")
+        health = self.load("health.json")["scenes"]["burlesque"]
+        self.assertEqual((health["status"], health["quarantined"]), ("ok", 1))
+        self.assertNotIn("javascript:", (self.out / "events.json").read_text(encoding="utf-8"))
+
+    def test_values_that_would_break_rendering_are_neutralised(self):
+        self.write_all()
+        self.write_vertical("figure-drawing", events=[
+            make_event(title="Odd \ud800", danceStyles=5, extra=float("nan")),
+            make_event(title="Later", date=None, dateTBA=True, startTime=7, endDate=3),
+        ])
+        self.write_vertical("dance", events=[dance_event(tags="nope")])
+        self.assertEqual(self.run_hub(), 0)
+        text = (self.out / "events.json").read_text(encoding="utf-8")
+        self.assertNotIn("NaN", text)
+        odd, later = self.scene_events("figure-drawing")
+        self.assertNotIn("danceStyles", odd)
+        self.assertNotIn("tags", self.scene_events("dance")[0])
+        self.assertIsNone(later["startTime"])
+        self.assertIsNone(later["endDate"])
+
+    def test_source_health_is_whitelisted_and_has_no_ages(self):
+        self.write_all()
+        self.write_vertical("burlesque", health={"lastUpdated": NOW, "sources": [
+            {"id": "gallery5", "status": "ok", "eventCount": 1, "lastSuccessAt": NOW,
+             "ageHours": 3, "quarantined": 0},
+            {"id": "zz", "status": "<b>", "eventCount": -1, "lastSuccessAt": "soon",
+             "error": "x" * 900},
+            {"id": "Bad Slug"}, "junk",
+        ]})
+        self.run_hub()
+        first, second = self.load("health.json")["scenes"]["burlesque"]["sources"]
+        self.assertEqual(first, {
+            "id": "gallery5", "source": "gallery5", "scene": "burlesque", "status": "ok",
+            "eventCount": 1, "lastSuccessAt": NOW})
+        self.assertEqual(
+            (second["status"], second["eventCount"], second["lastSuccessAt"],
+             len(second["error"])),
+            ("unknown", 0, None, 500))
+        self.assertNotIn("ageHours", (self.out / "health.json").read_text(encoding="utf-8"))
+
+    def test_far_future_timestamp_is_ignored(self):
+        self.write_all()
+        self.write_vertical("burlesque", stamp="2099-01-01T00:00:00Z")
+        self.run_hub()
+        self.assertEqual(self.load("events.json")["lastUpdated"], STAMPS["dance"])
+
+
+class DegradationTests(HubTest):
+    def test_missing_ancillary_files_keep_events_coordinates_and_sources(self):
+        self.write_all()
+        sources = {"sources": [{"id": "gallery5", "status": "ok", "eventCount": 1,
+                                "lastSuccessAt": STAMPS["burlesque"]}]}
+        self.write_vertical("burlesque", venues=venue(), health=sources)
+        self.run_hub()
+
+        data = self.sites / agg.VERTICALS["burlesque"].repo_dir / "site" / "data"
+        (data / "venues.json").unlink()
+        (data / "health.json").unlink()
+        self.write_vertical("burlesque", events=[make_event(title="Fresh")])
+        self.assertEqual(self.run_hub(), 0)
+
+        self.assertEqual(self.scene_events("burlesque")[0]["title"], "Fresh")
+        self.assertEqual(self.load("venues.json")["200 w marshall st richmond va 23220"]["lat"],
+                         37.5)
+        health = self.load("health.json")["scenes"]["burlesque"]
+        self.assertEqual(health["status"], "ok")
+        self.assertEqual([s["id"] for s in health["sources"]], ["gallery5"])
+
+    def test_null_coordinates_never_replace_known_ones(self):
+        self.write_all()
+        self.write_vertical("burlesque", venues=venue(location="Our Saviour&#8217;s"))
+        self.write_vertical("dance", venues=venue(lat=None, lng=None))
+        self.run_hub()
+        entry = self.load("venues.json")["200 w marshall st richmond va 23220"]
+        self.assertEqual((entry["lat"], entry["lng"], entry["location"]),
+                         (37.5, -77.4, "Our Saviour’s"))
+
+    def test_failed_scene_keeps_its_data_until_it_expires(self):
+        self.write_all()
+        self.run_hub()
+        original = self.scene_events("burlesque")
+        self.write_vertical("burlesque", events="not-a-list", stamp=NOW)
+
+        for later in ("2026-12-15T12:00:00Z", "2026-12-16T12:00:00Z"):
+            self.assertEqual(self.run_hub(now=later), 0)
+            health = self.load("health.json")["scenes"]["burlesque"]
+            self.assertEqual(health["status"], "cached-fallback")
+            self.assertEqual(health["lastSuccessAt"], STAMPS["burlesque"])
+            self.assertEqual(health["lastUpdated"], STAMPS["burlesque"])
+            self.assertEqual(self.scene_events("burlesque"), original)
+
+        self.assertEqual(self.run_hub(now="2026-12-22T12:00:00Z"), 0)
+        health = self.load("health.json")["scenes"]["burlesque"]
+        self.assertEqual((health["status"], health["eventCount"]), ("failed", 0))
+        self.assertEqual(health["lastSuccessAt"], STAMPS["burlesque"])
+
+    def test_mostly_invalid_payload_falls_back(self):
+        self.write_all()
+        self.run_hub()
+        self.write_vertical("burlesque", events=[
+            make_event(url="javascript:1"), make_event(url="data:x"), make_event()])
+        self.run_hub()
+        health = self.load("health.json")["scenes"]["burlesque"]
+        self.assertEqual((health["status"], health["quarantined"], health["eventCount"]),
+                         ("cached-fallback", 2, 1))
+
+    def test_every_scene_failing_with_nothing_cached_exits_non_zero(self):
+        def fetcher(url):
+            raise urllib.error.URLError("offline")
+
+        self.assertEqual(self.run_hub(mode="remote", fetcher=fetcher), 1)
+        self.assertFalse(self.out.exists())
+        self.assertIn("every scene failed", self.stderr)
+
+    def test_every_scene_failing_with_cached_events_still_publishes(self):
+        self.write_all()
+        self.run_hub()
+
+        def fetcher(url):
+            raise urllib.error.URLError("offline")
+
+        self.assertEqual(self.run_hub(mode="remote", fetcher=fetcher), 0)
+        self.assertEqual(len(self.load("events.json")["events"]), 4)
+
+
+class FakeResponse(io.BytesIO):
+    def __init__(self, body, headers=None):
+        super().__init__(body)
+        self.headers = headers or {}
+
+
+class RemoteSecurityTests(unittest.TestCase):
+    URL = "https://seanperkins.github.io/rva-dance-calendar/data/events.json"
+
+    def fetch(self, response):
+        opener = mock.Mock()
+        opener.open.return_value = response
+        with mock.patch.object(urllib.request, "build_opener", return_value=opener) as build:
+            body = agg.fetch_https(self.URL)
+        build.assert_called_once_with(agg.PinnedRedirectHandler)
+        return body, opener.open.call_args
+
+    def test_request_carries_the_user_agent_and_timeout(self):
+        body, call = self.fetch(FakeResponse(b"{}"))
+        self.assertEqual(body, b"{}")
+        self.assertEqual(call.kwargs["timeout"], 15)
+        self.assertEqual(call.args[0].get_header("User-agent"), agg.USER_AGENT)
+
+    def test_only_https_is_fetched(self):
+        with mock.patch.object(urllib.request, "build_opener") as build:
+            for url in ("http://seanperkins.github.io/x.json", "file:///etc/hosts", "ftp://x/y"):
+                with self.assertRaises(ValueError):
+                    agg.fetch_https(url)
+        build.assert_not_called()
+
+    def test_declared_and_actual_oversize_bodies_are_rejected(self):
+        over = agg.MAX_RESPONSE_BYTES + 1
+        declared = FakeResponse(b"{}", {"Content-Length": str(over)})
+        with mock.patch.object(declared, "read") as read, self.assertRaises(ValueError):
+            self.fetch(declared)
+        read.assert_not_called()
+        with self.assertRaises(ValueError):
+            self.fetch(FakeResponse(b" " * over))
+
+    def test_redirects_stay_on_the_pages_host_over_https(self):
+        handler = agg.PinnedRedirectHandler()
+        request = urllib.request.Request(self.URL)
+
+        def redirect(url):
+            return handler.redirect_request(request, None, 302, "Found", {}, url)
+
+        self.assertIsNotNone(redirect("https://SeanPerkins.github.io/other.json"))
+        for url in ("https://evil.example/events.json",
+                    "http://seanperkins.github.io/events.json",
+                    "https://seanperkins.github.io@evil.example/events.json",
+                    "https://evil.example\\@seanperkins.github.io/events.json"):
+            with self.assertRaises(ValueError):
+                redirect(url)
+
+
+class WrapperTests(unittest.TestCase):
+    def test_update_script_is_executable(self):
+        self.assertTrue(os.access(ROOT / "scripts" / "update_hub.sh", os.X_OK))
+
+
+if __name__ == "__main__":
+    unittest.main()
