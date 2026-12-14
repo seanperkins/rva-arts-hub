@@ -8,14 +8,14 @@ kind: data
 tags: ["rva", "calendar", "python"]
 launched: 2026-12-14
 links:
-  play: https://seanperkins.github.io/rva-arts-hub/
+  play: https://rva-arts-hub.netlify.app
   repo: https://github.com/seanperkins/rva-arts-hub
 facts:
   platform: ["web", "ICS", "RSS"]
-  tech: ["Python", "JavaScript", "Leaflet", "GitHub Pages"]
+  tech: ["Python", "JavaScript", "Leaflet", "Netlify"]
   builtWith: "Python and vanilla JS, written with Claude Code"
 ---
 
 - Combines the Richmond burlesque, social dance and figure drawing calendars into list, month and map views.
-- Offers combined and per-scene ICS and RSS subscriptions.
+- Generates dynamic live-filtered ICS subscriptions and shareable event deep-links on the fly.
 - Shows the health and age of every upstream source.

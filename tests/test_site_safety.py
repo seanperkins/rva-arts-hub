@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+REDIRECT_DIR = ROOT / "scripts" / "gh-pages-redirect"
 WORKFLOWS = ROOT / ".github" / "workflows"
 TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 LEAFLET = "https://unpkg.com/leaflet@1.9.4/"
@@ -170,6 +171,59 @@ class FrontendSafetyTest(unittest.TestCase):
             self.assertNotRegex(read(robots), r"(?im)^\s*disallow:\s*/calendar\.ics")
 
 
+class RedirectSafetyTest(unittest.TestCase):
+    def setUp(self):
+        self.html = read(REDIRECT_DIR / "index.html")
+        self.js = read(REDIRECT_DIR / "redirect.js")
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_redirect_script_parses(self):
+        result = subprocess.run(
+            ["node", "--check", str(REDIRECT_DIR / "redirect.js")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_redirect_has_no_inline_code_or_sinks(self):
+        banned = re.compile(
+            r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|onclick|\beval\s*\(",
+            re.I,
+        )
+        for name, text in (("index.html", self.html), ("redirect.js", self.js)):
+            self.assertEqual(banned.findall(text), [], name)
+        for tag in re.findall(r"<script\b[^>]*>", self.html):
+            self.assertIn('src="./redirect.js"', tag)
+        self.assertNotRegex(self.html, r"<style\b")
+        self.assertNotRegex(self.html, r"<[^>]+\sstyle\s*=")
+
+    def test_redirect_targets_canonical_netlify_origin(self):
+        self.assertIn('<link rel="canonical" href="https://rva-arts-hub.netlify.app/">', self.html)
+        self.assertIn(
+            '<noscript><meta http-equiv="refresh" content="0; url=https://rva-arts-hub.netlify.app/"></noscript>',
+            self.html,
+        )
+        self.assertIn('<a href="https://rva-arts-hub.netlify.app/">', self.html)
+        self.assertIn('"https://rva-arts-hub.netlify.app/"', self.js)
+        self.assertIn("window.location.search", self.js)
+        self.assertIn("window.location.hash", self.js)
+
+    def test_redirect_csp_is_strict(self):
+        meta = re.search(
+            r'<meta http-equiv="Content-Security-Policy"\s+content="([^"]+)"', self.html
+        )
+        self.assertIsNotNone(meta)
+        policy = {
+            parts[0]: parts[1:]
+            for parts in (d.split() for d in meta.group(1).split(";"))
+            if parts
+        }
+        self.assertEqual(policy["default-src"], ["'self'"])
+        self.assertEqual(policy["script-src"], ["'self'"])
+        self.assertEqual(policy["object-src"], ["'none'"])
+        self.assertEqual(policy["base-uri"], ["'none'"])
+
+
 class WorkflowTest(unittest.TestCase):
     def test_third_party_actions_are_sha_pinned(self):
         seen = 0
@@ -189,6 +243,11 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(
             mapping(job("_deploy-pages.yml", "deploy"), "permissions", 4), DEPLOY_PERMISSIONS
         )
+        build_job = job("_deploy-pages.yml", "build")
+        self.assertIn("scripts/gh-pages-redirect/index.html", build_job)
+        self.assertIn("scripts/gh-pages-redirect/redirect.js", build_job)
+        self.assertIn("cp -R site/data pages-dist/data", build_job)
+        self.assertIn("path: pages-dist", build_job)
 
     def test_both_callers_grant_deploy_permissions(self):
         for workflow in ("deploy.yml", "update-hub.yml"):
