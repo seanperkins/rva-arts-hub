@@ -1,7 +1,7 @@
 # Combined Calendar-List View, Rolling Archive, Favorites & Clickable Event Titles
 
-**Date:** 2026-12-15 (Rev 3 — incorporates round-2 review findings)
-**Status:** Design specification (Rev 3)
+**Date:** 2026-12-15 (Rev 4 — incorporates round-3 review findings)
+**Status:** Design specification (Rev 4)
 **Repo:** `rva-arts-hub`
 
 ---
@@ -90,7 +90,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
   - Clicking an already-selected day toggles `state.day` off (returning to the month scope if `monthPinned` is `true`, or to all upcoming if `monthPinned` is `false`).
   - Clicking `Previous` / `Next` shifts `state.month` by ±1, sets `state.monthPinned = true`, clears `state.day`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()`. If the new month is `< todayMonth`, calls `ensureArchiveLoaded({ force: true })`.
   - Clicking any day in the grid sets `state.day = state.day === clickedDay ? "" : clickedDay`, sets `state.month = clickedDay.slice(0, 7)`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()` (leaving `state.monthPinned` unchanged so toggling a day back off restores the prior scope). If `state.day && state.day < today`, calls `ensureArchiveLoaded({ force: true })`.
-  - Clicking `Today` or `Show all upcoming` sets `state.month = todayMonth`, `state.monthPinned = false`, `state.day = ""`, `state.filters.when = "all"`, calls `updateFilterInputs()`, and calls `filtersChanged()`.
+  - Clicking `Today` or `Show all upcoming` sets `state.month = todayMonth`, `state.monthPinned = false`, `state.day = ""`, `state.showEndedSaved = false` (preserving `state.savedOnly`), `state.filters.when = "all"`, calls `updateFilterInputs()`, and calls `filtersChanged()`.
   - Changing the `When` dropdown clears `state.day = ""`, sets `state.monthPinned = false`, and resets `state.month = todayMonth`.
   - Clicking `Reset filters` resets all filter inputs, turns off `savedOnly` and `showEndedSaved`, clears `state.day = ""`, sets `state.monthPinned = false`, and resets `state.month = todayMonth` (never deletes saved items from `localStorage`).
 - **Filter counts & dropdowns (`renderFilters`)**:
@@ -120,21 +120,26 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 - **Capture ended rows without altering active scene status**:
   - Extend `SceneResult` with `ended_events: list = field(default_factory=list)` (populated in `ingest_scene` with `[event for event in events if not is_active_at(event, day_start)]`; `SceneResult.events` and `SceneResult.status` remain unchanged so health/outage semantics are untouched).
   - Extend `_load_manual_events` (or add `_load_manual_events_with_ended` while keeping `ingest_manual_events` backward-compatible) so ended manual rows are also collected instead of silently discarded.
-- **Preserving published occurrence identities across staggered expiration**:
+- **Fix multi-occurrence registry key bug in `rva_calendar_core/ics.py`:**
+  - In `rva_calendar_core/ics.py:133–136`, replace `repeat = keys[:index].count(key)` (which counts already-mutated keys and assigns duplicate `K|2` keys to 3rd+ occurrences) with an independent `seen_counts: dict[str, int]` counter over original keys so 4 identical keys become `K`, `K|2`, `K|3`, `K|4`.
+- **Preserving published occurrence identities across staggered expiration & repeated refreshes**:
   - Collect `prior_published_events = [r for r in previous_events_doc_events if isinstance(r, dict)]` (from `output_dir / "events.json"` before overwriting) and `prior_archive` (from `load_previous_archive`).
-  - Identify previously published **ended** occurrences (`end_utc < now_utc_cmp`) across `prior_archive` and `prior_published_events` (validating field types safely first).
-  - Extend `assign_event_uids(events: list, now_utc: datetime, *, reserved_ids: set[str] | None = None, uid_registry: dict | None = None, prior_published: list[dict] | None = None) -> list`:
-    - Before mutating `events`, if `prior_published` is given, index previously published **active** occurrences by exact signature `(scene, source, date, endDate, startTime, endTime, occurrence_discriminator(e))` → list of `(id, uid)` pairs.
-    - When reserving `reserved_ids` and `uid_registry` from `prior_ended` occurrences (keying ended entries under `"archived|<id>"` in `uid_registry` so `assign_canonical_uids` places their UIDs into `used` without overwriting them):
-      - Any active event in `events` whose base `id` collides with `reserved_ids` (e.g. an earlier identical-start occurrence ended while a longer-running peer is still active) cannot reuse that ended occurrence's `id` or `uid`; if it matches an exact `prior_published` signature, it preserves its published `id` and `uid` (via `uid_registry` keyed by `assign_canonical_uids`'s key), and otherwise receives the next unused `:2`/`:3` suffix and UID!
-      - This guarantees two identical-start occurrences with staggered end dates (e.g., Dec 20 20:00–22:00 and Dec 20 20:00–Dec 21 21:00) NEVER collapse onto the same `id`/`uid` when the first one expires: the archived occurrence keeps `base`/`u1` and the still-active peer keeps `base:2`/`u2`!
-    - Note: `assign_event_uids` mutates `events` in place (assigning `"id"` and `"uid"` onto each eligible dict) and returns active-only `(event, uid)` pairs for feeds. When called for `newly_ended`, **ignore the active-only return value and retain the mutated `newly_ended` list directly**.
-- **Reconciling expired manual rows against previously published merged events**:
-  - Before assigning new identities to `ended_manual` rows for a scene:
-    - First merge `ended_manual` with `ended_scraped` for that scene using `_merge_manual_rows(scene, ended_scraped, ended_manual)`.
-    - For any remaining `source == "manual"` row in that ended batch, check whether it merges (`len(dedup_and_merge([prior, row])) == 1`, using `dance_key` pre-check for `scene == "dance"`) with an already-ended previously published record in `prior_archive` or `prior_published_events` for that scene (e.g. a previously merged `source == "gallery5"` listing whose scraped source was pruned upstream!).
-    - If it matches an existing published record `prior`, merge metadata into a copy of `prior` while **preserving `prior["source"]`, `prior["id"]`, and `prior.get("uid")`** instead of creating a duplicate `source == "manual"` entry!
-  - Wrap any remaining unmatched newly-ended rows with `hub_event(event, SCENES[scene])` and `classify_neighborhood(event, venues)`, sort by `(*sort_key(e), e["scene"], e["id"])`, and run `assign_event_uids(newly_ended, now_utc, reserved_ids=active_and_prior_ids, uid_registry=active_and_prior_registry)` (ignoring the return value and keeping the mutated `newly_ended` list).
+  - Build `prior_ended_pool`: validated ended records (`end_utc < now_utc_cmp` and `end_utc >= cutoff_utc`) from `prior_archive` + `prior_published_events` (preserving published `id`, `uid`, and `source`).
+  - Helper `_occurrence_sig(event) -> tuple`: `(event["scene"], event.get("source") or "", event.get("date"), event.get("endDate"), event.get("startTime"), event.get("endTime"), occurrence_discriminator(event))`.
+  - Extend `assign_event_uids(events: list, now_utc: datetime, *, reserved_ids: set[str] | None = None, reserved_uids: set[str] | None = None, prior_published: list[dict] | None = None) -> list`:
+    - Before assigning fresh IDs/UIDs, if `prior_published` is given, index valid published occurrences by `_occurrence_sig(prior)` (FIFO queue per signature).
+    - **Phase A (rebind exact published occurrences):** for each event in `events`, if a matching unused record exists in `prior_published` whose `prior["id"]` is not already claimed in this batch or in `reserved_ids`, lock `event["id"] = prior["id"]`; if the event is feed-eligible and `prior.get("uid")` is a non-empty string not already claimed in this batch or in `reserved_uids`, lock `event["uid"] = prior["uid"]` directly.
+    - **Phase B (allocate remaining unmatched occurrences):** for remaining events without a locked `id`, allocate unused `id`s (appending `:2`, `:3`, … avoiding `reserved_ids` and all locked/claimed batch IDs). For remaining feed-eligible events without a locked `uid`, run `assign_canonical_uids` with synthetic `"reserved|<n>"` entries in `uid_registry` for all `reserved_uids | locked_uids` so newly allocated UIDs can never collide with reserved or locked UIDs.
+    - This guarantees four identical-start occurrences with staggered end dates preserve exact survivor ownership `[2, 3, 4]` when occurrence 1 expires (zero swapping, zero data loss, zero broken saved favorites).
+    - Note: `assign_event_uids` mutates `events` in place (attaching `"id"` and `"uid"` onto each eligible dict) and returns active-only `(event, uid)` pairs for feeds. When called for truly new ended rows, **ignore the active-only return value and retain the mutated list directly**.
+- **Reconciling ALL incoming ended occurrences (scraped + manual, any source) before identity allocation**:
+  - Track manual provenance independently of the `source` string (e.g. a per-row set/flag on rows loaded from `manual-events.json`, never checking `source == "manual"` so custom manual sources like `source="local-organizer"` are handled identically).
+  - For each scene, merge `ended_scraped` and `ended_manual` using `_merge_manual_rows(scene, ended_scraped, ended_manual)`, preserving a provenance marker for rows that originated solely from `ended_manual`.
+  - Wrap each row with `hub_event(event, SCENES[scene])` and `classify_neighborhood(event, venues)`.
+  - Reconcile **every** incoming ended row (scraped AND manual-origin, including same-day retained or cached-fallback rows) against `prior_ended_pool` BEFORE calling `assign_event_uids`:
+    1. **Exact signature match (all origins):** if an unused entry in `prior_ended_pool` has the same `_occurrence_sig(row)` (so an unchanged expired scraped event re-ingested on refresh 2, 3, … always matches its archived copy), merge fresh fields into a copy of `prior` while **preserving `prior["id"]` and `prior.get("uid")`** (unless `row` promoted tentative→confirmed and `prior` had no `uid`, in which case keep `prior["id"]` and assign a fresh canonical `uid`).
+    2. **Cross-source dedup match (manual-origin rows regardless of `source` string):** if a manual-origin row did not match by exact signature, check whether it merges (`len(dedup_and_merge([prior, row])) == 1`, with `dance_key` pre-check for `scene == "dance"`) with any `prior` in `prior_ended_pool` for the same scene (e.g. a `local-organizer` or `manual` row whose scraped peer was removed upstream). If matched, merge metadata via `dedup_and_merge` while **preserving `prior["source"]`, `prior["id"]`, and `prior.get("uid")`**.
+    3. **Truly new ended rows only:** only unmatched rows that did not reconcile to any `prior_ended_pool` entry are sorted by `(*sort_key(e), e["scene"], e["id"])` and passed to `assign_event_uids(truly_new_ended, now_utc, reserved_ids=active_and_prior_ids, reserved_uids=active_and_prior_uids)` (ignoring the active-only return value and retaining the mutated list).
 - New helper `build_archive(previous_archive: list[dict], previous_events: list[dict], newly_ended: list[dict], active_events: list[dict], venues: dict, now_utc: datetime) -> list[dict]`:
   - Cutoffs (UTC instants):
     - `today_ny = now_utc.astimezone(NY).date()`
@@ -147,19 +152,20 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
   - Candidate order (oldest → newest so newer metadata/cancellations win on dedup):
     1. `previous_archive` (from existing `site/data/archive.json` — preserves published canonical `id`/`uid`)
     2. `previous_events` (from previous `site/data/events.json` — preserves published canonical `id`/`uid`, including same-day overnight events that ended before `now_utc` and were pruned by upstream before the next midnight)
-    3. `newly_ended` (already reconciled against prior merged records, hub-wrapped, neighborhood-classified, and run through `assign_event_uids`)
+    3. `newly_ended` (reconciled rows preserving prior identities + truly new ended rows allocated via `assign_event_uids`)
   - **Defensive candidate validation & copy-before-normalize (malformed rows never abort refresh)**:
-    - Always shallow-copy each candidate (`event = dict(raw)`) BEFORE mutating or normalizing any field, so `existing_archive_doc` is NEVER mutated in place and zero-churn comparison reliably detects repairs!
-    - Validate field types before dict membership, window resolution, or sorting:
-      - `isinstance(raw, dict)`
-      - `isinstance(event.get("scene"), str) and event["scene"] in SCENES` (guards unhashable scene values like lists)
-      - `isinstance(event.get("id"), str) and bool(event["id"])`
-      - `isinstance(event.get("title"), str)` (guards `sort_key` `.lower()`)
-      - `event.get("startTime") is None or isinstance(event.get("startTime"), str)` and `event.get("location") is None or isinstance(event.get("location"), str)`
-    - Strip non-string or empty `uid` values (`if not isinstance(event.get("uid"), str) or not event.get("uid"): event.pop("uid", None)`).
-    - Must NOT be `dateTBA`; resolve `window = resolve_effective_window(event)` catching `(ValueError, TypeError, OverflowError)` (guards extreme dates like `9999-12-31`) and unpack `_, _, _, end_utc`. Skip if `window is None` or an exception is raised.
-    - Require `end_utc < now_utc_cmp` AND `end_utc >= cutoff_utc`.
-    - Ensure `event["neighborhood"]` is valid (`if event.get("neighborhood") not in NEIGHBORHOOD_IDS: event["neighborhood"] = classify_neighborhood(event, venues)`).
+    - Shared validator `_valid_archive_candidate(raw, now_utc_cmp, cutoff_utc, venues) -> dict | None` used BEFORE both reconciliation (`prior_ended_pool` / `dedup_and_merge`) and final archive assembly/sorting:
+      - Always shallow-copy each candidate (`event = dict(raw)`) BEFORE mutating or normalizing any field, so `existing_archive_doc` is NEVER mutated in place and zero-churn comparison reliably detects repairs.
+      - Validate EVERY field consumed by dict membership, `sort_key`, and reconciliation:
+        - `isinstance(raw, dict)`
+        - `isinstance(event.get("scene"), str) and event["scene"] in SCENES` (guards unhashable scene values like lists)
+        - `isinstance(event.get("id"), str) and bool(event["id"])`
+        - `isinstance(event.get("title"), str)` (guards `sort_key` `.lower()`)
+        - `all(event.get(k) is None or isinstance(event.get(k), str) for k in ("startTime", "location", "address", "source"))` (guards every field used by `sort_key` in `rva_calendar_core/merge.py:109–117`, including `address` `.lower()` and `source` comparison!)
+      - Strip non-string or empty `uid` values (`if not isinstance(event.get("uid"), str) or not event.get("uid"): event.pop("uid", None)`).
+      - Must NOT be `dateTBA`; resolve `window = resolve_effective_window(event)` catching `(ValueError, TypeError, OverflowError)` (guards extreme dates like `9999-12-31`) and unpack `_, _, _, end_utc`. Skip if `window is None` or an exception is raised.
+      - Require `end_utc < now_utc_cmp` AND `end_utc >= cutoff_utc`.
+      - Ensure `event["neighborhood"]` is valid (`if event.get("neighborhood") not in NEIGHBORHOOD_IDS: event["neighborhood"] = classify_neighborhood(event, venues)`).
   - **Dual-key deduplication (`uid` + `id`)**:
     - Maintain `slots: dict[int, dict]`, `by_uid: dict[str, int]`, and `by_id: dict[str, int]`.
     - For each accepted candidate `c`, find any existing slot indices matching `c["id"]` in `by_id` OR `c.get("uid")` in `by_uid`.
@@ -229,12 +235,13 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 
 ### 4.1 Persistence (`site/app.mjs`)
 - `localStorage` key: `"rva-arts-hub:saved-v1"`.
-- Format: JSON array of non-empty string keys (`eventKey(event)`, max 200 chars each, capped at 500 entries).
+- Format: JSON array of non-empty string keys (`savedKey(event) = event.id || event.uid`, max 200 chars each, capped at 500 entries). Persisting the stable `event.id` (which Hub events retain across both tentative and confirmed states) ensures a saved event stays saved in BOTH transition directions (`tentative → confirmed` AND `confirmed → tentative` when `uid` is dropped).
 - Read/write wrapped in `try/catch` (matching `setupTheme()`): if storage is unavailable, favorites remain usable in memory for the current visit.
 - **Cross-tab synchronization:** listen for `window.addEventListener("storage", (e) => { if (e.key === SAVED_STORAGE_KEY) { loadSaved(); if (state.savedOnly && state.saved.size > 0) ensureArchiveLoaded(); render(); if (dialog.open || state.event) renderEventModal(); } })`.
 - Matching & toggling (pure helpers in `site/filter-engine.mjs`):
-  - `isEventSaved(event, savedIds)`: returns `Boolean((event.uid && savedIds.has(event.uid)) || (event.id && savedIds.has(event.id)))`.
-  - `toggleSavedKey(event, savedIds)`: if saved, removes both `event.uid` and `event.id` (when present) and returns `false`; otherwise adds `eventKey(event)` (if truthy) and returns `true`.
+  - `savedKey(event)`: returns `event.id || event.uid || ""`.
+  - `isEventSaved(event, savedIds)`: returns `Boolean((event.id && savedIds.has(event.id)) || (event.uid && savedIds.has(event.uid)))`.
+  - `toggleSavedKey(event, savedIds)`: if saved, removes both `event.id` and `event.uid` (when present) and returns `false`; otherwise adds `savedKey(event)` (if truthy) and returns `true`.
   - Saved keys are NOT aggressively deleted on load if missing from `events.json`, because they may live in `archive.json` (or during a transient data load error).
 
 ### 4.2 UI Controls
@@ -253,6 +260,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
     - If `state.saved.size === 0`: `"No saved events yet. Click Save on any event to bookmark it."`
     - Otherwise: `"No saved events match these filters."`
 - **Download saved `.ics` button**:
+  - Store `state.lastUpdated = typeof data?.lastUpdated === "string" ? data.lastUpdated : ""` in `state` when `data/events.json` loads in `init()`, so repeated `.ics` exports of unchanged data emit deterministic `DTSTAMP` values matching the source snapshot (falling back to `new Date().toISOString()` only if `data.lastUpdated` is missing/invalid).
   - Button `#download-saved` (`class="button"`, text `"Download saved (.ics)"`) in `.ticket-stub .stub-actions`, shown (`hidden = false`) whenever the user has ≥1 saved ICS-eligible upcoming event (`savedEligible.length > 0`).
   - Clicking `#download-saved` collects all active saved ICS-eligible events (`state.events.filter((e) => isEventSaved(e, state.saved) && isIcsEligible(e, nowMs))`), generates RFC 5545 text via `renderCalendarIcs(savedEligible, { lastUpdated: state.lastUpdated || new Date().toISOString(), calendarName: "RVA Indie Arts — Saved Events" })`, creates a `Blob` (`text/calendar;charset=utf-8`), triggers download of `rva-saved-events.ics` via a transient `<a download>` element, and revokes the object URL via `setTimeout(..., 1000)`.
   - Announces `"Downloaded N saved event(s) (.ics)."` in `#copy-status`.
@@ -291,8 +299,10 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 Additions / updates to `site/filter-engine.mjs`:
 - `VIEWS = ["events", "map", "health"]` (`parseQueryState` maps `"list"` and `"calendar"` → `"events"`).
 - `monthBounds(month)` — given `"YYYY-MM"`, returns `[firstIso, lastIso]` (e.g. `["2026-12-01", "2026-12-31"]`), or `null` if invalid.
-- `isEventSaved(event, savedIds)` — checks `savedIds.has(event.uid)` or `savedIds.has(event.id)`.
-- `toggleSavedKey(event, savedIds)` — mutates `savedIds` cleanly across `uid` and `id`; returns new saved boolean.
+- `windowLastLocalDate(window)` — shared calendar-day upper-bound helper: returns `addDays(window.endLocal.date, -1)` when `!window.allDay && window.endLocal.time === "00:00:00" && window.endLocal.date > window.startLocal.date`, else `window.endLocal.date`. Used consistently in BOTH `filterEvents()` bounded range checks AND `eventsByDay()` in `site/app.mjs` so an event ending at `00:00` (e.g. Friday `20:30–00:00`) belongs only to Friday and never bleeds into Saturday.
+- `savedKey(event)` — returns `event.id || event.uid || ""`.
+- `isEventSaved(event, savedIds)` — checks `savedIds.has(event.id)` or `savedIds.has(event.uid)`.
+- `toggleSavedKey(event, savedIds)` — mutates `savedIds` cleanly across `id` and `uid` (storing `savedKey(event)` on save, removing both on unsave); returns new saved boolean.
 - `mergeArchiveEvents(activeEvents, archiveEvents)` — combines active and archive arrays with dual-key (`uid` and `id`) deduplication where active takes precedence, sorted chronologically by `(date || "9999-12-31", startTime || "")`.
 - `dateWindow(when, today)` — exported so `site/app.mjs` can use the exact same range start when clamping multi-day event date rails for `When` windows.
 - `filterEvents(events, state, { nowMs = Date.now(), forIcs = false, includeEnded = false, dateRange = null, savedIds = null } = {})`:
@@ -302,7 +312,7 @@ Additions / updates to `site/filter-engine.mjs`:
   - When `forIcs` is `false`:
     - Effective range: `dateRange` if provided, else `when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null`.
     - If `effectiveRange` is `null`: returns `includeEnded ? true : isActiveAt(event, nowMs)`.
-    - If `effectiveRange` is `[startIso, endIso]`: resolves `window = resolveEffectiveWindow(event)`; requires `window !== null && (includeEnded || window.endUtcMs >= nowMs) && window.startLocal.date <= endIso && window.endLocal.date >= startIso`.
+    - If `effectiveRange` is `[startIso, endIso]`: resolves `window = resolveEffectiveWindow(event)`; requires `window !== null && (includeEnded || window.endUtcMs >= nowMs) && window.startLocal.date <= endIso && windowLastLocalDate(window) >= startIso`.
 
 ---
 
@@ -324,16 +334,17 @@ Additions / updates to `site/filter-engine.mjs`:
 - Tablist keyboard navigation (`ArrowLeft` / `ArrowRight`) continues working across the 3 tabs (`Events`, `Map`, `Source health`).
 
 ### Testing Plan
-1. **Python (`tests/test_hub_aggregate.py`)**:
-   - Update `OUTPUTS` to include `"archive.json"` and assert empty archive document on initial bootstrap run.
-   - Archive accumulation across two successive refreshes, including a same-day overnight event that ended at 1 AM and was pruned by upstream at 9 AM (regression test for overnight disappearance).
+1. **Python (`tests/test_hub_aggregate.py` & `tests/test_ics_rss.py`)**:
+   - `tests/test_ics_rss.py`: registry replay test for 3+ identical-start occurrences verifying distinct `K`, `K|2`, `K|3`, `K|4` keys and stable UID ownership.
+   - Update `OUTPUTS` in `tests/test_hub_aggregate.py` to include `"archive.json"` and assert empty archive document on initial bootstrap run.
+   - Archive accumulation across three consecutive refreshes with an unchanged expired scraped event (confirming exactly one archive entry keeping its original `id` and `uid` and zero-churn stability), plus a same-day overnight event that ended at 1 AM and was pruned by upstream at 9 AM.
    - Untrusted upstream `uid` stripping and duplicate occurrence `:2` suffixes via `assign_event_uids` on newly-ended rows (confirming the mutated list is retained).
-   - Staggered-expiration regression test: two identical-start occurrences with different end dates keep distinct published IDs/UIDs when the first expires and the second remains active.
-   - Manual + scraped expiration regression test: both when scraped + manual expire together AND when the scraped row is removed upstream leaving only the expired manual row (no duplicate `source="manual"` entry).
+   - Four-to-three staggered-expiration regression test: four identical-start occurrences with different end dates preserve exact survivor ownership `[2, 3, 4]` when occurrence 1 expires.
+   - Manual + scraped expiration regression test: scraped + manual expiring together, scraped removed upstream leaving a default `source="manual"` row, AND scraped removed upstream leaving a custom `source="local-organizer"` manual row (zero duplicate archive entries).
    - Dual-key (`uid` + `id`) deduplication across tentative → confirmed / cancelled transitions across archive generations.
    - 365-day pruning: events ended > 365 days before `today_ny` are pruned; events ended within 365 days are kept.
    - TBA exclusion: `dateTBA` events never enter `archive.json`.
-   - Malformed archive resilience: invalid JSON, unhashable `scene: ["film"]`, non-string `title: 7`, missing `id`, `uid: 7` (confirming copy-before-normalize triggers rewrite), and `date: "9999-12-31"` `OverflowError` never abort refresh or block upcoming publication.
+   - Malformed archive resilience: invalid JSON, unhashable `scene: ["film"]`, non-string `title: 7`, `address: 7`, `source: 7`, missing `id`, `uid: 7` (confirming copy-before-normalize triggers rewrite), and `date: "9999-12-31"` `OverflowError` never abort refresh or block upcoming publication.
    - Zero-churn: when archive events don't change between runs, `archive.json` is not rewritten unnecessarily.
    - Outage resilience: scene outage keeps active fallback in `events.json` and preserves existing `archive.json`.
 2. **Python (`tests/test_site_safety.py`)**:
@@ -342,8 +353,8 @@ Additions / updates to `site/filter-engine.mjs`:
    - Verifies CSP unchanged and `downloadLink` `rel="nofollow"` intact.
 3. **Node (`tests/test_dynamic_ics.mjs`)**:
    - Legacy `view=list` and `view=calendar` normalize to `events`; `buildCanonicalQuery` omits `view=events` and emits `month`/`day` on `events` view only (and never for `forIcs`).
-   - `monthBounds`, `dateWindow`, `isEventSaved`, `toggleSavedKey`, `mergeArchiveEvents` (including tentative→confirmed dual-key dedup).
-   - `filterEvents` with `dateRange`, `includeEnded`, and `savedIds` (including multi-day overlap, past month archive, per-day active guard, and tentative→confirmed `id`/`uid` matching).
-   - `site/ics-render.mjs` directly and via `netlify/lib/ics-render.mjs` re-export, including custom `calendarName` for saved events export.
+   - `monthBounds`, `dateWindow`, `windowLastLocalDate` (including `20:30–00:00` midnight ending staying strictly on its start day), `savedKey`, `isEventSaved`, `toggleSavedKey` (testing BOTH `tentative → confirmed` AND `confirmed → tentative` transitions), `mergeArchiveEvents`.
+   - `filterEvents` with `dateRange`, `includeEnded`, and `savedIds` (including multi-day overlap, `00:00` midnight ending exclusion on next day, past month archive, per-day active guard).
+   - `site/ics-render.mjs` directly and via `netlify/lib/ics-render.mjs` re-export, including custom `calendarName` and deterministic `DTSTAMP` from source `lastUpdated`.
 4. **Browser Verification**:
-   - Serve `site/` locally (`python3 -m http.server -d site`), verify desktop + mobile (`<= 680px`) layouts, dark mode, clickable titles, Save/Saved persistence + `.ics` download + same-day/archived ended saved toggle, calendar day/month trimming (including focus preservation across day toggle and delayed archive load, today's count before/after archive load, and single-request failed-archive error state), and paging into past months with archive data.
+   - Serve `site/` locally (`python3 -m http.server -d site`), verify desktop + mobile (`<= 680px`) layouts, dark mode, clickable titles, Save/Saved persistence + `.ics` download (deterministic `DTSTAMP`) + same-day/archived ended saved toggle + `Saved` → `Show ended saved` → select day → `Show all upcoming` sequence (verifying `showEndedSaved` resets while `savedOnly` stays on), calendar day/month trimming (including focus preservation across day toggle and delayed archive load, today's count before/after archive load, and single-request failed-archive error state), and paging into past months with archive data.
