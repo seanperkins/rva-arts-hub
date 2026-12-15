@@ -214,17 +214,19 @@ class ScraperCache:
         return headers
 
     def set(self, source: str, events: list, url: str | None = None, etag: str | None = None,
-            last_modified: str | None = None, now_utc: datetime | None = None) -> None:
+            last_modified: str | None = None, now_utc: datetime | None = None,
+            keep_active_last_good: bool = True) -> None:
         """Record a successful scrape.
 
-        Call only with validated events. An empty result replaces the last good
-        snapshot only once that snapshot has no active events left.
+        Call only with validated events. When ``keep_active_last_good`` is True
+        (the default for legacy verticals), an empty result replaces the last
+        good snapshot only once that snapshot has no active events left.
         """
         now_utc = now_utc or datetime.now(timezone.utc)
         stamp = format_utc(now_utc)
         previous = self.cache.get(source)
         entry = CacheEntry(source, events, stamp, etag, last_modified, url, events, stamp)
-        if not events and previous and any(
+        if keep_active_last_good and not events and previous and any(
             is_active_at(e, now_utc) for e in previous.last_good_events or []
         ):
             entry.last_good_events = previous.last_good_events

@@ -204,7 +204,8 @@ class ClaudeBrowserDriver:
                  default_timeout: float = DEFAULT_TIMEOUT_SECONDS, model: str = "sonnet",
                  prompt_template: str = SCRAPE_PROMPT, session: str | None = None):
         if session is not None and (
-            not isinstance(session, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", session)
+            not isinstance(session, str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", session)
             or session.lower() == "default"
         ):
             raise ValueError("invalid browser session")

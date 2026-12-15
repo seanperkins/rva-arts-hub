@@ -161,7 +161,7 @@ class ClaudeBrowserTests(SandboxAssertions):
         self.assertEqual(close["env"]["AGENT_BROWSER_SESSION"], session)
 
     def test_invalid_or_reserved_session_names(self):
-        for session in ("default", "DeFaUlT", "", "a" * 65, "name\n", "name/session", 42):
+        for session in ("default", "DeFaUlT", "", "--foo", "-lead", "a" * 65, "name\n", "name/session", 42):
             with self.subTest(session=session), self.assertRaises(ValueError):
                 ClaudeBrowserDriver(session=session)
 

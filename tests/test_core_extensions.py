@@ -179,3 +179,23 @@ class CoreExtensionsTest(unittest.TestCase):
         self.assertEqual(restarted.geocode("2 MAIN ST"), (37.58, -77.48))
         self.assertEqual(seed_path.read_bytes(), original)
         fetcher.assert_called_once()
+
+    def test_clean_empty_is_authoritative_for_replace_mode_fallback(self):
+        t0 = NOW
+        t1 = NOW + timedelta(hours=48)
+        t2 = NOW + timedelta(hours=96)
+        first = self.run_sources(["s1"], lambda _: [event("s1", 0)], now_utc=t0)
+        self.assertTrue(first.ok)
+        self.assertEqual(len(first.events), 1)
+        second = self.run_sources(["s1"], lambda _: [], now_utc=t1)
+        self.assertTrue(second.ok, second.errors)
+        self.assertEqual(second.events, [])
+        self.assertEqual(second.sources[0]["status"], "empty")
+
+        def fail(_):
+            raise ScrapeError("down")
+
+        third = self.run_sources(["s1"], fail, now_utc=t2)
+        self.assertTrue(third.ok, third.errors)
+        self.assertEqual(third.events, [])
+        self.assertEqual(third.sources[0]["status"], "failed")

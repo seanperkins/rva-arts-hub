@@ -400,6 +400,7 @@ class PinnedConnectionTest(unittest.TestCase):
         deadline = time.monotonic() + 5
         for rejected in (
             address(socket.AF_INET, "127.0.0.1"), address(socket.AF_INET6, "::ffff:127.0.0.1"),
+            address(socket.AF_INET6, "64:ff9b::a9fe:a9fe"), address(socket.AF_INET6, "64:ff9b::7f00:1"),
             address(socket.AF_INET, "224.0.0.1"), address(socket.AF_INET6, "ff02::1"),
             address(socket.AF_INET, "100.64.0.1"), address(socket.AF_INET6, "fe80::1"),
         ):
@@ -447,3 +448,31 @@ class PinnedConnectionTest(unittest.TestCase):
                 for header in (b"Host: test.example", b"Connection: close", b"Accept: application/json",
                                b"Accept-Encoding: identity", b"User-Agent: "):
                     self.assertIn(header, request)
+
+    def test_cost_ignores_incidental_free_in_prose_and_parses_explicit_admission(self):
+        self.assertEqual(
+            feed_json._cost("", "Feel free to bring a friend. Tickets $15 at the door."),
+            ("$15", 15.0),
+        )
+        self.assertEqual(feed_json._cost("", "A smoke-free venue."), ("", None))
+        self.assertEqual(feed_json._cost("", "Free admission, doors at 7."), ("Free admission", 0.0))
+        self.assertEqual(feed_json._cost("Free", "Paid drinks available."), ("Free", 0.0))
+
+    def test_truthy_non_dict_venue_non_ticket_link_and_truncated_body(self):
+        self.assertEqual(feed_json._object(["not", "a", "dict"]), {})
+        src = {
+            "id": "t",
+            "url": "https://venue.example/events",
+            "allowedDomains": ["other.example", "eventbrite.com"],
+        }
+        self.assertEqual(
+            feed_json._event_url(
+                src,
+                "https://venue.example/events/show-1",
+                ["https://other.example/not-tickets"],
+            ),
+            "https://venue.example/events/show-1",
+        )
+        truncated = Mock(length=10, read=Mock(side_effect=[b"12345", b""]))
+        with self.assertRaisesRegex(ScrapeError, "incomplete"):
+            feed_json._read_body(truncated)

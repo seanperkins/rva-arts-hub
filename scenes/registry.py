@@ -30,9 +30,7 @@ NATIVE_PROFILES: dict[str, Profile] = {
 }
 
 
-def make_native_config(
-    slug: str, repo_root: Path = REPO_ROOT, cache_root: Path | None = None,
-) -> VerticalConfig:
+def make_native_config(slug: str, repo_root: Path = REPO_ROOT) -> VerticalConfig:
     label = NATIVE_SCENES[slug]["label"]
     return VerticalConfig(
         profile=NATIVE_PROFILES[slug],
@@ -45,7 +43,7 @@ def make_native_config(
         feed_url=f"{SITE_URL}feed-{slug}.xml",
         data_subdir="data",
         sources_file="sources.json",
-        cache_dir_override=(cache_root or repo_root / ".cache" / "native") / slug,
+        cache_dir_override=repo_root / ".cache" / "native" / slug,
         write_feeds=False,
         merge_mode="replace",
         default_cache_ttl_hours=36,

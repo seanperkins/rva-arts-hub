@@ -8,6 +8,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
@@ -477,12 +478,187 @@ class NativeTimeoutTests(unittest.TestCase):
                          [call(proc.pid, signal.SIGTERM), call(proc.pid, signal.SIGKILL)])
 
     def test_refuses_zero_or_parent_group(self):
-        for pgid in (0, 4321):
+        for pgid in (0, 4321, 9999):
             with (
                 self.subTest(pgid=pgid),
-                patch.object(update_native.os, "getpgid", return_value=pgid),
+                patch.object(update_native.os, "getpgid", side_effect=lambda pid: 4321 if pid == 0 else pgid),
                 patch.object(update_native.os, "killpg") as kill,
             ):
                 with self.assertRaisesRegex(RuntimeError, "refusing to signal"):
-                    update_native._terminate_scraper(Mock(pid=4321))
+                    update_native._terminate_scraper(Mock(pid=12345))
                 kill.assert_not_called()
+
+    def test_constants_and_sigterm_terminates_scraper_before_lock_release(self):
+        self.assertEqual(update_native.LOCK_STALE_SECONDS, 10800)
+        self.assertEqual(update_native.SCRAPE_TIMEOUT_SECONDS, 7200)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            pid_file = tmp_path / "child.pid"
+            lock_path = tmp_path / ".cache/native-update.lock"
+            driver_code = f"""
+import os, pathlib, signal, subprocess, sys, time
+sys.path.insert(0, {str(ROOT)!r})
+from scripts import update_native
+from rva_calendar_core.lock import PipelineLock
+
+child_script = "import os, pathlib, time; pathlib.Path({str(pid_file)!r}).write_text(str(os.getpid())); time.sleep(60)"
+
+def fake_run(session):
+    proc = subprocess.Popen([sys.executable, "-c", child_script], start_new_session=True)
+    try:
+        proc.wait(timeout=30)
+    except BaseException:
+        update_native._terminate_scraper(proc)
+        raise
+
+update_native._prepare_session = lambda *a, **kw: None
+update_native._preflight = lambda: "deadbeef"
+update_native._run_scraper = fake_run
+update_native._rollback = lambda: None
+update_native._close_browser_session = lambda *a, **kw: None
+update_native.REPO_ROOT = pathlib.Path({str(tmp_path)!r})
+sys.exit(update_native.main())
+"""
+            with subprocess.Popen(
+                [sys.executable, "-c", driver_code],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            ) as proc:
+                deadline = time.monotonic() + 10
+                while not pid_file.exists() and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                self.assertTrue(pid_file.exists(), "child scraper never started")
+                child_pid = int(pid_file.read_text().strip())
+                proc.send_signal(signal.SIGTERM)
+                proc.communicate(timeout=10)
+                rc = proc.returncode
+            self.assertEqual(rc, 143)
+            self.assertFalse(lock_path.exists())
+            with self.assertRaises(ProcessLookupError):
+                os.kill(child_pid, 0)
+
+
+class NativeGuardTests(unittest.TestCase):
+    def test_duplicate_source_id_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sources.json"
+            path.write_text(json.dumps([
+                {"id": "dup", "driver": "tribe_events"},
+                {"id": "dup", "driver": "tribe_events"},
+            ]), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate source ID"):
+                scrape_native._read_sources(path)
+
+    def test_invalid_session_never_reaches_agent_browser_argv(self):
+        with patch.object(update_native.subprocess, "run") as run:
+            for bad in ("default", "rva-native", "--evil", "rva-native-bad/path"):
+                update_native._close_browser_session(bad)
+        run.assert_not_called()
+
+    def test_scraper_nonzero_exit_and_fenced_helpers_and_publish_guards(self):
+        proc = Mock(pid=12345, wait=Mock(return_value=2))
+        with patch.object(update_native.subprocess, "Popen", return_value=proc):
+            with self.assertRaisesRegex(RuntimeError, "exited 2"):
+                update_native._run_scraper(BROWSER_SESSION)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            remote = root / "remote.git"
+            work = root / "work"
+            subprocess.run(["git", "init", "--bare", "--initial-branch=main", str(remote)],
+                           check=True, capture_output=True)
+            subprocess.run(["git", "clone", str(remote), str(work)], check=True, capture_output=True)
+            for k, v in (("user.name", "Test"), ("user.email", "test@example.com")):
+                subprocess.run(["git", "-C", str(work), "config", k, v], check=True)
+            (work / "README.md").write_text("hi\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(work), "add", "README.md"], check=True)
+            subprocess.run(["git", "-C", str(work), "commit", "-m", "init"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "push", "origin", "main"], check=True, capture_output=True)
+
+            with patch.object(update_native, "REPO_ROOT", work):
+                # Recovery rejects unpushed commit with non-updater subject
+                data = work / "scenes/film/data/events.json"
+                data.parent.mkdir(parents=True, exist_ok=True)
+                data.write_text('{"events": []}\n', encoding="utf-8")
+                subprocess.run(["git", "-C", str(work), "add", str(data)], check=True)
+                subprocess.run(["git", "-C", str(work), "commit", "-m", "Manual commit"], check=True, capture_output=True)
+                with self.assertRaisesRegex(RuntimeError, "unexpected local commit"):
+                    update_native._check_recovery()
+
+                # Recovery rejects unpushed commit touching non-native file even with updater subject
+                subprocess.run(["git", "-C", str(work), "reset", "--hard", "origin/main"], check=True, capture_output=True)
+                (work / "README.md").write_text("changed\n", encoding="utf-8")
+                subprocess.run(["git", "-C", str(work), "add", "README.md"], check=True)
+                subprocess.run(["git", "-C", str(work), "commit", "-m", "Update native scene data 2026-12-14"],
+                               check=True, capture_output=True)
+                with self.assertRaisesRegex(RuntimeError, "unexpected checkout path"):
+                    update_native._check_recovery()
+
+                # Publish rejects non-main branch, moved HEAD, non-native dirty path, executable mode, and symlink dest
+                subprocess.run(["git", "-C", str(work), "reset", "--hard", "origin/main"], check=True, capture_output=True)
+                base = subprocess.check_output(["git", "-C", str(work), "rev-parse", "HEAD"], text=True).strip()
+                with self.assertRaisesRegex(RuntimeError, "local HEAD moved"):
+                    update_native._stage_and_publish("0" * 40, work / ".cache/native/stage-1")
+
+                (work / "README.md").write_text("dirty\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "unexpected checkout path"):
+                    update_native._stage_and_publish(base, work / ".cache/native/stage-2")
+                subprocess.run(["git", "-C", str(work), "checkout", "--", "README.md"], check=True)
+
+                # Executable 100755 mode rejected
+                data.parent.mkdir(parents=True, exist_ok=True)
+                data.write_text('{"events": []}\n', encoding="utf-8")
+                stage3 = work / ".cache/native/stage-3"
+                stage3.parent.mkdir(parents=True, exist_ok=True)
+                real_copyfile = shutil.copyfile
+
+                def copy_exec(s, d):
+                    real_copyfile(s, d)
+                    if Path(d) == data:
+                        os.chmod(d, 0o755)
+                    return d
+
+                with patch.object(update_native.shutil, "copyfile", side_effect=copy_exec):
+                    with self.assertRaisesRegex(RuntimeError, "mode 100644"):
+                        update_native._stage_and_publish(base, stage3)
+                shutil.rmtree(stage3, ignore_errors=True)
+                subprocess.run(["git", "-C", str(work), "reset", "--hard", "origin/main"], check=True, capture_output=True)
+                subprocess.run(["git", "-C", str(work), "clean", "-fd"], check=True, capture_output=True)
+
+                # Symlink destination rejected before copyfile
+                data.parent.mkdir(parents=True, exist_ok=True)
+                data.write_text('{"events": []}\n', encoding="utf-8")
+                stage4 = work / ".cache/native/stage-4"
+                stage4.parent.mkdir(parents=True, exist_ok=True)
+                orig_reset = update_native._reset_to_origin
+
+                def plant_symlink():
+                    orig_reset()
+                    data.parent.mkdir(parents=True, exist_ok=True)
+                    data.symlink_to(work / "README.md")
+
+                with patch.object(update_native, "_reset_to_origin", side_effect=plant_symlink):
+                    with self.assertRaisesRegex(RuntimeError, "regular destination file"):
+                        update_native._stage_and_publish(base, stage4)
+                shutil.rmtree(stage4, ignore_errors=True)
+                data.unlink(missing_ok=True)
+
+                # Verify _update runs prepare, preflight, publish, and rollback through lock.run_fenced
+                fenced_calls = []
+                fake_lock = Mock()
+
+                def record_fenced(fn):
+                    fenced_calls.append(fn)
+                    return fn()
+
+                fake_lock.run_fenced.side_effect = record_fenced
+                with (
+                    patch.object(update_native, "_prepare_session"),
+                    patch.object(update_native, "_preflight", return_value=base),
+                    patch.object(update_native, "_run_scraper", side_effect=RuntimeError("boom")),
+                    patch.object(update_native, "_rollback"),
+                    patch.object(update_native, "_close_browser_session"),
+                ):
+                    with self.assertRaisesRegex(RuntimeError, "boom"):
+                        update_native._update(fake_lock)
+                # prepare + preflight + rollback + unlink active_session = 4 fenced calls
+                self.assertEqual(len(fenced_calls), 4)

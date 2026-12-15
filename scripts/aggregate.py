@@ -26,7 +26,7 @@ from rva_calendar_core.ics import (  # noqa: E402
     HUB_DOMAIN, FeedSpec, assign_canonical_uids, bounded_slug, render_feeds,
 )
 from rva_calendar_core.lock import PipelineLock  # noqa: E402
-from rva_calendar_core.merge import dedup_and_merge, sort_key  # noqa: E402
+from rva_calendar_core.merge import dance_key, dedup_and_merge, sort_key  # noqa: E402
 from rva_calendar_core.rss import render_rss  # noqa: E402
 from rva_calendar_core.schema import (  # noqa: E402
     NY, PROFILES, SLUG_RE, clean_text, is_active_at, is_safe_http_url, normalize_address,
@@ -256,12 +256,25 @@ def _dict(value) -> dict:
 
 
 def load_previous(output_dir: Path) -> dict:
-    """Return each scene's last published events, timestamp and source list."""
+    """Return each scene's last scraped events, timestamp and source list.
+
+    Prefers ``scraped-events.json`` (pre-manual snapshot) so manual deletions
+    and edits still take effect during a scene outage; falls back to
+    ``events.json`` excluding standalone ``manual`` rows on older checkouts.
+    """
+    scraped_doc = _dict(read_json(output_dir / "scraped-events.json"))
     events_doc = _dict(read_json(output_dir / "events.json"))
     health = _dict(_dict(read_json(output_dir / "health.json")).get("scenes"))
     meta = _dict(events_doc.get("scenes"))
-    rows = events_doc.get("events")
-    rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    scraped_rows = scraped_doc.get("events")
+    if isinstance(scraped_rows, list):
+        rows = [r for r in scraped_rows if isinstance(r, dict)]
+    else:
+        raw_rows = events_doc.get("events")
+        rows = [
+            r for r in raw_rows
+            if isinstance(r, dict) and r.get("source") != "manual"
+        ] if isinstance(raw_rows, list) else []
     previous = {}
     for scene in SCENES:
         scene_health = _dict(health.get(scene))
@@ -441,6 +454,45 @@ def build_feeds(active_assigned: list, last_updated: str) -> dict:
     return outputs
 
 
+def _merge_manual_rows(scene: str, existing: list, manual_rows: list) -> list:
+    """Merge manual rows into one scene without re-deduping distinct scraped rows."""
+    merged = list(existing)
+    if scene == "dance":
+        deduped_manual: list[dict] = []
+        manual_by_key: dict = {}
+        for row in manual_rows:
+            key = dance_key(row)
+            if key in manual_by_key:
+                idx = manual_by_key[key]
+                deduped_manual[idx] = dedup_and_merge([deduped_manual[idx], row])[0]
+            else:
+                manual_by_key[key] = len(deduped_manual)
+                deduped_manual.append(row)
+        existing_by_key = {dance_key(row): idx for idx, row in enumerate(merged)}
+        for row in deduped_manual:
+            key = dance_key(row)
+            if key in existing_by_key:
+                idx = existing_by_key[key]
+                merged[idx] = dedup_and_merge([merged[idx], row])[0]
+            else:
+                existing_by_key[key] = len(merged)
+                merged.append(row)
+        return merged
+
+    deduped_manual = dedup_and_merge(manual_rows)
+    for row in deduped_manual:
+        matched_idx = None
+        for idx, candidate in enumerate(merged):
+            if len(dedup_and_merge([candidate, row])) == 1:
+                matched_idx = idx
+                break
+        if matched_idx is not None:
+            merged[matched_idx] = dedup_and_merge([merged[matched_idx], row])[0]
+        else:
+            merged.append(row)
+    return merged
+
+
 def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetime,
               include_past: bool = False, fetcher=fetch_https,
               scenes_root: Path = REPO_ROOT / "scenes", manual_events_path: Path | None = None) -> int:
@@ -465,6 +517,10 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
             return 1
 
+        scraped_events = sorted(
+            (dict(event) for result in scenes.values() for event in result.events),
+            key=lambda e: (*sort_key(e), e["scene"], e["id"]),
+        )
         venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
         manual = ingest_manual_events(manual_events_path or scenes_root / "manual-events.json",
                                       venues, now_utc)
@@ -472,7 +528,7 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             result = scenes[scene]
             result.events = [
                 hub_event(event, SCENES[scene])
-                for event in dedup_and_merge(result.events + rows)
+                for event in _merge_manual_rows(scene, result.events, rows)
             ]
             if result.status == "empty":
                 result.status = "ok"
@@ -514,6 +570,8 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
         outputs = build_feeds(active_assigned, last_updated)
         outputs["events.json"] = dump_json(
             {"lastUpdated": last_updated, "scenes": summaries, "events": events})
+        outputs["scraped-events.json"] = dump_json(
+            {"lastUpdated": last_updated, "events": scraped_events})
         outputs["venues.json"] = dump_json(venues, sort_keys=True)
         batch = {output_dir / name: text for name, text in outputs.items()}
         health_path = output_dir / "health.json"

@@ -32,7 +32,8 @@ STAMPS = {
 }
 ADDRESS = "200 W Marshall Street, Richmond, VA 23220"
 OUTPUTS = sorted(
-    ["events.json", "venues.json", "health.json", "feeds.json", "calendar.ics", "feed.xml"]
+    ["events.json", "scraped-events.json", "venues.json", "health.json", "feeds.json",
+     "calendar.ics", "feed.xml"]
     + [f"calendar-{s}.ics" for s in ALL_SCENES] + [f"feed-{s}.xml" for s in ALL_SCENES])
 
 
@@ -623,6 +624,80 @@ class ManualEventTests(HubTest):
         for scene in ("film", "comedy"):
             occurrence, = self.scene_events(scene)
             self.assertTrue(occurrence["uid"].startswith(f"{scene}-"))
+
+    def test_manual_dance_row_does_not_collapse_parallel_dance_classes(self):
+        class_a = make_event(
+            source="dance-space", title="Beginner Salsa", date="2026-12-20", startTime="18:00",
+            location="The Dance Space", address="6004 W Broad St, Richmond, VA 23230",
+            url="https://thedancespace.com/salsa", description="Beginner salsa class.",
+            cost="", costValue=None, danceStyles=["salsa"], eventType="class", level="beginner",
+        )
+        class_b = make_event(
+            source="dance-space", title="Intermediate Bachata", date="2026-12-20", startTime="18:00",
+            location="The Dance Space", address="6004 W Broad St, Richmond, VA 23230",
+            url="https://thedancespace.com/bachata", description="Intermediate bachata class.",
+            danceStyles=["bachata"], eventType="class", level="intermediate",
+        )
+        self.write_vertical("dance", [class_a, class_b])
+        self.write_manual(
+            self.manual_row(
+                scene="dance", title="Pop-up Swing Social", date="2026-12-27", startTime="20:00",
+                location="Hardywood", address="2410 Ownby Ln, Richmond, VA 23220",
+            ),
+            self.manual_row(
+                scene="dance", title="Beginner Salsa", date="2026-12-20", startTime="18:00",
+                location="The Dance Space", address="6004 W Broad St, Richmond, VA 23230",
+                cost="$15", costValue=15,
+            ),
+        )
+        self.assertEqual(self.run_hub(), 0)
+        titles = sorted(e["title"] for e in self.scene_events("dance"))
+        self.assertEqual(titles, ["Beginner Salsa", "Intermediate Bachata", "Pop-up Swing Social"])
+        salsa = next(e for e in self.scene_events("dance") if e["title"] == "Beginner Salsa")
+        self.assertEqual(salsa["cost"], "$15")
+
+    def test_removing_manual_listing_takes_effect_during_scene_outage(self):
+        scraped = make_event(source="gallery5", title="Gallery5 Burlesque", cost="", costValue=None)
+        self.write_vertical("burlesque", [scraped])
+        self.write_vertical("figure-drawing", [make_event(source="visarts", title="Figure Night")])
+        self.write_manual(
+            self.manual_row(scene="burlesque", title="Pop-up Burlesque", date="2026-12-28"),
+            {**scraped, "scene": "burlesque", "source": "manual", "cost": "$20", "costValue": 20},
+        )
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(
+            sorted(e["title"] for e in self.scene_events("burlesque")),
+            ["Gallery5 Burlesque", "Pop-up Burlesque"],
+        )
+        self.assertEqual(
+            next(e for e in self.scene_events("burlesque") if e["title"] == "Gallery5 Burlesque")["cost"],
+            "$20",
+        )
+
+        # Clear manual listings and simulate a Burlesque source outage.
+        self.write_manual()
+        (self.sites / "rva-burlesque-calendar/site/data/events.json").unlink()
+        self.assertEqual(self.run_hub(), 0)
+        burl = self.scene_events("burlesque")
+        self.assertEqual([e["title"] for e in burl], ["Gallery5 Burlesque"])
+        self.assertEqual(burl[0]["cost"], "")
+        self.assertIsNone(burl[0]["costValue"])
+
+    def test_manual_rows_require_date_location_address_and_strip_coords(self):
+        self.write_vertical("burlesque", [make_event(source="gallery5", title="Base")])
+        self.write_manual(
+            self.manual_row(scene="film", title="Valid Manual", lat=37.55, lng=-77.45),
+            self.manual_row(scene="film", title="No Date", date=""),
+            self.manual_row(scene="burlesque", title="No Location", location=""),
+            self.manual_row(scene="figure-drawing", title="Null Address", address=None),
+        )
+        self.assertEqual(self.run_hub(), 0)
+        film = self.scene_events("film")
+        self.assertEqual([e["title"] for e in film], ["Valid Manual"])
+        self.assertNotIn("lat", film[0])
+        self.assertNotIn("lng", film[0])
+        self.assertEqual([e["title"] for e in self.scene_events("burlesque")], ["Base"])
+        self.assertNotIn("Null Address", [e["title"] for e in self.scene_events("figure-drawing")])
 
 
 class FakeResponse(io.BytesIO):

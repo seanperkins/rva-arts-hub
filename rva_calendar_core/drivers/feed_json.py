@@ -107,6 +107,9 @@ class _DeadlineSocket:
             self._release()
 
 
+_NAT64_PREFIX = ipaddress.IPv6Network("64:ff9b::/96")
+
+
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
     def __init__(self, host, port, *, deadline, resolve):
         super().__init__(host, port=port, context=ssl.create_default_context())
@@ -117,8 +120,11 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         addresses = self._resolve(self.host, self.port, self._deadline)
         for _, _, _, _, sockaddr in addresses:
             ip = ipaddress.ip_address(sockaddr[0])
-            if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
-                ip = ip.ipv4_mapped
+            if isinstance(ip, ipaddress.IPv6Address):
+                if ip.ipv4_mapped is not None:
+                    ip = ip.ipv4_mapped
+                elif ip in _NAT64_PREFIX:
+                    ip = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
             if not ip.is_global or (
                 ip.is_multicast or ip.is_private or ip.is_loopback
                 or ip.is_link_local or ip.is_reserved or ip.is_unspecified
@@ -361,23 +367,29 @@ def _event_url(source, canonical, links) -> str:
 
 
 _PRICE = re.compile(r"(?<![\w$-])\$\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d|[.,]\d)")
-_FREE = re.compile(r"\b(?:free|no cover)\b", re.I)
+_FREE_FIELD = re.compile(r"(?<!-)\b(?:free|no\s+cover)\b(?!-)", re.I)
+_FREE_PROSE = re.compile(
+    r"(?<!-)\b(?:free\s+(?:admission|entry|event|show|to\s+attend|tickets?)|"
+    r"admission\s+is\s+free|no\s+cover)\b(?!-)",
+    re.I,
+)
 _DISCOUNT = re.compile(r"\s*(?:off\b|discount\b|(?:processing|service)\s+fee\b|fee\b)", re.I)
 
 
 def _cost(cost, description) -> tuple[str, float | None]:
-    for text in (cost, description):
+    for is_explicit_field, text in ((True, cost), (False, description)):
         prices = []
         for match in _PRICE.finditer(text):
             if not _DISCOUNT.match(text, match.end()):
                 value = float(match[1].replace(",", ""))
                 if math.isfinite(value):
                     prices.append((match.group(), value))
-        free = _FREE.search(text)
-        if free:
+        free_re = _FREE_FIELD if is_explicit_field else _FREE_PROSE
+        free = free_re.search(text)
+        if free and (is_explicit_field or not prices):
             prices.append((free.group(), 0.0))
         if prices:
-            label = cost if text == cost else " / ".join(dict.fromkeys(label for label, _ in prices))
+            label = cost if is_explicit_field else " / ".join(dict.fromkeys(label for label, _ in prices))
             return label, min(value for _, value in prices)
     return "", None
 

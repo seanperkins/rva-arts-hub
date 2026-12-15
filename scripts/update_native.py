@@ -29,6 +29,10 @@ DATA_DIRS = tuple(f"scenes/{slug}/data" for slug in NATIVE_SCENE_IDS)
 UPDATE_SUBJECT = "Update native scene data "
 
 
+class _Terminated(BaseException):
+    """Raised on SIGTERM so cleanup and process-group teardown run inside the lock."""
+
+
 def _close_browser_session(session_name: str) -> None:
     if not SESSION_RE.fullmatch(session_name):
         return
@@ -42,16 +46,16 @@ def _close_browser_session(session_name: str) -> None:
         pass
 
 
-def _run_git(*args, check=True):
+def _run_git(*args):
     return subprocess.run(
         ["git", *args], cwd=REPO_ROOT, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
-        check=check, capture_output=True, text=True, errors="surrogateescape",
+        check=True, capture_output=True, text=True, errors="surrogateescape",
     )
 
 
-def _status_paths(*pathspecs) -> list[str]:
+def _status_paths() -> list[str]:
     status = _run_git(
-        "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames", "--", *pathspecs,
+        "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames",
     ).stdout
     return [record[3:] for record in status.split("\0") if record]
 
@@ -145,7 +149,7 @@ def _run_scraper(run_session: str) -> None:
     except subprocess.TimeoutExpired as exc:
         _terminate_scraper(proc)
         raise RuntimeError(f"native scraper timed out after {SCRAPE_TIMEOUT_SECONDS}s") from exc
-    except KeyboardInterrupt:
+    except BaseException:
         _terminate_scraper(proc)
         raise
     if status:
@@ -156,9 +160,8 @@ def _stage_and_publish(base_sha: str, stage_dir: Path) -> None:
     _require_main()
     if _run_git("rev-parse", "HEAD").stdout.strip() != base_sha:
         raise RuntimeError("local HEAD moved during native scrape")
-    paths = _status_paths(*DATA_DIRS)
+    paths = _status_paths()
     _require_native_paths(paths)
-    _require_native_paths(_status_paths())
     if not paths:
         return
     stage_dir.mkdir()
@@ -179,21 +182,21 @@ def _stage_and_publish(base_sha: str, stage_dir: Path) -> None:
         destination = REPO_ROOT / path
         if destination.parent.resolve() != destination.parent:
             raise RuntimeError(f"symlinked destination directory: {destination.parent}")
+        if destination.exists() or destination.is_symlink():
+            if not stat.S_ISREG(os.lstat(destination).st_mode):
+                raise RuntimeError(f"expected a regular destination file: {path}")
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(stage_dir / path, destination)
 
     _run_git("add", "--", *paths)
     raw = _run_git("diff", "--cached", "--raw", "-z", "--no-renames").stdout
+    if not raw:
+        return
     entries = iter(raw.split("\0")[:-1])
     for metadata, path in zip(entries, entries, strict=True):
         _require_native_paths([path])
         if metadata.split()[1] != "100644":
             raise RuntimeError(f"expected staged mode 100644: {path}")
-    diff = _run_git("diff", "--cached", "--quiet", check=False)
-    if diff.returncode == 0:
-        return
-    if diff.returncode != 1:
-        diff.check_returncode()
     _run_git("commit", "-m", f"{UPDATE_SUBJECT}{date.today()}")
     _run_git("push", "origin", "main")
 
@@ -216,7 +219,7 @@ def _update(lock: PipelineLock) -> None:
         lock.run_fenced(lambda: _stage_and_publish(base_sha, stage_dir))
     except LockHeldError:
         raise
-    except (Exception, KeyboardInterrupt):
+    except (Exception, KeyboardInterrupt, _Terminated):
         if base_sha is not None:
             try:
                 lock.run_fenced(_rollback)
@@ -232,15 +235,23 @@ def _update(lock: PipelineLock) -> None:
             print(exc, file=sys.stderr)
 
 
+def _handle_sigterm(_signum, _frame) -> None:
+    raise _Terminated("received SIGTERM")
+
+
 def main() -> int:
     os.chdir(REPO_ROOT)
+    previous_sigterm = signal.getsignal(signal.SIGTERM)
+    signal.signal(signal.SIGTERM, _handle_sigterm)
     try:
         with PipelineLock(REPO_ROOT / ".cache/native-update.lock", stale_seconds=LOCK_STALE_SECONDS) as lock:
             _update(lock)
-    except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+    except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt, _Terminated) as exc:
         detail = exc.stderr.strip() if isinstance(exc, subprocess.CalledProcessError) and exc.stderr else exc
         print(f"Native update failed: {detail}", file=sys.stderr)
-        return 1
+        return 143 if isinstance(exc, _Terminated) else 1
+    finally:
+        signal.signal(signal.SIGTERM, previous_sigterm)
     return 0
 
 

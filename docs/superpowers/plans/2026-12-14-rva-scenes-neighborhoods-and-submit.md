@@ -1,7 +1,6 @@
 # RVA Indie Arts Hub v3 Implementation Plan
 
-**Spec:** `docs/superpowers/specs/2026-12-14-rva-scenes-neighborhoods-and-submit-design.md` (Rev 7, commit `b3a6d72`, unanimously approved target `plan-571908f27a97`)
-**Locked Invariants:** `.tmp/spec-debate-v3/plan-invariants.md`
+**Spec:** `docs/superpowers/specs/2026-12-14-rva-scenes-neighborhoods-and-submit-design.md` (Rev 7, commit `b3a6d72`, approved target `plan-571908f27a97`)
 
 ## Execution Strategy
 

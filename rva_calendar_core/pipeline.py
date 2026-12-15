@@ -171,7 +171,8 @@ class _Run:
             if cached:
                 return status, rows, cached.scraped_at, None, quarantined
             self.cache.set(source_id, rows, url=source.get("url") or source.get("startUrl"),
-                           now_utc=self.now)
+                           now_utc=self.now,
+                           keep_active_last_good=(self.config.merge_mode != "replace"))
             if dance and (rows or not any(is_active_at(r, self.now) for r in prior_rows)):
                 self.snapshots[source_id] = rows
             return status, rows, self.cache.cache[source_id].scraped_at, None, quarantined

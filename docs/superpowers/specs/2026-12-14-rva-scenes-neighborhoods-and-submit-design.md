@@ -1,7 +1,7 @@
 # RVA Indie Arts Hub Expansion: 5 Native Scenes, Neighborhood Filter & Community Submissions
 
-**Date:** 2026-12-14 (Rev 7 — resolves Round 6 grounder Connection: close response-stream ownership finding)
-**Status:** Design spec Rev 7 for final debate sign-off
+**Date:** 2026-12-14 (Rev 7)
+**Status:** Approved (`plan-571908f27a97`)
 **Primary Repo:** `rva-arts-hub` (authoritative owner of `rva_calendar_core`; the 3 external vertical repos `rva-burlesque-calendar`, `rva-dance-calendar`, and `rva-figure-drawing-calendar` remain untouched; `personal-site` is updated via manifest sync at delivery)
 
 ---
