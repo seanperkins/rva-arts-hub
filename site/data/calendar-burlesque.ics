@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub
-DTSTAMP:20261214T232928Z
+DTSTAMP:20261215T040038Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Karaokque - Karaoke Sing & Striptactular
@@ -40,7 +40,7 @@ URL:https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-str
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
-DTSTAMP:20261214T232928Z
+DTSTAMP:20261215T040038Z
 DTSTART;TZID=America/New_York:20261219T200000
 DTEND;TZID=America/New_York:20261219T230000
 SUMMARY:Lovely Holiday Four! | 18+
@@ -56,7 +56,7 @@ URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261214T232928Z
+DTSTAMP:20261215T040038Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -70,7 +70,7 @@ URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261214T232928Z
+DTSTAMP:20261215T040038Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow

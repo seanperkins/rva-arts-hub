@@ -23,4 +23,324 @@ DTSTART:20071104T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:comedy-2026-12-15-1930-coalition-theater-699cfdea@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261215T193000
+DTEND;TZID=America/New_York:20261215T203000
+SUMMARY:CLASS ACTION: Sketch Showcase
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Featuring the Coalition's latest class of Sketch 101 Students! 
+ The Coalition Theater’s session of comedy classes has come to a close\, 
+ which means it’s time for the students to take the stage in another edit
+ ion of the Coalition tradition\, CLASS ACTION. Featured Class Sketch 101 w
+ ith Nolan Hicks\n\nCost: $12.00\n\nMore info: https://rvacomedy.com/show/c
+ lass-action-sketch-showcase-3/
+URL:https://rvacomedy.com/show/class-action-sketch-showcase-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-17-1930-coalition-theater-b361ca4a@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261217T193000
+DTEND;TZID=America/New_York:20261217T203000
+SUMMARY:House Special: My Gentleman Caller & Beautiful Numbers
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Long form improv from My Gentleman Caller & Beautiful Numbers! 
+ The Coalition Theater presents a selection of teams performing long form i
+ mprov inspired by your suggestions. This week features My Gentleman Caller
+  & Beautiful Numbers! My Gentleman Caller cast: Celeste Canady\, Chris Sil
+ va\, Emma Bailey\, Haley Parker\, McKay Fritz\, Ryan Casey\, Sam Rizzo\, T
+ iffany Boyd Coach: Ryan Dondero Beautiful Numbers cast: Diana Yang\, Conor
+  Lobb\, Elliott Roullard\, Nabeeha Emran\, Shelby Ware\, Dan Lindgren\, As
+ hley Padaon\, Saji Sharma Coach: Kenneth Stephens This show is $12 ($6 at 
+ the door w/ college ID)\n\nCost: $12.00\n\nMore info: https://rvacomedy.co
+ m/show/house-special-my-gentleman-caller-beautiful-numbers-3/
+URL:https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-
+ numbers-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-17-2100-coalition-theater-bb045baa@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261217T210000
+DTEND;TZID=America/New_York:20261217T220000
+SUMMARY:Community Night: Jambalaya
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Get on stage with members of the Coalition and other local impr
+ ovisers in this improv game jam! One of the Coalition's longest running sh
+ ows\, Jambalaya is the improv jam that requires YOUR suggestions and parti
+ cipation! You're invited to get on stage with Coalition improvisers and pl
+ ay improvised games kinda like the stuff you'd see on Whose Line is it Any
+ way? The rules are simple: anyone is welcome to put their name in the Jamb
+ alaya Crockpot of Destiny to be chosen\, at random\, to get up and play th
+ roughout the night. Tickets: Pay what you wish or Free if you sign up to p
+ lay!\n\nMore info: https://rvacomedy.com/show/community-night-jambalaya-31
+ /
+URL:https://rvacomedy.com/show/community-night-jambalaya-31/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-18-1930-coalition-theater-0d172069@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261218T193000
+DTEND;TZID=America/New_York:20261218T203000
+SUMMARY:Vignettes
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:An exploration of the small moments that make up everyday life.
+  “All the world’s a stage\, And all the men and women merely players.
+ ” Take a night off from your performance to watch scenes plucked from th
+ e world around you. Special thank you to Louis Kornfeld for creating the f
+ orm The Blackout. Tickets $12 ($6 at door w/ student ID) Graphics by Eric 
+ Gordon\n\nCost: $12.00\n\nMore info: https://rvacomedy.com/show/vignettes-
+ 2/
+URL:https://rvacomedy.com/show/vignettes-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-18-1930-bridge9-theater-208ace64@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261218T193000
+DTEND;TZID=America/New_York:20261218T213000
+SUMMARY:Quick-Prov: Fast Paced Improv
+LOCATION:Crescent Collective\, 1800 Decatur St.\, Richmond\, VA
+DESCRIPTION:A fast-paced improv show where an all-star cast of improvisers 
+ turns audience suggestions into short games and scenes.\n\nMore info: http
+ s://www.bridge9theater.com/tickets
+URL:https://www.bridge9theater.com/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-18-2100-coalition-theater-5e4e3428@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261218T210000
+DTEND;TZID=America/New_York:20261218T223000
+SUMMARY:Indie Improv Special!
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Featuring Find Your Horse and Superfuzz Some improv teams are b
+ orn from auditions and other are forged in friendship. Indie special is a 
+ celebration of those teams that came together from a group of people likin
+ g each other enough to say “hey I think we should do a show. This week
+ ’s indie special features the following teams: Find your Horse A ramblin
+ g band of slackers who build strong characters and follow them from one wi
+ ld situation to another\, never knowing what comes next. Superfuzz Eric Go
+ rdon and Matt Micou take you on an improvised trip you never asked to go o
+ n with people you barely know. Graphic Design by Eric Gordon\n\nCost: $12.
+ 00\n\nMore info: https://rvacomedy.com/show/indie-improv-special/
+URL:https://rvacomedy.com/show/indie-improv-special/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-19-1900-coalition-theater-0cb02fe7@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261219T190000
+DTEND;TZID=America/New_York:20261219T200000
+SUMMARY:Queeries
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:An improvisational investigation into the lives of Queer folks.
+  A storytelling show where we hear from some of Coalition's finest LGBTQ+ 
+ performers and see how they spin their tales of the past into some improvi
+ sational catharsis. Tickets $12 ($6 at door w/ student ID) Produced by Jos
+ h Wright Graphic Design by Eric Gordon\n\nCost: $12.00\n\nMore info: https
+ ://rvacomedy.com/show/queeries-2/
+URL:https://rvacomedy.com/show/queeries-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-19-1930-bridge9-theater-07cb97a0@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261219T193000
+DTEND;TZID=America/New_York:20261219T213000
+SUMMARY:Shakes'n Not Stirred Presents: A Christmas Carol
+LOCATION:Blue Bee Cider\, 4811 Bethlehem Rd.\, Richmond\, VA
+DESCRIPTION:Shakes'n Not Stirred presents A Christmas Carol. Also listed fo
+ r Dec 12\, which has already passed.\n\nMore info: https://www.bridge9thea
+ ter.com/tickets
+URL:https://www.bridge9theater.com/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-19-2100-coalition-theater-e86c775a@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261219T210000
+DTEND;TZID=America/New_York:20261219T223000
+SUMMARY:Improv Three-For-All: Comedy From a Can
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Bring 3 cans of food\, see 3 acts for free! It's an improv trip
+ le threat trifecta triumvirate! This month\, get 3x the improvisational ta
+ lent for FREE when you bring 3 cans to benefit Feedmore Act I: Hot Compute
+ r\, established circa summer 2023\, is an independent team of Coalition im
+ provisers. You might recognize them from your favorite house teams or sket
+ ch teams. Their fast-paced improv is sure to delight all five of your sens
+ es! Cast: Chandler Brooks\, Jessica Brooks\, Nolan Hicks\, Madeline Smith\
+ , Nick Tenaglia Act II: Power Nap - Drift away to the dulcet tones of Powe
+ r Nap\, an improv troupe that’s perfect to study/relax to! Power Nap per
+ forms an improv form known as the ‘Spokane\,’ AKA the ‘Pretty Flower
+ \,’ which starts with a group of people in a place of YOUR choosing\, ex
+ plores how they got there\, and tries to figure out where they’re going 
+ next!’ Cast: Ben Brown\, Bonnie Frieden\, McKay Fritz\, Nate Shepherd\, 
+ Amber Swensen Act III: Horse Apples often refers to themselves as "the bes
+ t damn comedy in RVA\," and they're hoping the tagline will catch on. With
+  10\,000 shows & 120 years combined stage time\, these guys have wasted hu
+ ge chunks of their lives on comedy. You’d be a total jerk to miss it. Cr
+ edits include: Second City\, iO\, Annoyance\, ComedySportz\, WIT. Featurin
+ g the captivating Wheel of Forms! Cast: Patrick Gantz\, Barry Hite\, Nick 
+ Leveski\, Matt Micou\, David Pijor Graphics Design by Eric Gordon Tickets 
+ $12 ($6 w/ student ID) or FREE with 3 cans at the door\n\nCost: $12.00\n\n
+ More info: https://rvacomedy.com/show/improv-three-for-all-comedy-from-a-c
+ an/
+URL:https://rvacomedy.com/show/improv-three-for-all-comedy-from-a-can/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20261226T210000
+DTEND;TZID=America/New_York:20261226T223000
+SUMMARY:Champions Comedy: Home for the Holidays!
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Warm up your holiday night with a fantastic showcase of Virgini
+ a stand-up comedy. Need a fun escape from the decorating\, the turkey\, or
+  the robust snoring coming outta Grandpa? Whether you're running away from
+  home or looking for something great to do with the family\, we've got you
+  covered. Accessible\, welcoming\, and hearty laughs guaranteed. Come grab
+  a drink\, some snacks that aren't gravy-flavored\, and enjoy a top tier n
+ ight of live stand-up comedy! Host: Sarah Ahmed Full Line-up: Mia Ross Bla
+ ke Carlson Erica Dee Nadine Donnachie Taylor O’Sullivan Headliner - Lucy
+  Bonino PG-13 content Tickets $15 ($7 at door w/ student ID)\n\nCost: $15.
+ 00\n\nMore info: https://rvacomedy.com/show/champions-comedy-home-for-the-
+ holidays-2/
+URL:https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270109T173000
+DTEND;TZID=America/New_York:20270109T183000
+SUMMARY:The Saturday Matinee
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Featuring: Teams from a Hat! The Saturday Matinee is a monthly 
+ improv comedy show featuring your favorite local performers and comedy at 
+ a reasonable hour. Come catch a show before dinner and be home in your com
+ fiest PJs by bedtime! Each Matinee features long form improv comedy from t
+ wo ensembles: one preexisting Richmond improv team and one Team from a Hat
+ \, made up of a selection of improvisers chosen at random at the previous 
+ month’s show. What is long form improv\, you ask? Good question! It is t
+ heater that is entirely made up on the spot. To your eyes\, it will feel l
+ ike a short play or sketch show. You may even wonder\, at times\, if the p
+ erformers are using ideas they came up with beforehand and practiced toget
+ her. But trust us\, none of it is pre-planned. Come witness the magic. Sho
+ w Time: 5:30 p.m. Entry Fee: Pay What You Wish January Team from a Hat Cas
+ t: Brooke Biastock\, Carter Chassey\, Alex Flowers\, Christ Foster-Baril\,
+  Jessica Mardian\, Eleanor Ritzman\, Shelby Ware\, Alexandra Williams\, Pa
+ ige Williamson January Team from a Hat Coach: J McClain January Featured T
+ eam: My Gentleman Caller. Ring ring. Pick up the phone. It’s My Gentlema
+ n Caller\, a Coalition Theater House Team. We’re calling today about you
+ r Medicare Part B eligibility. No? Not interested? Okay\, well\, in that c
+ ase\, we’d love to make some stuff up for you. It’s serious and not. F
+ un and sincere. Wild games and heartfelt connection. It’s all of it\, ba
+ bybeeeee. My Gentleman Caller Cast: Emma Bailey\, Tiffany Boyd\, Celeste C
+ anady\, Ryan Casey\, McKay Fritz\, Haley Parker\, Sam Rizzo\, Chris Silva 
+ Team from a Hat – Rules for Entry Are you an improviser who would like t
+ o be on next month’s Team from a Hat? Signing up is easy! All you have t
+ o do is come to the Saturday Matinee and throw your name in the Hat. At th
+ e end of the show\, we will draw eight names to join forces and become nex
+ t month’s Team from a Hat. To sign up for a Team from a Hat\, you must h
+ ave completed the basic improv curriculum at any comedy theater. For examp
+ le\, if you trained at Coalition\, you must have completed the classes thr
+ ough level 301. No other experience is required. Each Team from a Hat is p
+ rovided a dedicated coach for the month and will have three rehearsals tog
+ ether leading up to that month’s show. Rehearsals will be on Mondays at 
+ 7:00 to 9:00 p.m. Members of the current month’s Team from a Hat must wa
+ it one month (i.e.\, to the next show) to put their name back in the Hat. 
+ FEBRUARY SHOW INFO: The next show after this one will be on Saturday\, Feb
+ ruary 13 at 5:30 p.m. Team from a Hat rehearsals for that show will be Jan
+ uary 25\, February 1\, and February 8. The coach will be Michelle Murgia. 
+ Producer: Nate Shepherd Graphic Design: Eric Gordon Art: Sterling Frost Qu
+ estions about the show? Email nate@nateshepherd.com.\n\nCost: Free\n\nMore
+  info: https://rvacomedy.com/show/the-saturday-matinee-7/
+URL:https://rvacomedy.com/show/the-saturday-matinee-7/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-29-1930-coalition-theater-65e0f3fd@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270129T193000
+DTEND;TZID=America/New_York:20270129T203000
+SUMMARY:Benny Feldman
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Benny Feldman returns to Coalition for another night of stand-u
+ p! Benny Feldman is a stand-up comedian known for his one-liners about but
+ terflies\, frogs\, and such\, and for performing with Tourette’s syndrom
+ e. Feldman’s debut stand-up special\, Butterfly Pavilion\, was just rele
+ ased in October of 2026. Feldman was named one of the New Faces at the 202
+ 2 Just For Laughs Festival in Montreal\, performed on Comedy Central as pa
+ rt of their 2023 Stand-Up Featuring series\, and performed at the Netflix 
+ is a Joke Festival in 2024. You can catch Feldman on tour\, migrating acro
+ ss America like a monarch butterfly.\n\nCost: $20.00\n\nMore info: https:/
+ /rvacomedy.com/show/benny-feldman-2/
+URL:https://rvacomedy.com/show/benny-feldman-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-03-0000-bridge9-theater-4b9d5a77@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Closing Night (improvised musical)
+LOCATION:Firehouse\, Richmond\, VA
+DESCRIPTION:A two-act improvised musical based on audience suggestions. The
+  page says it is back February 3\, 2027 at Firehouse.\n\nMore info: https:
+ //www.bridge9theater.com/shows
+URL:https://www.bridge9theater.com/shows
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270306T190000
+DTEND;TZID=America/New_York:20270306T203000
+SUMMARY:Charlie Flynn Live in Richmond
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Brooklyn-based comedian\, Charlie Flynn\, visits Coalition Thea
+ ter! Charlie Flynn is a comedian known for his quick wit and pseudo-intell
+ ectual takes on modern life and pop culture. His standup jumps between per
+ sonal stories\, astute observations\, and fantastical spins on everyday oc
+ currences\, exploring his history as a culture-obsessed\, teacher’s pet\
+ , theatre kid. He’s gained an online following for video series like “
+ If RuPaul Judged ___” and “Papers I wrote for my liberal arts degree t
+ hinking I was saving the world.” In addition to his monthly live show in
+  Brooklyn\, Invisible Architecture\, Charlie also writes for and appears i
+ n the hit web series Spilling Your Seed with Chloe Troast\, and hosts the 
+ digital game show Data Leak. Tickets $15\n\nCost: $15.00\n\nMore info: htt
+ ps://rvacomedy.com/show/charlie-flynn-live-in-richmond/
+URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270508T093000
+DTEND;TZID=America/New_York:20270509T163000
+SUMMARY:Clown Weekend
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Two-day fundamentals workshop designed for those starting to di
+ p their toes into the clown waters. Want to be a beautiful idiot? Let’s 
+ dive into the ridiculous world of the clown\, where play is paramount\, st
+ upidity is magic\, and failure is freedom. In this weekend intensive\, we
+ ’ll use games\, movement\, and improvisation exercises to set off on a q
+ uest to make each other laugh deeply and uncontrollably. We’ll play rigo
+ rously\, invite idiotic impulses to the surface\, get comfortable with tak
+ ing risks\, and open ourselves up to the beauty of failing\, all while cul
+ tivating a well-tuned sensitivity to the audience we’re playing for. Alo
+ ng the way\, we’ll get acquainted with the feeling of being onstage with
+  nothing but our presence and our guts to guide us. This is a fundamentals
+  workshop designed for those starting to dip their toes into the clown wat
+ ers. For those with sketch/improv experience\, we’ll set aside any expec
+ tations around scene work\, cleverness\, or the fourth wall and instead go
+  searching for what makes each of us organically and undeniably ridiculous
+ . Expect trial and error and trial and error and trial and error (the erro
+ rs are where the good stuff happens). All experience levels welcome. The w
+ orkshop will run from 9:30am-4:30pm with a one-hour lunch break each day. 
+ Participants will be asked to work quickly and embrace moments of uncertai
+ nty—so the more ready you are to dive in\, the more we can play\, fail\,
+  and discover together as a group. About the instructor Daniel Maseda (he/
+ him) is a performer from Washington\, DC. His solo show “BE GOOD!” WIT
+ H PAULETTE has played to cult acclaim internationally\, receiving nominati
+ ons for the Comedians’ Choice Award for Best Show and the NextUp Biggest
+  Award in Comedy at the 2026 Edinburgh Fringe. Alongside his performing\, 
+ Daniel leads workshops on clown\, improvisation\, and devising. He teaches
+  at École Philippe Gaulier. Time: May 8-9. 9:30am-4:30pm (with 1hr break 
+ each day\, 12 class hours total) Pricing: $200 early bird (available until
+  January 1st) $250 regular\n\nCost: $200.00\n\nMore info: https://rvacomed
+ y.com/show/clown-weekend/
+URL:https://rvacomedy.com/show/clown-weekend/
+END:VEVENT
 END:VCALENDAR

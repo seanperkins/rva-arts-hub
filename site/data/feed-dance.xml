@@ -6,16 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-dance.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Mon, 14 Dec 2026 23:29:28 +0000</lastBuildDate>
-  <item>
-    <title>Bronze 2&amp;3 Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">dance-2026-12-14-1945-arthurmurray-75522d41@rva-arts-hub</guid>
-    <pubDate>Tue, 15 Dec 2026 00:45:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Monday, December 14, 2026 · 7:45pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Bronze 2 &amp; 3 group dance class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
+  <lastBuildDate>Tue, 15 Dec 2026 04:00:38 +0000</lastBuildDate>
   <item>
     <title>Line Dancing</title>
     <link>https://www.thepark.com/line-dancing/</link>

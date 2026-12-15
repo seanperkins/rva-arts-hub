@@ -23,4 +23,36 @@ DTSTART:20071104T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270110T130000
+DTEND;TZID=America/New_York:20270110T160000
+SUMMARY:Film | Van Gogh
+LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
+ oulevard\, Richmond\, VA 23220
+DESCRIPTION:Maurice Pialat's 1991 film (158 mins\, rated R) portrays Vincen
+ t van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with t
+ he exhibition The Impressionist Revolution: Monet to Matisse from the Dall
+ as Museum of Art.\n\nCost: Member $5\; General Admission $8\n\nMore info: 
+ https://www.vmfa.museum/events/film-van-gogh
+URL:https://www.vmfa.museum/events/film-van-gogh
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
+DTSTAMP:20261215T040038Z
+DTSTART;TZID=America/New_York:20270121T180000
+DTEND;TZID=America/New_York:20270121T190000
+SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
+LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
+ oulevard\, Richmond\, VA 23220
+DESCRIPTION:Screening of the documentary Have You Seen My Gods?\, followed 
+ by a conversation and Q&A with director Amitabh Joshi and producer Bibhaka
+ r Shakya. It is part of the VMFA Circle Lecture Series\, which is open to 
+ members at the Friends Circle level and above. It is offered in person and
+  on Zoom.\n\nCost: Member Free\n\nMore info: https://www.vmfa.museum/event
+ s/circle-lecture-have-you-seen-my-gods-screening-conversation
+URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
+ eening-conversation
+END:VEVENT
 END:VCALENDAR

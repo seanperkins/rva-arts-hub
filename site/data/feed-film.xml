@@ -6,6 +6,27 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-film.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Mon, 14 Dec 2026 23:29:28 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:00:38 +0000</lastBuildDate>
+  <item>
+    <title>Film | Van Gogh</title>
+    <link>https://www.vmfa.museum/events/film-van-gogh</link>
+    <guid isPermaLink="false">film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 18:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 1pm – 4pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member $5; General Admission $8</p><p>Maurice Pialat&#x27;s 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.</p>]]></description>
+    <category>film</category>
+    <category>screening</category>
+    <category>art</category>
+  </item>
+  <item>
+    <title>Circle Lecture | Have You Seen My Gods? Screening &amp; Conversation</title>
+    <link>https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation</link>
+    <guid isPermaLink="false">film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub</guid>
+    <pubDate>Thu, 21 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member Free</p><p>Screening of the documentary Have You Seen My Gods?, followed by a conversation and Q&amp;A with director Amitabh Joshi and producer Bibhakar Shakya. It is part of the VMFA Circle Lecture Series, which is open to members at the Friends Circle level and above. It is offered in person and on Zoom.</p>]]></description>
+    <category>film</category>
+    <category>documentary</category>
+    <category>talk</category>
+    <category>screening</category>
+  </item>
 </channel>
 </rss>

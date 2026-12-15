@@ -5,6 +5,12 @@
     "lng": -77.4375,
     "location": "Artspace"
   },
+  "109 w 15th st richmond va 23224": {
+    "address": "109 W 15th St, Richmond, VA 23224",
+    "lat": 37.5204989,
+    "lng": -77.4477837,
+    "location": "Studio Two Three"
+  },
   "110 n 18th st richmond va 23223": {
     "address": "110 N 18th St, Richmond, VA 23223",
     "lat": 37.5342474,
@@ -29,6 +35,12 @@
     "lng": -77.4568289,
     "location": "Firehouse Theatre"
   },
+  "1800 decatur st richmond va": {
+    "address": "1800 Decatur St., Richmond, VA",
+    "lat": 37.5167182,
+    "lng": -77.4481915,
+    "location": "Crescent Collective"
+  },
   "1800 decatur st richmond va 23224": {
     "address": "1800 Decatur St, Richmond, VA 23224",
     "lat": 37.5167182,
@@ -41,11 +53,17 @@
     "lng": -77.4628,
     "location": "Visual Arts Center of Richmond"
   },
+  "1914 w main st richmond va": {
+    "address": "1914 W. Main St., Richmond, VA",
+    "lat": 37.5492524,
+    "lng": -77.4652048,
+    "location": "Visual Arts Center of Richmond"
+  },
   "200 n arthur ashe blvd richmond va 23220": {
     "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
     "lat": 37.5567,
     "lng": -77.4743,
-    "location": "VMFA Studio School"
+    "location": "Cheek Theater, Virginia Museum of Fine Arts"
   },
   "200 w marshall st richmond va 23220": {
     "address": "200 West Marshall Street, Richmond, VA 23220",
@@ -113,11 +131,17 @@
     "lng": -77.4713878,
     "location": "Strangeways Brewing RVA – Scotts Addition"
   },
+  "319 w broad st richmond va 23220": {
+    "address": "319 West Broad Street, Richmond, VA 23220",
+    "lat": 37.5473065,
+    "lng": -77.4453639,
+    "location": "1708 Gallery"
+  },
   "320 hull st richmond va 23224": {
-    "address": "320 Hull Street, Richmond, VA 23224",
+    "address": "320 Hull St, Richmond, VA 23224",
     "lat": 37.5276,
     "lng": -77.4399,
-    "location": "Art Works Inc"
+    "location": "Art Works"
   },
   "3300 w clay st richmond va 23230": {
     "address": "3300 W Clay St, Richmond, VA 23230",
@@ -142,6 +166,12 @@
     "lat": 37.644542,
     "lng": -77.5716729,
     "location": "Arthur Murray Richmond"
+  },
+  "4811 bethlehem rd richmond va": {
+    "address": "4811 Bethlehem Rd., Richmond, VA",
+    "lat": 37.5916736,
+    "lng": -77.4888639,
+    "location": "Blue Bee Cider"
   },
   "4811 bethlehem rd richmond va 23230": {
     "address": "4811 Bethlehem Rd, Richmond, VA 23230",
@@ -173,11 +203,17 @@
     "lng": -76.7308638,
     "location": "Our Saviour’s Lutheran Church"
   },
+  "8 w broad st richmond va 23220": {
+    "address": "8 W Broad St, Richmond, VA, 23220",
+    "lat": 37.545667,
+    "lng": -77.442283,
+    "location": "Coalition Theater"
+  },
   "richmond va": {
     "address": "Richmond, VA",
     "lat": 37.5385087,
     "lng": -77.43428,
-    "location": "RVA Burlesque Festival (multiple venues)"
+    "location": "Firehouse"
   },
   "scott s addition richmond va": {
     "address": "Scott's Addition, Richmond, VA",
