@@ -210,6 +210,24 @@ class FrontendSafetyTest(unittest.TestCase):
         self.assertRegex(form, r'<p class="hp-field" aria-hidden="true">[^<]*<label>[^<]*<input\b[^>]*name="bot-field"')
         self.assertNotIn('name="form-name"', form)
 
+    def test_social_unfurl_metadata_and_og_image(self):
+        for tag in (
+            'property="og:type" content="website"',
+            'property="og:url" content="https://rva-arts-hub.netlify.app/"',
+            'property="og:image" content="https://rva-arts-hub.netlify.app/og-image.png"',
+            'property="og:image:width" content="1200"',
+            'property="og:image:height" content="630"',
+            'name="twitter:card" content="summary_large_image"',
+            'name="twitter:image" content="https://rva-arts-hub.netlify.app/og-image.png"',
+            'rel="icon" type="image/svg+xml" href="favicon.svg"',
+        ):
+            self.assertIn(tag, self.html)
+        og_bytes = (SITE / "og-image.png").read_bytes()
+        self.assertTrue(og_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(int.from_bytes(og_bytes[16:20], "big"), 1200)
+        self.assertEqual(int.from_bytes(og_bytes[20:24], "big"), 630)
+        self.assertTrue((SITE / "favicon.svg").is_file())
+
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
     def test_submission_options_match_python_and_js_registries(self):
         script = (
