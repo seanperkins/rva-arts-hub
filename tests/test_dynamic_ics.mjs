@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+  MAX_NEIGHBORHOOD_CHARS, NEIGHBORHOODS, NEIGHBORHOOD_IDS, SCENE_IDS,
   buildCanonicalQuery, canonicalVenueParam, describeFilterSummary, effectiveCost, eventKey,
   extractTags, filterEvents, googleCalendarUrl, isActiveAt, isIcsEligible, isSafeHttpUrl,
   matchesCost, matchesTags, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
@@ -102,9 +103,9 @@ test("query names are case-sensitive and repeated values follow precedence", () 
   assert.equal(state.q, "Ana");
   assert.equal(state.venue, "Gallery 5");
   assert.deepEqual([...parseQueryState("?scene=dance&scene=burlesque").scenes], ["burlesque", "dance"]);
-  assert.equal(parseQueryState("?Scenes=dance").scenes.size, 3);
-  assert.equal(parseQueryState("?scene=dance&scenes=unknown").scenes.size, 3);
-  assert.equal(parseQueryState("?scene=dance&scenes=").scenes.size, 3);
+  assert.deepEqual([...parseQueryState("?Scenes=dance").scenes], SCENE_IDS);
+  assert.deepEqual([...parseQueryState("?scene=dance&scenes=unknown").scenes], SCENE_IDS);
+  assert.deepEqual([...parseQueryState("?scene=dance&scenes=").scenes], SCENE_IDS);
 
   const { query: view } = buildCanonicalQuery(state);
   assert.deepEqual(parseQueryState(view), state);
@@ -112,6 +113,43 @@ test("query names are case-sensitive and repeated values follow precedence", () 
   assert.equal(ics, "scenes=burlesque%2Cdance&maxCost=12.5&venue=Gallery+5&tag=salsa%2Cbachata&q=Ana&event=event-1&download=1");
   assert.equal(parseQueryState("?month=2027-13&day=2027-02-29").day, "");
   assert.equal(parseQueryState("?month=2027-13").month, "");
+});
+
+test("neighborhoods require exact keys and slugs and serialize in registry order", () => {
+  const state = parseQueryState("?Neighborhood=manchester&neighborhood=Carytown,scotts-addition"
+    + "&neighborhood=%20arts-district%20,scotts-addition,unknown");
+  assert.deepEqual(state.neighborhoods, ["arts-district", "scotts-addition"]);
+  const expected = "neighborhood=arts-district%2Cscotts-addition";
+  assert.equal(buildCanonicalQuery(state).query, expected);
+  assert.deepEqual(parseQueryState(expected), state);
+  assert.deepEqual(parseQueryState("?NEIGHBORHOOD=manchester&neighborhood=Carytown").neighborhoods, []);
+  assert.equal(buildCanonicalQuery({ neighborhoods: ["Carytown", "unmapped"] }).query, "");
+  assert.equal(buildCanonicalQuery({
+    neighborhoods: ["scotts-addition", "arts-district", "scotts-addition", "Carytown"],
+  }, { forIcs: true }).query, expected);
+  assert.equal(describeFilterSummary(state), "All scenes · Arts District & Downtown, Scott's Addition");
+});
+
+test("neighborhood limit counts the full decoded value before splitting or trimming", () => {
+  assert.equal(MAX_NEIGHBORHOOD_CHARS, 240);
+  const base = "neighborhood=carytown&neighborhood=";
+  const padding = "+".repeat(MAX_NEIGHBORHOOD_CHARS - "carytown,".length);
+  assert.deepEqual(parseQueryState(base + padding).neighborhoods, ["carytown"]);
+  assert.deepEqual(parseQueryState(base + padding + "+").neighborhoods, []);
+  assert.deepEqual(parseQueryState(base + ",".repeat(240)).neighborhoods, []);
+  const all = parseQueryState("neighborhood=" + NEIGHBORHOOD_IDS.join(","));
+  assert.deepEqual(all.neighborhoods, NEIGHBORHOOD_IDS);
+  assert.deepEqual(parseQueryState(buildCanonicalQuery(all).query).neighborhoods, NEIGHBORHOOD_IDS);
+});
+
+test("neighborhood registry IDs, labels and order match Python", () => {
+  const python = spawnSync("python3", ["-c",
+    "import json; from hub_lib.neighborhoods import NEIGHBORHOODS, NEIGHBORHOOD_IDS; "
+    + "print(json.dumps([NEIGHBORHOODS, NEIGHBORHOOD_IDS]))",
+  ], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.ifError(python.error);
+  assert.equal(python.status, 0, python.stderr);
+  assert.deepEqual(JSON.parse(python.stdout), [NEIGHBORHOODS, NEIGHBORHOOD_IDS]);
 });
 
 test("field limits count decoded characters and the canonical URL reports the full encoded budget", () => {
@@ -244,7 +282,7 @@ const request = (query = "", method = "GET") => new Request("https://example.net
 
 function assertHeaders(response, status) {
   assert.equal(response.status, status);
-  assert.equal(response.headers.get("Netlify-Vary"), "query=scenes|scene|maxCost|cost|venue|tag|q|event|download");
+  assert.equal(response.headers.get("Netlify-Vary"), "query=scenes|scene|neighborhood|maxCost|cost|venue|tag|q|event|download");
   assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
   assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
   assert.equal(response.headers.get("Cache-Control"), status === 200 ? "public, max-age=300" : "no-store");
@@ -261,6 +299,7 @@ test("GET serves an evergreen collection and HEAD preserves response headers and
   assertHeaders(get, 200);
   assert.equal(get.headers.get("Content-Disposition"), 'inline; filename="rva-indie-arts.ics"');
   const calendar = await get.text();
+  assert.ok(calendar.includes("X-WR-CALDESC:Indie arts events across Richmond\\, VA.\r\n"));
   assert.match(calendar, /UID:event-1@rva-arts-hub/);
   assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 1);
   const head = await handler(request(query, "HEAD"));
@@ -278,9 +317,37 @@ test("GET serves an evergreen collection and HEAD preserves response headers and
   assert.match(await ignored.text(), /UID:event-1@rva-arts-hub/);
 });
 
+test("neighborhood collections combine with scene filters and preserve legacy burlesque feeds", async () => {
+  assert.deepEqual(SCENE_IDS, [
+    "burlesque", "dance", "figure-drawing", "film", "comedy", "makers", "drag-circus", "lit",
+  ]);
+  const events = [
+    { ...standard, scene: "burlesque", uid: "burl", neighborhood: "arts-district" },
+    { ...standard, scene: "film", uid: "film", neighborhood: "scotts-addition" },
+    { ...standard, scene: "lit", uid: "lit", neighborhood: "carytown" },
+    { ...standard, uid: "legacy" },
+  ];
+  const custom = createHandler({ loadEvents: async () => ({ lastUpdated, events }), now: () => nowMs });
+  const neighborhoods = "neighborhood=arts-district,scotts-addition";
+  for (const [query, expected] of [
+    [neighborhoods, ["burl", "film"]],
+    ["scenes=film&" + neighborhoods, ["film"]],
+    ["scenes=burlesque", ["burl"]],
+  ]) {
+    const state = parseQueryState(query);
+    assert.deepEqual(filterEvents(events, state, { nowMs }).map((event) => event.uid), expected);
+    const response = await custom(request("?" + query));
+    assertHeaders(response, 200);
+    const calendar = await response.text();
+    const uids = [...calendar.matchAll(/^UID:(.*)\r$/gm)].map(([, uid]) => uid);
+    assert.deepEqual(uids, expected);
+  }
+  assert.deepEqual(filterEvents(events, { q: "salsa" }, { nowMs }), events);
+});
+
 test("single-event lookup accepts a UID or ID and includes an ended event despite collection filters", async () => {
   for (const key of ["ended-id", "ended-uid"]) {
-    const result = await handler(request("?event=" + key + "&scenes=burlesque&q=unmatched"));
+    const result = await handler(request("?event=" + key + "&scenes=burlesque&neighborhood=carytown&q=unmatched"));
     assertHeaders(result, 200);
     assert.match(await result.text(), /UID:ended-uid/);
   }

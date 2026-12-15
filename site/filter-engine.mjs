@@ -2,13 +2,35 @@ export const SCENES = {
   burlesque: { label: "Burlesque", short: "Burl" },
   dance: { label: "Social Dance", short: "Dance" },
   "figure-drawing": { label: "Figure Drawing", short: "Draw" },
+  film: { label: "Indie Film", short: "Film" },
+  comedy: { label: "Comedy & Improv", short: "Comedy" },
+  makers: { label: "Makers & Galleries", short: "Makers" },
+  "drag-circus": { label: "Drag & Circus", short: "Drag" },
+  lit: { label: "Spoken Word & Lit", short: "Lit" },
 };
 
 export const SCENE_IDS = Object.keys(SCENES);
+export const NEIGHBORHOODS = [
+  { id: "arts-district", label: "Arts District & Downtown" },
+  { id: "scotts-addition", label: "Scott's Addition" },
+  { id: "the-fan", label: "The Fan" },
+  { id: "museum-district", label: "Museum District" },
+  { id: "carytown", label: "Carytown" },
+  { id: "manchester", label: "Manchester" },
+  { id: "shockoe", label: "Shockoe Bottom & Slip" },
+  { id: "church-hill", label: "Church Hill & East End" },
+  { id: "northside", label: "Northside & Lakeside" },
+  { id: "near-west-end", label: "Near West End" },
+  { id: "southside", label: "Southside & Forest Hill" },
+  { id: "greater-rva", label: "Greater RVA" },
+];
+export const NEIGHBORHOOD_IDS = NEIGHBORHOODS.map(({ id }) => id);
+
 export const WHEN_VALUES = ["all", "tonight", "weekend", "week", "month"];
-export const SUPPORTED_ICS_PARAMS = ["scenes", "scene", "maxCost", "cost", "venue", "tag", "q", "event", "download"];
+export const SUPPORTED_ICS_PARAMS = ["scenes", "scene", "neighborhood", "maxCost", "cost", "venue", "tag", "q", "event", "download"];
 export const MAX_QUERY_BYTES = 2048;
 export const MAX_TAG_CHARS = 200;
+export const MAX_NEIGHBORHOOD_CHARS = 240;
 
 const MAX_VENUE_CHARS = 120;
 const MAX_EVENT_CHARS = 200;
@@ -235,6 +257,9 @@ export function parseQueryState(search) {
   const sceneParam = params.has("scenes") ? "scenes" : "scene";
   const requested = new Set(params.getAll(sceneParam).join(",").split(",").map((value) => value.trim()));
   const scenes = SCENE_IDS.filter((id) => requested.has(id));
+  const rawNeighborhoods = params.getAll("neighborhood").join(",");
+  const requestedNeighborhoods = rawNeighborhoods.length <= MAX_NEIGHBORHOOD_CHARS
+    ? rawNeighborhoods.split(",").map((value) => value.trim()) : [];
 
   const rawMax = scalar("maxCost");
   const number = rawMax === "" ? NaN : Number(rawMax);
@@ -246,6 +271,7 @@ export function parseQueryState(search) {
   const event = scalar("event");
   return {
     scenes: new Set(scenes.length ? scenes : SCENE_IDS),
+    neighborhoods: NEIGHBORHOOD_IDS.filter((id) => requestedNeighborhoods.includes(id)),
     maxCost,
     cost: maxCost === null ? option("cost", COST_VALUES, "all") : "all",
     venue: bounded("venue", MAX_VENUE_CHARS),
@@ -261,11 +287,13 @@ export function parseQueryState(search) {
 }
 
 export function buildCanonicalQuery(state, { forIcs = false } = {}) {
-  const { scenes, maxCost, cost, venue, tags, q, when, view, month, day, event, download } = state;
+  const { scenes, neighborhoods = [], maxCost, cost, venue, tags, q, when, view, month, day, event, download } = state;
   const params = new URLSearchParams();
   const selected = new Set(scenes ?? SCENE_IDS);
   const subset = SCENE_IDS.filter((id) => selected.has(id));
   if (subset.length && subset.length < SCENE_IDS.length) params.set("scenes", subset.join(","));
+  const neighborhoodSubset = NEIGHBORHOOD_IDS.filter((id) => neighborhoods.includes(id));
+  if (neighborhoodSubset.length) params.set("neighborhood", neighborhoodSubset.join(","));
   if (maxCost != null) params.set("maxCost", maxCost);
   else if (cost && cost !== "all") params.set("cost", cost);
   if (venue) params.set("venue", venue);
@@ -297,13 +325,14 @@ function dateWindow(when, today) {
 }
 
 export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false } = {}) {
-  const { scenes = SCENE_IDS, venue, tags = [], q = "", when = "all" } = state;
+  const { scenes = SCENE_IDS, neighborhoods = [], venue, tags = [], q = "", when = "all" } = state;
   const selected = new Set(scenes);
   const needle = q.trim().toLowerCase();
   const range = !forIcs && when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null;
   const atVenue = venueMatcher(venue, events);
   return events.filter((event) => {
     if (!selected.has(event.scene) || !matchesCost(event, state) || !atVenue(event)) return false;
+    if (neighborhoods.length && !neighborhoods.includes(event.neighborhood || "")) return false;
     if (!matchesTags(event, tags)) return false;
     if (needle && ![event.title, event.location, event.address, event.description, event.instructor,
       SCENES[event.scene].label, ...extractTags(event)].filter(Boolean)
@@ -317,10 +346,12 @@ export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false
 }
 
 export function describeFilterSummary(state, events = []) {
-  const { scenes = SCENE_IDS, maxCost, cost, venue, tags, q } = state;
+  const { scenes = SCENE_IDS, neighborhoods = [], maxCost, cost, venue, tags, q } = state;
   const selection = new Set(scenes);
   const labels = SCENE_IDS.filter((id) => selection.has(id)).map((id) => SCENES[id].label);
   const parts = [labels.length && labels.length < SCENE_IDS.length ? labels.join(", ") : "All scenes"];
+  const neighborhoodLabels = NEIGHBORHOODS.filter(({ id }) => neighborhoods.includes(id)).map(({ label }) => label);
+  if (neighborhoodLabels.length) parts.push(neighborhoodLabels.join(", "));
   if (maxCost != null) parts.push("$" + maxCost + " or less");
   else if (cost === "free" || cost === "paid") parts.push(cost === "free" ? "Free" : "Paid");
   if (venue) parts.push(events.find((event) => canonicalVenueParam(event) === venue && event.location)?.location ?? venue);
