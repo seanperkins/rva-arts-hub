@@ -1,5 +1,6 @@
 import {
-  MAX_TAG_CHARS, SCENES, SCENE_IDS, addDays, buildCanonicalQuery, canonicalVenueParam,
+  MAX_TAG_CHARS, NEIGHBORHOODS, NEIGHBORHOOD_IDS, SCENES, SCENE_IDS,
+  addDays, buildCanonicalQuery, canonicalVenueParam,
   describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents, googleCalendarUrl,
   isActiveAt, isSafeHttpUrl, matchesCost, matchesTags, matchesVenue, parseQueryState,
   resolveEffectiveWindow, richmondNow,
@@ -10,6 +11,7 @@ const CANONICAL_ORIGIN = "https://rva-arts-hub.netlify.app";
 const STALE_DAYS = 7;
 const RICHMOND = [37.5407, -77.436];
 const PRICE_PRESETS = [10, 20, 35];
+const neighborhoodLabels = new Map(NEIGHBORHOODS.map(({ id, label }) => [id, label]));
 
 const state = {
   events: [],
@@ -96,13 +98,13 @@ function isDateTBA(event) {
 }
 
 function defaultFilters() {
-  const { scenes, maxCost, cost, venue, tags, q, when } = parseQueryState("");
-  return { scenes, maxCost, cost, venue, tags, q, when };
+  const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when } = parseQueryState("");
+  return { scenes, neighborhoods, maxCost, cost, venue, tags, q, when };
 }
 
 function readUrl() {
-  const { scenes, maxCost, cost, venue, tags, q, when, view, month, day, event } = parseQueryState(location.search);
-  state.filters = { scenes, maxCost, cost, venue, tags, q, when };
+  const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when, view, month, day, event } = parseQueryState(location.search);
+  state.filters = { scenes, neighborhoods, maxCost, cost, venue, tags, q, when };
   state.tab = view;
   state.month = month || day.slice(0, 7) || richmondNow().date.slice(0, 7);
   state.day = day.startsWith(state.month) ? day : "";
@@ -132,8 +134,10 @@ function eventTitle(event) {
 
 function eventMeta(event, timing) {
   const price = effectiveCost(event);
+  const neighborhood = neighborhoodLabels.get(event.neighborhood);
   return el("div", { className: "card-meta" }, [
     scenePill(event.scene),
+    neighborhood ? el("span", { className: "tag", text: neighborhood }) : null,
     el("span", { className: "mono", text: timing }),
     event.status === "tentative" || event.tentative ? el("span", { className: "tag", text: "Tentative" }) : null,
     event.status === "projected" ? el("span", { className: "tag", text: "Expected (recurring)" }) : null,
@@ -293,8 +297,9 @@ function relativeAge(timestamp) {
 
 function statusText(status) {
   const value = String(status || "unknown");
+  if (value === "empty") return el("span", { className: "tag status-empty", text: "No upcoming events" });
   let tone = "warn";
-  if (["ok", "empty"].includes(value)) tone = "ok";
+  if (value === "ok") tone = "ok";
   if (value === "failed") tone = "bad";
   return el("span", { className: `status-${tone}`, text: value });
 }
@@ -392,30 +397,37 @@ function updateChoices(select, entries, selected, placeholder, selectedLabel = s
 }
 
 function updateFilterInputs() {
-  const { cost, maxCost, when, q } = state.filters;
+  const { cost, maxCost, neighborhoods, when, q } = state.filters;
   byId("price").value = state.customPrice ? "custom" : maxCost !== null ? String(maxCost) : cost;
   byId("custom-price").hidden = !state.customPrice;
   byId("max-cost").value = maxCost ?? "";
   byId("when").value = when;
   byId("q").value = q;
+  byId("neighborhood").value = neighborhoods.join(",");
 }
 
 function renderFilters(nowMs) {
-  const { scenes, maxCost, cost, venue, tags, q, when } = state.filters;
+  const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when } = state.filters;
+  const allScenes = scenes.size === SCENE_IDS.length;
   const counts = new Map(SCENE_IDS.map((id) => [id, 0]));
-  for (const event of filterEvents(state.events, { ...state.filters, scenes: SCENE_IDS }, { nowMs })) {
+  const allMatches = filterEvents(state.events, { ...state.filters, scenes: SCENE_IDS }, { nowMs });
+  for (const event of allMatches) {
     counts.set(event.scene, counts.get(event.scene) + 1);
   }
   for (const chip of byId("scene-chips").children) {
     const id = chip.dataset.scene;
-    chip.setAttribute("aria-pressed", String(scenes.has(id)));
-    chip.firstElementChild.textContent = counts.get(id);
+    chip.setAttribute("aria-pressed", String(id ? !allScenes && scenes.has(id) : allScenes));
+    chip.firstElementChild.textContent = id ? counts.get(id) : allMatches.length;
   }
 
   const venues = new Map();
+  const neighborhoodCounts = new Map();
   const styles = new Map();
   for (const event of state.events) {
     if (!scenes.has(event.scene)) continue;
+    if (neighborhoodLabels.has(event.neighborhood)) {
+      neighborhoodCounts.set(event.neighborhood, (neighborhoodCounts.get(event.neighborhood) || 0) + 1);
+    }
     const key = canonicalVenueParam(event);
     if (key) {
       if (!venues.has(key)) venues.set(key, { label: event.location || key, count: 0 });
@@ -427,8 +439,13 @@ function renderFilters(nowMs) {
   }
   const venueLabels = new Map([...venues].map(([key, { label, count }]) => [key, `${label} (${count})`]));
   updateChoices(byId("venue"), venueLabels, venue, "All venues");
+  const neighborhoodChoices = new Map([...neighborhoodCounts].map(([id, count]) => [id, `${neighborhoodLabels.get(id)} (${count})`]));
+  const selectedLabel = neighborhoods.length === 1
+    ? `${neighborhoodLabels.get(neighborhoods[0])} (0)`
+    : neighborhoods.map((id) => neighborhoodLabels.get(id)).join(" + ");
+  updateChoices(byId("neighborhood"), neighborhoodChoices, neighborhoods.join(","), "All neighborhoods", selectedLabel);
   updateChoices(byId("tag"), styles, tags.join(","), "Any style", tags.join(", "));
-  byId("reset-filters").hidden = scenes.size === SCENE_IDS.length && maxCost === null && cost === "all"
+  byId("reset-filters").hidden = allScenes && !neighborhoods.length && maxCost === null && cost === "all"
     && !venue && !tags.length && !q.trim() && when === "all" && !state.customPrice;
 }
 
@@ -438,13 +455,19 @@ function filtersChanged() {
 }
 
 function setupFilters() {
-  const chips = SCENE_IDS.map((id) => {
-    const chip = action(SCENES[id].label, () => {
+  const chips = ["", ...SCENE_IDS].map((id) => {
+    const chip = action(id ? SCENES[id].label : "All", () => {
       const { scenes } = state.filters;
-      if (!scenes.delete(id)) scenes.add(id);
-      if (!scenes.size) SCENE_IDS.forEach((scene) => scenes.add(scene));
+      if (!id) {
+        state.filters.scenes = new Set(SCENE_IDS);
+      } else if (scenes.size === SCENE_IDS.length) {
+        state.filters.scenes = new Set([id]);
+      } else {
+        if (!scenes.delete(id)) scenes.add(id);
+        if (!scenes.size) state.filters.scenes = new Set(SCENE_IDS);
+      }
       filtersChanged();
-    }, `chip scene-${id}`);
+    }, `chip scene-${id || "shared"}`);
     chip.dataset.scene = id;
     chip.append(el("span", { className: "chip-count" }));
     return chip;
@@ -457,6 +480,11 @@ function setupFilters() {
       filtersChanged();
     });
   }
+  byId("neighborhood").addEventListener("change", (event) => {
+    const selected = event.target.value.split(",");
+    state.filters.neighborhoods = NEIGHBORHOOD_IDS.filter((id) => selected.includes(id));
+    filtersChanged();
+  });
   byId("tag").addEventListener("change", (event) => {
     state.filters.tags = event.target.value ? event.target.value.split(",") : [];
     filtersChanged();
@@ -500,8 +528,8 @@ function subscribeHref(calendarUrl) {
 }
 
 function renderTicket(events, nowMs) {
-  const { scenes, maxCost, cost, venue, tags, q, when } = state.filters;
-  const filterOnlyState = { scenes, maxCost, cost, venue, tags, q };
+  const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when } = state.filters;
+  const filterOnlyState = { scenes, neighborhoods, maxCost, cost, venue, tags, q };
   const { query, exceedsLimit } = buildCanonicalQuery(filterOnlyState, { forIcs: true });
   const url = `${calendarOrigin()}/calendar.ics${query ? `?${query}` : ""}`;
   const feed = filterEvents(state.events, filterOnlyState, { nowMs, forIcs: true });
@@ -613,6 +641,7 @@ function showOnMap(event) {
     state.customPrice = false;
   }
   if (!matchesVenue(event, filters.venue, state.events)) filters.venue = "";
+  if (filters.neighborhoods.length && !filters.neighborhoods.includes(event.neighborhood)) filters.neighborhoods = [];
   if (!matchesTags(event, filters.tags)) filters.tags = [];
   if (!filterEvents([event], { q: filters.q }, { nowMs }).length) filters.q = "";
   if (!filterEvents([event], { when: filters.when }, { nowMs }).length) filters.when = "all";
@@ -676,14 +705,18 @@ function openEvent(event) {
   renderEventModal();
 }
 
+function closeOnBackdrop(modal) {
+  modal.addEventListener("click", (event) => {
+    if (event.target !== modal) return;
+    const box = modal.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right
+      || event.clientY < box.top || event.clientY > box.bottom) modal.close();
+  });
+}
+
 function setupDialog() {
   byId("close-event").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right
-      || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-  });
+  closeOnBackdrop(dialog);
   dialog.addEventListener("close", () => {
     if (suppressCloseHistory) {
       suppressCloseHistory = false;
@@ -694,6 +727,60 @@ function setupDialog() {
     } else {
       state.event = "";
       syncUrl();
+    }
+  });
+}
+
+function setupSubmission() {
+  const modal = byId("submit-modal");
+  const form = byId("submit-form");
+  const status = byId("submit-status");
+  const submit = form.querySelector('button[type="submit"]');
+  let inFlight = false;
+  form.noValidate = true;
+
+  for (const id of ["open-submit", "footer-submit"]) {
+    byId(id).addEventListener("click", () => modal.showModal());
+  }
+  byId("close-submit").addEventListener("click", () => modal.close());
+  closeOnBackdrop(modal);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (inFlight) return;
+
+    const title = form.elements.namedItem("title").value.trim();
+    const url = form.elements.namedItem("url").value.trim();
+    if (!title || (url && !isSafeHttpUrl(url))) {
+      status.textContent = title ? "Enter an event URL starting with http:// or https://." : "Enter a title.";
+      return;
+    }
+    status.textContent = "";
+    if (!form.reportValidity()) return;
+    if (location.protocol === "file:" || location.hostname.endsWith(".github.io")) {
+      status.textContent = `Submit shows and venues at ${CANONICAL_ORIGIN}/`;
+      return;
+    }
+
+    const params = new URLSearchParams(new FormData(form));
+    params.set("form-name", "event-submission");
+    inFlight = true;
+    submit.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
+      if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+      form.reset();
+      status.textContent = "Thanks! Your submission was sent for review.";
+    } catch {
+      status.textContent = "Your submission could not be sent. Please try again.";
+    } finally {
+      inFlight = false;
+      submit.disabled = false;
     }
   });
 }
@@ -758,6 +845,7 @@ async function init() {
   setupFilters();
   setupTabs();
   setupDialog();
+  setupSubmission();
   readUrl();
   render();
   window.addEventListener("popstate", () => {

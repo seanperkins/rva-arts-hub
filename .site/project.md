@@ -2,8 +2,8 @@
 schemaVersion: 1
 slug: rva-arts-hub
 title: "RVA Indie Arts Hub"
-tagline: "Richmond burlesque, social dance and figure drawing on one calendar."
-why: "Three scenes, three separate calendars. The hub puts them side by side so a free night in Richmond is one page to check instead of three."
+tagline: "Eight Richmond indie arts scenes on one calendar, with neighborhood filters."
+why: "Richmond's indie arts listings are spread across venue calendars and community sites. The hub brings them together so it's easier to find a show nearby."
 kind: data
 tags: ["rva", "calendar", "python"]
 launched: 2026-12-14
@@ -16,6 +16,8 @@ facts:
   builtWith: "Python and vanilla JS, written with Claude Code"
 ---
 
-- Combines the Richmond burlesque, social dance and figure drawing calendars into list, month and map views.
+- Covers Richmond burlesque, social dance, figure drawing, indie film, comedy & improv, makers & galleries, drag & circus, and spoken word & lit in list, month, and map views.
+- Filters listings and live calendar subscriptions by neighborhood.
+- Accepts community submissions for shows and recurring venues for review.
 - Generates dynamic live-filtered ICS subscriptions and shareable event deep-links on the fly.
 - Shows the health and age of every upstream source.
