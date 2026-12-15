@@ -130,10 +130,12 @@ def assign_canonical_uids(
     registry = dict(uid_registry or {})
     bases = [_base_uid(e, mode, domain, scene) for e in eligible]
     keys = [f"{base}|{occurrence_discriminator(e)}" for base, e in zip(bases, eligible)]
+    seen_counts: dict[str, int] = {}
     for index, key in enumerate(keys):
-        repeat = keys[:index].count(key)
-        if repeat:
-            keys[index] = f"{key}|{repeat + 1}"
+        count = seen_counts.get(key, 0) + 1
+        seen_counts[key] = count
+        if count > 1:
+            keys[index] = f"{key}|{count}"
 
     current_keys = set(keys)
     # Reserve retained registry UIDs for their owners even when an owner is absent

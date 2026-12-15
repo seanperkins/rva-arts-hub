@@ -99,6 +99,20 @@ class UidTests(unittest.TestCase):
         self.assertEqual(registry, {})
         self.assertEqual(len({uid for _, uid in result.items}), 2)
 
+    def test_assign_canonical_uids_registry_preserves_three_and_four_identical_occurrences(self):
+        rows = [
+            ev(scene="film", endDate="2026-12-20"),
+            ev(scene="film", endDate="2026-12-21"),
+            ev(scene="film", endDate="2026-12-22"),
+            ev(scene="film", endDate="2026-12-23"),
+        ]
+        first = assign(rows, mode="hub", domain="rva-arts-hub")
+        first_uids = [uid for _, uid in first.items]
+        self.assertEqual(len(set(first_uids)), 4)
+        self.assertEqual(len(first.registry), 4)
+        replayed = assign(rows, mode="hub", domain="rva-arts-hub", uid_registry=first.registry)
+        self.assertEqual([uid for _, uid in replayed.items], first_uids)
+
     def test_filtering(self):
         rows = [ev(dateTBA=True, date=None), ev(status="tentative"), ev(date="2026-05-01")]
         self.assertEqual(len(assign(rows).items), 1)
