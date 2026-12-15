@@ -10,6 +10,34 @@ launched: 2026-12-14
 links:
   play: https://rva-arts-hub.netlify.app
   repo: https://github.com/seanperkins/rva-arts-hub
+cover: ./cover.png
+coverAlt: "RVA Indie Arts Hub playbill header showing eight scene filter chips, neighborhood and price filters, a live ICS subscription ticket stub, and the Events, Map, and Source Health tabs."
+screenshots:
+  - src: ./shots/calendar-list.png
+    alt: "Combined month calendar above the day-grouped event list with Saturday, December 19 selected, scene-colored calendar chips, clickable external event titles, and Saved toggles."
+    device: desktop
+  - src: ./shots/map-view.png
+    alt: "Interactive Richmond venue map with color-coded scene markers, an open event popup at Coalition Theater in the Arts District, and the eight-scene legend."
+    device: desktop
+  - src: ./shots/mobile-dark.png
+    alt: "Mobile dark-mode view with the calendar collapsed behind a Show calendar toggle above date-grouped event cards with clickable titles and Saved bookmarks."
+    device: phone
+palette:
+  source: "site/style.css (Richmond Playbill light and dark themes)."
+  light:
+    ground: "#ede4d3"
+    surface: "#fcf9f2"
+    ink: "#191512"
+    muted: "#5a5149"
+    rule: "#d4c8b6"
+    accent: "#9e1b3b"
+  dark:
+    ground: "#12100e"
+    surface: "#221e1a"
+    ink: "#f4ede2"
+    muted: "#beb4a6"
+    rule: "#3b342d"
+    accent: "#f5829e"
 facts:
   platform: ["web", "ICS", "RSS"]
   tech: ["Python", "JavaScript", "Leaflet", "Netlify"]
