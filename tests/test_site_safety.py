@@ -5,7 +5,11 @@ import re
 import shutil
 import subprocess
 import unittest
+from html import unescape
 from pathlib import Path
+
+from hub_lib.neighborhoods import NEIGHBORHOODS
+from scenes.registry import ALL_SCENES
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -148,6 +152,7 @@ class FrontendSafetyTest(unittest.TestCase):
         self.assertEqual(policy["connect-src"], ["'self'"])
         self.assertEqual(policy["object-src"], ["'none'"])
         self.assertEqual(policy["base-uri"], ["'none'"])
+        self.assertEqual(policy["form-action"], ["'self'"])
         self.assertIn(f'"{TILE_URL}"', self.js)
         self.assertEqual(policy["img-src"], [
             "'self'", "data:", TILE_URL.split("/{z}")[0],
@@ -164,6 +169,73 @@ class FrontendSafetyTest(unittest.TestCase):
         self.assertIsNotNone(download)
         self.assertIn("/calendar.ics?event=", download.group(0))
         self.assertIn('link.rel = "nofollow"', download.group(0))
+
+    def test_scene_stamp_text_contrast(self):
+        def linearize(channel):
+            srgb = int(channel, 16) / 255
+            return srgb / 12.92 if srgb <= 0.04045 else ((srgb + 0.055) / 1.055) ** 2.4
+
+        css = read(SITE / "style.css")
+        for selector in (":root", ':root[data-theme="dark"]'):
+            rule = re.search(rf"(?m)^{re.escape(selector)}\s*\{{([^}}]+)\}}", css)
+            self.assertIsNotNone(rule, selector)
+            colors = re.findall(r"--stamp-([\w-]+):\s*#([\da-fA-F]{6});", rule.group(1))
+            self.assertCountEqual(
+                [scene for scene, _ in colors], [scene["id"] for scene in ALL_SCENES] + ["shared"]
+            )
+            for scene, color in colors:
+                with self.subTest(theme=selector, scene=scene):
+                    red, green, blue = (linearize(color[i:i + 2]) for i in (0, 2, 4))
+                    luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+                    self.assertGreaterEqual(1.05 / (luminance + 0.05), 4.5)
+
+    def test_honeypot_is_visually_hidden(self):
+        rule = re.search(r"\.hp-field\s*\{([^}]+)\}", read(SITE / "style.css"))
+        self.assertIsNotNone(rule)
+        declarations = dict(re.findall(r"([\w-]+):\s*([^;]+);", rule.group(1)))
+        self.assertEqual(declarations, {
+            "position": "absolute", "width": "1px", "height": "1px", "padding": "0",
+            "margin": "-1px", "overflow": "hidden", "clip-path": "inset(50%)", "border": "0",
+        })
+
+    def submission_form(self):
+        form = re.search(r'(<form\b[^>]*\bid="submit-form"[^>]*>)(.*?)</form>', self.html, re.S)
+        self.assertIsNotNone(form)
+        return form.groups()
+
+    def test_netlify_submission_form_is_static(self):
+        tag, form = self.submission_form()
+        for attr in ('name="event-submission"', 'method="POST"', 'data-netlify="true"', 'netlify-honeypot="bot-field"'):
+            self.assertIn(attr, tag)
+        self.assertRegex(form, r'<p class="hp-field" aria-hidden="true">[^<]*<label>[^<]*<input\b[^>]*name="bot-field"')
+        self.assertNotIn('name="form-name"', form)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_submission_options_match_python_and_js_registries(self):
+        script = (
+            f'import {{ SCENES, NEIGHBORHOODS }} from {(SITE / "filter-engine.mjs").as_uri()!r};\n'
+            'console.log(JSON.stringify({ scene: Object.entries(SCENES).map(([id, { label }]) => [id, label]), '
+            'neighborhood: NEIGHBORHOODS.map(({ id, label }) => [id, label]) }));'
+        )
+        result = subprocess.run(
+            ["node", "--input-type=module", "-e", script], capture_output=True, text=True, check=True
+        )
+        js_options = json.loads(result.stdout)
+        _, form = self.submission_form()
+        for name, registry, fallback in (
+            ("scene", ALL_SCENES, ["other", "Other / Not sure"]),
+            ("neighborhood", NEIGHBORHOODS, ["", "Not sure"]),
+        ):
+            with self.subTest(select=name):
+                select = re.search(rf'<select\b[^>]*name="{name}"[^>]*>(.*?)</select>', form, re.S)
+                self.assertIsNotNone(select)
+                options = [[value, unescape(label)] for value, label in re.findall(
+                    r'<option value="([^"]*)">([^<]+)</option>', select.group(1)
+                )]
+                expected = [[item["id"], item["label"]] for item in registry]
+                self.assertEqual(options.count(fallback), 1)
+                self.assertEqual([option for option in options if option != fallback], expected)
+                self.assertEqual(js_options[name], expected)
 
     def test_robots_allows_calendar(self):
         robots = SITE / "robots.txt"
@@ -235,15 +307,18 @@ class WorkflowTest(unittest.TestCase):
                 self.assertRegex(ref, r"@[0-9a-f]{40}$", path.name)
         self.assertTrue(seen)
 
-    def test_reusable_deploy_checks_out_requested_ref(self):
+    def test_reusable_deploy_checks_out_main_and_serializes_pages_deploys(self):
         text = read(WORKFLOWS / "_deploy-pages.yml")
-        self.assertRegex(text, r"workflow_call:\s*\n\s+inputs:\s*\n\s+ref:")
-        self.assertIn("ref: ${{ inputs.ref || github.sha }}", text)
-        self.assertRegex(block(text, "concurrency", 0), r"group:\s*\"?pages\"?")
+        self.assertIn("workflow_call:", text)
+        self.assertNotRegex(text, r"(?m)^\s+inputs:\s*$")
+        concurrency = mapping(text, "concurrency", 0)
+        self.assertEqual(concurrency["group"].strip("\"'"), "pages")
+        self.assertEqual(concurrency["cancel-in-progress"], "false")
         self.assertEqual(
             mapping(job("_deploy-pages.yml", "deploy"), "permissions", 4), DEPLOY_PERMISSIONS
         )
         build_job = job("_deploy-pages.yml", "build")
+        self.assertRegex(build_job, r"(?m)^\s+ref: main$")
         self.assertIn("scripts/gh-pages-redirect/index.html", build_job)
         self.assertIn("scripts/gh-pages-redirect/redirect.js", build_job)
         self.assertIn("cp -R site/data pages-dist/data", build_job)
@@ -254,14 +329,28 @@ class WorkflowTest(unittest.TestCase):
             caller = job(workflow, "deploy")
             self.assertIn("uses: ./.github/workflows/_deploy-pages.yml", caller)
             self.assertEqual(mapping(caller, "permissions", 4), DEPLOY_PERMISSIONS, workflow)
+            self.assertNotRegex(caller, r"(?m)^\s+ref:", workflow)
 
-    def test_scheduled_refresh_deploys_the_pushed_commit(self):
+    def test_pages_callers_are_guarded_to_main(self):
+        guard = "if: github.ref == 'refs/heads/main'"
+        self.assertIn(guard, job("deploy.yml", "deploy"))
+        deploy = job("update-hub.yml", "deploy")
+        if guard not in deploy:
+            self.assertIn(guard, job("update-hub.yml", "update"))
+            self.assertRegex(deploy, r"(?m)^    needs: update$")
+
+    def test_update_hub_serializes_native_data_refreshes_and_retries_push(self):
+        text = read(WORKFLOWS / "update-hub.yml")
+        concurrency = mapping(text, "concurrency", 0)
+        self.assertEqual(concurrency["group"].strip("\"'"), "update-hub")
+        self.assertEqual(concurrency["cancel-in-progress"], "false")
+        trigger = block(block(text, "on", 0), "push", 2)
+        for path in ("scenes/*/data/**", "scenes/manual-events.json"):
+            self.assertIn(path, trigger)
         update = job("update-hub.yml", "update")
-        self.assertIn("commit_sha: ${{ steps.commit.outputs.commit_sha }}", update)
-        self.assertIn('commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"', update)
-        self.assertIn(
-            "ref: ${{ needs.update.outputs.commit_sha }}", job("update-hub.yml", "deploy")
-        )
+        self.assertRegex(update, r"(?m)^    if: [^\n]*github\.actor != 'github-actions\[bot\]'")
+        self.assertRegex(update, r"(?m)^\s+ref: main$")
+        self.assertRegex(update, r"(?ms)for attempt in 1 2 3; do\s+(?:(?!^\s*done\b).)*?git push\b")
 
 
 class ManifestTest(unittest.TestCase):

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/; style-src 'self' https://unpkg.com/leaflet@1.9.4/ https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/; connect-src 'self'; object-src 'none'; base-uri 'none'">
+        content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/; style-src 'self' https://unpkg.com/leaflet@1.9.4/ https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Burlesque, social dance and figure drawing in Richmond, VA, on one calendar.">
+  <meta name="description" content="Richmond, VA's calendar for burlesque, social dance, figure drawing, indie film, comedy &amp; improv, makers &amp; galleries, drag &amp; circus, and spoken word &amp; lit.">
   <title>RVA Indie Arts Hub</title>
   <link rel="canonical" href="https://rva-arts-hub.netlify.app/">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
@@ -20,12 +20,13 @@
       <div class="masthead-top">
         <span>Richmond, Virginia</span>
         <span id="updated"></span>
+        <button type="button" id="open-submit" class="button">Submit a show</button>
         <button type="button" id="theme-toggle" class="button">Dark mode</button>
       </div>
       <div class="masthead-main">
         <div>
           <h1>RVA Indie Arts</h1>
-          <p class="dek">Burlesque, social dance, and figure drawing across Richmond.</p>
+          <p class="dek">Burlesque, social dance, figure drawing, indie film, comedy &amp; improv, makers &amp; galleries, drag &amp; circus, and spoken word &amp; lit across Richmond.</p>
         </div>
         <div class="stamp" aria-hidden="true">RVA</div>
       </div>
@@ -52,6 +53,9 @@
             </label>
             <label>Venue
               <select id="venue"><option value="">All venues</option></select>
+            </label>
+            <label>Neighborhood
+              <select id="neighborhood"><option value="">All neighborhoods</option></select>
             </label>
             <label>Style / Tag
               <select id="tag"><option value="">Any style</option></select>
@@ -122,6 +126,7 @@
 
     <footer>
       <p>Listings are gathered automatically. Confirm details with the venue before you go.</p>
+      <button type="button" id="footer-submit" class="button ghost">Submit a show or venue</button>
     </footer>
 
   </div>
@@ -134,6 +139,67 @@
     <div id="event-body"></div>
     <p class="note" id="event-copy-status" role="status"></p>
     <input type="text" id="event-copy-value" class="copy-value" readonly aria-label="Event URL to copy" hidden>
+  </dialog>
+
+  <dialog id="submit-modal" aria-labelledby="submit-title">
+    <div class="modal-header">
+      <h2 id="submit-title">Submit a show or venue</h2>
+      <button type="button" class="button" id="close-submit">Close</button>
+    </div>
+    <form id="submit-form" name="event-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <p class="hp-field" aria-hidden="true"><label>Leave this blank <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="subject" value="RVA Indie Arts submission (%{submissionId})">
+      <div class="filter-grid submit-grid">
+        <label class="submit-wide">Title (required)
+          <input type="text" name="title" required maxlength="140" autofocus>
+        </label>
+        <label>Submission type
+          <select name="submissionType">
+            <option value="event">Single show / event</option>
+            <option value="venue">Recurring venue / calendar</option>
+          </select>
+        </label>
+        <label>Scene
+          <select name="scene">
+            <option value="other">Other / Not sure</option>
+            <option value="burlesque">Burlesque</option>
+            <option value="dance">Social Dance</option>
+            <option value="figure-drawing">Figure Drawing</option>
+            <option value="film">Indie Film</option>
+            <option value="comedy">Comedy &amp; Improv</option>
+            <option value="makers">Makers &amp; Galleries</option>
+            <option value="drag-circus">Drag &amp; Circus</option>
+            <option value="lit">Spoken Word &amp; Lit</option>
+          </select>
+        </label>
+        <label>Date <input type="date" name="date"></label>
+        <label>Start time <input type="time" name="startTime"></label>
+        <label>Venue <input type="text" name="venue" maxlength="140"></label>
+        <label>Neighborhood
+          <select name="neighborhood">
+            <option value="">Not sure</option>
+            <option value="arts-district">Arts District &amp; Downtown</option>
+            <option value="scotts-addition">Scott's Addition</option>
+            <option value="the-fan">The Fan</option>
+            <option value="museum-district">Museum District</option>
+            <option value="carytown">Carytown</option>
+            <option value="manchester">Manchester</option>
+            <option value="shockoe">Shockoe Bottom &amp; Slip</option>
+            <option value="church-hill">Church Hill &amp; East End</option>
+            <option value="northside">Northside &amp; Lakeside</option>
+            <option value="near-west-end">Near West End</option>
+            <option value="southside">Southside &amp; Forest Hill</option>
+            <option value="greater-rva">Greater RVA</option>
+          </select>
+        </label>
+        <label>Cost <input type="text" name="cost" maxlength="80"></label>
+        <label>Event or venue URL <input type="url" name="url" maxlength="500"></label>
+        <label class="submit-wide">Notes <textarea name="notes" maxlength="1000" rows="3"></textarea></label>
+        <label class="submit-wide">Email (optional) <input type="email" name="email" maxlength="140" autocomplete="email"></label>
+      </div>
+      <button type="submit" class="button primary">Send for review</button>
+      <p id="submit-status" class="submit-status" role="status" aria-live="polite"></p>
+    </form>
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
