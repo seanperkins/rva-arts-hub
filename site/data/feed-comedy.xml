@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-comedy.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:00:38 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
   <item>
     <title>CLASS ACTION: Sketch Showcase</title>
     <link>https://rvacomedy.com/show/class-action-sketch-showcase-3/</link>
@@ -22,6 +22,15 @@
     <category>local</category>
     <category>rvacomedy</category>
     <category>sketch</category>
+  </item>
+  <item>
+    <title>Sammy Obeid</title>
+    <link>https://calendar.richmondcultureworks.org/events/sammy-obeid/</link>
+    <guid isPermaLink="false">comedy-2026-12-17-1830-cultureworks-comedy-adcbd4d6@rva-arts-hub</guid>
+    <pubDate>Thu, 17 Dec 2026 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, December 17, 2026 · 6:30pm – 8pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $37 to $53</p><p>Stand-up from Sammy Obeid, host of Netflix&#x27;s 100 Humans. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>House Special: My Gentleman Caller &amp; Beautiful Numbers</title>
@@ -58,11 +67,20 @@
     <category>participation</category>
   </item>
   <item>
+    <title>Damon Williams</title>
+    <link>https://calendar.richmondcultureworks.org/events/damon-williams/</link>
+    <guid isPermaLink="false">comedy-2026-12-18-1900-cultureworks-comedy-748a814b@rva-arts-hub</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $20.00</p><p>Stand-up from Damon Williams. Shows Dec 18 at 7:00pm and 9:45pm, and Dec 19 at 6:30pm and 9:15pm. All ages.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
     <title>Quick-Prov: Fast Paced Improv</title>
     <link>https://www.bridge9theater.com/tickets</link>
     <guid isPermaLink="false">comedy-2026-12-18-1930-bridge9-theater-208ace64@rva-arts-hub</guid>
     <pubDate>Sat, 19 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 7:30pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St., Richmond, VA</p><p>A fast-paced improv show where an all-star cast of improvisers turns audience suggestions into short games and scenes.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 7:30pm – 8:30pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St., Richmond, VA</p><p><strong>Cost:</strong> $11</p><p>A fast-paced improv show where an all-star cast of improvisers turns audience suggestions into short games and scenes.</p>]]></description>
     <category>comedy</category>
     <category>improv</category>
   </item>
@@ -124,13 +142,24 @@
     <category>immersive</category>
     <category>office</category>
     <category>participation</category>
+    <category>storytelling</category>
+  </item>
+  <item>
+    <title>Mingle Bells</title>
+    <link>https://calendar.richmondcultureworks.org/events/mingle-bells/</link>
+    <guid isPermaLink="false">comedy-2026-12-19-1900-cultureworks-comedy-909e711b@rva-arts-hub</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 7pm – 10pm</p><p><strong>Where:</strong> Black Iris, 321 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> $15</p><p>Interactive comedy show set at a three-story office holiday party. Held at Black Iris, not the Coalition Theater. 21+.</p>]]></description>
+    <category>comedy</category>
+    <category>interactive</category>
+    <category>improv</category>
   </item>
   <item>
     <title>Shakes'n Not Stirred Presents: A Christmas Carol</title>
     <link>https://www.bridge9theater.com/tickets</link>
     <guid isPermaLink="false">comedy-2026-12-19-1930-bridge9-theater-07cb97a0@rva-arts-hub</guid>
     <pubDate>Sun, 20 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 7:30pm</p><p><strong>Where:</strong> Blue Bee Cider, 4811 Bethlehem Rd., Richmond, VA</p><p>Shakes&#x27;n Not Stirred presents A Christmas Carol. Also listed for Dec 12, which has already passed.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 7:30pm – 9:45pm</p><p><strong>Where:</strong> Blue Bee Cider, 4811 Bethlehem Rd., Richmond, VA</p><p><strong>Cost:</strong> In advance $16, $17 at the door</p><p>Shakes&#x27;n Not Stirred presents A Christmas Carol. Also listed for Dec 12, which has already passed.</p>]]></description>
     <category>comedy</category>
     <category>improv</category>
   </item>
@@ -156,6 +185,15 @@
     <category>rvacomedy</category>
   </item>
   <item>
+    <title>Humbug: An Improvised Christmas Carol</title>
+    <link>https://calendar.richmondcultureworks.org/events/humbug-an-improvised-christmas-carol/</link>
+    <guid isPermaLink="false">comedy-2026-12-19-2130-cultureworks-comedy-01b082ce@rva-arts-hub</guid>
+    <pubDate>Sun, 20 Dec 2026 02:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 9:30pm – 10:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, Richmond, VA</p><p><strong>Cost:</strong> $11</p><p>Completely made-up improvised retelling of Dickens&#x27;s A Christmas Carol. Ages 13+.</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
+  </item>
+  <item>
     <title>Champions Comedy: Home for the Holidays!</title>
     <link>https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/</link>
     <guid isPermaLink="false">comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub</guid>
@@ -172,6 +210,7 @@
     <category>local</category>
     <category>rvacomedy</category>
     <category>standup</category>
+    <category>stand-up</category>
   </item>
   <item>
     <title>The Saturday Matinee</title>
@@ -190,6 +229,42 @@
     <category>rvacomedy</category>
   </item>
   <item>
+    <title>Ryan Conner</title>
+    <link>https://calendar.richmondcultureworks.org/events/ryan-conner/</link>
+    <guid isPermaLink="false">comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Ryan Conner. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Dale Elliott Jr.</title>
+    <link>https://calendar.richmondcultureworks.org/events/dale-elliott-jr/</link>
+    <guid isPermaLink="false">comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub</guid>
+    <pubDate>Sun, 24 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $48.00</p><p>Stand-up from Jamaican-American comedian Dale Elliott Jr. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Gareth Reynolds</title>
+    <link>https://calendar.richmondcultureworks.org/events/gareth-reynolds/</link>
+    <guid isPermaLink="false">comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub</guid>
+    <pubDate>Thu, 28 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Gareth Reynolds. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Red Grant</title>
+    <link>https://calendar.richmondcultureworks.org/events/red-grant/</link>
+    <guid isPermaLink="false">comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Red Grant. Shows Jan 29 at 7:00pm and 9:45pm, and Jan 30 at 6:30pm and 9:15pm. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
     <title>Benny Feldman</title>
     <link>https://rvacomedy.com/show/benny-feldman-2/</link>
     <guid isPermaLink="false">comedy-2027-01-29-1930-coalition-theater-65e0f3fd@rva-arts-hub</guid>
@@ -205,6 +280,7 @@
     <category>rvacomedy</category>
     <category>stand_up</category>
     <category>standup</category>
+    <category>stand-up</category>
   </item>
   <item>
     <title>Closing Night (improvised musical)</title>
@@ -215,6 +291,42 @@
     <category>comedy</category>
     <category>improv</category>
     <category>musical</category>
+  </item>
+  <item>
+    <title>Craig Robinson</title>
+    <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
+    <guid isPermaLink="false">comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub</guid>
+    <pubDate>Fri, 05 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $44.00</p><p>Stand-up from Craig Robinson, with multiple shows Feb 4 to Feb 7. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Rocky Dale Davis</title>
+    <link>https://calendar.richmondcultureworks.org/events/rocky-dale-davis/</link>
+    <guid isPermaLink="false">comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub</guid>
+    <pubDate>Fri, 12 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Rocky Dale Davis. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Shapel Lacey</title>
+    <link>https://calendar.richmondcultureworks.org/events/shapel-lacey/</link>
+    <guid isPermaLink="false">comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub</guid>
+    <pubDate>Sat, 20 Feb 2027 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 6:30pm – 8pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Shapel Lacey. Shows at 6:30pm and 9:15pm. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Geoffrey Asmus</title>
+    <link>https://calendar.richmondcultureworks.org/events/geoffrey-asmus/</link>
+    <guid isPermaLink="false">comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub</guid>
+    <pubDate>Sat, 27 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Geoffrey Asmus. Shows Feb 26 at 7:00pm and 9:45pm, and Feb 27 at 6:30pm and 9:15pm. 21+.</p>]]></description>
+    <category>stand-up</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>Charlie Flynn Live in Richmond</title>

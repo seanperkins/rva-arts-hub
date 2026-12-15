@@ -6,6 +6,52 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-drag-circus.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:00:38 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
+  <item>
+    <title>Wild Out Wednesday</title>
+    <link>https://godfreysva.com/nightlife/</link>
+    <guid isPermaLink="false">drag-circus-2026-12-16-2000-godfreys-rva-6a54498c@rva-arts-hub</guid>
+    <pubDate>Thu, 17 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 16, 2026 · 8pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>Drag show night at Godfrey&#x27;s, announced as returning December 16th. The Nightlife page lists doors and happy hour at 8pm, DJs at 9pm, and showtime at 11pm, followed by dancing.</p>]]></description>
+    <category>drag</category>
+    <category>nightlife</category>
+  </item>
+  <item>
+    <title>Pantheon: Colosseum</title>
+    <link>https://sickening.events/e/colosseum</link>
+    <guid isPermaLink="false">drag-circus-2026-12-22-2000-fallout-rva-6be2691c@rva-arts-hub</guid>
+    <pubDate>Wed, 23 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 8pm – 11pm</p><p><strong>Where:</strong> Fallout, 117 N 18th Street, Richmond, VA 23223</p><p><strong>Cost:</strong> $7 Advance, $10 at the Door</p><p>Pantheon is a celebration of Alternative Drag! Hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.</p>]]></description>
+    <category>drag</category>
+    <category>alternative drag</category>
+    <category>competition</category>
+  </item>
+  <item>
+    <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub</guid>
+    <pubDate>Sat, 13 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Special showcase performance listed on the RTP ticket page.</p>]]></description>
+    <category>drag</category>
+    <category>showcase</category>
+  </item>
+  <item>
+    <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Special showcase performance listed on the RTP ticket page.</p>]]></description>
+    <category>drag</category>
+    <category>showcase</category>
+  </item>
+  <item>
+    <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Mar 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Special showcase performance listed on the RTP ticket page.</p>]]></description>
+    <category>drag</category>
+    <category>showcase</category>
+  </item>
 </channel>
 </rss>

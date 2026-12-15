@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-makers.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:00:38 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
   <item>
     <title>Letterpress 101</title>
     <link>https://www.studiotwothree.org/classes/p/letterpress-101-1215</link>
@@ -30,6 +30,17 @@
     <category>holiday</category>
   </item>
   <item>
+    <title>Rhinestone &amp; Chill - Crafterhours</title>
+    <link>https://events.humanitix.com/rhinestone-and-chill-crafterhours-12-11-and-12-17</link>
+    <guid isPermaLink="false">makers-2026-12-17-1700-scrap-rva-173e5896@rva-arts-hub</guid>
+    <pubDate>Thu, 17 Dec 2026 22:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, December 17, 2026 · 5pm – 7pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $10, all materials provided</p><p>Social rhinestone crafting evening for adults in the Workshop Room. The 12/11 session was cancelled. Instructor: Joy.</p>]]></description>
+    <category>craft</category>
+    <category>workshop</category>
+    <category>rhinestone</category>
+    <category>adult</category>
+  </item>
+  <item>
     <title>Riso Holiday Cards</title>
     <link>https://www.studiotwothree.org/classes/p/riso-holiday-cards-1217</link>
     <guid isPermaLink="false">makers-2026-12-17-1800-studio-two-three-1d681e66@rva-arts-hub</guid>
@@ -39,6 +50,61 @@
     <category>workshop</category>
     <category>risograph</category>
     <category>holiday</category>
+  </item>
+  <item>
+    <title>December Crafternoons</title>
+    <link>https://events.humanitix.com/december-crafternoons-12-4-and-12-18</link>
+    <guid isPermaLink="false">makers-2026-12-18-1600-scrap-rva-3c023c1c@rva-arts-hub</guid>
+    <pubDate>Fri, 18 Dec 2026 21:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 4pm – 6pm</p><p><strong>Where:</strong> SCRAP RVA (Ruby Scoops), 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $5, all materials provided</p><p>Friday craft activity at Ruby Scoops. Ages 6+, and youth must be accompanied by an adult. The 12/4 session has already passed.</p>]]></description>
+    <category>craft</category>
+    <category>family</category>
+    <category>youth</category>
+  </item>
+  <item>
+    <title>Cyanotype with Lace</title>
+    <link>https://events.humanitix.com/cyanotype-with-lace-12-19</link>
+    <guid isPermaLink="false">makers-2026-12-19-1200-scrap-rva-0f977749@rva-arts-hub</guid>
+    <pubDate>Sat, 19 Dec 2026 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Make cyanotype images using lace. Ages 7+, and anyone under 18 must be accompanied by a parent or guardian. Taught by Amy.</p>]]></description>
+    <category>craft</category>
+    <category>workshop</category>
+    <category>cyanotype</category>
+    <category>printmaking</category>
+  </item>
+  <item>
+    <title>Hand-Knotted Mala Bracelets</title>
+    <link>https://events.humanitix.com/mala-inspired-bracelets-12-19</link>
+    <guid isPermaLink="false">makers-2026-12-19-1500-scrap-rva-5c1296f6@rva-arts-hub</guid>
+    <pubDate>Sat, 19 Dec 2026 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 3pm – 5pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Learn hand-knotting to make a Mala bracelet with an adjustable closure knot. Ages 16+. Taught by Annie.</p>]]></description>
+    <category>craft</category>
+    <category>workshop</category>
+    <category>jewelry</category>
+    <category>beads</category>
+  </item>
+  <item>
+    <title>Camp SCRAP: Winter Camp! Ages 9-12</title>
+    <link>https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-and-22nd</link>
+    <guid isPermaLink="false">makers-2026-12-21-1200-scrap-rva-a77a6b9d@rva-arts-hub</guid>
+    <pubDate>Mon, 21 Dec 2026 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Monday, December 21, 2026 · 12pm – 4pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> 2-Day Package $95 (early bird $85 ended Nov 30); Single Day $55</p><p>Two days of winter-themed crafts for youth ages 9-12. Tickets are sold through Dec 16 at noon. Daily schedule runs 12:00-16:00.</p>]]></description>
+    <category>camp</category>
+    <category>youth</category>
+    <category>craft</category>
+    <category>winter</category>
+  </item>
+  <item>
+    <title>Sashiko Inspired Visible Mending</title>
+    <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
+    <guid isPermaLink="false">makers-2026-12-27-1100-scrap-rva-e76a4191@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 16:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Visible mending workshop for ages 18+. A second session runs 1pm-3pm the same day. Taught by Sue L.</p>]]></description>
+    <category>craft</category>
+    <category>workshop</category>
+    <category>mending</category>
+    <category>sewing</category>
+    <category>textile</category>
   </item>
   <item>
     <title>4th Friday at Art Works</title>

@@ -5,6 +5,12 @@
     "lng": -77.4375,
     "location": "Artspace"
   },
+  "101 e franklin st richmond va 23219": {
+    "address": "101 E Franklin St, Richmond, VA 23219",
+    "lat": 37.5428035,
+    "lng": -77.4424099,
+    "location": "Gellman Room - Main Library"
+  },
   "109 w 15th st richmond va 23224": {
     "address": "109 W 15th St, Richmond, VA 23224",
     "lat": 37.5204989,
@@ -16,6 +22,24 @@
     "lat": 37.5342474,
     "lng": -77.4266549,
     "location": "DreamHaus RVA"
+  },
+  "117 n 18th st richmond va 23223": {
+    "address": "117 N 18th Street, Richmond, VA 23223",
+    "lat": 37.5341047,
+    "lng": -77.4261149,
+    "location": "Fallout"
+  },
+  "11800 w broad st 1090 richmond va 23233": {
+    "address": "11800 W Broad St #1090, Richmond, VA 23233",
+    "lat": 37.6568146,
+    "lng": -77.6198264,
+    "location": "Funny Bone Comedy Club"
+  },
+  "1300 altamont ave richmond va": {
+    "address": "1300 Altamont Avenue, Richmond, VA",
+    "lat": 37.5652833,
+    "lng": -77.4718943,
+    "location": "Richmond Triangle Players (Robert B. Moss Theatre)"
   },
   "1407 cummings dr richmond va 23220": {
     "address": "1407 Cummings Drive, Richmond, VA 23220",
@@ -113,6 +137,12 @@
     "lng": -77.4342,
     "location": "Unkindness Art"
   },
+  "308 e grace st richmond va 23219": {
+    "address": "308 E Grace St, Richmond, VA 23219",
+    "lat": 37.5430125,
+    "lng": -77.4395702,
+    "location": "Godfreys"
+  },
   "309 e broad st richmond va 23219": {
     "address": "309 E Broad St, Richmond, VA 23219",
     "lat": 37.5436369,
@@ -142,6 +172,18 @@
     "lat": 37.5276,
     "lng": -77.4399,
     "location": "Art Works"
+  },
+  "321 w broad st richmond va 23220": {
+    "address": "321 W Broad St, Richmond, VA 23220",
+    "lat": 37.5474475,
+    "lng": -77.4453233,
+    "location": "Black Iris"
+  },
+  "322 w brookland park blvd richmond va 23222": {
+    "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+    "lat": 37.571836,
+    "lng": -77.4370492,
+    "location": "SCRAP RVA"
   },
   "3300 w clay st richmond va 23230": {
     "address": "3300 W Clay St, Richmond, VA 23230",

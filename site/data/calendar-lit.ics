@@ -23,4 +23,17 @@ DTSTART:20071104T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:lit-2027-01-26-1800-rva-public-library-lit-346ba3ac@rva-arts-hub
+DTSTAMP:20261215T042136Z
+DTSTART;TZID=America/New_York:20270126T180000
+DTEND;TZID=America/New_York:20270126T193000
+SUMMARY:Out of Rushmore's Shadow
+LOCATION:Gellman Room - Main Library\, 101 E Franklin St\, Richmond\, VA 23
+ 219
+DESCRIPTION:A one-man show about the life of Luigi Del Bianco\, the master 
+ carver of Mount Rushmore\, that weaves multi-media\, storytelling and thea
+ ter.\n\nMore info: https://rvalibrary.libcal.com/event/17411610
+URL:https://rvalibrary.libcal.com/event/17411610
+END:VEVENT
 END:VCALENDAR
