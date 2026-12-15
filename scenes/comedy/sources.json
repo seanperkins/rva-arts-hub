@@ -1,0 +1,117 @@
+[
+  {
+    "id": "coalition-theater",
+    "driver": "tribe_events",
+    "url": "https://rvacomedy.com/upcoming/",
+    "feedUrl": "https://rvacomedy.com/wp-json/tribe/events/v1/events",
+    "location": "Coalition Theater",
+    "address": "8 W Broad St, Richmond, VA 23220",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "crowdwork.com",
+      "showclix.com"
+    ]
+  },
+  {
+    "id": "bridge9-theater",
+    "driver": "claude_browser",
+    "url": "https://www.bridge9theater.com/",
+    "location": "Bridge 9 Theater",
+    "address": "Richmond, VA",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "crowdwork.com",
+      "ticketleap.com"
+    ]
+  },
+  {
+    "id": "csz-richmond",
+    "driver": "claude_browser",
+    "url": "https://www.cszrichmond.com/",
+    "location": "CSz Richmond",
+    "address": "8906 W Broad St, Henrico, VA 23294",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "crowdwork.com",
+      "comedysportz.com"
+    ]
+  },
+  {
+    "id": "sandman-comedy",
+    "driver": "claude_browser",
+    "url": "https://www.sandmancomedyclub.com/events/",
+    "location": "Sandman Comedy Club",
+    "address": "401 E Grace St, Richmond, VA 23219",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "etix.com",
+      "eventbrite.com",
+      "tixr.com",
+      "seatengine.com"
+    ]
+  },
+  {
+    "id": "gallery5-comedy",
+    "driver": "squarespace_json",
+    "url": "https://gallery5arts.org/calendar",
+    "feedUrl": "https://gallery5arts.org/calendar?format=json",
+    "location": "Gallery5",
+    "address": "200 W Marshall St, Richmond, VA 23220",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "comedy",
+      "improv",
+      "stand-up",
+      "standup",
+      "comedy open mic"
+    ],
+    "excludeKeywords": [
+      "burlesque",
+      "film",
+      "movie",
+      "screening",
+      "cinema",
+      "vhs",
+      "short films"
+    ],
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "cultureworks-comedy",
+    "driver": "claude_browser",
+    "url": "https://calendar.richmondcultureworks.org",
+    "location": "CultureWorks",
+    "address": "Richmond, VA",
+    "defaultTags": [
+      "comedy"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "filter to comedy/improv shows",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "buytickets.at",
+      "crowdwork.com"
+    ]
+  }
+]

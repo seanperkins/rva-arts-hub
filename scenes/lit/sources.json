@@ -1,0 +1,130 @@
+[
+  {
+    "id": "fountain-bookstore",
+    "driver": "claude_browser",
+    "url": "https://www.fountainbookstore.com/events",
+    "location": "Fountain Bookstore",
+    "address": "1312 E Cary St, Richmond, VA 23219",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "bookshop.org"
+    ]
+  },
+  {
+    "id": "shelf-life-books",
+    "driver": "claude_browser",
+    "url": "https://shelflifebooksrva.com/events",
+    "location": "Shelf Life Books",
+    "address": "2913 W Cary St, Richmond, VA 23221",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "bookshop.org"
+    ]
+  },
+  {
+    "id": "small-friend-books",
+    "driver": "claude_browser",
+    "url": "https://www.smallfriend.org/events.html",
+    "location": "Small Friend Books",
+    "address": "1 N Lombardy St, Richmond, VA 23220",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "readings, zine launches, poetry nights",
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "poe-museum-lit",
+    "driver": "tribe_events",
+    "url": "https://poemuseum.org/",
+    "feedUrl": "https://poemuseum.org/wp-json/tribe/events/v1/events",
+    "location": "Poe Museum",
+    "address": "1914 E Main St, Richmond, VA 23223",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "poetry",
+      "reading",
+      "author",
+      "book club",
+      "book launch",
+      "lecture",
+      "writing",
+      "storytelling"
+    ],
+    "allowedDomains": [
+      "eventbrite.com",
+      "zeffy.com"
+    ]
+  },
+  {
+    "id": "richmond-zine-fest",
+    "driver": "claude_browser",
+    "url": "https://www.richmondzinefest.org/",
+    "location": "Richmond Zine Fest",
+    "address": "Richmond, VA",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "studiotwothree.org"
+    ]
+  },
+  {
+    "id": "gallery5-lit",
+    "driver": "squarespace_json",
+    "url": "https://gallery5arts.org/calendar",
+    "feedUrl": "https://gallery5arts.org/calendar?format=json",
+    "location": "Gallery5",
+    "address": "200 W Marshall St, Richmond, VA 23220",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "poetry",
+      "spoken word",
+      "slam",
+      "reading",
+      "writer",
+      "book launch",
+      "storytelling"
+    ],
+    "excludeKeywords": [
+      "burlesque",
+      "film",
+      "movie",
+      "screening",
+      "cinema",
+      "vhs",
+      "short films",
+      "comedy",
+      "improv",
+      "stand-up",
+      "standup",
+      "comedy open mic",
+      "drag",
+      "circus",
+      "aerial",
+      "variety"
+    ],
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  }
+]

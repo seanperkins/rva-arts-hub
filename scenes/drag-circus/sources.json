@@ -1,0 +1,135 @@
+[
+  {
+    "id": "host-of-sparrows",
+    "driver": "claude_browser",
+    "url": "https://www.hostofsparrows.com/",
+    "location": "Host of Sparrows",
+    "address": "3000 Cutshaw Ave, Richmond, VA 23230",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "aerial & circus showcases",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
+  },
+  {
+    "id": "godfreys-rva",
+    "driver": "claude_browser",
+    "url": "https://godfreysva.com/",
+    "location": "Godfrey’s",
+    "address": "308 E Grace St, Richmond, VA 23219",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "drag brunch & drag shows",
+    "allowedDomains": [
+      "eventbrite.com",
+      "exploretock.com",
+      "opentable.com",
+      "square.site"
+    ]
+  },
+  {
+    "id": "fallout-rva",
+    "driver": "claude_browser",
+    "url": "https://www.falloutrva.com/",
+    "location": "Fallout RVA",
+    "address": "117 N 18th St, Richmond, VA 23223",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "drag, circus, and variety shows",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "ticketweb.com"
+    ]
+  },
+  {
+    "id": "outrva-drag",
+    "driver": "claude_browser",
+    "url": "https://outrva.com/events",
+    "location": "OutRVA",
+    "address": "Richmond, VA",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "drag, circus, aerial, and queer variety shows (excluding burlesque-only shows already in burlesque)",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "buytickets.at",
+      "zeffy.com",
+      "godfreysva.com"
+    ]
+  },
+  {
+    "id": "gallery5-drag",
+    "driver": "squarespace_json",
+    "url": "https://gallery5arts.org/calendar",
+    "feedUrl": "https://gallery5arts.org/calendar?format=json",
+    "location": "Gallery5",
+    "address": "200 W Marshall St, Richmond, VA 23220",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "drag",
+      "circus",
+      "aerial",
+      "variety"
+    ],
+    "excludeKeywords": [
+      "burlesque",
+      "film",
+      "movie",
+      "screening",
+      "cinema",
+      "vhs",
+      "short films",
+      "comedy",
+      "improv",
+      "stand-up",
+      "standup",
+      "comedy open mic"
+    ],
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "firehouse-drag",
+    "driver": "squarespace_json",
+    "url": "https://www.firehousetheatre.org/events",
+    "feedUrl": "https://www.firehousetheatre.org/events?format=json",
+    "location": "Firehouse Theatre",
+    "address": "1609 W Broad St, Richmond, VA 23220",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "drag",
+      "circus",
+      "aerial",
+      "clown",
+      "sideshow"
+    ],
+    "excludeKeywords": [
+      "burlesque"
+    ],
+    "allowedDomains": [
+      "ludus.com",
+      "eventbrite.com"
+    ]
+  }
+]
