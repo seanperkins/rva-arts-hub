@@ -5,12 +5,18 @@ import test from "node:test";
 
 import {
   MAX_NEIGHBORHOOD_CHARS, NEIGHBORHOODS, NEIGHBORHOOD_IDS, SCENE_IDS,
-  buildCanonicalQuery, canonicalVenueParam, describeFilterSummary, effectiveCost, eventKey,
-  extractTags, filterEvents, googleCalendarUrl, isActiveAt, isIcsEligible, isSafeHttpUrl,
-  matchesCost, matchesTags, matchesVenue, parseQueryState, resolveEffectiveWindow, richmondNow,
+  buildCanonicalQuery, canonicalVenueParam, dateWindow, describeFilterSummary, effectiveCost,
+  eventKey, extractTags, filterEvents, googleCalendarUrl, isActiveAt, isEventSaved, isIcsEligible,
+  isSafeHttpUrl, matchesCost, matchesTags, matchesVenue, mergeArchiveEvents, monthBounds,
+  parseQueryState, resolveEffectiveWindow, richmondNow, savedKey, toggleSavedKey,
+  windowLastLocalDate,
 } from "../site/filter-engine.mjs";
 import defaultHandler, { config, createHandler } from "../netlify/functions/calendar-ics.mjs";
-import { renderCalendarIcs, safeDownloadSlug } from "../netlify/lib/ics-render.mjs";
+import { isValidIcsTimestamp, renderCalendarIcs, safeDownloadSlug } from "../netlify/lib/ics-render.mjs";
+import {
+  isValidIcsTimestamp as siteIsValidIcsTimestamp,
+  renderCalendarIcs as siteRenderCalendarIcs,
+} from "../site/ics-render.mjs";
 
 const lastUpdated = "2026-12-14T12:00:00Z";
 const nowMs = Date.parse("2026-12-14T15:00:00Z");
@@ -108,7 +114,15 @@ test("query names are case-sensitive and repeated values follow precedence", () 
   assert.deepEqual([...parseQueryState("?scene=dance&scenes=").scenes], SCENE_IDS);
 
   const { query: view } = buildCanonicalQuery(state);
+  assert.equal(state.view, "events");
+  assert.doesNotMatch(view, /\bview=/);
+  assert.match(view, /\bmonth=2026-12\b/);
+  assert.match(view, /\bday=2026-12-14\b/);
   assert.deepEqual(parseQueryState(view), state);
+  assert.equal(parseQueryState("?view=list").view, "events");
+  assert.equal(parseQueryState("?view=calendar").view, "events");
+  assert.equal(parseQueryState("?view=map").view, "map");
+  assert.equal(buildCanonicalQuery({ view: "map", month: "2026-12", day: "2026-12-14" }).query, "view=map");
   const { query: ics } = buildCanonicalQuery(state, { forIcs: true });
   assert.equal(ics, "scenes=burlesque%2Cdance&maxCost=12.5&venue=Gallery+5&tag=salsa%2Cbachata&q=Ana&event=event-1&download=1");
   assert.equal(parseQueryState("?month=2027-13&day=2027-02-29").day, "");
@@ -465,4 +479,94 @@ test("warm handler memoizes successful reads and recovers after a transient load
   const ok2 = await recovering(request());
   assertHeaders(ok2, 200);
   assert.equal(attempts, 2);
+});
+
+test("monthBounds, dateWindow, and midnight-ending windowLastLocalDate exclude next-day bleed", () => {
+  assert.deepEqual(monthBounds("2026-12"), ["2026-12-01", "2026-12-31"]);
+  assert.deepEqual(monthBounds("2028-02"), ["2028-02-01", "2028-02-29"]);
+  assert.equal(monthBounds("2026-13"), null);
+  assert.equal(monthBounds("bad"), null);
+  assert.deepEqual(dateWindow("tonight", "2026-12-15"), ["2026-12-15", "2026-12-15"]);
+  assert.deepEqual(dateWindow("weekend", "2026-12-15"), ["2026-12-18", "2026-12-20"]);
+
+  const friMidnight = { ...standard, id: "fri-mid", uid: "fri-mid@rva-arts-hub", date: "2026-12-18", startTime: "20:30", endTime: "00:00" };
+  const satMidnight = { ...standard, id: "sat-mid", uid: "sat-mid@rva-arts-hub", date: "2026-12-19", startTime: "20:30", endTime: "00:00" };
+  const friPastMidnight = { ...standard, id: "fri-1am", uid: "fri-1am@rva-arts-hub", date: "2026-12-18", startTime: "21:00", endTime: "01:00" };
+  assert.equal(windowLastLocalDate(resolveEffectiveWindow(friMidnight)), "2026-12-18");
+  assert.equal(windowLastLocalDate(resolveEffectiveWindow(friPastMidnight)), "2026-12-19");
+
+  const satOnly = filterEvents([friMidnight, satMidnight, friPastMidnight], parseQueryState(""), {
+    nowMs, dateRange: ["2026-12-19", "2026-12-19"],
+  });
+  assert.deepEqual(satOnly.map((e) => e.id), ["sat-mid", "fri-1am"]);
+});
+
+test("saved keys survive tentative <-> confirmed transitions and compose with archive filters", () => {
+  const tent = { ...standard, id: "stable-1", uid: undefined, status: "tentative", tentative: true };
+  const conf = { ...standard, id: "stable-1", uid: "stable-1@rva-arts-hub", status: "confirmed" };
+  const uidOnly = { ...standard, id: undefined, uid: "only-uid@rva-arts-hub" };
+  assert.equal(savedKey(conf), "stable-1");
+  assert.equal(savedKey(tent), "stable-1");
+  assert.equal(savedKey(uidOnly), "only-uid@rva-arts-hub");
+
+  // Save while confirmed -> stays saved if it reverts to tentative (uid dropped).
+  const saved = new Set();
+  assert.equal(toggleSavedKey(conf, saved), true);
+  assert.equal(isEventSaved(conf, saved), true);
+  assert.equal(isEventSaved(tent, saved), true);
+  assert.equal(toggleSavedKey(tent, saved), false);
+  assert.equal(isEventSaved(conf, saved), false);
+
+  // Save while tentative -> stays saved when promoted to confirmed.
+  assert.equal(toggleSavedKey(tent, saved), true);
+  assert.equal(isEventSaved(conf, saved), true);
+
+  // Legacy saved UID still matches confirmed and unsaves cleanly.
+  const legacySaved = new Set(["stable-1@rva-arts-hub"]);
+  assert.equal(isEventSaved(conf, legacySaved), true);
+  assert.equal(toggleSavedKey(conf, legacySaved), false);
+  assert.equal(legacySaved.size, 0);
+
+  // Archive merge + includeEnded + dateRange + savedIds.
+  const pastShow = { ...standard, id: "past-1", uid: "past-1@rva-arts-hub", date: "2026-11-10" };
+  const activeCopy = { ...standard, id: "dup-1", uid: "dup-1@rva-arts-hub", title: "Live Copy", date: "2026-12-20" };
+  const staleArchiveCopy = { ...standard, id: "dup-1", uid: undefined, title: "Old Tentative", date: "2026-12-20" };
+  const merged = mergeArchiveEvents([activeCopy], [pastShow, staleArchiveCopy]);
+  assert.deepEqual(merged.map((e) => e.title), ["Salsa, Social!", "Live Copy"]);
+
+  const novSaved = new Set(["past-1", "dup-1"]);
+  assert.deepEqual(
+    filterEvents(merged, parseQueryState(""), {
+      nowMs, includeEnded: true, dateRange: ["2026-11-01", "2026-11-30"], savedIds: novSaved,
+    }).map((e) => e.id),
+    ["past-1"],
+  );
+  // forIcs always ignores includeEnded and dateRange.
+  assert.deepEqual(
+    filterEvents(merged, parseQueryState(""), {
+      nowMs, forIcs: true, includeEnded: true, dateRange: ["2026-11-01", "2026-11-30"],
+    }).map((e) => e.id),
+    ["dup-1"],
+  );
+});
+
+test("site/ics-render.mjs shares renderer, validates timestamps, and supports custom calendarName", () => {
+  assert.equal(siteRenderCalendarIcs, renderCalendarIcs);
+  assert.equal(siteIsValidIcsTimestamp, isValidIcsTimestamp);
+  assert.equal(isValidIcsTimestamp("2026-12-15T04:26:27Z"), true);
+  assert.equal(isValidIcsTimestamp("2026-02-30"), false);
+  assert.equal(isValidIcsTimestamp(""), false);
+  assert.equal(isValidIcsTimestamp(null), false);
+
+  const icsA = siteRenderCalendarIcs([standard], {
+    lastUpdated,
+    calendarName: "RVA Indie Arts — Saved Events",
+  });
+  const icsB = siteRenderCalendarIcs([standard], {
+    lastUpdated,
+    calendarName: "RVA Indie Arts — Saved Events",
+  });
+  assert.equal(icsA, icsB);
+  assert.match(icsA, /X-WR-CALNAME:RVA Indie Arts — Saved Events\r\n/);
+  assert.match(icsA, /DTSTAMP:20261214T120000Z\r\n/);
 });

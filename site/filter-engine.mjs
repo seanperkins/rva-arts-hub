@@ -40,7 +40,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const COST_VALUES = ["all", "free", "paid"];
-const VIEWS = ["list", "calendar", "map", "health"];
+const VIEWS = ["events", "map", "health"];
+const LEGACY_VIEW_ALIASES = new Map([["list", "events"], ["calendar", "events"]]);
 const encoder = new TextEncoder();
 
 const richmondClock = new Intl.DateTimeFormat("en-CA", {
@@ -83,6 +84,24 @@ function validDate(date) {
 
 export function addDays(date, days) {
   return new Date(utcDay(date) + days * DAY_MS).toISOString().split("T")[0];
+}
+
+export function monthBounds(month) {
+  if (typeof month !== "string" || !/^\d{4}-\d{2}$/.test(month)) return null;
+  const first = month + "-01";
+  if (!validDate(first)) return null;
+  const lastDate = new Date(utcDay(first));
+  lastDate.setUTCMonth(lastDate.getUTCMonth() + 1, 0);
+  return [first, lastDate.toISOString().slice(0, 10)];
+}
+
+export function windowLastLocalDate(window) {
+  if (!window) return null;
+  if (!window.allDay && window.endLocal.time === "00:00:00"
+    && window.endLocal.date > window.startLocal.date) {
+    return addDays(window.endLocal.date, -1);
+  }
+  return window.endLocal.date;
 }
 
 function offsetAt(instant) {
@@ -269,6 +288,9 @@ export function parseQueryState(search) {
   const month = scalar("month");
   const day = scalar("day");
   const event = scalar("event");
+  const rawView = scalar("view");
+  const mappedView = LEGACY_VIEW_ALIASES.get(rawView) ?? rawView;
+  const view = VIEWS.includes(mappedView) ? mappedView : "events";
   return {
     scenes: new Set(scenes.length ? scenes : SCENE_IDS),
     neighborhoods: NEIGHBORHOOD_IDS.filter((id) => requestedNeighborhoods.includes(id)),
@@ -280,7 +302,7 @@ export function parseQueryState(search) {
     event: event.length <= MAX_EVENT_CHARS ? event : null,
     download: scalar("download") === "1",
     when: option("when", WHEN_VALUES, "all"),
-    view: option("view", VIEWS, "list"),
+    view,
     month: /^\d{4}-\d{2}$/.test(month) && validDate(month + "-01") ? month : "",
     day: validDate(day) ? day : "",
   };
@@ -302,17 +324,18 @@ export function buildCanonicalQuery(state, { forIcs = false } = {}) {
   if (event) params.set("event", event);
   if (download) params.set("download", "1");
   if (!forIcs) {
+    const normalizedView = LEGACY_VIEW_ALIASES.get(view) ?? (view || "events");
     if (when && when !== "all") params.set("when", when);
-    if (view && view !== "list") params.set("view", view);
-    if (view === "calendar" && month) params.set("month", month);
-    if (view === "calendar" && day) params.set("day", day);
+    if (normalizedView !== "events") params.set("view", normalizedView);
+    if (normalizedView === "events" && month) params.set("month", month);
+    if (normalizedView === "events" && day) params.set("day", day);
   }
   const query = params.toString();
   const byteLength = encoder.encode(query).length;
   return { query, byteLength, exceedsLimit: byteLength > MAX_QUERY_BYTES };
 }
 
-function dateWindow(when, today) {
+export function dateWindow(when, today) {
   if (when === "tonight") return [today, today];
   if (when === "week") return [today, addDays(today, 6)];
   if (when === "month") {
@@ -324,13 +347,60 @@ function dateWindow(when, today) {
   return [addDays(today, Math.max(0, daysToSunday - 2)), addDays(today, daysToSunday)];
 }
 
-export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false } = {}) {
+export function savedKey(event) {
+  return event?.id || event?.uid || "";
+}
+
+export function isEventSaved(event, savedIds) {
+  if (!event || !savedIds || savedIds.size === 0) return false;
+  return Boolean((event.id && savedIds.has(event.id)) || (event.uid && savedIds.has(event.uid)));
+}
+
+export function toggleSavedKey(event, savedIds) {
+  if (!event || !savedIds) return false;
+  if (isEventSaved(event, savedIds)) {
+    if (event.id) savedIds.delete(event.id);
+    if (event.uid) savedIds.delete(event.uid);
+    return false;
+  }
+  const key = savedKey(event);
+  if (!key) return false;
+  savedIds.add(key);
+  return true;
+}
+
+export function mergeArchiveEvents(activeEvents = [], archiveEvents = []) {
+  const seenIds = new Set();
+  const seenUids = new Set();
+  const merged = [];
+  for (const list of [activeEvents, archiveEvents]) {
+    for (const event of list) {
+      if (!event) continue;
+      if ((event.id && seenIds.has(event.id)) || (event.uid && seenUids.has(event.uid))) continue;
+      if (event.id) seenIds.add(event.id);
+      if (event.uid) seenUids.add(event.uid);
+      merged.push(event);
+    }
+  }
+  return merged.sort((a, b) =>
+    `${a.date || "9999-12-31"} ${a.startTime || ""}`.localeCompare(`${b.date || "9999-12-31"} ${b.startTime || ""}`),
+  );
+}
+
+export function filterEvents(
+  events,
+  state,
+  { nowMs = Date.now(), forIcs = false, includeEnded = false, dateRange = null, savedIds = null } = {},
+) {
   const { scenes = SCENE_IDS, neighborhoods = [], venue, tags = [], q = "", when = "all" } = state;
   const selected = new Set(scenes);
   const needle = q.trim().toLowerCase();
-  const range = !forIcs && when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null;
+  const range = !forIcs
+    ? (dateRange ?? (when !== "all" ? dateWindow(when, richmondNow(nowMs).date) : null))
+    : null;
   const atVenue = venueMatcher(venue, events);
   return events.filter((event) => {
+    if (savedIds && !isEventSaved(event, savedIds)) return false;
     if (!selected.has(event.scene) || !matchesCost(event, state) || !atVenue(event)) return false;
     if (neighborhoods.length && !neighborhoods.includes(event.neighborhood || "")) return false;
     if (!matchesTags(event, tags)) return false;
@@ -338,10 +408,10 @@ export function filterEvents(events, state, { nowMs = Date.now(), forIcs = false
       SCENES[event.scene].label, ...extractTags(event)].filter(Boolean)
       .join(" ").toLowerCase().includes(needle)) return false;
     if (forIcs) return isIcsEligible(event, nowMs);
-    if (!range) return isActiveAt(event, nowMs);
+    if (!range) return includeEnded ? true : isActiveAt(event, nowMs);
     const window = resolveEffectiveWindow(event);
-    return window !== null && window.endUtcMs >= nowMs
-      && window.startLocal.date <= range[1] && window.endLocal.date >= range[0];
+    return window !== null && (includeEnded || window.endUtcMs >= nowMs)
+      && window.startLocal.date <= range[1] && windowLastLocalDate(window) >= range[0];
   });
 }
 
