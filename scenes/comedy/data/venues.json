@@ -1,0 +1,26 @@
+{
+  "1800 Decatur St., Richmond, VA": {
+    "address": "1800 Decatur St., Richmond, VA",
+    "lat": 37.5167182,
+    "lng": -77.4481915,
+    "location": "Crescent Collective"
+  },
+  "4811 Bethlehem Rd., Richmond, VA": {
+    "address": "4811 Bethlehem Rd., Richmond, VA",
+    "lat": 37.5916736,
+    "lng": -77.4888639,
+    "location": "Blue Bee Cider"
+  },
+  "8 W Broad St, Richmond, VA, 23220": {
+    "address": "8 W Broad St, Richmond, VA, 23220",
+    "lat": 37.545667,
+    "lng": -77.442283,
+    "location": "Coalition Theater"
+  },
+  "Richmond, VA": {
+    "address": "Richmond, VA",
+    "lat": 37.5385087,
+    "lng": -77.43428,
+    "location": "Firehouse"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "lastUpdated": "2026-12-15T03:59:55Z",
+  "sources": [
+    {
+      "id": "fallout-rva",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 1,
+      "error": "validation failed"
+    },
+    {
+      "id": "firehouse-drag",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:59:55Z",
+      "quarantined": 0
+    },
+    {
+      "id": "gallery5-drag",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:59:55Z",
+      "quarantined": 0
+    },
+    {
+      "id": "godfreys-rva",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:59:55Z",
+      "quarantined": 0
+    },
+    {
+      "id": "host-of-sparrows",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:59:55Z",
+      "quarantined": 0
+    },
+    {
+      "id": "outrva-drag",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    }
+  ]
+}

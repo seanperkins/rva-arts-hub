@@ -1,0 +1,50 @@
+{
+  "lastUpdated": "2026-12-15T04:00:38Z",
+  "sources": [
+    {
+      "id": "fountain-bookstore",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "gallery5-lit",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T04:00:38Z",
+      "quarantined": 0
+    },
+    {
+      "id": "poe-museum-lit",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T04:00:38Z",
+      "quarantined": 0
+    },
+    {
+      "id": "richmond-zine-fest",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "shelf-life-books",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "small-friend-books",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T04:00:38Z",
+      "quarantined": 0
+    }
+  ]
+}

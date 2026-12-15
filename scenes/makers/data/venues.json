@@ -1,0 +1,26 @@
+{
+  "109 W 15th St, Richmond, VA 23224": {
+    "address": "109 W 15th St, Richmond, VA 23224",
+    "lat": 37.5204989,
+    "lng": -77.4477837,
+    "location": "Studio Two Three"
+  },
+  "1914 W. Main St., Richmond, VA": {
+    "address": "1914 W. Main St., Richmond, VA",
+    "lat": 37.5492524,
+    "lng": -77.4652048,
+    "location": "Visual Arts Center of Richmond"
+  },
+  "319 West Broad Street, Richmond, VA 23220": {
+    "address": "319 West Broad Street, Richmond, VA 23220",
+    "lat": 37.5473065,
+    "lng": -77.4453639,
+    "location": "1708 Gallery"
+  },
+  "320 Hull St, Richmond, VA 23224": {
+    "address": "320 Hull St, Richmond, VA 23224",
+    "lat": 37.5276,
+    "lng": -77.4399,
+    "location": "Art Works"
+  }
+}

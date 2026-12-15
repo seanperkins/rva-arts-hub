@@ -1,0 +1,42 @@
+{
+  "lastUpdated": "2026-12-15T03:51:50Z",
+  "sources": [
+    {
+      "id": "byrd-theatre",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "gallery5-film",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:51:50Z",
+      "quarantined": 0
+    },
+    {
+      "id": "ica-film",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:51:50Z",
+      "quarantined": 0
+    },
+    {
+      "id": "james-river-film",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 1,
+      "error": "validation failed"
+    },
+    {
+      "id": "vmfa-film",
+      "status": "ok",
+      "eventCount": 2,
+      "lastSuccessAt": "2026-12-15T03:51:50Z",
+      "quarantined": 0
+    }
+  ]
+}

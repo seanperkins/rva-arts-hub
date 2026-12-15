@@ -1,0 +1,48 @@
+{
+  "lastUpdated": "2026-12-15T03:52:32Z",
+  "sources": [
+    {
+      "id": "bridge9-theater",
+      "status": "ok",
+      "eventCount": 3,
+      "lastSuccessAt": "2026-12-15T03:52:32Z",
+      "quarantined": 0
+    },
+    {
+      "id": "coalition-theater",
+      "status": "ok",
+      "eventCount": 12,
+      "lastSuccessAt": "2026-12-15T03:52:32Z",
+      "quarantined": 0
+    },
+    {
+      "id": "csz-richmond",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:52:32Z",
+      "quarantined": 0
+    },
+    {
+      "id": "cultureworks-comedy",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 13,
+      "error": "validation failed"
+    },
+    {
+      "id": "gallery5-comedy",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:52:32Z",
+      "quarantined": 0
+    },
+    {
+      "id": "sandman-comedy",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:52:32Z",
+      "quarantined": 0
+    }
+  ]
+}

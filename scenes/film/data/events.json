@@ -1,0 +1,52 @@
+{
+  "lastUpdated": "2026-12-15T03:51:50Z",
+  "events": [
+    {
+      "source": "vmfa-film",
+      "sourceUrl": "https://www.vmfa.museum/calendar/",
+      "title": "Film | Van Gogh",
+      "date": "2027-01-10",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "location": "Cheek Theater, Virginia Museum of Fine Arts",
+      "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
+      "cost": "Member $5; General Admission $8",
+      "costValue": 8,
+      "url": "https://www.vmfa.museum/events/film-van-gogh",
+      "description": "Maurice Pialat's 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.",
+      "tags": [
+        "film",
+        "screening",
+        "art"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "vmfa-film",
+      "sourceUrl": "https://www.vmfa.museum/calendar/",
+      "title": "Circle Lecture | Have You Seen My Gods? Screening & Conversation",
+      "date": "2027-01-21",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "Cheek Theater, Virginia Museum of Fine Arts",
+      "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
+      "cost": "Member Free",
+      "costValue": null,
+      "url": "https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation",
+      "description": "Screening of the documentary Have You Seen My Gods?, followed by a conversation and Q&A with director Amitabh Joshi and producer Bibhakar Shakya. It is part of the VMFA Circle Lecture Series, which is open to members at the Friends Circle level and above. It is offered in person and on Zoom.",
+      "tags": [
+        "film",
+        "documentary",
+        "talk",
+        "screening"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    }
+  ]
+}

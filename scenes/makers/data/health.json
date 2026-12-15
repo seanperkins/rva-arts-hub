@@ -1,0 +1,55 @@
+{
+  "lastUpdated": "2026-12-15T03:57:20Z",
+  "sources": [
+    {
+      "id": "1708-gallery",
+      "status": "ok",
+      "eventCount": 1,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    },
+    {
+      "id": "artworks-rva",
+      "status": "ok",
+      "eventCount": 9,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    },
+    {
+      "id": "gallery5-galleries",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    },
+    {
+      "id": "poe-museum-events",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    },
+    {
+      "id": "scrap-rva",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "studio-two-three",
+      "status": "ok",
+      "eventCount": 3,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    },
+    {
+      "id": "visarts-events",
+      "status": "ok",
+      "eventCount": 1,
+      "lastSuccessAt": "2026-12-15T03:57:20Z",
+      "quarantined": 0
+    }
+  ]
+}
