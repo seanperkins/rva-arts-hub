@@ -6,7 +6,36 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:26:27 +0000</lastBuildDate>
+  <item>
+    <title>ComedySportz</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2021-07-24-0000-csz-richmond-99f707ae@rva-arts-hub</guid>
+    <pubDate>Sat, 24 Jul 2021 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, July 24, 2021</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p>]]></description>
+    <category>comedysportz</category>
+    <category>improv</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Improv Jam</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-04-0000-csz-richmond-6c0f3385@rva-arts-hub</guid>
+    <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 4, 2026</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $17.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Humbug: An Improvised Christmas Carol</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-05-0000-csz-richmond-ce162d82@rva-arts-hub</guid>
+    <pubDate>Sat, 05 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 5, 2026</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
+    <category>holiday</category>
+  </item>
   <item>
     <title>Line Dancing</title>
     <link>https://www.thepark.com/line-dancing/</link>
@@ -246,6 +275,15 @@
     <category>rva</category>
     <category>rvacomedy</category>
     <category>vignettes</category>
+  </item>
+  <item>
+    <title>Bardalicious: The Real Housewives of Shakespeare</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216327&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-18-2000-csz-richmond-0b9235bd@rva-arts-hub</guid>
+    <pubDate>Sat, 19 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 8pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -608,6 +646,14 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>stand-up</category>
   </item>
   <item>
+    <title>THE GRAND BUDAPEST HOTEL (2014)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz</link>
+    <guid isPermaLink="false">film-2026-12-27-0000-byrd-theatre-18497691@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+  </item>
+  <item>
     <title>Sashiko Inspired Visible Mending</title>
     <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
     <guid isPermaLink="false">makers-2026-12-27-1100-scrap-rva-e76a4191@rva-arts-hub</guid>
@@ -701,6 +747,14 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>class</category>
   </item>
   <item>
+    <title>FARGO (1996)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6</link>
+    <guid isPermaLink="false">film-2026-12-29-0000-byrd-theatre-a54edd2d@rva-arts-hub</guid>
+    <pubDate>Tue, 29 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 29, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+  </item>
+  <item>
     <title>Beginners Level Group Class</title>
     <link>https://arthurmurrayrichmond.com/events.php</link>
     <guid isPermaLink="false">dance-2026-12-29-1900-arthurmurray-beba5a17@rva-arts-hub</guid>
@@ -708,6 +762,14 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <description><![CDATA[<p><strong>When:</strong> Tuesday, December 29, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> See website</p><p>Beginners level group class.</p>]]></description>
     <category>ballroom</category>
     <category>class</category>
+  </item>
+  <item>
+    <title>EYES WIDE SHUT (1999)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/eyes-wide-shut-1999-wmmkwj</link>
+    <guid isPermaLink="false">film-2026-12-30-0000-byrd-theatre-d0ab77d7@rva-arts-hub</guid>
+    <pubDate>Wed, 30 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 30, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
   </item>
   <item>
     <title>Bronze 1&amp;2 Class</title>

@@ -3,7 +3,7 @@
     "slug": null,
     "name": "All RVA Indie Arts",
     "file": "calendar.ics",
-    "count": 146
+    "count": 153
   },
   {
     "slug": "burlesque",
@@ -27,13 +27,13 @@
     "slug": "film",
     "name": "Indie Film",
     "file": "calendar-film.ics",
-    "count": 3
+    "count": 6
   },
   {
     "slug": "comedy",
     "name": "Comedy & Improv",
     "file": "calendar-comedy.ics",
-    "count": 27
+    "count": 31
   },
   {
     "slug": "makers",

@@ -6,7 +6,31 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-film.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:26:27 +0000</lastBuildDate>
+  <item>
+    <title>THE GRAND BUDAPEST HOTEL (2014)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz</link>
+    <guid isPermaLink="false">film-2026-12-27-0000-byrd-theatre-18497691@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+  </item>
+  <item>
+    <title>FARGO (1996)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6</link>
+    <guid isPermaLink="false">film-2026-12-29-0000-byrd-theatre-a54edd2d@rva-arts-hub</guid>
+    <pubDate>Tue, 29 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 29, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+  </item>
+  <item>
+    <title>EYES WIDE SHUT (1999)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/eyes-wide-shut-1999-wmmkwj</link>
+    <guid isPermaLink="false">film-2026-12-30-0000-byrd-theatre-d0ab77d7@rva-arts-hub</guid>
+    <pubDate>Wed, 30 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 30, 2026</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Doors open 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+  </item>
   <item>
     <title>Film | Van Gogh</title>
     <link>https://www.vmfa.museum/events/film-van-gogh</link>

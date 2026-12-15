@@ -6,7 +6,36 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-comedy.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:21:36 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 04:26:27 +0000</lastBuildDate>
+  <item>
+    <title>ComedySportz</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2021-07-24-0000-csz-richmond-99f707ae@rva-arts-hub</guid>
+    <pubDate>Sat, 24 Jul 2021 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, July 24, 2021</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p>]]></description>
+    <category>comedysportz</category>
+    <category>improv</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Improv Jam</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-04-0000-csz-richmond-6c0f3385@rva-arts-hub</guid>
+    <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 4, 2026</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $17.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Humbug: An Improvised Christmas Carol</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-05-0000-csz-richmond-ce162d82@rva-arts-hub</guid>
+    <pubDate>Sat, 05 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 5, 2026</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
+    <category>holiday</category>
+  </item>
   <item>
     <title>CLASS ACTION: Sketch Showcase</title>
     <link>https://rvacomedy.com/show/class-action-sketch-showcase-3/</link>
@@ -101,6 +130,15 @@
     <category>rva</category>
     <category>rvacomedy</category>
     <category>vignettes</category>
+  </item>
+  <item>
+    <title>Bardalicious: The Real Housewives of Shakespeare</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216327&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
+    <guid isPermaLink="false">comedy-2026-12-18-2000-csz-richmond-0b9235bd@rva-arts-hub</guid>
+    <pubDate>Sat, 19 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 8pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
+    <category>improv</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>Indie Improv Special!</title>

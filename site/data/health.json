@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T04:21:36Z",
+  "lastUpdated": "2026-12-15T04:26:27Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
@@ -393,20 +393,19 @@
     "film": {
       "label": "Indie Film",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-15T04:16:46Z",
-      "eventCount": 3,
+      "lastUpdated": "2026-12-15T04:25:33Z",
+      "eventCount": 6,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T04:16:46Z",
+      "lastSuccessAt": "2026-12-15T04:25:33Z",
       "quarantined": 0,
       "sources": [
         {
           "id": "byrd-theatre",
           "source": "byrd-theatre",
           "scene": "film",
-          "status": "failed",
-          "eventCount": 0,
-          "lastSuccessAt": null,
-          "error": "scrape failed (ScrapeError)"
+          "status": "ok",
+          "eventCount": 3,
+          "lastSuccessAt": "2026-12-15T04:25:33Z"
         },
         {
           "id": "gallery5-film",
@@ -445,10 +444,10 @@
     "comedy": {
       "label": "Comedy & Improv",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-15T04:16:59Z",
-      "eventCount": 27,
+      "lastUpdated": "2026-12-15T04:25:55Z",
+      "eventCount": 31,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T04:16:59Z",
+      "lastSuccessAt": "2026-12-15T04:25:55Z",
       "quarantined": 0,
       "sources": [
         {
@@ -471,10 +470,9 @@
           "id": "csz-richmond",
           "source": "csz-richmond",
           "scene": "comedy",
-          "status": "failed",
-          "eventCount": 0,
-          "lastSuccessAt": "2026-12-15T03:52:32Z",
-          "error": "scrape failed (ScrapeError)"
+          "status": "ok",
+          "eventCount": 4,
+          "lastSuccessAt": "2026-12-15T04:25:55Z"
         },
         {
           "id": "cultureworks-comedy",
@@ -505,10 +503,10 @@
     "makers": {
       "label": "Makers & Galleries",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-15T04:19:50Z",
+      "lastUpdated": "2026-12-15T04:26:17Z",
       "eventCount": 20,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T04:19:50Z",
+      "lastSuccessAt": "2026-12-15T04:26:17Z",
       "quarantined": 0,
       "sources": [
         {
@@ -572,12 +570,20 @@
     "drag-circus": {
       "label": "Drag & Circus",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-15T04:20:31Z",
+      "lastUpdated": "2026-12-15T04:26:17Z",
       "eventCount": 5,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T04:20:31Z",
+      "lastSuccessAt": "2026-12-15T04:26:17Z",
       "quarantined": 0,
       "sources": [
+        {
+          "id": "cultureworks-drag",
+          "source": "cultureworks-drag",
+          "scene": "drag-circus",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-15T04:26:17Z"
+        },
         {
           "id": "fallout-rva",
           "source": "fallout-rva",
@@ -619,15 +625,6 @@
           "lastSuccessAt": "2026-12-15T04:20:31Z"
         },
         {
-          "id": "outrva-drag",
-          "source": "outrva-drag",
-          "scene": "drag-circus",
-          "status": "failed",
-          "eventCount": 0,
-          "lastSuccessAt": null,
-          "error": "scrape failed (ScrapeError)"
-        },
-        {
           "id": "rtriangle-drag",
           "source": "rtriangle-drag",
           "scene": "drag-circus",
@@ -640,10 +637,10 @@
     "lit": {
       "label": "Spoken Word & Lit",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-15T04:21:36Z",
+      "lastUpdated": "2026-12-15T04:26:27Z",
       "eventCount": 1,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T04:21:36Z",
+      "lastSuccessAt": "2026-12-15T04:26:27Z",
       "quarantined": 0,
       "sources": [
         {
