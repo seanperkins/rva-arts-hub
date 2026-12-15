@@ -1,13 +1,12 @@
 {
-  "lastUpdated": "2026-12-15T04:16:46Z",
+  "lastUpdated": "2026-12-15T04:25:33Z",
   "sources": [
     {
       "id": "byrd-theatre",
-      "status": "failed",
-      "eventCount": 0,
-      "lastSuccessAt": null,
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
+      "status": "ok",
+      "eventCount": 3,
+      "lastSuccessAt": "2026-12-15T04:25:33Z",
+      "quarantined": 0
     },
     {
       "id": "gallery5-film",

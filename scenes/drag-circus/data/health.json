@@ -1,6 +1,13 @@
 {
-  "lastUpdated": "2026-12-15T04:20:31Z",
+  "lastUpdated": "2026-12-15T04:26:17Z",
   "sources": [
+    {
+      "id": "cultureworks-drag",
+      "status": "empty",
+      "eventCount": 0,
+      "lastSuccessAt": "2026-12-15T04:26:17Z",
+      "quarantined": 0
+    },
     {
       "id": "fallout-rva",
       "status": "ok",
@@ -35,14 +42,6 @@
       "eventCount": 0,
       "lastSuccessAt": "2026-12-15T04:20:31Z",
       "quarantined": 0
-    },
-    {
-      "id": "outrva-drag",
-      "status": "failed",
-      "eventCount": 0,
-      "lastSuccessAt": null,
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
     },
     {
       "id": "rtriangle-drag",

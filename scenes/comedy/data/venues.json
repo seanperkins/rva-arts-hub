@@ -29,6 +29,12 @@
     "lng": -77.442283,
     "location": "Coalition Theater"
   },
+  "8906 W Broad Street, Ste H, Richmond, VA 23294": {
+    "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+    "lat": null,
+    "lng": null,
+    "location": "CSz Richmond Theater"
+  },
   "Richmond, VA": {
     "address": "Richmond, VA",
     "lat": 37.5385087,

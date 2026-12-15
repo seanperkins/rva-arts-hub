@@ -1,6 +1,74 @@
 {
-  "lastUpdated": "2026-12-15T04:16:59Z",
+  "lastUpdated": "2026-12-15T04:25:55Z",
   "events": [
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2021-07-24",
+      "startTime": null,
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$5.00 - $12.00",
+      "costValue": 5,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=1e21db43-4172-4efc-a61f-3159aeda4e8c",
+      "description": "",
+      "tags": [
+        "comedysportz",
+        "improv",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": "2027-02-27"
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Improv Jam",
+      "date": "2026-12-04",
+      "startTime": null,
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$17.00",
+      "costValue": 17,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=1e21db43-4172-4efc-a61f-3159aeda4e8c",
+      "description": "",
+      "tags": [
+        "improv",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": "2026-12-18"
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Humbug: An Improvised Christmas Carol",
+      "date": "2026-12-05",
+      "startTime": null,
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$11.00",
+      "costValue": 11,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=1e21db43-4172-4efc-a61f-3159aeda4e8c",
+      "description": "",
+      "tags": [
+        "improv",
+        "comedy",
+        "holiday"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": "2026-12-26"
+    },
     {
       "date": "2026-12-15",
       "startTime": "19:30",
@@ -184,6 +252,28 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Bardalicious: The Real Housewives of Shakespeare",
+      "date": "2026-12-18",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$11.00",
+      "costValue": 11,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216327&s=1e21db43-4172-4efc-a61f-3159aeda4e8c",
+      "description": "",
+      "tags": [
+        "improv",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null
     },

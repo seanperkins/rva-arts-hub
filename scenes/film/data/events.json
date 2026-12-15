@@ -1,6 +1,69 @@
 {
-  "lastUpdated": "2026-12-15T04:16:46Z",
+  "lastUpdated": "2026-12-15T04:25:33Z",
   "events": [
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "THE GRAND BUDAPEST HOTEL (2014)",
+      "date": "2026-12-27",
+      "startTime": null,
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz",
+      "description": "Doors open 6:30 PM.",
+      "tags": [
+        "Indie Film"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "FARGO (1996)",
+      "date": "2026-12-29",
+      "startTime": null,
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6",
+      "description": "Doors open 6:30 PM.",
+      "tags": [
+        "Indie Film"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "EYES WIDE SHUT (1999)",
+      "date": "2026-12-30",
+      "startTime": null,
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/eyes-wide-shut-1999-wmmkwj",
+      "description": "Doors open 6:30 PM.",
+      "tags": [
+        "Indie Film"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
     {
       "source": "vmfa-film",
       "sourceUrl": "https://www.vmfa.museum/calendar/",

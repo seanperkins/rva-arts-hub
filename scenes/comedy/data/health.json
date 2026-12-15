@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T04:16:59Z",
+  "lastUpdated": "2026-12-15T04:25:55Z",
   "sources": [
     {
       "id": "bridge9-theater",
@@ -17,11 +17,10 @@
     },
     {
       "id": "csz-richmond",
-      "status": "failed",
-      "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T03:52:32Z",
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2026-12-15T04:25:55Z",
+      "quarantined": 0
     },
     {
       "id": "cultureworks-comedy",
