@@ -1,4 +1,5 @@
 import http.client
+import ipaddress
 import json
 import os
 import socket
@@ -456,7 +457,26 @@ class PinnedConnectionTest(unittest.TestCase):
         )
         self.assertEqual(feed_json._cost("", "A smoke-free venue."), ("", None))
         self.assertEqual(feed_json._cost("", "Free admission, doors at 7."), ("Free admission", 0.0))
+        self.assertEqual(feed_json._cost("", "Free admission. VIP upgrade available for $15.")[1], 0.0)
+        self.assertEqual(feed_json._cost("", "No cover. $3 PBR specials")[1], 0.0)
+        self.assertEqual(feed_json._cost("", "This event is free.")[1], 0.0)
+        self.assertEqual(feed_json._cost("", "Free and open to the public.")[1], 0.0)
         self.assertEqual(feed_json._cost("Free", "Paid drinks available."), ("Free", 0.0))
+        self.assertEqual(feed_json._cost("Smoke-free", ""), ("", None))
+
+    def test_nat64_well_known_prefix_unwraps_to_embedded_ipv4(self):
+        self.assertEqual(
+            feed_json._unwrap_ip(ipaddress.ip_address("64:ff9b::a9fe:a9fe")),
+            ipaddress.IPv4Address("169.254.169.254"),
+        )
+        self.assertEqual(
+            feed_json._unwrap_ip(ipaddress.ip_address("64:ff9b::7f00:1")),
+            ipaddress.IPv4Address("127.0.0.1"),
+        )
+        self.assertEqual(
+            feed_json._unwrap_ip(ipaddress.ip_address("64:ff9b::808:808")),
+            ipaddress.IPv4Address("8.8.8.8"),
+        )
 
     def test_truthy_non_dict_venue_non_ticket_link_and_truncated_body(self):
         self.assertEqual(feed_json._object(["not", "a", "dict"]), {})

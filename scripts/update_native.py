@@ -33,6 +33,10 @@ class _Terminated(BaseException):
     """Raised on SIGTERM so cleanup and process-group teardown run inside the lock."""
 
 
+_defer_sigterm = False
+_sigterm_pending = False
+
+
 def _close_browser_session(session_name: str) -> None:
     if not SESSION_RE.fullmatch(session_name):
         return
@@ -139,18 +143,29 @@ def _terminate_scraper(proc: subprocess.Popen) -> None:
 
 
 def _run_scraper(run_session: str) -> None:
-    proc = subprocess.Popen(
-        [sys.executable, str(REPO_ROOT / "scripts/scrape_native.py"),
-         "--scene", "all", "--browser-session", run_session],
-        cwd=REPO_ROOT, start_new_session=True,
-    )
+    global _defer_sigterm, _sigterm_pending
+    proc = None
+    _defer_sigterm = True
     try:
+        try:
+            proc = subprocess.Popen(
+                [sys.executable, str(REPO_ROOT / "scripts/scrape_native.py"),
+                 "--scene", "all", "--browser-session", run_session],
+                cwd=REPO_ROOT, start_new_session=True,
+            )
+        finally:
+            _defer_sigterm = False
+        if _sigterm_pending:
+            _sigterm_pending = False
+            raise _Terminated("received SIGTERM")
         status = proc.wait(timeout=SCRAPE_TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired as exc:
-        _terminate_scraper(proc)
+        if proc is not None:
+            _terminate_scraper(proc)
         raise RuntimeError(f"native scraper timed out after {SCRAPE_TIMEOUT_SECONDS}s") from exc
     except BaseException:
-        _terminate_scraper(proc)
+        if proc is not None:
+            _terminate_scraper(proc)
         raise
     if status:
         raise RuntimeError(f"native scraper exited {status}")
@@ -236,11 +251,18 @@ def _update(lock: PipelineLock) -> None:
 
 
 def _handle_sigterm(_signum, _frame) -> None:
+    global _sigterm_pending
+    if _defer_sigterm:
+        _sigterm_pending = True
+        return
     raise _Terminated("received SIGTERM")
 
 
 def main() -> int:
+    global _defer_sigterm, _sigterm_pending
     os.chdir(REPO_ROOT)
+    _defer_sigterm = False
+    _sigterm_pending = False
     previous_sigterm = signal.getsignal(signal.SIGTERM)
     signal.signal(signal.SIGTERM, _handle_sigterm)
     try:

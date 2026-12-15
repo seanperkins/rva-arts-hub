@@ -492,29 +492,26 @@ class NativeTimeoutTests(unittest.TestCase):
         self.assertEqual(update_native.LOCK_STALE_SECONDS, 10800)
         self.assertEqual(update_native.SCRAPE_TIMEOUT_SECONDS, 7200)
         with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
+            tmp_path = Path(tmp).resolve()
             pid_file = tmp_path / "child.pid"
             lock_path = tmp_path / ".cache/native-update.lock"
+            rollback_marker = tmp_path / "rolled_back"
+            fake_scraper = tmp_path / "scripts/scrape_native.py"
+            fake_scraper.parent.mkdir(parents=True, exist_ok=True)
+            fake_scraper.write_text(
+                f"import os, pathlib, time\n"
+                f"pathlib.Path({str(pid_file)!r}).write_text(str(os.getpid()))\n"
+                f"time.sleep(60)\n",
+                encoding="utf-8",
+            )
             driver_code = f"""
-import os, pathlib, signal, subprocess, sys, time
+import pathlib, sys
 sys.path.insert(0, {str(ROOT)!r})
 from scripts import update_native
-from rva_calendar_core.lock import PipelineLock
-
-child_script = "import os, pathlib, time; pathlib.Path({str(pid_file)!r}).write_text(str(os.getpid())); time.sleep(60)"
-
-def fake_run(session):
-    proc = subprocess.Popen([sys.executable, "-c", child_script], start_new_session=True)
-    try:
-        proc.wait(timeout=30)
-    except BaseException:
-        update_native._terminate_scraper(proc)
-        raise
 
 update_native._prepare_session = lambda *a, **kw: None
 update_native._preflight = lambda: "deadbeef"
-update_native._run_scraper = fake_run
-update_native._rollback = lambda: None
+update_native._rollback = lambda: pathlib.Path({str(rollback_marker)!r}).write_text("yes")
 update_native._close_browser_session = lambda *a, **kw: None
 update_native.REPO_ROOT = pathlib.Path({str(tmp_path)!r})
 sys.exit(update_native.main())
@@ -532,6 +529,7 @@ sys.exit(update_native.main())
                 proc.communicate(timeout=10)
                 rc = proc.returncode
             self.assertEqual(rc, 143)
+            self.assertTrue(rollback_marker.exists(), "SIGTERM must trigger fenced rollback")
             self.assertFalse(lock_path.exists())
             with self.assertRaises(ProcessLookupError):
                 os.kill(child_pid, 0)
@@ -593,9 +591,17 @@ class NativeGuardTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "unexpected checkout path"):
                     update_native._check_recovery()
 
-                # Publish rejects non-main branch, moved HEAD, non-native dirty path, executable mode, and symlink dest
+                # Publish and recovery reject non-main branch
                 subprocess.run(["git", "-C", str(work), "reset", "--hard", "origin/main"], check=True, capture_output=True)
                 base = subprocess.check_output(["git", "-C", str(work), "rev-parse", "HEAD"], text=True).strip()
+                subprocess.run(["git", "-C", str(work), "checkout", "-b", "other"], check=True, capture_output=True)
+                with self.assertRaisesRegex(RuntimeError, "requires a main checkout"):
+                    update_native._check_recovery()
+                with self.assertRaisesRegex(RuntimeError, "requires a main checkout"):
+                    update_native._stage_and_publish(base, work / ".cache/native/stage-branch")
+                subprocess.run(["git", "-C", str(work), "checkout", "main"], check=True, capture_output=True)
+
+                # Publish rejects moved HEAD, non-native dirty path, executable mode, and symlink dest
                 with self.assertRaisesRegex(RuntimeError, "local HEAD moved"):
                     update_native._stage_and_publish("0" * 40, work / ".cache/native/stage-1")
 

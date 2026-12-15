@@ -656,6 +656,39 @@ class ManualEventTests(HubTest):
         salsa = next(e for e in self.scene_events("dance") if e["title"] == "Beginner Salsa")
         self.assertEqual(salsa["cost"], "$15")
 
+        # Same date, time and title at a different venue must survive (never swallowed).
+        self.write_manual(
+            self.manual_row(
+                scene="dance", title="Beginner Salsa", date="2026-12-20", startTime="18:00",
+                location="Studio B", address="200 E Broad St, Richmond, VA 23219",
+            ),
+        )
+        self.assertEqual(self.run_hub(), 0)
+        salsa_rows = [e for e in self.scene_events("dance") if e["title"] == "Beginner Salsa"]
+        self.assertEqual(sorted(e["location"] for e in salsa_rows), ["Studio B", "The Dance Space"])
+
+    def test_manual_only_deletion_clears_published_event_even_when_all_feeds_fail(self):
+        for scene in SCENES:
+            self.write_vertical(scene, [])
+        self.write_manual(self.manual_row(scene="film", title="One-Off Screening", date="2026-12-28"))
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual([e["title"] for e in self.scene_events("film")], ["One-Off Screening"])
+
+        # Remove manual listing and break every feed; deleted listing must not remain live.
+        self.write_manual()
+        for vertical in agg.VERTICALS.values():
+            (self.sites / vertical.repo_dir / "site/data/events.json").unlink()
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(self.scene_events("film"), [])
+
+    def test_load_previous_filters_manual_rows_when_scraped_snapshot_absent(self):
+        self.write_vertical("burlesque", [make_event(source="gallery5", title="Scraped Show")])
+        self.write_manual(self.manual_row(scene="burlesque", title="Manual Only", date="2026-12-29"))
+        self.assertEqual(self.run_hub(), 0)
+        (self.out / "scraped-events.json").unlink()
+        previous = agg.load_previous(self.out)
+        self.assertEqual([e["title"] for e in previous["burlesque"].events], ["Scraped Show"])
+
     def test_removing_manual_listing_takes_effect_during_scene_outage(self):
         scraped = make_event(source="gallery5", title="Gallery5 Burlesque", cost="", costValue=None)
         self.write_vertical("burlesque", [scraped])

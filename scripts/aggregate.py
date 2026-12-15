@@ -459,38 +459,45 @@ def _merge_manual_rows(scene: str, existing: list, manual_rows: list) -> list:
     merged = list(existing)
     if scene == "dance":
         deduped_manual: list[dict] = []
-        manual_by_key: dict = {}
         for row in manual_rows:
             key = dance_key(row)
-            if key in manual_by_key:
-                idx = manual_by_key[key]
-                deduped_manual[idx] = dedup_and_merge([deduped_manual[idx], row])[0]
+            for idx, candidate in enumerate(deduped_manual):
+                if dance_key(candidate) == key:
+                    pair = dedup_and_merge([candidate, row])
+                    if len(pair) == 1:
+                        deduped_manual[idx] = pair[0]
+                        break
             else:
-                manual_by_key[key] = len(deduped_manual)
                 deduped_manual.append(row)
-        existing_by_key = {dance_key(row): idx for idx, row in enumerate(merged)}
         for row in deduped_manual:
             key = dance_key(row)
-            if key in existing_by_key:
-                idx = existing_by_key[key]
-                merged[idx] = dedup_and_merge([merged[idx], row])[0]
+            for idx, candidate in enumerate(merged):
+                if dance_key(candidate) == key:
+                    pair = dedup_and_merge([candidate, row])
+                    if len(pair) == 1:
+                        merged[idx] = pair[0]
+                        break
             else:
-                existing_by_key[key] = len(merged)
                 merged.append(row)
         return merged
 
     deduped_manual = dedup_and_merge(manual_rows)
     for row in deduped_manual:
-        matched_idx = None
         for idx, candidate in enumerate(merged):
-            if len(dedup_and_merge([candidate, row])) == 1:
-                matched_idx = idx
+            pair = dedup_and_merge([candidate, row])
+            if len(pair) == 1:
+                merged[idx] = pair[0]
                 break
-        if matched_idx is not None:
-            merged[matched_idx] = dedup_and_merge([merged[matched_idx], row])[0]
         else:
             merged.append(row)
     return merged
+
+
+def _had_published_manual(output_dir: Path) -> bool:
+    raw_rows = _dict(read_json(output_dir / "events.json")).get("events")
+    return isinstance(raw_rows, list) and any(
+        isinstance(r, dict) and r.get("source") == "manual" for r in raw_rows
+    )
 
 
 def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetime,
@@ -512,7 +519,12 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             if scene in readers else SceneResult("empty", [], None, [])
             for scene, metadata in SCENES.items()
         }
+        venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
+        manual = ingest_manual_events(manual_events_path or scenes_root / "manual-events.json",
+                                      venues, now_utc)
         if (not any(result.events for result in scenes.values())
+                and not any(manual.values())
+                and not _had_published_manual(output_dir)
                 and all(scenes[scene].status in FAILED_INGEST for scene in readers)):
             print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
             return 1
@@ -521,9 +533,6 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             (dict(event) for result in scenes.values() for event in result.events),
             key=lambda e: (*sort_key(e), e["scene"], e["id"]),
         )
-        venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
-        manual = ingest_manual_events(manual_events_path or scenes_root / "manual-events.json",
-                                      venues, now_utc)
         for scene, rows in manual.items():
             result = scenes[scene]
             result.events = [
