@@ -1,7 +1,7 @@
 # Combined Calendar-List View, Rolling Archive, Favorites & Clickable Event Titles
 
-**Date:** 2026-12-15
-**Status:** Design specification (Rev 1)
+**Date:** 2026-12-15 (Rev 2 — incorporates round-1 review findings)
+**Status:** Design specification (Rev 2)
 **Repo:** `rva-arts-hub`
 
 ---
@@ -37,25 +37,28 @@ Incorporate visitor feedback into **RVA Indie Arts Hub** (`https://rva-arts-hub.
     - When `forIcs` is `false`:
       - Emits `view` only when `view === "map"` or `view === "health"` (omits `view` when `"events"`).
       - Emits `month` and `day` whenever `(view === "events" || !view)` and `month` / `day` are non-empty.
-- URL cleanliness on default load:
+- URL cleanliness & hydration rules:
   - `state.monthPinned` (`boolean`) tracks whether the user has explicitly scoped to a month (via Previous/Next navigation, clicking "Show full month", or an incoming `?month=` URL parameter).
-  - On default load without `?month=` or `?day=`, `state.month` displays the current Richmond month (`richmondNow().date.slice(0, 7)`), `state.monthPinned = false`, `state.day = ""`, and `viewUrl()` omits `month` and `day` so the default URL stays `/`.
-  - `viewUrl()` emits `month=YYYY-MM` whenever `state.monthPinned` is `true`, and `day=YYYY-MM-DD` whenever `state.day` is non-empty.
+  - On default load without `?month=` or `?day=`, `state.month` displays the current Richmond month (`richmondNow().date.slice(0, 7)`), `state.monthPinned = false`, and `state.day = ""`.
+  - **Explicit URL guard in `viewUrl()`:** pass `month: state.monthPinned ? state.month : ""` and `day: state.day` into `buildCanonicalQuery(...)` so default loads never emit `?month=YYYY-MM` and refreshing the page never turns an unpinned default view into a month-pinned view.
   - Incoming `?month=YYYY-MM` sets `state.monthPinned = true`. Incoming `?day=YYYY-MM-DD` without `?month=` derives `state.month = day.slice(0, 7)` with `state.monthPinned = false` (so toggling the day off returns to all upcoming, while clicking "Show full month" sets `monthPinned = true` and clears `day`). If both `?month=` and `?day=` are given and `day` is not within `month`, `day` is cleared (matching existing behavior).
+  - **Conflicting `When` normalization during `readUrl()`:** if incoming `?month=` or `?day=` is non-empty, normalize `state.filters.when = "all"` immediately during URL hydration so legacy URLs like `?when=tonight&view=calendar&month=2026-12&day=2026-12-16` cannot retain a hidden conflicting `when` window when the calendar trim is later cleared.
 
-### 2.2 Calendar Drawer & Mobile Collapse
+### 2.2 Calendar Drawer, Scope Bar & Archive Notice
 - Inside `#panel-events`:
   1. **Calendar section (`.calendar-shell`)**:
      - Compact header bar with a toggle button `#toggle-calendar` (`aria-expanded`, `aria-controls="calendar-body"`), displaying `"Hide calendar"` / `"Show calendar"` (plus the active month or selected date summary when collapsed).
      - `#calendar-body` (toggled via the `hidden` attribute):
        - `.month-nav`: `#prev-month` ("Previous"), `#month-title` (`aria-live="polite"`), `#today-month` ("Today", hidden when `state.month === todayMonth && !state.monthPinned && !state.day`), `#next-month` ("Next").
        - `.month#month-grid`: 7-column Sun–Sat grid.
-  2. **Scope & archive status bar (`#calendar-scope`, `hidden` when showing default all-upcoming with no active calendar trim)**:
+  2. **Scope bar (`#calendar-scope`, `hidden` when showing default all-upcoming with no active calendar trim)**:
      - Displays what is currently trimming the list and one-click reset actions:
-       - Day selected (e.g., `2026-12-18`): `"Showing Friday, December 18"` + `"Show full month"` (clears `day`, keeps `monthPinned = true`) + `"Show all upcoming"` (resets `monthPinned = false`, `day = ""`, `month = todayMonth`).
+       - Day selected (e.g., `2026-12-18`): `"Showing Friday, December 18"` + `"Show full month"` (clears `day`, sets `monthPinned = true`) + `"Show all upcoming"` (resets `monthPinned = false`, `day = ""`, `month = todayMonth`, `filters.when = "all"`, calls `updateFilterInputs()`).
        - Month pinned, no day selected (e.g., `2027-01` or `2026-11`): `"Showing January 2027"` (or `"Showing November 2026 · Archive"` for past months) + `"Show all upcoming"`.
-     - Inline status `<p id="archive-status" class="note" role="status">` for archive loading/error/empty feedback (e.g. `"Loading past events…"`, `"Past event archive could not be loaded."`).
-  3. **Event list (`#events-list`)**:
+  3. **Archive & saved status line (`<p id="archive-status" class="note" role="status"></p>`)**:
+     - Lives directly inside `#panel-events` as a **sibling outside** `#calendar-scope` (not nested inside it), so it remains visible even when `#calendar-scope` is hidden (e.g. when `savedOnly` is active in default All-Upcoming mode with only archived favorites). Because `.note:empty { display: none; }` is already in `site/style.css`, it occupies no space when empty.
+     - Displays archive loading/error feedback (`"Loading past events…"`, `"Past event archive could not be loaded."`) and archived-favorites hints (`"N earlier saved event(s) are in past dates — browse earlier days or months on the calendar to view them."`).
+  4. **Event list (`#events-list`)**:
      - Existing `.day-group` / `.day-rail` / `.day-cards` vertical timeline layout.
 - Initial `state.calendarOpen`:
   - Expanded (`true`) when viewport width `> 680px`, OR when the URL includes `?month=` or `?day=`.
@@ -74,28 +77,32 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 | **Month pinned (future month)** | `monthPinned && !day && month > todayMonth` | `state.events` | `[monthFirst, monthLast]` | `false` | No |
 | **Month pinned (past month)** | `monthPinned && !day && month < todayMonth` | `mergeArchiveEvents(state.events, state.archive)` | `[monthFirst, monthLast]` | `true` | No |
 
-- **Calendar grid population (`#month-grid`)**:
-  - Uses the matching events (respecting active scene, neighborhood, price, venue, tag, search, and `savedOnly` filters — ignoring `When`, `month`, and `day` trims so all days in the displayed month show accurate chips).
-  - For any past month (`state.month < todayMonth`) or once `state.archiveLoaded` is `true`, the grid pool is `mergeArchiveEvents(state.events, state.archive)` with `includeEnded: true`, so past days in both past months and earlier in the current month display muted `.past-day` cells and chips.
-  - Days with `day < today` receive class `.past-day` for subtle visual distinction from upcoming days.
+- **Calendar grid population (`#month-grid`) — per-day ended-event guard**:
+  - Uses matching events respecting active scene, neighborhood, price, venue, tag, search, and `savedOnly` filters — ignoring `When`, `month`, and `day` trims so every day in the displayed month shows accurate chips.
+  - **Per-day rule:** ended-event inclusion is applied **per calendar day**, never globally across today/future cells:
+    - For cells with `day >= today` (today and future): populated strictly from active events (`filterEvents(state.events, gridFilters, { nowMs, savedIds })`), so today's cell count always matches clicking today in the list below — even after `archive.json` has been loaded.
+    - For cells with `day < today` (past days in past months, or earlier days in the current month once `state.archiveLoaded` is `true`): populated from `filterEvents(mergeArchiveEvents(state.events, state.archive), gridFilters, { nowMs, includeEnded: true, savedIds })`, and styled with `.past-day`.
   - Clicking an already-selected day toggles `state.day` off (returning to the month scope if `monthPinned` is `true`, or to all upcoming if `monthPinned` is `false`).
-  - Clicking `Previous` / `Next` shifts `state.month` by ±1, sets `state.monthPinned = true`, clears `state.day`, and resets `state.filters.when = "all"`.
-  - Clicking any day in the grid sets `state.day = clickedDay`, sets `state.month = clickedDay.slice(0, 7)`, and resets `state.filters.when = "all"` (leaving `state.monthPinned` unchanged so toggling the day back off returns to the prior scope; incoming URLs with `?day=` set `state.monthPinned = Boolean(month)` so `/?day=...` also toggles back cleanly, while `/?month=...&day=...` returns to the pinned month).
+  - **Focus restoration on day click/deselect:** capture `const clickedDay = button.dataset.day` before mutating `state.day`, and after `filtersChanged()` restore focus via `byId("month-grid").querySelector(\`[data-day="${clickedDay}"]\`)?.focus()` so deselecting a day never calls `.focus()` on `null`.
+  - Clicking `Previous` / `Next` shifts `state.month` by ±1, sets `state.monthPinned = true`, clears `state.day`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()`.
+  - Clicking any day in the grid sets `state.day = state.day === clickedDay ? "" : clickedDay`, sets `state.month = clickedDay.slice(0, 7)`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()` (leaving `state.monthPinned` unchanged so toggling a day back off restores the prior scope).
+  - Clicking `Today` or `Show all upcoming` sets `state.month = todayMonth`, `state.monthPinned = false`, `state.day = ""`, `state.filters.when = "all"`, calls `updateFilterInputs()`, and calls `filtersChanged()`.
   - Changing the `When` dropdown clears `state.day = ""`, sets `state.monthPinned = false`, and resets `state.month = todayMonth`.
   - Clicking `Reset filters` resets all filter inputs, turns off `savedOnly`, clears `state.day = ""`, sets `state.monthPinned = false`, and resets `state.month = todayMonth` (never deletes saved items from `localStorage`).
 - **Filter counts & dropdowns (`renderFilters`)**:
   - Scene chip counts reflect the active view's event pool, date trim (`dateRange` / `when`), `includeEnded`, and `savedIds` (when `savedOnly` is active), so scene counts stay accurate whether browsing upcoming events, a past month archive, or Saved mode.
   - Venue, Neighborhood, and Style/Tag dropdowns populate from the active view's event pool filtered by selected scenes, so archived venues and styles remain filterable when browsing past months.
 - **Day-rail grouping in `#events-list`**:
-  - In **All upcoming** mode: preserves existing behavior (`isDateTBA(event) ? "tba" : event.date < today ? today : event.date`).
+  - In **All upcoming** mode (`effectiveRange === null`): preserves existing behavior (`isDateTBA(event) ? "tba" : event.date < today ? today : event.date`).
   - In **Day selected** mode: all matching events for that day render under a single `dateRail(state.day)` group.
-  - In **Month pinned** mode: multi-day events starting before the visible range clamp to `rangeStart` (`month === todayMonth ? today : monthFirst`) so they appear cleanly at the top of the visible month rather than showing a rail from an earlier month.
+  - In any bounded range mode (`monthPinned` OR `When` window such as `weekend` / `week` / `month`): multi-day events starting before `effectiveRange[0]` clamp to `effectiveRange[0]` (e.g. `event.date < rangeStart ? rangeStart : event.date`) so an ongoing exhibition or weekend-overlapping multi-day show renders under the visible range's start date instead of an earlier day outside the selected window.
   - In **Past month / Past day** mode: cards whose `isActiveAt(event, nowMs)` is `false` display a subtle `<span class="tag tag-past">Past</span>` badge in `.card-meta`.
 - **Ticket stub (`Live subscription feed`)**:
   - Always reflects active upcoming events for the evergreen filters (`scenes`, `neighborhoods`, `maxCost`, `cost`, `venue`, `tags`, `q`) — unaffected by `when`, `month`, `day`, or `savedOnly`.
   - `#window-note` is shown whenever `when !== "all" || state.monthPinned || Boolean(state.day) || state.savedOnly`, clarifying that page-only date/saved views do not alter the evergreen `.ics` subscription feed.
 - **Map tab (`#tab-map`)**:
   - Always plots active upcoming events (`filterEvents(state.events, state.filters, { nowMs, savedIds })`), respecting `savedOnly` and `When` while ignoring past-month calendar archive trims so the map stays focused on venues with upcoming events.
+  - In `showOnMap(event)`: if `state.savedOnly && !isEventSaved(event, state.saved)`, clear `state.savedOnly = false` alongside the existing filter clears so the target marker is guaranteed to be visible and open its popup.
 
 ---
 
@@ -104,36 +111,49 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 ### 3.1 Aggregation Pipeline (`scripts/aggregate.py`)
 - Add constant `ARCHIVE_RETENTION_DAYS = 365`.
 - New helper `load_previous_archive(output_dir: Path) -> tuple[list[dict], dict | None]`:
-  - Reads `output_dir / "archive.json"` if present and valid; returns `(events_list, raw_doc)`. Returns `([], None)` on missing or malformed file.
+  - Reads `output_dir / "archive.json"` via `read_json()`. If the parsed payload is a `dict` whose `"events"` value is a `list`, returns `([r for r in payload["events"] if isinstance(r, dict)], payload)`; otherwise returns `([], None)` (covering missing, unreadable, malformed JSON, or wrong-shape files).
+- **Capture ended rows without altering active scene status**:
+  - Extend `SceneResult` with `ended_events: list = field(default_factory=list)` (populated in `ingest_scene` with `[event for event in events if not is_active_at(event, day_start)]`; `SceneResult.events` and `SceneResult.status` remain unchanged so health/outage semantics are untouched).
+  - Extend `_load_manual_events` (or return `(active_by_scene, ended_by_scene, parsed_ok)` via a helper, keeping `ingest_manual_events` backward-compatible) so ended manual rows are also collected instead of silently discarded.
+- **Per-scene manual merge & canonical UID assignment for newly-ended rows**:
+  - For each scene, merge newly-ended scraped and manual rows using the exact same `_merge_manual_rows(scene, ended_scraped, ended_manual)` helper and `hub_event(event, SCENES[scene])` used by the live pipeline, then classify `event["neighborhood"] = classify_neighborhood(event, venues)`.
+  - Sort the combined `newly_ended` list by `(*sort_key(e), e["scene"], e["id"])`, and run `assign_event_uids(newly_ended, now_utc)` on it. This strips any untrusted upstream `uid`, resolves duplicate occurrence `:2`/`:3` ID suffixes, and assigns canonical Hub UIDs using the exact same identity rules as `events.json`.
 - New helper `build_archive(previous_archive: list[dict], previous_events: list[dict], newly_ended: list[dict], active_events: list[dict], venues: dict, now_utc: datetime) -> list[dict]`:
-  - Cutoff: `today_ny = now_utc.astimezone(NY).date()`, `day_start_utc = datetime.combine(today_ny, time.min, NY).astimezone(timezone.utc)`, and `cutoff_utc = datetime.combine(today_ny - timedelta(days=ARCHIVE_RETENTION_DAYS), time.min, NY).astimezone(timezone.utc)`.
-  - Candidate order (oldest → newest so newer metadata wins on dedup):
-    1. `previous_archive`
-    2. `previous_events` (from previous `site/data/events.json`, including ended manual events!)
-    3. `newly_ended` (events from the current run's scraped scenes and `manual-events.json` that failed `is_active_at(event, day_start)`).
-  - For `newly_ended` records:
-    - Apply `hub_event()` (already applied for scenes; apply for ended manual rows too) and `classify_neighborhood(event, venues)`.
-    - For newly-ended records missing a `uid`, assign canonical UIDs via `assign_canonical_uids(missing_uid, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=False)` (so archived records keep stable deep-link keys matching live events).
-  - Active exclusion set: collect all `uid` and `id` values present in `active_events` so an event currently in `events.json` never also appears in `archive.json`.
+  - Cutoffs (UTC instants):
+    - `today_ny = now_utc.astimezone(NY).date()`
+    - `now_utc_cmp = now_utc.astimezone(timezone.utc)`
+    - `cutoff_utc = datetime.combine(today_ny - timedelta(days=ARCHIVE_RETENTION_DAYS), time.min, NY).astimezone(timezone.utc)`
+  - Active exclusion sets:
+    - `active_uids = {e["uid"] for e in active_events if isinstance(e.get("uid"), str) and e["uid"]}`
+    - `active_ids = {e["id"] for e in active_events if isinstance(e.get("id"), str) and e["id"]}`
+    - Any candidate matching `active_uids` OR `active_ids` is excluded from `archive.json` so live events are never duplicated in the archive.
+  - Candidate order (oldest → newest so newer metadata/cancellations win on dedup):
+    1. `previous_archive` (from existing `site/data/archive.json` — preserves published canonical `id`/`uid`)
+    2. `previous_events` (from previous `site/data/events.json` — preserves published canonical `id`/`uid`, including same-day overnight events that already ended before `now_utc` and were pruned by upstream before the next midnight!)
+    3. `newly_ended` (already merged per-scene, hub-wrapped, neighborhood-classified, and run through `assign_event_uids`)
   - Filtering each candidate:
-    - Must be a dict with `event.get("scene") in SCENES`.
-    - Must NOT be `dateTBA`; resolve `window = resolve_effective_window(event)` (from `rva_calendar_core.schema`, catching `ValueError`) and unpack `_, _, _, end_utc`. Skip if `window is None` or `ValueError` is raised.
-    - Must have ended before `day_start_utc` (`end_utc < day_start_utc`).
-    - Must be within the retention window (`end_utc >= cutoff_utc`).
-    - Must NOT match any `uid` or `id` in `active_events`.
+    - Must be a dict with `event.get("scene") in SCENES` and a non-empty string `id` (`isinstance(event.get("id"), str) and event["id"]`).
+    - Strip non-string or empty `uid` values (`if not isinstance(event.get("uid"), str) or not event.get("uid"): event.pop("uid", None)`).
+    - Must NOT be `dateTBA`; resolve `window = resolve_effective_window(event)` (from `rva_calendar_core.schema`, catching `(ValueError, TypeError)`) and unpack `_, _, _, end_utc`. Skip if `window is None` or an exception is raised.
+    - **Ended-at-`now_utc` rule (prevents same-day overnight disappearance):** require `end_utc < now_utc_cmp` AND `end_utc >= cutoff_utc`. Because active events still retained in `events.json` are excluded by `active_uids`/`active_ids`:
+      - An overnight event ending at 1 AM today that is still in `events.json` stays in `events.json` only today, and transitions into `archive.json` as soon as it leaves `events.json` (whether pruned by upstream at 9 AM today or rolled over tomorrow!).
+      - An upcoming event removed upstream before its end time (`end_utc >= now_utc_cmp`) never enters the archive.
     - Ensure `event["neighborhood"]` is present (`classify_neighborhood(event, venues)` if missing/empty).
-  - Deduplication: key by `event.get("uid") or event.get("id")` (skip records with neither). Later candidates overwrite earlier ones so corrections/cancellations persist.
-  - Sorting: deterministic `sort_key(e), e["scene"], e["id"]` (same chronological order as `events.json`).
-- **Zero-churn writes & atomic batch**:
+  - **Dual-key deduplication (`uid` + `id`)**:
+    - Maintain `slots: dict[int, dict]`, `by_uid: dict[str, int]`, and `by_id: dict[str, int]`.
+    - For each accepted candidate `c`, find any existing slot indices matching `c["id"]` in `by_id` OR `c.get("uid")` in `by_uid`.
+    - Evict all matched older slots (removing both their `id` and `uid` keys from `by_id`/`by_uid`), then store `c` in a new slot and index both `c["id"]` and (when present) `c["uid"]`.
+    - This guarantees a tentative event previously archived under `id = A` (no `uid`) is cleanly replaced when a confirmed or cancelled version arrives with `id = A` and `uid = B`.
+  - Sorting: deterministic `(*sort_key(e), e["scene"], e["id"])` (safe because every accepted candidate has a validated non-empty string `id`).
+- **Zero-churn writes & malformed-file recovery**:
   - Construct `archive_doc = {"lastUpdated": last_updated, "events": archive_events}`.
-  - Only add `output_dir / "archive.json"` to `batch` when `archive.json` does not yet exist OR `existing_archive_doc.get("events") != archive_events`. That avoids noisy daily git diffs on `archive.json` on days when no events transition into the archive.
+  - Write `output_dir / "archive.json"` in `batch` whenever `existing_archive_doc is None or existing_archive_doc.get("events") != archive_events`.
   - Written inside the same `lock.run_fenced(lambda: atomic_write_batch(batch))` transaction as `events.json`.
+  - First run on a fresh directory writes `{"lastUpdated": last_updated, "events": []}` so browser fetches always receive HTTP 200 JSON.
 - **Existing behavior preserved**:
   - `site/data/events.json`, `site/data/scraped-events.json`, `site/data/calendar*.ics`, and `site/data/feed*.xml` remain completely unchanged (still active/upcoming only; `--include-past` continues working as before).
   - `netlify.toml` `included_files = ["site/data/events.json"]` stays unchanged so the `/calendar.ics` Netlify Function bundle does not grow.
   - `.github/workflows/_deploy-pages.yml` already copies `site/data/` verbatim, so `archive.json` publishes to both Netlify and GitHub Pages automatically.
-- **Note on `ingest_scene` and `_load_manual_events`**:
-  - Return or expose ended events alongside retained active events (`ended_events` list on `SceneResult` and manual loader) so newly-ended events discovered during a run are fed directly into `build_archive` without changing `SceneResult.events` or `result.status` (`ok`/`empty`/`cached-fallback`/`failed` continue to reflect active retained events only!).
 
 ### 3.2 Frontend Lazy Archive Loading (`site/app.mjs`)
 - State fields:
@@ -146,10 +166,13 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
   1. Navigating to or loading a past month (`state.month < todayMonth`) or clicking/loading a past day (`state.day && state.day < today`).
   2. Opening or resolving `?event=<key>` when `<key>` is not found in `state.events`.
   3. Toggling `savedOnly` ON when `state.saved.size > 0` and at least one saved ID is not present in `state.events`.
-- On success: filter to valid known scenes (`Object.hasOwn(SCENES, event.scene)`), sort chronologically, set `state.archiveLoaded = true`, and re-render (plus `renderEventModal()` if a modal lookup was waiting on it).
-- On failure (network error / non-OK / invalid JSON): set `state.archiveError = true`, clear `archivePromise = null` (so a later retry is possible), and display `"Past event archive could not be loaded."` in `#archive-status` when viewing a past month/day.
+- **Shape validation & error handling**:
+  - Extract `const raw = Array.isArray(data) ? data : data?.events;`.
+  - If `!Array.isArray(raw)` (covering network error, HTTP non-200, JSON parse failure, OR valid JSON with missing/non-array `events`), set `state.archiveError = true`, clear `archivePromise = null` (allowing later retry), and do NOT mark `state.archiveLoaded = true`.
+  - On valid array: filter to `event && typeof event === "object" && Object.hasOwn(SCENES, event.scene)`, sort chronologically, set `state.archive = ...`, `state.archiveLoaded = true`, `state.archiveError = false`.
+  - In `finally`: set `state.archiveLoading = false`, call `render()`, and if `state.event` is set, call `renderEventModal()`.
 - `mergeArchiveEvents(activeEvents, archiveEvents)` (in `site/filter-engine.mjs`):
-  - Returns combined list sorted chronologically with any archive event whose `uid` or `id` matches an active event omitted (active always wins).
+  - Combines active and archive arrays with dual-key (`uid` and `id`) deduplication where active always wins, sorted chronologically by `(date || "9999-12-31", startTime || "")`.
 
 ---
 
@@ -159,28 +182,30 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 - `localStorage` key: `"rva-arts-hub:saved-v1"`.
 - Format: JSON array of non-empty string keys (`eventKey(event)`, max 200 chars each, capped at 500 entries).
 - Read/write wrapped in `try/catch` (matching `setupTheme()`): if storage is unavailable, favorites remain usable in memory for the current visit.
-- Cross-tab synchronization: listen for `window.addEventListener("storage", (e) => { if (e.key === SAVED_STORAGE_KEY) { loadSaved(); render(); } })`.
+- **Cross-tab synchronization:** listen for `window.addEventListener("storage", (e) => { if (e.key === SAVED_STORAGE_KEY) { loadSaved(); render(); if (dialog.open || state.event) renderEventModal(); } })` so an open modal's Save button stays in sync across tabs.
 - Matching & toggling (pure helpers in `site/filter-engine.mjs`):
   - `isEventSaved(event, savedIds)`: returns `Boolean((event.uid && savedIds.has(event.uid)) || (event.id && savedIds.has(event.id)))`.
   - `toggleSavedKey(event, savedIds)`: if saved, removes both `event.uid` and `event.id` (when present) and returns `false`; otherwise adds `eventKey(event)` (if truthy) and returns `true`.
-  - Note: Saved keys are NOT aggressively deleted on load if missing from `events.json`, because they may live in `archive.json` (or during a transient data load error).
+  - Saved keys are NOT aggressively deleted on load if missing from `events.json`, because they may live in `archive.json` (or during a transient data load error).
 
 ### 4.2 UI Controls
 - **Save button on every event card** (in list and map popups, when `eventKey(event)` is present):
   - Placed in `.card-links` alongside `Share / Details`.
-  - Button element with class `link-button save-button`, `aria-pressed="true|false"`, visible text `"Saved"` (with star indicator via CSS or text `"★ Saved"`) vs `"Save"` (`"☆ Save"`), and descriptive `aria-label` (e.g. `"Save Salsa Social"` / `"Remove Salsa Social from saved"`).
+  - Button element with class `link-button save-button`, `aria-pressed="true|false"`, visible text `"★ Saved"` vs `"☆ Save"`, and descriptive `aria-label` (e.g. `"Save Salsa Social"` / `"Remove Salsa Social from saved"`).
 - **Save button in Event Detail modal (`#event-modal`)**:
   - Placed in `.stub-actions` alongside `Copy event link`, `Download .ics`, `Add to Google Calendar`, `Show on Map`.
 - **Saved filter toggle in `.control-deck`**:
-  - Button `#saved-filter` (`class="chip chip-saved"`, `aria-pressed="true|false"`) placed in the `.chips` group after the scene chips, displaying `★ Saved` + `<span class="chip-count">` showing the count of active upcoming events matching `isEventSaved(event, state.saved)`. When `savedOnly` is active and `state.archiveLoaded` is `true` with ≥1 archived saved event, display an inline note `"N earlier saved events are in past months"` in `#archive-status`.
+  - Place `#saved-filter` (`class="chip chip-saved"`, `aria-pressed="false"`) as a **sibling OUTSIDE** `#scene-chips` inside a flex `.chips-row` wrapper (`<div class="chips-row"><div class="chips" id="scene-chips" role="group" aria-label="Scenes"></div><button type="button" id="saved-filter" class="chip chip-saved" aria-pressed="false">★ Saved <span class="chip-count">0</span></button></div>`). This keeps `role="group" aria-label="Scenes"` strictly for scene chips and guarantees `#scene-chips` iteration never touches `#saved-filter`.
+  - Its `.chip-count` displays the count of active upcoming events matching `isEventSaved(event, state.saved)`.
+  - When `savedOnly` is active and `state.archiveLoaded` is `true` with ≥1 archived saved event (`state.archive.filter((e) => isEventSaved(e, state.saved))`), display `"N earlier saved event(s) are in past dates — browse earlier days or months on the calendar to view them."` in `#archive-status` (always visible outside `#calendar-scope`).
   - Clicking `#saved-filter` toggles `state.savedOnly` (page-only UI state; NOT serialized into URL query params because saved items are browser-local).
-  - If `state.savedOnly` is ON and `events.length === 0`:
-    - If `state.saved.size === 0`, empty message reads `"No saved events yet. Click Save on any event to bookmark it."`
-    - Otherwise reads `"No saved events match these filters."`
+  - Empty messages when `state.savedOnly` is ON and `events.length === 0`:
+    - If `state.saved.size === 0`: `"No saved events yet. Click Save on any event to bookmark it."`
+    - Otherwise: `"No saved events match these filters."`
 - **Download saved `.ics` button**:
   - Button `#download-saved` (`class="button"`, text `"Download saved (.ics)"`) in `.ticket-stub .stub-actions`, shown (`hidden = false`) whenever the user has ≥1 saved ICS-eligible upcoming event (`savedEligible.length > 0`).
   - Clicking `#download-saved` collects all active saved ICS-eligible events (`state.events.filter((e) => isEventSaved(e, state.saved) && isIcsEligible(e, nowMs))`), generates RFC 5545 text via `renderCalendarIcs(savedEligible, { lastUpdated: state.lastUpdated || new Date().toISOString(), calendarName: "RVA Indie Arts — Saved Events" })`, creates a `Blob` (`text/calendar;charset=utf-8`), triggers download of `rva-saved-events.ics` via a transient `<a download>` element, and revokes the object URL via `setTimeout(..., 1000)`.
-  - Clicking `#download-saved` announces `"Downloaded N saved events (.ics)."` in `#copy-status`.
+  - Announces `"Downloaded N saved event(s) (.ics)."` in `#copy-status`.
 
 ### 4.3 Shared ICS Renderer (`site/ics-render.mjs`)
 - Move the pure zero-dependency ICS renderer from `netlify/lib/ics-render.mjs` to `site/ics-render.mjs` (updating its import from `../../site/filter-engine.mjs` to `./filter-engine.mjs`).
@@ -204,7 +229,8 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
   - Keep `Share / Details` (opens `#event-modal`) and add the `Save` / `Saved` button.
 - Event Detail modal (`#event-modal`):
   - Keeps its explicit `Event details` external link button in `.stub-actions` (in addition to `Copy event link`, `Save`, `Download .ics`, `Add to Google Calendar`, and `Show on Map`).
-  - For past events opened via `?event=` from `archive.json` (not present in `state.events`): because Netlify `/calendar.ics` only bundles `site/data/events.json`, the modal renders a client-side `Download .ics` button using `site/ics-render.mjs` (`renderCalendarIcs([event], ...)` + `safeDownloadSlug(event.title) + ".ics"`) when the archived event has a valid `resolveIcsWindow(event)`. Active events in `state.events` continue using `downloadLink(event.uid)` (`/calendar.ics?event=<uid>&download=1` with `rel="nofollow"`).
+  - Active events in `state.events` continue using `downloadLink(event.uid)` (`/calendar.ics?event=<uid>&download=1` with `rel="nofollow"`).
+  - For past events opened via `?event=` from `archive.json` (not present in `state.events`): because Netlify `/calendar.ics` only bundles `site/data/events.json`, the modal renders a client-side `Download .ics` button using `site/ics-render.mjs` (`renderCalendarIcs([event], ...)` + `safeDownloadSlug(event.title) + ".ics"`) when the archived event has a valid `resolveIcsWindow(event)`.
 - Visual styling (`site/style.css`):
   - `.card-title a`: `color: inherit; text-decoration: none;`, hover `color: var(--accent); text-decoration: underline;`, and `.card-title a::after { content: " ↗"; font: 500 0.72em/1 var(--sans); color: var(--muted); }`.
 
@@ -213,11 +239,12 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 ## 6. Filter Engine & Helper API (`site/filter-engine.mjs`)
 
 Additions / updates to `site/filter-engine.mjs`:
-- `VIEWS = ["events", "map", "health"]` (exported if useful; `parseQueryState` maps `"list"` and `"calendar"` → `"events"`).
+- `VIEWS = ["events", "map", "health"]` (`parseQueryState` maps `"list"` and `"calendar"` → `"events"`).
 - `monthBounds(month)` — given `"YYYY-MM"`, returns `[firstIso, lastIso]` (e.g. `["2026-12-01", "2026-12-31"]`), or `null` if invalid.
 - `isEventSaved(event, savedIds)` — checks `savedIds.has(event.uid)` or `savedIds.has(event.id)`.
 - `toggleSavedKey(event, savedIds)` — mutates `savedIds` cleanly across `uid` and `id`; returns new saved boolean.
-- `mergeArchiveEvents(activeEvents, archiveEvents)` — combines active and archive arrays, deduplicating by `uid` and `id` (active takes precedence), sorted chronologically by `(date || "9999-12-31", startTime || "")`.
+- `mergeArchiveEvents(activeEvents, archiveEvents)` — combines active and archive arrays with dual-key (`uid` and `id`) deduplication where active takes precedence, sorted chronologically by `(date || "9999-12-31", startTime || "")`.
+- `dateWindow(when, today)` — exported so `site/app.mjs` can use the exact same range start when clamping multi-day event date rails for `When` windows.
 - `filterEvents(events, state, { nowMs = Date.now(), forIcs = false, includeEnded = false, dateRange = null, savedIds = null } = {})`:
   - Existing default signature and behavior remain unchanged when `includeEnded`, `dateRange`, and `savedIds` are omitted.
   - When `savedIds` is provided (a `Set`), requires `isEventSaved(event, savedIds)`.
@@ -236,21 +263,26 @@ Additions / updates to `site/filter-engine.mjs`:
 - All outbound links go through `externalLink()` (only one `"_blank"` literal in `site/app.mjs`).
 - `site/ics-render.mjs` added to `FRONTEND_MODULES` in `tests/test_site_safety.py`, `.github/workflows/ci.yml`, and `AGENTS.md`.
 - `localStorage` saved-ID parsing validates types, lengths, and max count (500) inside `try/catch`.
-- Archive JSON loaded from same-origin `data/archive.json` and filtered through `Object.hasOwn(SCENES, event.scene)` before rendering.
+- Archive JSON loaded from same-origin `data/archive.json` and validated (`Array.isArray(raw)` + `Object.hasOwn(SCENES, event.scene)`) before rendering.
 
 ### Accessibility
 - `#toggle-calendar` uses `aria-expanded` and `aria-controls="calendar-body"`.
 - Save buttons use `aria-pressed` and event-specific `aria-label`.
-- `#saved-filter` uses `aria-pressed`.
+- `#saved-filter` uses `aria-pressed` outside the `Scenes` ARIA group.
 - `#archive-status` and `#copy-status` use `role="status"`.
+- Day click/deselect restores focus to the clicked day button.
 - Tablist keyboard navigation (`ArrowLeft` / `ArrowRight`) continues working across the 3 tabs (`Events`, `Map`, `Source health`).
 
 ### Testing Plan
 1. **Python (`tests/test_hub_aggregate.py`)**:
-   - Archive accumulation: ended events from previous `events.json` and current inputs move into `site/data/archive.json`, while active events stay in `events.json` only.
-   - Deduplication: repeated archive entries merge by `uid`/`id` with latest version winning; active events are excluded from `archive.json`.
-   - 365-day pruning: events ended > 365 days before `day_start` are pruned; events ended within 365 days are kept.
+   - Update `OUTPUTS` to include `"archive.json"` and assert empty archive document on initial bootstrap run.
+   - Archive accumulation across two successive refreshes, including a same-day overnight event that ended at 1 AM and was pruned by upstream at 9 AM (regression test for overnight disappearance).
+   - Untrusted upstream `uid` stripping and duplicate occurrence `:2` suffixes via `assign_event_uids` on newly-ended rows.
+   - Per-scene manual + scraped deduplication before archive UID assignment (extending the manual/scraped dedup fixture through expiration).
+   - Dual-key (`uid` + `id`) deduplication across tentative → confirmed / cancelled transitions across archive generations.
+   - 365-day pruning: events ended > 365 days before `today_ny` are pruned; events ended within 365 days are kept.
    - TBA exclusion: `dateTBA` events never enter `archive.json`.
+   - Malformed existing `archive.json` recovery (rewrites cleanly without `AttributeError`; candidates missing `id` are skipped cleanly without `KeyError`).
    - Zero-churn: when archive events don't change between runs, `archive.json` is not rewritten unnecessarily.
    - Outage resilience: scene outage keeps active fallback in `events.json` and preserves existing `archive.json`.
 2. **Python (`tests/test_site_safety.py`)**:
@@ -259,8 +291,8 @@ Additions / updates to `site/filter-engine.mjs`:
    - Verifies CSP unchanged and `downloadLink` `rel="nofollow"` intact.
 3. **Node (`tests/test_dynamic_ics.mjs`)**:
    - Legacy `view=list` and `view=calendar` normalize to `events`; `buildCanonicalQuery` omits `view=events` and emits `month`/`day` on `events` view only (and never for `forIcs`).
-   - `monthBounds`, `isEventSaved`, `toggleSavedKey`, `mergeArchiveEvents`.
-   - `filterEvents` with `dateRange`, `includeEnded`, and `savedIds` (including multi-day overlap, past month archive, and tentative→confirmed `id`/`uid` matching).
+   - `monthBounds`, `dateWindow`, `isEventSaved`, `toggleSavedKey`, `mergeArchiveEvents` (including tentative→confirmed dual-key dedup).
+   - `filterEvents` with `dateRange`, `includeEnded`, and `savedIds` (including multi-day overlap, past month archive, per-day active guard, and tentative→confirmed `id`/`uid` matching).
    - `site/ics-render.mjs` directly and via `netlify/lib/ics-render.mjs` re-export, including custom `calendarName` for saved events export.
-4. **Manual / Browser Verification**:
-   - Serve `site/` locally (`python3 -m http.server -d site`), verify desktop + mobile (`<= 680px`) layouts, dark mode, clickable titles, Save/Saved persistence + `.ics` download, calendar day/month trimming, and paging into past months with sample archive data.
+4. **Browser Verification**:
+   - Serve `site/` locally (`python3 -m http.server -d site`), verify desktop + mobile (`<= 680px`) layouts, dark mode, clickable titles, Save/Saved persistence + `.ics` download, calendar day/month trimming (including day toggle focus and today's count before/after archive load), and paging into past months with archive data.
