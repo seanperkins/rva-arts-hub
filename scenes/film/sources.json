@@ -9,7 +9,9 @@
       "film"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Showtimes and tickets load inside an embedded vivenu.com widget. Wait for the Vivenu widget to render, then extract upcoming movie screenings with dates, showtimes, ticket prices, and direct ticket URLs.",
     "allowedDomains": [
+      "vivenu.com",
       "eventbrite.com",
       "agileticketing.net"
     ]
@@ -48,9 +50,13 @@
       "film"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Extract upcoming Richmond film screenings and festival events. If an event links to a host outside your allowed domains, use the jamesriverfilm.org event or homepage URL instead.",
     "allowedDomains": [
       "byrdtheatre.org",
+      "vivenu.com",
       "vmfa.museum",
+      "icavcu.org",
+      "gallery5arts.org",
       "eventbrite.com"
     ]
   },

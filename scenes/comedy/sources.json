@@ -42,7 +42,9 @@
       "comedy"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Wait for the VBO Tickets widget or follow the Shows/Tickets link to extract upcoming ComedySportz and improv shows with dates, times, ticket prices, and direct ticket links.",
     "allowedDomains": [
+      "vbotickets.com",
       "eventbrite.com",
       "crowdwork.com",
       "comedysportz.com"
@@ -58,6 +60,7 @@
       "comedy"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Wait for the SeatEngine show schedule to render (or follow the Calendar link on sandmancomedyclub.com). Extract upcoming stand-up comedy shows with dates, showtimes, ticket prices, and direct ticket links.",
     "allowedDomains": [
       "etix.com",
       "eventbrite.com",
@@ -106,12 +109,27 @@
       "comedy"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "filter to comedy/improv shows",
+    "extraInstructions": "Filter strictly to comedy, improv, and stand-up shows in the Richmond area. For the event url field, always use the calendar.richmondcultureworks.org event detail URL or a ticket link on an allowed domain — never emit a URL from a host outside your allowed domains.",
     "allowedDomains": [
       "eventbrite.com",
       "etix.com",
       "buytickets.at",
-      "crowdwork.com"
+      "crowdwork.com",
+      "seatengine.com",
+      "vbotickets.com",
+      "showclix.com",
+      "ticketleap.com",
+      "humanitix.com",
+      "rvacomedy.com",
+      "sandmancomedyclub.com",
+      "cszrichmond.com",
+      "funnybone.com",
+      "gallery5arts.org",
+      "firehousetheatre.org",
+      "virginiarep.org",
+      "altriatheater.com",
+      "dominionenergycenter.com",
+      "rtriangle.org"
     ]
   }
 ]

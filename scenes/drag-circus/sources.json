@@ -2,15 +2,16 @@
   {
     "id": "host-of-sparrows",
     "driver": "claude_browser",
-    "url": "https://www.hostofsparrows.com/",
+    "url": "https://www.hostofsparrows.com/sparrowsevents",
     "location": "Host of Sparrows",
     "address": "3000 Cutshaw Ave, Richmond, VA 23230",
     "defaultTags": [
       "drag-circus"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "aerial & circus showcases",
+    "extraInstructions": "Extract upcoming aerial, circus, and showcase performances from /sparrowsevents, following Humanitix or other allowed ticket links for dates, times, and prices.",
     "allowedDomains": [
+      "humanitix.com",
       "eventbrite.com",
       "buytickets.at",
       "ticketspice.com",
@@ -20,14 +21,14 @@
   {
     "id": "godfreys-rva",
     "driver": "claude_browser",
-    "url": "https://godfreysva.com/",
+    "url": "https://godfreysva.com/drag-brunch/",
     "location": "Godfrey’s",
     "address": "308 E Grace St, Richmond, VA 23219",
     "defaultTags": [
       "drag-circus"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "drag brunch & drag shows",
+    "extraInstructions": "Extract upcoming drag brunch seatings and drag nightlife shows from /drag-brunch/ and linked /nightlife/ pages when specific upcoming dates or tickets are listed.",
     "allowedDomains": [
       "eventbrite.com",
       "exploretock.com",
@@ -45,8 +46,10 @@
       "drag-circus"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "drag, circus, and variety shows",
+    "extraInstructions": "Extract upcoming drag, circus, aerial, and variety stage shows (excluding burlesque-only shows). Follow sickening.events or other allowed ticket links for dates, prices, and direct ticket URLs.",
     "allowedDomains": [
+      "sickening.events",
+      "humanitix.com",
       "eventbrite.com",
       "etix.com",
       "ticketweb.com"
@@ -55,20 +58,43 @@
   {
     "id": "outrva-drag",
     "driver": "claude_browser",
-    "url": "https://outrva.com/events",
+    "url": "https://www.visitrichmondva.com/outrva-coe-search/?view=list&sort=date",
     "location": "OutRVA",
     "address": "Richmond, VA",
     "defaultTags": [
       "drag-circus"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "drag, circus, aerial, and queer variety shows (excluding burlesque-only shows already in burlesque)",
+    "extraInstructions": "Extract upcoming drag, circus, aerial, cabaret, and queer nightlife/variety shows from the OutRVA event list (excluding burlesque-only shows already in burlesque). Use the visitrichmondva.com event detail URL or an allowed ticket URL — never emit a host outside your allowed domains.",
     "allowedDomains": [
+      "outrva.com",
+      "sickening.events",
+      "humanitix.com",
       "eventbrite.com",
       "etix.com",
       "buytickets.at",
       "zeffy.com",
-      "godfreysva.com"
+      "godfreysva.com",
+      "rtriangle.org",
+      "our.show",
+      "onthestage.tickets"
+    ]
+  },
+  {
+    "id": "rtriangle-drag",
+    "driver": "claude_browser",
+    "url": "https://rtriangle.org/tickets/",
+    "location": "Richmond Triangle Players",
+    "address": "1300 Altamont Ave, Richmond, VA 23230",
+    "defaultTags": [
+      "drag-circus"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "Extract upcoming cabaret, drag, queer theatre, and special showcase performances with dates, times, ticket prices, and direct our.show or rtriangle.org ticket URLs.",
+    "allowedDomains": [
+      "our.show",
+      "onthestage.tickets",
+      "eventbrite.com"
     ]
   },
   {

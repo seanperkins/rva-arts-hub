@@ -24,7 +24,9 @@
       "makers"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Upcoming workshops and craft events load inside an embedded events.humanitix.com widget. Wait for the Humanitix widget to render and extract upcoming workshops, dates, times, prices, and direct Humanitix ticket URLs.",
     "allowedDomains": [
+      "humanitix.com",
       "eventbrite.com",
       "square.site"
     ]

@@ -9,30 +9,48 @@
       "lit"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "This page is a Bookmanager SPA loaded from bookmanager.com. Wait for networkidle and for event cards to render, then extract upcoming author talks, book launches, readings, and book club events with dates, times, prices, and direct URLs.",
     "allowedDomains": [
+      "bookmanager.com",
       "eventbrite.com",
       "bookshop.org"
     ]
   },
   {
-    "id": "shelf-life-books",
-    "driver": "claude_browser",
-    "url": "https://shelflifebooksrva.com/events",
-    "location": "Shelf Life Books",
-    "address": "2913 W Cary St, Richmond, VA 23221",
+    "id": "james-river-writers",
+    "driver": "tribe_events",
+    "url": "https://jamesriverwriters.org/",
+    "feedUrl": "https://jamesriverwriters.org/wp-json/tribe/events/v1/events",
+    "location": "James River Writers",
+    "address": "Richmond, VA",
     "defaultTags": [
       "lit"
     ],
     "cacheTtlHours": 36,
     "allowedDomains": [
-      "eventbrite.com",
-      "bookshop.org"
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "rva-public-library-lit",
+    "driver": "claude_browser",
+    "url": "https://rvalibrary.libcal.com/calendar/main?cid=7469&t=d&d=0000-00-00&cal=7469&ct=54971&inc=0",
+    "location": "Richmond Public Library",
+    "address": "101 E Franklin St, Richmond, VA 23219",
+    "defaultTags": [
+      "lit"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "Extract upcoming adult author talks, book clubs, poetry/spoken word nights, literary discussions, and writing workshops at Richmond Public Library branches with branch location, dates, times, and rvalibrary.libcal.com URLs (cost is Free / 0 unless otherwise listed).",
+    "allowedDomains": [
+      "rvalibrary.org",
+      "libcal.com"
     ]
   },
   {
     "id": "small-friend-books",
     "driver": "claude_browser",
-    "url": "https://www.smallfriend.org/events.html",
+    "url": "https://www.smallfriend.org/events",
     "location": "Small Friend Books",
     "address": "1 N Lombardy St, Richmond, VA 23220",
     "defaultTags": [
@@ -73,13 +91,14 @@
   {
     "id": "richmond-zine-fest",
     "driver": "claude_browser",
-    "url": "https://www.richmondzinefest.org/",
+    "url": "https://richmondzinefest.info/",
     "location": "Richmond Zine Fest",
     "address": "Richmond, VA",
     "defaultTags": [
       "lit"
     ],
     "cacheTtlHours": 36,
+    "extraInstructions": "Extract upcoming Richmond Zine Fest events, zine workshops, and related indie publishing gatherings with specific upcoming dates.",
     "allowedDomains": [
       "eventbrite.com",
       "studiotwothree.org"

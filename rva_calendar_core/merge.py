@@ -38,7 +38,9 @@ BURLESQUE_VENUE_ALIASES = {
 AGGREGATOR_SOURCES = frozenset({
     "brm-linktree",
     "richmond-cultureworks",
+    "cultureworks-comedy",
     "outrva",
+    "outrva-drag",
     "visit-richmond-va",
     "styleweekly-calendar",
     "rva-burlesque-instagram",
@@ -59,6 +61,14 @@ TICKETING_DOMAINS = frozenset({
     "tixr.com",
     "eventeny.com",
     "dice.fm",
+    "vivenu.com",
+    "humanitix.com",
+    "sickening.events",
+    "vbotickets.com",
+    "seatengine.com",
+    "our.show",
+    "crowdwork.com",
+    "ticketleap.com",
 })
 
 _CITY_ONLY_VENUES = frozenset({"", "richmond", "richmond va", "richmond virginia"})
