@@ -154,7 +154,18 @@ def _event_errors(raw: dict, event: dict, profile: Profile, domains, now_utc) ->
 
 
 def _regression_errors(previous, events, now_utc, allow_empty, allow_regression,
-                       compare_projected: bool | None = None) -> list:
+                       compare_projected: bool | None = None,
+                       accounted_sources: set[str] | None = None) -> list:
+    if accounted_sources:
+        def unaccounted(rows):
+            return [
+                row for row in rows if isinstance(row, dict)
+                and (not isinstance(row.get("source"), str) or row["source"] not in accounted_sources)
+            ]
+
+        previous = unaccounted(previous)
+        events = unaccounted(events)
+
     def active(rows, skip_projected):
         return sum(
             1 for row in rows
@@ -186,6 +197,7 @@ def validate_events(
     allow_regression: bool = False,
     strict: bool = False,
     compare_projected: bool | None = None,
+    accounted_sources: set[str] | None = None,
 ) -> ValidationResult:
     profile = get_profile(profile)
     now_utc = now_utc or datetime.now(timezone.utc)
@@ -215,6 +227,6 @@ def validate_events(
     if previous_events is not None:
         result.errors.extend(_regression_errors(
             previous_events, result.events, now_utc, allow_empty, allow_regression,
-            compare_projected=compare_projected))
+            compare_projected=compare_projected, accounted_sources=accounted_sources))
     result.ok = not result.errors
     return result

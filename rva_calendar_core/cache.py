@@ -123,6 +123,12 @@ def format_utc(moment: datetime) -> str:
     return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def is_fallback_expired(last_success_at, now_utc: datetime,
+                        max_age_days: int = MAX_FALLBACK_AGE_DAYS) -> bool:
+    recorded = parse_timestamp(last_success_at)
+    return recorded is not None and now_utc - recorded > timedelta(days=max_age_days)
+
+
 def resolve_fallback(events, last_success_at, now_utc: datetime,
                      max_age_days: int = MAX_FALLBACK_AGE_DAYS) -> tuple:
     """Return (status, rows). Freshness comes only from a recorded timestamp."""

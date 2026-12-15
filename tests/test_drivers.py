@@ -148,6 +148,23 @@ class ClaudeBrowserTests(SandboxAssertions):
         runner = FakeRunner("[]")
         self.assertEqual(ClaudeBrowserDriver(runner=runner, which=no_onecli).scrape(SOURCE), [])
 
+    def test_named_session_env_and_cleanup_on_timeout(self):
+        runner = FakeRunner(subprocess.TimeoutExpired)
+        session = "rva-native-123-abc"
+        driver = ClaudeBrowserDriver(runner=runner, which=no_onecli, session=session)
+        with self.assertRaises(ScrapeError):
+            driver.scrape(SOURCE)
+        call, close = runner.calls
+        self.assertEqual(call["env"]["AGENT_BROWSER_SESSION"], session)
+        self.assertEqual(call["env"]["AGENT_BROWSER_IDLE_TIMEOUT_MS"], "600000")
+        self.assertEqual(close["argv"], ["agent-browser", "--session", session, "close"])
+        self.assertEqual(close["env"]["AGENT_BROWSER_SESSION"], session)
+
+    def test_invalid_or_reserved_session_names(self):
+        for session in ("default", "DeFaUlT", "", "a" * 65, "name\n", "name/session", 42):
+            with self.subTest(session=session), self.assertRaises(ValueError):
+                ClaudeBrowserDriver(session=session)
+
     def test_timeout_kills_the_process_group(self):
         with tempfile.TemporaryDirectory() as tmp:
             marker = Path(tmp) / "survived"

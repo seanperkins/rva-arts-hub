@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -201,17 +202,29 @@ def _to_event(data: dict, source: dict) -> dict:
 class ClaudeBrowserDriver:
     def __init__(self, *, runner=run_process, which=shutil.which,
                  default_timeout: float = DEFAULT_TIMEOUT_SECONDS, model: str = "sonnet",
-                 prompt_template: str = SCRAPE_PROMPT):
+                 prompt_template: str = SCRAPE_PROMPT, session: str | None = None):
+        if session is not None and (
+            not isinstance(session, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", session)
+            or session.lower() == "default"
+        ):
+            raise ValueError("invalid browser session")
         self.runner = runner
         self.which = which
         self.default_timeout = default_timeout
         self.model = model
         self.prompt_template = prompt_template
+        self.session = session
 
-    def _close_browser(self) -> None:
+    def _close_browser(self, session: str | None = None) -> None:
+        argv = ["agent-browser"]
+        env = minimal_env()
+        if session is not None:
+            argv.extend(["--session", session])
+            env["AGENT_BROWSER_SESSION"] = session
+        argv.append("close")
         with tempfile.TemporaryDirectory(prefix="rva-close-") as cwd:
             try:
-                self.runner(["agent-browser", "close"], cwd=cwd, timeout=30, env=minimal_env())
+                self.runner(argv, cwd=cwd, timeout=30, env=env)
             except (OSError, subprocess.SubprocessError):
                 pass
 
@@ -231,6 +244,11 @@ class ClaudeBrowserDriver:
                     "AGENT_BROWSER_CONTENT_BOUNDARIES": "1",
                     "AGENT_BROWSER_MAX_OUTPUT": "50000",
                 }
+                if self.session is not None:
+                    browser_env.update(
+                        AGENT_BROWSER_SESSION=self.session,
+                        AGENT_BROWSER_IDLE_TIMEOUT_MS="600000",
+                    )
                 result = run_sandboxed_claude(
                     prompt, BROWSER_TOOL_ARGS, runner=self.runner, which=self.which,
                     timeout=timeout, model=self.model, extra_env=browser_env)
@@ -239,7 +257,7 @@ class ClaudeBrowserDriver:
         except OSError as exc:
             raise ScrapeError("could not execute Claude CLI") from exc
         finally:
-            self._close_browser()
+            self._close_browser(session=self.session)
         if result.returncode != 0:
             detail = (result.stderr or result.stdout).strip()[:500]
             if detail:

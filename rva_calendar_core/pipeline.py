@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .cache import (
     DEFAULT_TTL_HOURS, MAX_FALLBACK_AGE_DAYS, ScraperCache, atomic_write_batch, dump_json,
-    load_uid_registry, parse_timestamp, prune_uid_registry, read_json, resolve_fallback,
+    is_fallback_expired, load_uid_registry, parse_timestamp, prune_uid_registry, read_json, resolve_fallback,
     safe_path, validate_source_id,
 )
 from .geocode import Geocoder, compute_venues
@@ -19,7 +19,7 @@ from .ics import FeedSpec, assign_canonical_uids, render_feeds, required_timesta
 from .lock import PipelineLock
 from .merge import dance_merge, dedup_and_merge, dedup_key, replace_dedup, sort_key, tentative_promote
 from .rss import render_rss
-from .schema import get_profile, is_active_at
+from .schema import Profile, get_profile, is_active_at
 from .validate import build_source_allowed_domains, validate_events
 
 _FRESH = ("ok", "empty")
@@ -29,7 +29,7 @@ _FRESH = ("ok", "empty")
 class VerticalConfig:
     """Everything that differs between the vertical calendars."""
 
-    profile: str
+    profile: str | Profile
     root: Path
     uid_domain: str
     prodid: str
@@ -42,22 +42,29 @@ class VerticalConfig:
     write_feeds_manifest: bool = False
     future_only: bool = False
     venue_aliases: dict = field(default_factory=dict)
+    data_subdir: str = "site/data"
+    sources_file: str = "scripts/sources.json"
+    cache_dir_override: Path | None = None
+    write_feeds: bool = True
+    merge_mode: str | None = None
+    default_cache_ttl_hours: int = DEFAULT_TTL_HOURS
 
     @property
     def data_dir(self) -> Path:
-        return Path(self.root) / "site" / "data"
+        return Path(self.root) / self.data_subdir
 
     @property
     def cache_dir(self) -> Path:
-        return Path(self.root) / ".cache"
+        return self.cache_dir_override or (Path(self.root) / ".cache")
 
     @property
     def sources_path(self) -> Path:
-        return Path(self.root) / "scripts" / "sources.json"
+        return Path(self.root) / self.sources_file
 
     @property
     def uid_mode(self) -> str:
-        return "dance" if self.profile == "dance" else "simple"
+        name = self.profile.name if isinstance(self.profile, Profile) else self.profile
+        return "dance" if name == "dance" else "simple"
 
 
 @dataclass
@@ -105,6 +112,7 @@ class _Run:
     def __init__(self, config, sources, now_utc, allow_regression):
         self.config = config
         self.profile = get_profile(config.profile)
+        self.dance_snapshots = self.profile.name == "dance" and config.merge_mode != "replace"
         self.now = now_utc
         self.allow_regression = allow_regression
         for source in sources:
@@ -114,7 +122,8 @@ class _Run:
         self.health = load_health(config.data_dir / "health.json")
         self.cache = ScraperCache(
             config.cache_dir / "scraper_cache.json",
-            ttls={s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in sources},
+            ttls={s["id"]: s["cacheTtlHours"] for s in sources if "cacheTtlHours" in s},
+            default_ttl=config.default_cache_ttl_hours,
             autosave=False)
         self.snapshots: dict = {}
 
@@ -122,7 +131,7 @@ class _Run:
         """Return (last good rows, recorded lastSuccessAt)."""
         entry = self.cache.cache.get(source_id)
         recorded = (entry and entry.last_good_at) or last_success_at(self.health, source_id)
-        if self.profile.name == "dance":
+        if self.dance_snapshots:
             rows = _rows(read_json(_snapshot_path(self.config, source_id)))
         elif entry:
             rows = entry.last_good_events or []
@@ -140,7 +149,7 @@ class _Run:
         source_id = source["id"]
         allow_empty = self.profile.allow_empty or bool(source.get("bestEffort"))
         prior_rows, recorded = self.prior(source_id)
-        dance = self.profile.name == "dance"
+        dance = self.dance_snapshots
         cached = None if force or dance else self.cache.get(source_id, self.now)
         error, quarantined = None, 0
         try:
@@ -189,7 +198,7 @@ class _Run:
         if prev_status in ("empty", "failed"):
             return prev_status, [], recorded, prev_error, prev_quarantined
 
-        if self.profile.name == "dance":
+        if self.dance_snapshots:
             rows = _rows(read_json(_snapshot_path(self.config, source_id)))
             if prev_status == "ok":
                 ts = parse_timestamp(recorded, timezone.utc)
@@ -224,10 +233,10 @@ class _Run:
         fresh = [r for o in outcomes.values() if o[0] in _FRESH for r in o[1]]
         preserved = [r for o in outcomes.values() if o[0] == "skipped" for r in o[1]]
         fallback = [r for o in outcomes.values() if o[0] == "cached-fallback" for r in o[1]]
-        if self.profile.name == "dance":
+        if self.dance_snapshots:
             return dance_merge(fresh + preserved + fallback, now_utc=self.now)
         aliases = self.config.venue_aliases
-        if self.profile.name == "figure-drawing":
+        if self.config.merge_mode == "replace" or self.profile.name == "figure-drawing":
             return replace_dedup(
                 fresh + preserved + fallback,
                 now_utc=self.now,
@@ -311,11 +320,18 @@ def run_pipeline(
                 st, rows, recorded, err, quarantined = run.skipped(sid, prior_health_by_id.get(sid))
                 health_status[sid] = st
                 outcomes[sid] = ("skipped", rows, recorded, err, quarantined)
+        accounted_sources = None
+        if config.merge_mode == "replace":
+            accounted_sources = {
+                sid for sid, (_, _, recorded, error, _) in outcomes.items()
+                if (health_status[sid] == "empty" and error is None)
+                or (health_status[sid] == "failed" and is_fallback_expired(recorded, now_utc))
+            }
         result = validate_events(
             run.merge(outcomes), run.profile, source_allowed_domains=run.domains,
             previous_events=run.previous, now_utc=now_utc,
             allow_empty=run.profile.allow_empty, allow_regression=allow_regression,
-            compare_projected=True)
+            compare_projected=True, accounted_sources=accounted_sources)
 
         entries = [
             source_health(
@@ -333,17 +349,17 @@ def run_pipeline(
 
         events_data = {
             "lastUpdated": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "events": result.events}
-        registry_path = config.cache_dir / "uid_registry.json"
-        outputs, registry = render_outputs(
-            config, events_data, load_uid_registry(registry_path), now_utc)
-        outputs["events.json"] = dump_json(events_data)
         health = build_health(entries, now_utc, run.health)
 
-        batch: dict[Path, str] = {}
+        batch = {config.data_dir / "events.json": dump_json(events_data)}
+        if config.write_feeds:
+            registry_path = config.cache_dir / "uid_registry.json"
+            outputs, registry = render_outputs(
+                config, events_data, load_uid_registry(registry_path), now_utc)
+            batch.update({config.data_dir / name: text for name, text in outputs.items()})
+            batch[registry_path] = dump_json(prune_uid_registry(registry, now_utc), sort_keys=True)
         for source_id, rows in run.snapshots.items():
             batch[_snapshot_path(config, source_id)] = dump_json(rows)
-        for name, text in outputs.items():
-            batch[config.data_dir / name] = text
         health_path = config.data_dir / "health.json"
         if read_json(health_path) != health:
             batch[health_path] = dump_json(health)
@@ -353,7 +369,6 @@ def run_pipeline(
             if venues_changed:
                 batch[venues_path] = dump_json(venues, sort_keys=True)
         batch[run.cache.path] = run.cache.dumps()
-        batch[registry_path] = dump_json(prune_uid_registry(registry, now_utc), sort_keys=True)
         lock.run_fenced(lambda: atomic_write_batch(batch))
 
         warnings = [
@@ -364,7 +379,7 @@ def run_pipeline(
 def merge_snapshots(config: VerticalConfig, sources: list, *,
                     now_utc: datetime | None = None) -> list:
     """Dance standalone merge with the same recorded-timestamp age cap."""
-    if config.profile != "dance":
+    if get_profile(config.profile).name != "dance" or config.merge_mode == "replace":
         raise ValueError("snapshot merge applies to the dance profile only")
     now_utc = now_utc or datetime.now(timezone.utc)
     run = _Run(config, sources, now_utc, False)
