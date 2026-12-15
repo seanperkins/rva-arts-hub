@@ -127,7 +127,7 @@ export function renderCalendarIcs(events, { lastUpdated }) {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "X-WR-CALNAME:RVA Indie Arts Hub",
-    "X-WR-CALDESC:" + escapeIcsText("Burlesque, social dance and figure drawing events in Richmond, VA."),
+    "X-WR-CALDESC:" + escapeIcsText("Indie arts events across Richmond, VA."),
     "X-WR-TIMEZONE:" + TIME_ZONE,
     ...VTIMEZONE,
   ];
