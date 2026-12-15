@@ -1,7 +1,7 @@
 # Combined Calendar-List View, Rolling Archive, Favorites & Clickable Event Titles
 
-**Date:** 2026-12-15 (Rev 4 — incorporates round-3 review findings)
-**Status:** Design specification (Rev 4)
+**Date:** 2026-12-15 (Rev 5 — final spec incorporating round-4 review findings)
+**Status:** Approved for implementation
 **Repo:** `rva-arts-hub`
 
 ---
@@ -86,7 +86,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
   - **Per-day rule:** ended-event inclusion is applied **per calendar day**, never globally across today/future cells:
     - For cells with `day >= today` (today and future): populated strictly from active events (`filterEvents(state.events, gridFilters, { nowMs, savedIds })`), so today's cell count always matches clicking today in the list below — even after `archive.json` has been loaded.
     - For cells with `day < today` (past days in past months, or earlier days in the current month once `state.archiveLoaded` is `true`): populated from `filterEvents(mergeArchiveEvents(state.events, state.archive), gridFilters, { nowMs, includeEnded: true, savedIds })`, and styled with `.past-day`.
-  - **Focus preservation across grid replacement (sync & async):** inside `renderCalendar()`, before `byId("month-grid").replaceChildren(...cells)`, capture `const focusedDay = byId("month-grid").contains(document.activeElement) ? document.activeElement.closest("button[data-day]")?.dataset.day : null;`. After `replaceChildren(...cells)`, if `focusedDay` is non-null, restore focus via `byId("month-grid").querySelector(\`[data-day="${focusedDay}"]\`)?.focus()`. This preserves focus across BOTH synchronous day click/deselect AND delayed asynchronous archive fetch re-renders.
+  - **Focus preservation across grid replacement (sync & async):** inside `renderCalendar()`, before `byId("month-grid").replaceChildren(...cells)`, capture `const focusedDay = byId("month-grid").contains(document.activeElement) ? document.activeElement.closest("button[data-day]")?.dataset.day : null;`. After `replaceChildren(...cells)`, if `focusedDay` is non-null, restore focus via `byId("month-grid").querySelector(\`[data-day="${focusedDay}"]\`)?.focus()`. Remove the legacy `byId("month-grid").querySelector(\`[data-day="${state.day}"]\`).focus()` call from the `#month-grid` click handler in `site/app.mjs` so deselecting a day (`state.day = ""`) never calls `.focus()` on `null`. This preserves focus across BOTH synchronous day click/deselect AND delayed asynchronous archive fetch re-renders.
   - Clicking an already-selected day toggles `state.day` off (returning to the month scope if `monthPinned` is `true`, or to all upcoming if `monthPinned` is `false`).
   - Clicking `Previous` / `Next` shifts `state.month` by ±1, sets `state.monthPinned = true`, clears `state.day`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()`. If the new month is `< todayMonth`, calls `ensureArchiveLoaded({ force: true })`.
   - Clicking any day in the grid sets `state.day = state.day === clickedDay ? "" : clickedDay`, sets `state.month = clickedDay.slice(0, 7)`, resets `state.filters.when = "all"`, and calls `updateFilterInputs()` (leaving `state.monthPinned` unchanged so toggling a day back off restores the prior scope). If `state.day && state.day < today`, calls `ensureArchiveLoaded({ force: true })`.
@@ -116,7 +116,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 ### 3.1 Aggregation Pipeline (`scripts/aggregate.py`)
 - Add constant `ARCHIVE_RETENTION_DAYS = 365`.
 - New helper `load_previous_archive(output_dir: Path) -> tuple[list[dict], dict | None]`:
-  - Reads `output_dir / "archive.json"` via `read_json()`. If the parsed payload is a `dict` whose `"events"` value is a `list`, returns `([r for r in payload["events"] if isinstance(r, dict)], payload)`; otherwise returns `([], None)` (covering missing, unreadable, malformed JSON, or wrong-shape files).
+  - Reads `output_dir / "archive.json"` via `read_json()` and runs `_scrub()` on the parsed payload (stripping lone surrogates so rewriting cannot raise `UnicodeEncodeError`). If the parsed payload is a `dict` whose `"events"` value is a `list`, returns `([r for r in payload["events"] if isinstance(r, dict)], payload)`; otherwise returns `([], None)` (covering missing, unreadable, malformed JSON, or wrong-shape files).
 - **Capture ended rows without altering active scene status**:
   - Extend `SceneResult` with `ended_events: list = field(default_factory=list)` (populated in `ingest_scene` with `[event for event in events if not is_active_at(event, day_start)]`; `SceneResult.events` and `SceneResult.status` remain unchanged so health/outage semantics are untouched).
   - Extend `_load_manual_events` (or add `_load_manual_events_with_ended` while keeping `ingest_manual_events` backward-compatible) so ended manual rows are also collected instead of silently discarded.
@@ -131,15 +131,18 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
     - **Phase A (rebind exact published occurrences):** for each event in `events`, if a matching unused record exists in `prior_published` whose `prior["id"]` is not already claimed in this batch or in `reserved_ids`, lock `event["id"] = prior["id"]`; if the event is feed-eligible and `prior.get("uid")` is a non-empty string not already claimed in this batch or in `reserved_uids`, lock `event["uid"] = prior["uid"]` directly.
     - **Phase B (allocate remaining unmatched occurrences):** for remaining events without a locked `id`, allocate unused `id`s (appending `:2`, `:3`, … avoiding `reserved_ids` and all locked/claimed batch IDs). For remaining feed-eligible events without a locked `uid`, run `assign_canonical_uids` with synthetic `"reserved|<n>"` entries in `uid_registry` for all `reserved_uids | locked_uids` so newly allocated UIDs can never collide with reserved or locked UIDs.
     - This guarantees four identical-start occurrences with staggered end dates preserve exact survivor ownership `[2, 3, 4]` when occurrence 1 expires (zero swapping, zero data loss, zero broken saved favorites).
+    - **Active-event call site (`scripts/aggregate.py:586`):** call `assign_event_uids(events, now_utc, reserved_ids=prior_ended_ids, reserved_uids=prior_ended_uids, prior_published=prior_published_events)` when publishing active events so survivors of staggered-expiration duplicates keep their exact published `[2, 3, 4]` IDs and UIDs.
     - Note: `assign_event_uids` mutates `events` in place (attaching `"id"` and `"uid"` onto each eligible dict) and returns active-only `(event, uid)` pairs for feeds. When called for truly new ended rows, **ignore the active-only return value and retain the mutated list directly**.
 - **Reconciling ALL incoming ended occurrences (scraped + manual, any source) before identity allocation**:
   - Track manual provenance independently of the `source` string (e.g. a per-row set/flag on rows loaded from `manual-events.json`, never checking `source == "manual"` so custom manual sources like `source="local-organizer"` are handled identically).
-  - For each scene, merge `ended_scraped` and `ended_manual` using `_merge_manual_rows(scene, ended_scraped, ended_manual)`, preserving a provenance marker for rows that originated solely from `ended_manual`.
+  - For each scene, merge `ended_scraped` and `ended_manual` using `_merge_manual_rows(scene, ended_scraped, ended_manual)`.
   - Wrap each row with `hub_event(event, SCENES[scene])` and `classify_neighborhood(event, venues)`.
   - Reconcile **every** incoming ended row (scraped AND manual-origin, including same-day retained or cached-fallback rows) against `prior_ended_pool` BEFORE calling `assign_event_uids`:
-    1. **Exact signature match (all origins):** if an unused entry in `prior_ended_pool` has the same `_occurrence_sig(row)` (so an unchanged expired scraped event re-ingested on refresh 2, 3, … always matches its archived copy), merge fresh fields into a copy of `prior` while **preserving `prior["id"]` and `prior.get("uid")`** (unless `row` promoted tentative→confirmed and `prior` had no `uid`, in which case keep `prior["id"]` and assign a fresh canonical `uid`).
-    2. **Cross-source dedup match (manual-origin rows regardless of `source` string):** if a manual-origin row did not match by exact signature, check whether it merges (`len(dedup_and_merge([prior, row])) == 1`, with `dance_key` pre-check for `scene == "dance"`) with any `prior` in `prior_ended_pool` for the same scene (e.g. a `local-organizer` or `manual` row whose scraped peer was removed upstream). If matched, merge metadata via `dedup_and_merge` while **preserving `prior["source"]`, `prior["id"]`, and `prior.get("uid")`**.
-    3. **Truly new ended rows only:** only unmatched rows that did not reconcile to any `prior_ended_pool` entry are sorted by `(*sort_key(e), e["scene"], e["id"])` and passed to `assign_event_uids(truly_new_ended, now_utc, reserved_ids=active_and_prior_ids, reserved_uids=active_and_prior_uids)` (ignoring the active-only return value and retaining the mutated list).
+    1. **Exact signature match (all origins):** if an unused entry in `prior_ended_pool` has the same `_occurrence_sig(row)`, reconcile against that `prior`.
+    2. **Unambiguous effective-window match (all origins):** if not matched by exact signature, check unused entries in `prior_ended_pool` matching `(scene, source, date, startTime, occurrence_discriminator(row))` AND the exact same `(start_utc, end_utc)` window (handles implicit-to-explicit end-time corrections like `endTime: None` → `"22:00"` without duplicating). Match only when unambiguous (exactly 1 unused candidate).
+    3. **Cross-source dedup match (both directions — manual-origin OR scraped-origin):** if still unmatched, check unused entries in `prior_ended_pool` for the same scene where `len(dedup_and_merge([prior, row])) == 1` (with `dance_key` pre-check for `scene == "dance"`). This handles BOTH a scraped row disappearing before a manual/custom-source row AND a winning manual row disappearing before its scraped peer!
+    - **Replacing reconciled fields without stale tentative flags:** when reconciling `row` against `prior` (steps 1–3), build the updated record from `dict(row)` (or from `dedup_and_merge([prior, row])[0]` for cross-source merge, explicitly clearing stale `"tentative"` whenever `row` is not tentative via `status != "tentative" and row.get("tentative") is not True`), while preserving `prior["id"]`, `prior["source"]`, and `prior.get("uid")` (when `prior` already had a valid `uid` and the reconciled row is feed-eligible; if `row` promoted tentative→confirmed and `prior` had no `uid`, keep `prior["id"]` and assign a fresh canonical `uid` via `assign_event_uids`).
+    4. **Truly new ended rows only:** only unmatched rows that did not reconcile to any `prior_ended_pool` entry are sorted by `(*sort_key(e), e["scene"], e["id"])` and passed to `assign_event_uids(truly_new_ended, now_utc, reserved_ids=active_and_prior_ids, reserved_uids=active_and_prior_uids)` (ignoring the active-only return value and retaining the mutated list).
 - New helper `build_archive(previous_archive: list[dict], previous_events: list[dict], newly_ended: list[dict], active_events: list[dict], venues: dict, now_utc: datetime) -> list[dict]`:
   - Cutoffs (UTC instants):
     - `today_ny = now_utc.astimezone(NY).date()`
@@ -161,7 +164,8 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
         - `isinstance(event.get("scene"), str) and event["scene"] in SCENES` (guards unhashable scene values like lists)
         - `isinstance(event.get("id"), str) and bool(event["id"])`
         - `isinstance(event.get("title"), str)` (guards `sort_key` `.lower()`)
-        - `all(event.get(k) is None or isinstance(event.get(k), str) for k in ("startTime", "location", "address", "source"))` (guards every field used by `sort_key` in `rva_calendar_core/merge.py:109–117`, including `address` `.lower()` and `source` comparison!)
+        - `all(event.get(k) is None or isinstance(event.get(k), str) for k in ("startTime", "endTime", "location", "address", "source", "description", "cost", "url", "instructor", "eventType", "level", "status"))` (guards every string field used by `sort_key` and `dedup_and_merge`!)
+        - `all(event.get(k) is None or (isinstance(event.get(k), list) and all(isinstance(v, str) for v in event[k])) for k in ("tags", "danceStyles"))` (guards `list(merged.get("tags") or [])` and dance style merges in `dedup_and_merge`!)
       - Strip non-string or empty `uid` values (`if not isinstance(event.get("uid"), str) or not event.get("uid"): event.pop("uid", None)`).
       - Must NOT be `dateTBA`; resolve `window = resolve_effective_window(event)` catching `(ValueError, TypeError, OverflowError)` (guards extreme dates like `9999-12-31`) and unpack `_, _, _, end_utc`. Skip if `window is None` or an exception is raised.
       - Require `end_utc < now_utc_cmp` AND `end_utc >= cutoff_utc`.
@@ -204,7 +208,8 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
         const raw = Array.isArray(data) ? data : data?.events;
         if (!Array.isArray(raw)) throw new TypeError("Invalid archive payload");
         state.archive = raw
-          .filter((event) => event && typeof event === "object" && Object.hasOwn(SCENES, event.scene))
+          .filter((event) => event && typeof event === "object" && Object.hasOwn(SCENES, event.scene)
+            && typeof event.title === "string" && resolveEffectiveWindow(event) !== null)
           .sort((a, b) =>
             `${a.date || "9999-12-31"} ${a.startTime || ""}`.localeCompare(`${b.date || "9999-12-31"} ${b.startTime || ""}`),
           );
@@ -214,7 +219,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
       } finally {
         state.archiveLoading = false;
         archivePromise = null;
-        render();
+        if (state.tab === "events") render();
         if (state.event) renderEventModal();
       }
     })();
@@ -260,7 +265,8 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
     - If `state.saved.size === 0`: `"No saved events yet. Click Save on any event to bookmark it."`
     - Otherwise: `"No saved events match these filters."`
 - **Download saved `.ics` button**:
-  - Store `state.lastUpdated = typeof data?.lastUpdated === "string" ? data.lastUpdated : ""` in `state` when `data/events.json` loads in `init()`, so repeated `.ics` exports of unchanged data emit deterministic `DTSTAMP` values matching the source snapshot (falling back to `new Date().toISOString()` only if `data.lastUpdated` is missing/invalid).
+  - Export `isValidIcsTimestamp(value)` from `site/ics-render.mjs` (using the exact same validation rules as `formatIcsTimestamp()`, without changing `renderCalendarIcs()`'s throwing behavior for the Netlify Function).
+  - Store `state.lastUpdated = isValidIcsTimestamp(data?.lastUpdated) ? data.lastUpdated : ""` in `state` when `data/events.json` loads in `init()`, so repeated `.ics` exports of unchanged data emit deterministic `DTSTAMP` values matching the source snapshot, while missing or malformed `lastUpdated` values safely fall back to `new Date().toISOString()` without throwing.
   - Button `#download-saved` (`class="button"`, text `"Download saved (.ics)"`) in `.ticket-stub .stub-actions`, shown (`hidden = false`) whenever the user has ≥1 saved ICS-eligible upcoming event (`savedEligible.length > 0`).
   - Clicking `#download-saved` collects all active saved ICS-eligible events (`state.events.filter((e) => isEventSaved(e, state.saved) && isIcsEligible(e, nowMs))`), generates RFC 5545 text via `renderCalendarIcs(savedEligible, { lastUpdated: state.lastUpdated || new Date().toISOString(), calendarName: "RVA Indie Arts — Saved Events" })`, creates a `Blob` (`text/calendar;charset=utf-8`), triggers download of `rva-saved-events.ics` via a transient `<a download>` element, and revokes the object URL via `setTimeout(..., 1000)`.
   - Announces `"Downloaded N saved event(s) (.ics)."` in `#copy-status`.
@@ -288,7 +294,7 @@ Let `today = richmondNow(nowMs).date` and `todayMonth = today.slice(0, 7)`.
 - Event Detail modal (`#event-modal`):
   - Keeps its explicit `Event details` external link button in `.stub-actions` (in addition to `Copy event link`, `Save`, `Download .ics`, `Add to Google Calendar`, and `Show on Map`).
   - Active events in `state.events` continue using `downloadLink(event.uid)` (`/calendar.ics?event=<uid>&download=1` with `rel="nofollow"`).
-  - For past events opened via `?event=` from `archive.json` (not present in `state.events`): because Netlify `/calendar.ics` only bundles `site/data/events.json`, the modal renders a client-side `Download .ics` button using `site/ics-render.mjs` (`renderCalendarIcs([event], ...)` + `safeDownloadSlug(event.title) + ".ics"`) when the archived event has a valid `resolveIcsWindow(event)`.
+  - For past events opened via `?event=` from `archive.json` (not present in `state.events`): because Netlify `/calendar.ics` only bundles `site/data/events.json`, the modal renders a client-side `Download .ics` button using `site/ics-render.mjs` (`renderCalendarIcs([event], { lastUpdated: state.lastUpdated || new Date().toISOString() })` + `safeDownloadSlug(event.title) + ".ics"`) ONLY when `resolveIcsWindow(event) !== null` (which enforces a non-empty string `event.uid` and non-tentative status, so archived tentative/UID-less rows never emit `UID:undefined`).
 - Visual styling (`site/style.css`):
   - `.card-title a`: `color: inherit; text-decoration: none;`, hover `color: var(--accent); text-decoration: underline;`, and `.card-title a::after { content: " ↗"; font: 500 0.72em/1 var(--sans); color: var(--muted); }`.
 
