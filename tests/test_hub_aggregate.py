@@ -280,7 +280,7 @@ class LocalAggregationTests(HubTest):
         for scene in SCENES[1:]:
             self.write_vertical(scene, events=[])
         argv = ["--mode", "local", "--sites-root", str(self.sites), "--output-dir",
-                str(self.out), "--today", "2026-12-21"]
+                str(self.out), "--scenes-root", str(self.native), "--today", "2026-12-21"]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(agg.main(argv, fetcher=self.no_network), 0)
         self.assertEqual(self.load("events.json")["events"], [])
