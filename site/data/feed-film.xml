@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>RVA Indie Arts Hub — Indie Film</title>
+  <link>https://rva-arts-hub.netlify.app/</link>
+  <description>Indie arts events across Richmond, VA.</description>
+  <atom:link href="https://rva-arts-hub.netlify.app/data/feed-film.xml" rel="self" type="application/rss+xml" />
+  <language>en-us</language>
+  <lastBuildDate>Mon, 14 Dec 2026 23:29:28 +0000</lastBuildDate>
+</channel>
+</rss>

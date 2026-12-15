@@ -3,7 +3,7 @@
 <channel>
   <title>RVA Indie Arts Hub — Figure Drawing</title>
   <link>https://rva-arts-hub.netlify.app/</link>
-  <description>Burlesque, social dance and figure drawing events in Richmond, VA.</description>
+  <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-figure-drawing.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
   <lastBuildDate>Mon, 14 Dec 2026 23:29:28 +0000</lastBuildDate>

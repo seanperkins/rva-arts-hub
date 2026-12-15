@@ -22,5 +22,35 @@
     "name": "Figure Drawing",
     "file": "calendar-figure-drawing.ics",
     "count": 10
+  },
+  {
+    "slug": "film",
+    "name": "Indie Film",
+    "file": "calendar-film.ics",
+    "count": 0
+  },
+  {
+    "slug": "comedy",
+    "name": "Comedy & Improv",
+    "file": "calendar-comedy.ics",
+    "count": 0
+  },
+  {
+    "slug": "makers",
+    "name": "Makers & Galleries",
+    "file": "calendar-makers.ics",
+    "count": 0
+  },
+  {
+    "slug": "drag-circus",
+    "name": "Drag & Circus",
+    "file": "calendar-drag-circus.ics",
+    "count": 0
+  },
+  {
+    "slug": "lit",
+    "name": "Spoken Word & Lit",
+    "file": "calendar-lit.ics",
+    "count": 0
   }
 ]

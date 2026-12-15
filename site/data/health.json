@@ -389,6 +389,56 @@
       "lastSuccessAt": "2026-12-13T13:06:14Z",
       "quarantined": 0,
       "sources": []
+    },
+    "film": {
+      "label": "Indie Film",
+      "siteUrl": "https://rva-arts-hub.netlify.app/",
+      "lastUpdated": null,
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "sources": []
+    },
+    "comedy": {
+      "label": "Comedy & Improv",
+      "siteUrl": "https://rva-arts-hub.netlify.app/",
+      "lastUpdated": null,
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "sources": []
+    },
+    "makers": {
+      "label": "Makers & Galleries",
+      "siteUrl": "https://rva-arts-hub.netlify.app/",
+      "lastUpdated": null,
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "sources": []
+    },
+    "drag-circus": {
+      "label": "Drag & Circus",
+      "siteUrl": "https://rva-arts-hub.netlify.app/",
+      "lastUpdated": null,
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "sources": []
+    },
+    "lit": {
+      "label": "Spoken Word & Lit",
+      "siteUrl": "https://rva-arts-hub.netlify.app/",
+      "lastUpdated": null,
+      "eventCount": 0,
+      "status": "empty",
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "sources": []
     }
   }
 }
