@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 04:26:27 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 13:00:05 +0000</lastBuildDate>
   <item>
     <title>ComedySportz</title>
     <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
@@ -35,15 +35,6 @@
     <category>improv</category>
     <category>comedy</category>
     <category>holiday</category>
-  </item>
-  <item>
-    <title>Line Dancing</title>
-    <link>https://www.thepark.com/line-dancing/</link>
-    <guid isPermaLink="false">dance-2026-12-14-2300-parkrva-line-d4f0c479@rva-arts-hub</guid>
-    <pubDate>Tue, 15 Dec 2026 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Monday, December 14, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
-    <category>line-dancing</category>
-    <category>social</category>
   </item>
   <item>
     <title>Letterpress 101</title>

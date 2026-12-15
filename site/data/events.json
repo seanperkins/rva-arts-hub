@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-15T04:26:27Z",
+  "lastUpdated": "2026-12-15T13:00:05Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-14T23:29:28Z",
+      "lastUpdated": "2026-12-15T13:00:05Z",
       "eventCount": 4,
       "status": "ok"
     },
@@ -12,7 +12,7 @@
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "lastUpdated": "2026-12-14T16:59:58Z",
-      "eventCount": 77,
+      "eventCount": 76,
       "status": "ok"
     },
     "figure-drawing": {
@@ -147,37 +147,6 @@
       "id": "comedy:csz-richmond:2026-12-05:0000:4de6655b",
       "neighborhood": "greater-rva",
       "uid": "comedy-2026-12-05-0000-csz-richmond-ce162d82@rva-arts-hub"
-    },
-    {
-      "source": "arthurmurray",
-      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
-      "title": "Bronze 2&3 Class",
-      "date": "2026-12-14",
-      "startTime": "19:45",
-      "endTime": null,
-      "location": "Arthur Murray Richmond",
-      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://arthurmurrayrichmond.com/events.php",
-      "description": "Bronze 2 & 3 group dance class.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "class",
-      "level": "intermediate",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "3983 deep rock rd richmond va 23233",
-      "id": "dance:arthurmurray:2026-12-14:1945:e8cbcc80",
-      "neighborhood": "greater-rva",
-      "uid": "dance-2026-12-14-1945-arthurmurray-75522d41@rva-arts-hub"
     },
     {
       "source": "parkrva-line",

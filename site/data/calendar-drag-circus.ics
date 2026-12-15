@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:drag-circus-2026-12-16-2000-godfreys-rva-6a54498c@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261216T200000
 DTEND;TZID=America/New_York:20261216T220000
 SUMMARY:Wild Out Wednesday
@@ -38,7 +38,7 @@ URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2026-12-22-2000-fallout-rva-6be2691c@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261222T200000
 DTEND;TZID=America/New_York:20261222T230000
 SUMMARY:Pantheon: Colosseum
@@ -53,7 +53,7 @@ URL:https://sickening.events/e/colosseum
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -65,7 +65,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -77,7 +77,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"

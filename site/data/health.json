@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-15T04:26:27Z",
+  "lastUpdated": "2026-12-15T13:00:05Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-14T23:29:28Z",
+      "lastUpdated": "2026-12-15T13:00:05Z",
       "eventCount": 4,
       "status": "ok",
-      "lastSuccessAt": "2026-12-14T23:29:28Z",
+      "lastSuccessAt": "2026-12-15T13:00:05Z",
       "quarantined": 0,
       "sources": [
         {
@@ -16,7 +16,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:08:20Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "basic-city",
@@ -31,9 +31,9 @@
           "id": "blue-bee",
           "source": "blue-bee",
           "scene": "burlesque",
-          "status": "failed",
+          "status": "empty",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-08T13:02:08Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "brm-linktree",
@@ -64,17 +64,18 @@
           "id": "dreamhaus",
           "source": "dreamhaus",
           "scene": "burlesque",
-          "status": "failed",
+          "status": "empty",
           "eventCount": 2,
-          "lastSuccessAt": "2026-12-08T13:03:52Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "ellie-quinn",
           "source": "ellie-quinn",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:01:52Z"
+          "lastSuccessAt": "2026-12-08T13:01:52Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "ember",
@@ -98,7 +99,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-04T13:00:43Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "gallery5",
@@ -114,7 +115,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:11:10Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "hardywood",
@@ -122,15 +123,16 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:08:40Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "immodest-opulence",
           "source": "immodest-opulence",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:06:32Z"
+          "lastSuccessAt": "2026-12-08T13:06:32Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "nu-rodeo-caldonia",
@@ -138,15 +140,16 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:08:29Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "outrva",
           "source": "outrva",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:05:53Z"
+          "lastSuccessAt": "2026-12-08T13:05:53Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "pink-faerie-productions",
@@ -154,15 +157,16 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:06:52Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "psycho-7-productions",
           "source": "psycho-7-productions",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:11:54Z"
+          "lastSuccessAt": "2026-12-08T13:11:54Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "radqueer-productions",
@@ -170,7 +174,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:06:40Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "reveler",
@@ -178,7 +182,8 @@
           "scene": "burlesque",
           "status": "failed",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-08T13:04:17Z"
+          "lastSuccessAt": "2026-12-08T13:04:17Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "richmond-cultureworks",
@@ -194,15 +199,15 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:09:38Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "rva-burlesque-festival",
           "source": "rva-burlesque-festival",
           "scene": "burlesque",
-          "status": "failed",
+          "status": "empty",
           "eventCount": 3,
-          "lastSuccessAt": "2026-12-04T13:00:18Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "rva-burlesque-instagram",
@@ -210,7 +215,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:09:46Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "saffron-soleil",
@@ -218,7 +223,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:12:19Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "sparkdazzle-entertainment",
@@ -226,7 +231,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:05:25Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "strangeways-brewing",
@@ -234,23 +239,25 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:10:02Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "styleweekly-calendar",
           "source": "styleweekly-calendar",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:11:26Z"
+          "lastSuccessAt": "2026-12-08T13:11:26Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "the-basement-rva",
           "source": "the-basement-rva",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:05:38Z"
+          "lastSuccessAt": "2026-12-08T13:05:38Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "veil-brewing",
@@ -258,7 +265,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:02:31Z"
+          "lastSuccessAt": "2026-12-15T13:00:05Z"
         },
         {
           "id": "virginia-burlesque",
@@ -272,9 +279,10 @@
           "id": "visit-richmond-va",
           "source": "visit-richmond-va",
           "scene": "burlesque",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-08T13:08:59Z"
+          "lastSuccessAt": "2026-12-08T13:08:59Z",
+          "error": "scrape failed (ScrapeError)"
         }
       ]
     },
@@ -282,7 +290,7 @@
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "lastUpdated": "2026-12-14T16:59:58Z",
-      "eventCount": 77,
+      "eventCount": 76,
       "status": "ok",
       "lastSuccessAt": "2026-12-14T16:59:58Z",
       "quarantined": 0,

@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comedy-2021-07-24-0000-csz-richmond-99f707ae@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;VALUE=DATE:20210724
 DTEND;VALUE=DATE:20270228
 SUMMARY:ComedySportz
@@ -38,7 +38,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=1e21db43-4172-
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-04-0000-csz-richmond-6c0f3385@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261219
 SUMMARY:Improv Jam
@@ -51,7 +51,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=1e21db43-4172
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-05-0000-csz-richmond-ce162d82@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261227
 SUMMARY:Humbug: An Improvised Christmas Carol
@@ -64,7 +64,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=1e21db43-4172
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-15-1930-coalition-theater-699cfdea@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261215T193000
 DTEND;TZID=America/New_York:20261215T203000
 SUMMARY:CLASS ACTION: Sketch Showcase
@@ -79,7 +79,7 @@ URL:https://rvacomedy.com/show/class-action-sketch-showcase-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-1830-cultureworks-comedy-adcbd4d6@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261217T183000
 DTEND;TZID=America/New_York:20261217T200000
 SUMMARY:Sammy Obeid
@@ -92,7 +92,7 @@ URL:https://calendar.richmondcultureworks.org/events/sammy-obeid/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-1930-coalition-theater-b361ca4a@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261217T193000
 DTEND;TZID=America/New_York:20261217T203000
 SUMMARY:House Special: My Gentleman Caller & Beautiful Numbers
@@ -112,7 +112,7 @@ URL:https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-2100-coalition-theater-bb045baa@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261217T210000
 DTEND;TZID=America/New_York:20261217T220000
 SUMMARY:Community Night: Jambalaya
@@ -131,7 +131,7 @@ URL:https://rvacomedy.com/show/community-night-jambalaya-31/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1900-cultureworks-comedy-748a814b@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261219T203000
 SUMMARY:Damon Williams
@@ -144,7 +144,7 @@ URL:https://calendar.richmondcultureworks.org/events/damon-williams/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1930-coalition-theater-0d172069@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261218T193000
 DTEND;TZID=America/New_York:20261218T203000
 SUMMARY:Vignettes
@@ -160,7 +160,7 @@ URL:https://rvacomedy.com/show/vignettes-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1930-bridge9-theater-208ace64@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261218T193000
 DTEND;TZID=America/New_York:20261218T203000
 SUMMARY:Quick-Prov: Fast Paced Improv
@@ -172,7 +172,7 @@ URL:https://www.bridge9theater.com/tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-2000-csz-richmond-0b9235bd@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261218T200000
 DTEND;TZID=America/New_York:20261218T220000
 SUMMARY:Bardalicious: The Real Housewives of Shakespeare
@@ -185,7 +185,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216327&s=1e21db43-4172
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-2100-coalition-theater-5e4e3428@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261218T210000
 DTEND;TZID=America/New_York:20261218T223000
 SUMMARY:Indie Improv Special!
@@ -204,7 +204,7 @@ URL:https://rvacomedy.com/show/indie-improv-special/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1900-cultureworks-comedy-909e711b@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261219T190000
 DTEND;TZID=America/New_York:20261219T220000
 SUMMARY:Mingle Bells
@@ -216,7 +216,7 @@ URL:https://calendar.richmondcultureworks.org/events/mingle-bells/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1900-coalition-theater-0cb02fe7@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261219T190000
 DTEND;TZID=America/New_York:20261219T200000
 SUMMARY:Queeries
@@ -231,7 +231,7 @@ URL:https://rvacomedy.com/show/queeries-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1930-bridge9-theater-07cb97a0@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261219T193000
 DTEND;TZID=America/New_York:20261219T214500
 SUMMARY:Shakes'n Not Stirred Presents: A Christmas Carol
@@ -243,7 +243,7 @@ URL:https://www.bridge9theater.com/tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-2100-coalition-theater-e86c775a@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261219T210000
 DTEND;TZID=America/New_York:20261219T223000
 SUMMARY:Improv Three-For-All: Comedy From a Can
@@ -275,7 +275,7 @@ URL:https://rvacomedy.com/show/improv-three-for-all-comedy-from-a-can/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-2130-cultureworks-comedy-01b082ce@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261219T213000
 DTEND;TZID=America/New_York:20261219T223000
 SUMMARY:Humbug: An Improvised Christmas Carol
@@ -288,7 +288,7 @@ URL:https://calendar.richmondcultureworks.org/events/humbug-an-improvised-c
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20261226T210000
 DTEND;TZID=America/New_York:20261226T223000
 SUMMARY:Champions Comedy: Home for the Holidays!
@@ -308,7 +308,7 @@ URL:https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270109T173000
 DTEND;TZID=America/New_York:20270109T183000
 SUMMARY:The Saturday Matinee
@@ -357,7 +357,7 @@ URL:https://rvacomedy.com/show/the-saturday-matinee-7/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270121T190000
 DTEND;TZID=America/New_York:20270121T203000
 SUMMARY:Ryan Conner
@@ -369,7 +369,7 @@ URL:https://calendar.richmondcultureworks.org/events/ryan-conner/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270124T180000
 DTEND;TZID=America/New_York:20270124T193000
 SUMMARY:Dale Elliott Jr.
@@ -382,7 +382,7 @@ URL:https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270127T190000
 DTEND;TZID=America/New_York:20270127T203000
 SUMMARY:Gareth Reynolds
@@ -394,7 +394,7 @@ URL:https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270129T190000
 DTEND;TZID=America/New_York:20270130T203000
 SUMMARY:Red Grant
@@ -407,7 +407,7 @@ URL:https://calendar.richmondcultureworks.org/events/red-grant/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-1930-coalition-theater-65e0f3fd@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T203000
 SUMMARY:Benny Feldman
@@ -426,7 +426,7 @@ URL:https://rvacomedy.com/show/benny-feldman-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-03-0000-bridge9-theater-4b9d5a77@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Closing Night (improvised musical)
@@ -438,7 +438,7 @@ URL:https://www.bridge9theater.com/shows
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270204T190000
 DTEND;TZID=America/New_York:20270207T203000
 SUMMARY:Craig Robinson
@@ -451,7 +451,7 @@ URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270211T190000
 DTEND;TZID=America/New_York:20270211T203000
 SUMMARY:Rocky Dale Davis
@@ -463,7 +463,7 @@ URL:https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270220T183000
 DTEND;TZID=America/New_York:20270220T200000
 SUMMARY:Shapel Lacey
@@ -476,7 +476,7 @@ URL:https://calendar.richmondcultureworks.org/events/shapel-lacey/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270226T190000
 DTEND;TZID=America/New_York:20270227T203000
 SUMMARY:Geoffrey Asmus
@@ -489,7 +489,7 @@ URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270306T190000
 DTEND;TZID=America/New_York:20270306T203000
 SUMMARY:Charlie Flynn Live in Richmond
@@ -510,7 +510,7 @@ URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
-DTSTAMP:20261215T042627Z
+DTSTAMP:20261215T130005Z
 DTSTART;TZID=America/New_York:20270508T093000
 DTEND;TZID=America/New_York:20270509T163000
 SUMMARY:Clown Weekend
