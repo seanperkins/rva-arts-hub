@@ -570,3 +570,16 @@ test("site/ics-render.mjs shares renderer, validates timestamps, and supports cu
   assert.match(icsA, /X-WR-CALNAME:RVA Indie Arts — Saved Events\r\n/);
   assert.match(icsA, /DTSTAMP:20261214T120000Z\r\n/);
 });
+
+test("resolveEffectiveWindow handles 9999-12-31 safely and toggleSavedKey enforces maxSize cap", () => {
+  assert.equal(resolveEffectiveWindow({ ...standard, date: "9999-12-31", startTime: null, endTime: null }), null);
+
+  const full = new Set(Array.from({ length: 500 }, (_, i) => `k-${i}`));
+  const extra = { ...standard, id: "extra-501", uid: "extra-501@rva-arts-hub" };
+  assert.equal(toggleSavedKey(extra, full, { maxSize: 500 }), null);
+  assert.equal(full.size, 500);
+  assert.equal(isEventSaved(extra, full), false);
+  // Removing an existing saved item still works when at capacity.
+  assert.equal(toggleSavedKey({ id: "k-0" }, full, { maxSize: 500 }), false);
+  assert.equal(full.size, 499);
+});

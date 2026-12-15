@@ -39,6 +39,7 @@ const state = {
   saved: new Set(),
   savedOnly: false,
   showEndedSaved: false,
+  savedNotice: "",
   event: "",
   modalPushed: false,
   map: null,
@@ -153,7 +154,16 @@ function persistSaved() {
 }
 
 function toggleEventSaved(event) {
-  toggleSavedKey(event, state.saved);
+  const result = toggleSavedKey(event, state.saved, { maxSize: MAX_SAVED_ITEMS });
+  if (result === null) {
+    state.savedNotice = `Saved list is full (${MAX_SAVED_ITEMS} events max). Unsave an event to add another.`;
+    render();
+    if (dialog.open || state.event) {
+      byId("event-copy-status").textContent = state.savedNotice;
+    }
+    return;
+  }
+  state.savedNotice = "";
   persistSaved();
   render();
   if (dialog.open || state.event) renderEventModal();
@@ -215,9 +225,15 @@ function ensureArchiveLoaded({ force = false } = {}) {
       const raw = Array.isArray(data) ? data : data?.events;
       if (!Array.isArray(raw)) throw new TypeError("Invalid archive payload");
       state.archive = raw
-        .filter((event) =>
-          event && typeof event === "object" && Object.hasOwn(SCENES, event.scene)
-          && typeof event.title === "string" && resolveEffectiveWindow(event) !== null)
+        .filter((event) => {
+          if (!event || typeof event !== "object" || !Object.hasOwn(SCENES, event.scene)
+            || typeof event.title !== "string") return false;
+          try {
+            return resolveEffectiveWindow(event) !== null;
+          } catch {
+            return false;
+          }
+        })
         .sort((a, b) =>
           `${a.date || "9999-12-31"} ${a.startTime || ""}`.localeCompare(`${b.date || "9999-12-31"} ${b.startTime || ""}`),
         );
@@ -490,6 +506,9 @@ function renderScopeAndStatus(scope, nowMs) {
 
   const statusBar = byId("archive-status");
   const items = [];
+  if (state.savedNotice) {
+    items.push(el("span", { text: state.savedNotice }));
+  }
   const wantsArchive = scope.isArchiveScope || state.month < scope.todayMonth || state.savedOnly;
   if (state.archiveLoading && wantsArchive) {
     items.push(el("span", { text: "Loading past events…" }));
@@ -550,12 +569,9 @@ function renderCalendar(scope, nowMs) {
   const activeForGrid = filterEvents(state.events, gridFilters, { nowMs, savedIds });
   const activeDays = eventsByDay(activeForGrid, first, last);
 
-  let pastDays = new Map();
-  if (state.month < todayMonth || state.archiveLoaded) {
-    const pastPool = mergeArchiveEvents(state.events, state.archive);
-    const pastForGrid = filterEvents(pastPool, gridFilters, { nowMs, includeEnded: true, savedIds });
-    pastDays = eventsByDay(pastForGrid, first, last);
-  }
+  const pastPool = mergeArchiveEvents(state.events, state.archive);
+  const pastForGrid = filterEvents(pastPool, gridFilters, { nowMs, includeEnded: true, savedIds });
+  const pastDays = eventsByDay(pastForGrid, first, last);
 
   const grid = byId("month-grid");
   const focusedDay = grid.contains(document.activeElement)

@@ -127,28 +127,34 @@ export function resolveEffectiveWindow(event) {
     || [startTime, endTime].some((clock) => clock != null
       && (typeof clock !== "string" || !CLOCK.test(clock)))) return null;
 
-  const allDay = startTime == null;
-  const [startUtcMs] = localInstants(date, allDay ? "00:00:00" : startTime + ":00");
-  let endUtcMs;
-  if (allDay || (endTime == null && endDate > date)) {
-    [endUtcMs] = localInstants(endDate ?? date, "23:59:59");
-  } else if (endTime == null) {
-    endUtcMs = startUtcMs + 2 * 60 * 60 * 1000;
-  } else {
-    if (endDate === date && endTime <= startTime) return null;
-    const endDay = endDate ?? (endTime <= startTime ? addDays(date, 1) : date);
-    if (!validDate(endDay)) return null;
-    endUtcMs = localInstants(endDay, endTime + ":00").find((instant) => instant > startUtcMs);
-  }
-  if (!(endUtcMs > startUtcMs)) return null;
+  try {
+    const allDay = startTime == null;
+    const [startUtcMs] = localInstants(date, allDay ? "00:00:00" : startTime + ":00");
+    let endUtcMs;
+    if (allDay || (endTime == null && endDate > date)) {
+      [endUtcMs] = localInstants(endDate ?? date, "23:59:59");
+    } else if (endTime == null) {
+      endUtcMs = startUtcMs + 2 * 60 * 60 * 1000;
+    } else {
+      if (endDate === date && endTime <= startTime) return null;
+      const endDay = endDate ?? (endTime <= startTime ? addDays(date, 1) : date);
+      if (!validDate(endDay)) return null;
+      endUtcMs = localInstants(endDay, endTime + ":00").find((instant) => instant > startUtcMs);
+    }
+    if (!(endUtcMs > startUtcMs)) return null;
 
-  const startLocal = richmondLocal(startUtcMs);
-  const endLocal = richmondLocal(endUtcMs);
-  const endFold = Number(localInstants(endLocal.date, endLocal.time)[1] === endUtcMs);
-  return {
-    allDay, startUtcMs, endUtcMs, startLocal, endLocal, endFold,
-    endDateExclusive: allDay ? addDays(endLocal.date, 1) : null,
-  };
+    const startLocal = richmondLocal(startUtcMs);
+    const endLocal = richmondLocal(endUtcMs);
+    const endFold = Number(localInstants(endLocal.date, endLocal.time)[1] === endUtcMs);
+    const endDateExclusive = allDay ? addDays(endLocal.date, 1) : null;
+    if (allDay && !validDate(endDateExclusive)) return null;
+    return {
+      allDay, startUtcMs, endUtcMs, startLocal, endLocal, endFold,
+      endDateExclusive,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function isActiveAt(event, nowMs = Date.now()) {
@@ -356,13 +362,14 @@ export function isEventSaved(event, savedIds) {
   return Boolean((event.id && savedIds.has(event.id)) || (event.uid && savedIds.has(event.uid)));
 }
 
-export function toggleSavedKey(event, savedIds) {
+export function toggleSavedKey(event, savedIds, { maxSize = 500 } = {}) {
   if (!event || !savedIds) return false;
   if (isEventSaved(event, savedIds)) {
     if (event.id) savedIds.delete(event.id);
     if (event.uid) savedIds.delete(event.uid);
     return false;
   }
+  if (savedIds.size >= maxSize) return null;
   const key = savedKey(event);
   if (!key) return false;
   savedIds.add(key);

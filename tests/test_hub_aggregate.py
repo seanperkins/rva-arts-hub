@@ -1018,6 +1018,94 @@ class ArchiveTests(HubTest):
         self.assertNotIn("uid", archived[0])  # invalid numeric uid stripped & persisted to disk
         self.assertNotIn("\ud800", archived[1]["description"])
 
+    def test_exact_match_beats_cross_source_and_preserves_cancellation_and_same_day_correction(self):
+        future = make_event(title="Future", date="2026-12-28")
+        self.write_vertical("burlesque", [future])
+
+        # 1. Publish Zoology; after expiration supply [Aquarium, Zoology] at same venue/date/time.
+        zoo = make_event(source="gallery5", title="Zoology", date="2026-12-15")
+        aqua = make_event(source="other", title="Aquarium", date="2026-12-15")
+        self.write_native("film", [zoo])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        pub_zoo = self.scene_events("film")[0]
+
+        self.write_native("film", [aqua, zoo])
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        by_title = {e["title"]: e for e in self.archive_events()}
+        self.assertEqual(by_title["Zoology"]["id"], pub_zoo["id"])
+        self.assertEqual(by_title["Zoology"]["uid"], pub_zoo["uid"])
+        self.assertNotEqual(by_title["Aquarium"]["id"], pub_zoo["id"])
+
+        # 2. Cross-source cancellation beats richer confirmed prior.
+        paid = make_event(source="gallery5", title="Paid Show", date="2026-12-16",
+                          cost="$10", costValue=10, status="confirmed")
+        self.write_native("makers", [paid])
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        self.write_native("makers", [])
+        self.write_manual({**paid, "scene": "makers", "source": "manual",
+                           "cost": "", "costValue": None, "status": "cancelled"})
+        self.assertEqual(self.run_hub(now="2026-12-17T15:00:00Z"), 0)
+        makers_arch = [e for e in self.archive_events() if e["scene"] == "makers"]
+        self.assertEqual(len(makers_arch), 1)
+        self.assertEqual(makers_arch[0]["status"], "cancelled")
+
+        # 3. Same-day implicit->explicit endTime correction keeps original ID/UID across rollover.
+        self.write_manual()
+        overnight_imp = dance_event(title="Late Dance", date="2026-12-14",
+                                    startTime="23:00", endTime=None)
+        overnight_exp = dance_event(title="Late Dance", date="2026-12-14",
+                                    startTime="23:00", endTime="01:00")
+        self.write_vertical("dance", [overnight_imp], stamp="2026-12-14T22:00:00Z")
+        self.assertEqual(self.run_hub(now="2026-12-14T23:00:00Z"), 0)
+        pub_dance = self.scene_events("dance")[0]
+
+        self.write_vertical("dance", [overnight_exp], stamp="2026-12-15T13:00:00Z")
+        self.assertEqual(self.run_hub(now="2026-12-15T14:00:00Z"), 0)
+        self.assertEqual(self.scene_events("dance")[0]["id"], pub_dance["id"])
+        self.assertEqual(self.scene_events("dance")[0]["uid"], pub_dance["uid"])
+        self.assertEqual([e for e in self.archive_events() if e["scene"] == "dance"], [])
+
+        self.assertEqual(self.run_hub(now="2026-12-16T14:00:00Z"), 0)
+        dance_arch = [e for e in self.archive_events() if e["scene"] == "dance"]
+        self.assertEqual(len(dance_arch), 1)
+        self.assertEqual((dance_arch[0]["id"], dance_arch[0]["uid"]),
+                         (pub_dance["id"], pub_dance["uid"]))
+
+    def test_include_past_reuses_archive_identities_and_malformed_prior_fields_do_not_crash(self):
+        future = make_event(title="Future", date="2026-12-28")
+        show = make_event(source="gallery5", title="Past Film", date="2026-12-15")
+        self.write_vertical("burlesque", [future])
+        self.write_native("film", [show])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        pub = self.scene_events("film")[0]
+
+        # Normal run archives it.
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        self.assertEqual(len(self.archive_events()), 1)
+
+        # --include-past followed by normal run keeps exactly 1 archive entry with original ID/UID.
+        self.assertEqual(self.run_hub("--include-past", now="2026-12-16T16:00:00Z"), 0)
+        self.assertEqual(self.scene_events("film")[0]["id"], pub["id"])
+        self.assertEqual(self.scene_events("film")[0]["uid"], pub["uid"])
+        self.assertEqual(self.run_hub(now="2026-12-16T17:00:00Z"), 0)
+        self.assertEqual([(e["id"], e["uid"]) for e in self.archive_events()],
+                         [(pub["id"], pub["uid"])])
+
+        # Unhashable neighborhood & missing source in archive.json + unhashable scene in events.json.
+        bad_arch = {
+            **make_event(title="Past Film", date="2026-12-15"),
+            "scene": "film", "id": pub["id"], "neighborhood": ["arts-district"],
+        }
+        bad_arch.pop("source", None)
+        (self.out / "archive.json").write_text(
+            json.dumps({"lastUpdated": NOW, "events": [bad_arch]}), encoding="utf-8")
+        ev_doc = self.load("events.json")
+        ev_doc["events"].append({"scene": ["film"], "id": "bad-prior", "title": "Bad"})
+        (self.out / "events.json").write_text(json.dumps(ev_doc), encoding="utf-8")
+        self.assertEqual(self.run_hub(now="2026-12-16T18:00:00Z"), 0)
+        self.assertEqual(len(self.archive_events()), 1)
+        self.assertEqual(self.archive_events()[0]["neighborhood"], "arts-district")
+
 
 class WrapperTests(unittest.TestCase):
     def test_update_script_is_executable(self):

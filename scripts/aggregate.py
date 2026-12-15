@@ -356,7 +356,7 @@ def ingest_scene(metadata: Scene, read, previous: SceneResult, now_utc: datetime
         status = "ok" if retained else "empty"
     return SceneResult(
         status, events if include_past else retained, last_updated, sources, quarantined,
-        ended_events=ended)
+        ended_events=[] if include_past else ended)
 
 
 def ingest_venues(readers: dict, existing: dict) -> dict:
@@ -507,7 +507,8 @@ def _valid_archive_candidate(
     _, end_utc = bounds
     if not (cutoff_utc <= end_utc < now_utc_cmp):
         return None
-    if event.get("neighborhood") not in NEIGHBORHOOD_IDS:
+    neighborhood = event.get("neighborhood")
+    if not isinstance(neighborhood, str) or neighborhood not in NEIGHBORHOOD_IDS:
         event["neighborhood"] = classify_neighborhood(event, venues)
     return event
 
@@ -532,18 +533,40 @@ def assign_event_uids(
 
     if prior_published:
         prior_by_sig: dict[tuple, list[dict]] = {}
+        valid_priors: list[dict] = []
         for prior in prior_published:
             if not isinstance(prior, dict):
                 continue
             pid = prior.get("id")
-            if not isinstance(pid, str) or not pid:
+            if not isinstance(pid, str) or not pid or not isinstance(prior.get("scene"), str):
                 continue
             try:
                 sig = _occurrence_sig(prior)
+                hash(sig)
             except (TypeError, AttributeError):
                 continue
             prior_by_sig.setdefault(sig, []).append(prior)
+            valid_priors.append(prior)
 
+        used_priors: set[int] = set()
+        prior_ids_by_obj = {id(p): i for i, p in enumerate(valid_priors)}
+
+        def _lock_prior(idx: int, event: dict, chosen: dict) -> None:
+            event["id"] = chosen["id"]
+            claimed_ids.add(chosen["id"])
+            batch_claimed_ids.add(chosen["id"])
+            locked_id_idx.add(idx)
+            used_priors.add(prior_ids_by_obj[id(chosen)])
+            puid = chosen.get("uid")
+            if (isinstance(puid, str) and puid and puid not in batch_claimed_uids
+                    and not event.get("dateTBA") and not is_tentative(event)
+                    and event.get("date")):
+                event["uid"] = puid
+                claimed_uids.add(puid)
+                batch_claimed_uids.add(puid)
+                locked_uid_idx.add(idx)
+
+        # Phase A1: exact occurrence signature rebinding across the full batch.
         for idx, event in enumerate(events):
             bucket = prior_by_sig.get(_occurrence_sig(event))
             if not bucket:
@@ -553,20 +576,32 @@ def assign_event_uids(
                 if prior["id"] not in batch_claimed_ids:
                     chosen = bucket.pop(pos)
                     break
-            if chosen is None:
+            if chosen is not None:
+                _lock_prior(idx, event, chosen)
+
+        # Phase A2: unambiguous effective-UTC-window rebinding (e.g. implicit -> explicit endTime).
+        for idx, event in enumerate(events):
+            if idx in locked_id_idx:
                 continue
-            event["id"] = chosen["id"]
-            claimed_ids.add(chosen["id"])
-            batch_claimed_ids.add(chosen["id"])
-            locked_id_idx.add(idx)
-            puid = chosen.get("uid")
-            if (isinstance(puid, str) and puid and puid not in batch_claimed_uids
-                    and not event.get("dateTBA") and not is_tentative(event)
-                    and event.get("date")):
-                event["uid"] = puid
-                claimed_uids.add(puid)
-                batch_claimed_uids.add(puid)
-                locked_uid_idx.add(idx)
+            ev_win = _window_utc(event)
+            if ev_win is None:
+                continue
+            ev_base = (
+                event.get("scene"), event.get("source") or "", event.get("date"),
+                event.get("startTime"), occurrence_discriminator(event),
+            )
+            matches = [
+                prior for p_idx, prior in enumerate(valid_priors)
+                if p_idx not in used_priors
+                and prior["id"] not in batch_claimed_ids
+                and (
+                    prior.get("scene"), prior.get("source") or "", prior.get("date"),
+                    prior.get("startTime"), occurrence_discriminator(prior),
+                ) == ev_base
+                and _window_utc(prior) == ev_win
+            ]
+            if len(matches) == 1:
+                _lock_prior(idx, event, matches[0])
 
     unlocked_base_ids = {events[i]["id"] for i in range(len(events)) if i not in locked_id_idx}
     all_taken_ids = claimed_ids | unlocked_base_ids
@@ -639,57 +674,71 @@ def _reconcile_ended_events(
                 incoming.append(candidate)
 
     used_prior: set[int] = set()
+    matched_rows: dict[int, tuple[int, str]] = {}
+
+    # Pass 1: reserve exact signature matches across the entire incoming batch first.
+    for row_idx, row in enumerate(incoming):
+        row_sig = _occurrence_sig(row)
+        for idx, prior in enumerate(prior_ended_pool):
+            if idx not in used_prior and _occurrence_sig(prior) == row_sig:
+                used_prior.add(idx)
+                matched_rows[row_idx] = (idx, "exact")
+                break
+
+    # Pass 2: unambiguous effective-UTC-window + base identity match.
+    for row_idx, row in enumerate(incoming):
+        if row_idx in matched_rows:
+            continue
+        row_win = _window_utc(row)
+        row_base = (
+            row["scene"], row.get("source") or "", row.get("date"),
+            row.get("startTime"), occurrence_discriminator(row),
+        )
+        window_matches = [
+            idx for idx, prior in enumerate(prior_ended_pool)
+            if idx not in used_prior
+            and (
+                prior["scene"], prior.get("source") or "", prior.get("date"),
+                prior.get("startTime"), occurrence_discriminator(prior),
+            ) == row_base
+            and _window_utc(prior) == row_win
+        ]
+        if len(window_matches) == 1:
+            used_prior.add(window_matches[0])
+            matched_rows[row_idx] = (window_matches[0], "window")
+
+    # Pass 3: unambiguous cross-source dedup match (both directions).
+    for row_idx, row in enumerate(incoming):
+        if row_idx in matched_rows:
+            continue
+        cross_matches = [
+            idx for idx, prior in enumerate(prior_ended_pool)
+            if idx not in used_prior
+            and prior["scene"] == row["scene"]
+            and (row["scene"] != "dance" or dance_key(prior) == dance_key(row))
+            and len(dedup_and_merge([prior, row])) == 1
+        ]
+        if len(cross_matches) == 1:
+            used_prior.add(cross_matches[0])
+            matched_rows[row_idx] = (cross_matches[0], "cross")
+
     reconciled_ended: list[dict] = []
     promoted_needing_uid: list[dict] = []
     truly_new_ended: list[dict] = []
 
-    for row in incoming:
-        match_idx = None
-        match_kind = None
-        row_sig = _occurrence_sig(row)
-        # 1. Exact occurrence signature match.
-        for idx, prior in enumerate(prior_ended_pool):
-            if idx not in used_prior and _occurrence_sig(prior) == row_sig:
-                match_idx, match_kind = idx, "exact"
-                break
-        # 2. Unambiguous effective-UTC-window + base identity match.
-        if match_idx is None:
-            row_win = _window_utc(row)
-            row_base = (
-                row["scene"], row.get("source") or "", row.get("date"),
-                row.get("startTime"), occurrence_discriminator(row),
-            )
-            window_matches = [
-                idx for idx, prior in enumerate(prior_ended_pool)
-                if idx not in used_prior
-                and (
-                    prior["scene"], prior.get("source") or "", prior.get("date"),
-                    prior.get("startTime"), occurrence_discriminator(prior),
-                ) == row_base
-                and _window_utc(prior) == row_win
-            ]
-            if len(window_matches) == 1:
-                match_idx, match_kind = window_matches[0], "window"
-        # 3. Cross-source dedup match (both manual->scraped and scraped->manual).
-        if match_idx is None:
-            for idx, prior in enumerate(prior_ended_pool):
-                if idx in used_prior or prior["scene"] != row["scene"]:
-                    continue
-                if row["scene"] == "dance" and dance_key(prior) != dance_key(row):
-                    continue
-                if len(dedup_and_merge([prior, row])) == 1:
-                    match_idx, match_kind = idx, "cross"
-                    break
-
-        if match_idx is not None:
-            used_prior.add(match_idx)
+    for row_idx, row in enumerate(incoming):
+        match = matched_rows.get(row_idx)
+        if match is not None:
+            match_idx, match_kind = match
             prior = prior_ended_pool[match_idx]
             if match_kind == "cross":
                 reconciled = dict(dedup_and_merge([prior, row])[0])
             else:
                 reconciled = dict(row)
             reconciled["id"] = prior["id"]
-            reconciled["source"] = prior["source"]
+            reconciled["source"] = prior.get("source") or row.get("source") or ""
+            if row.get("status") == "cancelled":
+                reconciled["status"] = "cancelled"
             if not is_tentative(row):
                 reconciled.pop("tentative", None)
                 if reconciled.get("status") == "tentative":
@@ -947,7 +996,7 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             events, now_utc,
             reserved_ids=prior_ended_ids,
             reserved_uids=prior_ended_uids,
-            prior_published=previous_published,
+            prior_published=(previous_published + previous_archive) if include_past else previous_published,
         )
         ended_by_scene = {scene: result.ended_events for scene, result in scenes.items()}
         newly_ended = _reconcile_ended_events(
