@@ -656,28 +656,42 @@ class ManualEventTests(HubTest):
         salsa = next(e for e in self.scene_events("dance") if e["title"] == "Beginner Salsa")
         self.assertEqual(salsa["cost"], "$15")
 
-        # Same date, time and title at a different venue must survive (never swallowed).
         self.write_manual(
             self.manual_row(
                 scene="dance", title="Beginner Salsa", date="2026-12-20", startTime="18:00",
-                location="Studio B", address="200 E Broad St, Richmond, VA 23219",
+                location="Studio B", address="6004 E Broad St, Richmond, VA 23219",
+            ),
+            self.manual_row(
+                scene="dance", title="Beginner Salsa", date="2026-12-20", startTime="18:00",
+                location="Studio C", address="6004 Hull St, Richmond, VA 23224",
             ),
         )
         self.assertEqual(self.run_hub(), 0)
         salsa_rows = [e for e in self.scene_events("dance") if e["title"] == "Beginner Salsa"]
-        self.assertEqual(sorted(e["location"] for e in salsa_rows), ["Studio B", "The Dance Space"])
+        self.assertEqual(sorted(e["location"] for e in salsa_rows),
+                         ["Studio B", "Studio C", "The Dance Space"])
 
     def test_manual_only_deletion_clears_published_event_even_when_all_feeds_fail(self):
         for scene in SCENES:
             self.write_vertical(scene, [])
-        self.write_manual(self.manual_row(scene="film", title="One-Off Screening", date="2026-12-28"))
+        self.write_manual(
+            self.manual_row(
+                scene="film", source="local-organizer",
+                title="One-Off Screening", date="2026-12-28",
+            )
+        )
         self.assertEqual(self.run_hub(), 0)
         self.assertEqual([e["title"] for e in self.scene_events("film")], ["One-Off Screening"])
 
-        # Remove manual listing and break every feed; deleted listing must not remain live.
-        self.write_manual()
+        # Malformed manual-events.json during an all-feed outage must not wipe published manual rows.
         for vertical in agg.VERTICALS.values():
             (self.sites / vertical.repo_dir / "site/data/events.json").unlink()
+        self.manual.write_text("{bad", encoding="utf-8")
+        self.assertEqual(self.run_hub(), 1)
+        self.assertEqual([e["title"] for e in self.scene_events("film")], ["One-Off Screening"])
+
+        # Valid empty manual-events.json clears the deleted custom-source listing even during outage.
+        self.write_manual()
         self.assertEqual(self.run_hub(), 0)
         self.assertEqual(self.scene_events("film"), [])
 

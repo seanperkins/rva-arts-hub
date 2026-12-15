@@ -126,20 +126,25 @@ def _terminate_scraper(proc: subprocess.Popen) -> None:
         pgid = proc.pid
     if pgid <= 0 or pgid != proc.pid or pgid == os.getpgid(0):
         raise RuntimeError("refusing to signal a process group outside the scraper session")
+    previous = signal.getsignal(signal.SIGTERM)
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
     try:
-        os.killpg(pgid, signal.SIGTERM)
-    except ProcessLookupError:
+        try:
+            os.killpg(pgid, signal.SIGTERM)
+        except ProcessLookupError:
+            proc.wait()
+            return
+        try:
+            proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            pass
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         proc.wait()
-        return
-    try:
-        proc.wait(timeout=20)
-    except subprocess.TimeoutExpired:
-        pass
-    try:
-        os.killpg(pgid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    proc.wait()
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 def _run_scraper(run_session: str) -> None:

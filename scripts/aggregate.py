@@ -343,8 +343,8 @@ def ingest_venues(readers: dict, existing: dict) -> dict:
     return venues
 
 
-def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
-    """Validate manual rows individually before using any of their data."""
+def _load_manual_events(path: Path, venues: dict, now_utc: datetime) -> tuple[dict, bool]:
+    """Validate manual rows individually; return ``(by_scene, parsed_ok)``."""
     try:
         payload = parse_payload(path.read_bytes())
         rows = _dict(payload).get("events")
@@ -352,7 +352,7 @@ def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
             raise ValueError('manual-events.json needs an "events" list')
     except (OSError, ValueError, RecursionError) as exc:
         warn(f"{path.name} unavailable ({exc})")
-        return {}
+        return {}, False
 
     day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
     events = {}
@@ -406,7 +406,12 @@ def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
                 "address": event["address"], "location": event["location"], "lat": lat, "lng": lng,
             })
         events.setdefault(scene, []).append(event)
-    return events
+    return events, True
+
+
+def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
+    """Validate manual rows individually before using any of their data."""
+    return _load_manual_events(path, venues, now_utc)[0]
 
 
 # ── Outputs ─────────────────────────────────────────────────────────────────
@@ -494,6 +499,9 @@ def _merge_manual_rows(scene: str, existing: list, manual_rows: list) -> list:
 
 
 def _had_published_manual(output_dir: Path) -> bool:
+    scraped_doc = _dict(read_json(output_dir / "scraped-events.json"))
+    if "hasManual" in scraped_doc:
+        return bool(scraped_doc["hasManual"])
     raw_rows = _dict(read_json(output_dir / "events.json")).get("events")
     return isinstance(raw_rows, list) and any(
         isinstance(r, dict) and r.get("source") == "manual" for r in raw_rows
@@ -520,11 +528,11 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             for scene, metadata in SCENES.items()
         }
         venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
-        manual = ingest_manual_events(manual_events_path or scenes_root / "manual-events.json",
-                                      venues, now_utc)
+        manual, manual_parsed_ok = _load_manual_events(
+            manual_events_path or scenes_root / "manual-events.json", venues, now_utc)
         if (not any(result.events for result in scenes.values())
                 and not any(manual.values())
-                and not _had_published_manual(output_dir)
+                and not (manual_parsed_ok and _had_published_manual(output_dir))
                 and all(scenes[scene].status in FAILED_INGEST for scene in readers)):
             print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
             return 1
@@ -580,7 +588,7 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
         outputs["events.json"] = dump_json(
             {"lastUpdated": last_updated, "scenes": summaries, "events": events})
         outputs["scraped-events.json"] = dump_json(
-            {"lastUpdated": last_updated, "events": scraped_events})
+            {"lastUpdated": last_updated, "hasManual": any(manual.values()), "events": scraped_events})
         outputs["venues.json"] = dump_json(venues, sort_keys=True)
         batch = {output_dir / name: text for name, text in outputs.items()}
         health_path = output_dir / "health.json"
