@@ -1,13 +1,7 @@
 name: Deploy Pages (reusable)
 
 on:
-  workflow_call:
-    inputs:
-      ref:
-        description: Commit to publish
-        type: string
-        required: false
-        default: ""
+  workflow_call: {}
 
 permissions: {}
 
@@ -23,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ inputs.ref || github.sha }}
+          ref: main
           persist-credentials: false
       - name: Stage redirect and data files
         run: |

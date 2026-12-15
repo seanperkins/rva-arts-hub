@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate the three vertical calendars into the Hub's data and feed files."""
+"""Aggregate external calendars and native scenes into Hub data and feeds."""
 
 from __future__ import annotations
 
@@ -20,23 +20,25 @@ sys.path.insert(0, str(REPO_ROOT))
 from rva_calendar_core.cache import (  # noqa: E402
     atomic_write_batch, dump_json, format_utc, parse_timestamp, read_json,
 )
+from hub_lib.neighborhoods import NEIGHBORHOOD_IDS, classify_neighborhood  # noqa: E402
 from rva_calendar_core.geocode import merge_venues  # noqa: E402
 from rva_calendar_core.ics import (  # noqa: E402
     HUB_DOMAIN, FeedSpec, assign_canonical_uids, bounded_slug, render_feeds,
 )
 from rva_calendar_core.lock import PipelineLock  # noqa: E402
-from rva_calendar_core.merge import sort_key  # noqa: E402
+from rva_calendar_core.merge import dedup_and_merge, sort_key  # noqa: E402
 from rva_calendar_core.rss import render_rss  # noqa: E402
 from rva_calendar_core.schema import (  # noqa: E402
-    NY, SLUG_RE, clean_text, is_active_at, normalize_address, normalize_venue_key,
-    occurrence_discriminator, parse_date,
+    NY, PROFILES, SLUG_RE, clean_text, is_active_at, is_safe_http_url, normalize_address,
+    normalize_venue_key, occurrence_discriminator, parse_date,
 )
 from rva_calendar_core.validate import validate_events  # noqa: E402
+from scenes.registry import ALL_SCENES, NATIVE_PROFILES, NATIVE_SCENE_IDS, SCENE_IDS  # noqa: E402
 
 PAGES_HOST = "seanperkins.github.io"
 HUB_NAME = "RVA Indie Arts Hub"
 HUB_SITE_URL = "https://rva-arts-hub.netlify.app/"
-HUB_DESCRIPTION = "Burlesque, social dance and figure drawing events in Richmond, VA."
+HUB_DESCRIPTION = "Indie arts events across Richmond, VA."
 PRODID = "-//RVA Indie Arts Hub//Calendar//EN"
 USER_AGENT = "RVAArtsHub/1.0 (+https://github.com/seanperkins/rva-arts-hub)"
 TIMEOUT_SECONDS = 15
@@ -49,13 +51,17 @@ CLOCK_SKEW = timedelta(days=1)
 
 
 @dataclass(frozen=True)
-class Vertical:
-    """One source calendar. ``scene`` is also its validation profile."""
-
+class Scene:
     scene: str
     label: str
-    repo_dir: str
     site_url: str
+
+
+@dataclass(frozen=True)
+class Vertical(Scene):
+    """An independently published source calendar."""
+
+    repo_dir: str
 
     def data_url(self, name: str) -> str:
         return f"{self.site_url}data/{name}.json"
@@ -63,14 +69,19 @@ class Vertical:
 
 VERTICALS = {
     v.scene: v for v in (
-        Vertical("burlesque", "Burlesque", "rva-burlesque-calendar",
-                 f"https://{PAGES_HOST}/rva-burlesque-calendar/"),
-        Vertical("dance", "Social Dance", "rva-dance-calendar",
-                 f"https://{PAGES_HOST}/rva-dance-calendar/"),
-        Vertical("figure-drawing", "Figure Drawing", "rva-figure-drawing-calendar",
-                 f"https://{PAGES_HOST}/rva-figure-drawing/"),
+        Vertical("burlesque", "Burlesque", f"https://{PAGES_HOST}/rva-burlesque-calendar/",
+                 "rva-burlesque-calendar"),
+        Vertical("dance", "Social Dance", f"https://{PAGES_HOST}/rva-dance-calendar/",
+                 "rva-dance-calendar"),
+        Vertical("figure-drawing", "Figure Drawing", f"https://{PAGES_HOST}/rva-figure-drawing/",
+                 "rva-figure-drawing-calendar"),
     )
 }
+SCENES = {
+    row["id"]: VERTICALS.get(row["id"], Scene(row["id"], row["label"], HUB_SITE_URL))
+    for row in ALL_SCENES
+}
+SCENE_PROFILES = {**PROFILES, **NATIVE_PROFILES}
 
 
 @dataclass
@@ -144,13 +155,17 @@ def parse_payload(raw: bytes):
         raw.decode("utf-8"), parse_constant=lambda _: None, parse_float=_finite))
 
 
+def local_reader(data_dir: Path):
+    return lambda name: parse_payload((data_dir / f"{name}.json").read_bytes())
+
+
 def make_reader(vertical: Vertical, mode: str, sites_root: Path, fetcher):
     """Return ``read(name)`` for one vertical's ``<name>.json``."""
     data_dir = sites_root / vertical.repo_dir / "site" / "data"
     if mode == "auto":
         mode = "local" if (data_dir / "events.json").is_file() else "remote"
     if mode == "local":
-        return lambda name: parse_payload((data_dir / f"{name}.json").read_bytes())
+        return local_reader(data_dir)
     return lambda name: parse_payload(fetcher(vertical.data_url(name)))
 
 
@@ -163,18 +178,18 @@ def _timestamp(value, now_utc: datetime) -> str | None:
     return format_utc(moment)
 
 
-def hub_event(event: dict, vertical: Vertical) -> dict:
+def hub_event(event: dict, metadata: Scene) -> dict:
     """Apply Hub-owned metadata to a validated event."""
     out = dict(event)
-    scene, source = vertical.scene, out["source"]
+    scene, source = metadata.scene, out["source"]
     digest = hashlib.sha1("|".join((
         scene, source, str(out["date"]), str(out["startTime"]), occurrence_discriminator(out),
     )).encode("utf-8")).hexdigest()[:8]
     start = (out["startTime"] or "0000").replace(":", "")
     out.update(
         scene=scene,
-        sceneLabel=vertical.label,
-        verticalUrl=vertical.site_url,
+        sceneLabel=metadata.label,
+        verticalUrl=metadata.site_url,
         venueKey=normalize_venue_key(out["address"]),
         id=f"{scene}:{bounded_slug(source)}:{out['date'] or 'tba'}:{start}:{digest}",
     )
@@ -248,7 +263,7 @@ def load_previous(output_dir: Path) -> dict:
     rows = events_doc.get("events")
     rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
     previous = {}
-    for scene in VERTICALS:
+    for scene in SCENES:
         scene_health = _dict(health.get(scene))
         sources = scene_health.get("sources")
         previous[scene] = SceneResult(
@@ -263,22 +278,22 @@ def load_previous(output_dir: Path) -> dict:
 
 # ── Ingest ──────────────────────────────────────────────────────────────────
 
-def ingest_scene(vertical: Vertical, read, previous: SceneResult, now_utc: datetime,
+def ingest_scene(metadata: Scene, read, previous: SceneResult, now_utc: datetime,
                  include_past: bool) -> SceneResult:
     """Read and re-validate one scene, keeping its previous data when that fails."""
-    scene = vertical.scene
+    scene = metadata.scene
     quarantined, failed = 0, False
     try:
         payload = read("events")
         if not isinstance(payload, dict) or not isinstance(payload.get("events"), list):
             raise ValueError('events.json needs an object with an "events" list')
         result = validate_events(
-            payload["events"], scene, source_allowed_domains=None, now_utc=now_utc,
+            payload["events"], SCENE_PROFILES[scene], source_allowed_domains=None, now_utc=now_utc,
             allow_empty=True, strict=False)
         quarantined = len(result.quarantined)
         if not result.ok:
             raise ValueError("; ".join(result.errors))
-        events = [hub_event(event, vertical) for event in result.events]
+        events = [hub_event(event, metadata) for event in result.events]
         last_updated = _timestamp(payload.get("lastUpdated"), now_utc) or previous.last_updated
     except Exception as exc:  # any bad scene falls back without affecting the others
         warn(f"{scene}: events unavailable ({type(exc).__name__}: {exc})")
@@ -286,15 +301,18 @@ def ingest_scene(vertical: Vertical, read, previous: SceneResult, now_utc: datet
         events, last_updated = previous.events, previous.last_updated
 
     sources = previous.sources
+    all_sources_failed = False
     if not failed:
         try:
             sources = clean_sources(read("health"), scene, now_utc)
+            all_sources_failed = scene in NATIVE_PROFILES and bool(sources) and all(
+                source["status"] == "failed" for source in sources)
         except Exception as exc:
             warn(f"{scene}: health.json unavailable ({type(exc).__name__}: {exc})")
 
     day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
     retained = [event for event in events if is_active_at(event, day_start)]
-    if failed:
+    if failed or (all_sources_failed and not retained):
         status = "cached-fallback" if retained else "failed"
     else:
         status = "ok" if retained else "empty"
@@ -310,6 +328,72 @@ def ingest_venues(readers: dict, existing: dict) -> dict:
         except Exception as exc:
             warn(f"{scene}: venues.json unavailable ({type(exc).__name__}: {exc})")
     return venues
+
+
+def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
+    """Validate manual rows individually before using any of their data."""
+    try:
+        payload = parse_payload(path.read_bytes())
+        rows = _dict(payload).get("events")
+        if not isinstance(rows, list):
+            raise ValueError('manual-events.json needs an "events" list')
+    except (OSError, ValueError, RecursionError) as exc:
+        warn(f"{path.name} unavailable ({exc})")
+        return {}
+
+    day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
+    events = {}
+    for index, row in enumerate(rows, start=1):
+        scene = _dict(row).get("scene")
+        if scene not in SCENE_IDS:
+            warn(f"{path.name} row {index}: unknown scene {scene!r}")
+            continue
+        row = dict(row)
+        row.setdefault("source", "manual")
+        row.setdefault("sourceUrl", HUB_SITE_URL)
+        url = row.get("url")
+        if not is_safe_http_url(row["sourceUrl"]) or (
+                url not in (None, "") and not is_safe_http_url(url)):
+            warn(f"{path.name} row {index}: unsafe sourceUrl or url")
+            continue
+        if scene == "dance":
+            row.update(
+                url=url or row["sourceUrl"],
+                description=row.get("description") or row.get("title"),
+                danceStyles=row.get("danceStyles") or ["other"],
+                eventType=row.get("eventType") or "social",
+                level=row.get("level") or "all-levels",
+                status=row.get("status") or "confirmed",
+            )
+        required = ("date", "location", "address")
+        if any(not isinstance(row.get(key), str) or not row[key].strip() for key in required):
+            warn(f"{path.name} row {index}: date, location and address are required")
+            continue
+        try:
+            result = validate_events(
+                [row], SCENE_PROFILES[scene], source_allowed_domains=None, allow_empty=True,
+                allow_regression=True, now_utc=now_utc)
+        except (ValueError, TypeError, OverflowError) as exc:
+            warn(f"{path.name} row {index}: {exc}")
+            continue
+        if not result.ok:
+            errors = result.quarantined[0]["errors"] if result.quarantined else result.errors
+            warn(f"{path.name} row {index}: {', '.join(errors)}")
+            continue
+        event, = result.events
+        if not is_active_at(event, day_start):
+            continue
+        lat, lng = event.pop("lat", None), event.pop("lng", None)
+        if event.get("neighborhood") not in NEIGHBORHOOD_IDS:
+            event.pop("neighborhood", None)
+        venue_key = normalize_venue_key(event["address"])
+        if (venue_key and type(lat) in (int, float) and type(lng) in (int, float)
+                and 37.25 <= lat <= 37.80 and -77.75 <= lng <= -77.15):
+            venues.setdefault(venue_key, {
+                "address": event["address"], "location": event["location"], "lat": lat, "lng": lng,
+            })
+        events.setdefault(scene, []).append(event)
+    return events
 
 
 # ── Outputs ─────────────────────────────────────────────────────────────────
@@ -342,7 +426,7 @@ def build_feeds(active_assigned: list, last_updated: str) -> dict:
     feeds = (
         FeedSpec(None, "All RVA Indie Arts", "calendar.ics"),
         *(FeedSpec(v.scene, v.label, f"calendar-{v.scene}.ics", scene=v.scene)
-          for v in VERTICALS.values()),
+          for v in SCENES.values()),
     )
     outputs = render_feeds(
         active_assigned, feeds, prodid=PRODID, calendar_name=HUB_NAME,
@@ -358,7 +442,8 @@ def build_feeds(active_assigned: list, last_updated: str) -> dict:
 
 
 def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetime,
-              include_past: bool = False, fetcher=fetch_https) -> int:
+              include_past: bool = False, fetcher=fetch_https,
+              scenes_root: Path = REPO_ROOT / "scenes", manual_events_path: Path | None = None) -> int:
     """Run one refresh. Returns non-zero, writing nothing, when no scene has any data."""
     with PipelineLock(output_dir.parent / f".{output_dir.name}.lock") as lock:
         previous = load_previous(output_dir)
@@ -366,16 +451,36 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             scene: make_reader(vertical, mode, sites_root, fetcher)
             for scene, vertical in VERTICALS.items()
         }
+        for scene in NATIVE_SCENE_IDS:
+            data_dir = scenes_root / scene / "data"
+            if (data_dir / "events.json").exists():
+                readers[scene] = local_reader(data_dir)
         scenes = {
-            scene: ingest_scene(vertical, readers[scene], previous[scene], now_utc, include_past)
-            for scene, vertical in VERTICALS.items()
+            scene: ingest_scene(metadata, readers[scene], previous[scene], now_utc, include_past)
+            if scene in readers else SceneResult("empty", [], None, [])
+            for scene, metadata in SCENES.items()
         }
+        if (not any(result.events for result in scenes.values())
+                and all(scenes[scene].status in FAILED_INGEST for scene in readers)):
+            print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
+            return 1
+
+        venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
+        manual = ingest_manual_events(manual_events_path or scenes_root / "manual-events.json",
+                                      venues, now_utc)
+        for scene, rows in manual.items():
+            result = scenes[scene]
+            result.events = [
+                hub_event(event, SCENES[scene])
+                for event in dedup_and_merge(result.events + rows)
+            ]
+            if result.status == "empty":
+                result.status = "ok"
         events = sorted(
             (event for result in scenes.values() for event in result.events),
             key=lambda e: (*sort_key(e), e["scene"], e["id"]))
-        if not events and all(r.status in FAILED_INGEST for r in scenes.values()):
-            print("error: every scene failed and no events remain; nothing written", file=sys.stderr)
-            return 1
+        for event in events:
+            event["neighborhood"] = classify_neighborhood(event, venues)
 
         last_updated = max(
             (r.last_updated for r in scenes.values() if r.last_updated), default=None)
@@ -385,8 +490,8 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
 
         summaries = {
             scene: {
-                "label": VERTICALS[scene].label,
-                "siteUrl": VERTICALS[scene].site_url,
+                "label": SCENES[scene].label,
+                "siteUrl": SCENES[scene].site_url,
                 "lastUpdated": result.last_updated,
                 "eventCount": len(result.events),
                 "status": result.status,
@@ -405,8 +510,6 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
                 for scene, result in scenes.items()
             },
         }
-        venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
-
         active_assigned = assign_event_uids(events, now_utc)
         outputs = build_feeds(active_assigned, last_updated)
         outputs["events.json"] = dump_json(
@@ -447,6 +550,8 @@ def main(argv: list | None = None, fetcher=fetch_https) -> int:
     parser.add_argument("--sites-root", type=Path, default=REPO_ROOT.parent,
                         help="directory holding the vertical checkouts")
     parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "site" / "data")
+    parser.add_argument("--scenes-root", type=Path, default=REPO_ROOT / "scenes")
+    parser.add_argument("--manual-events", type=Path, help="override the manual events JSON path")
     clock = parser.add_mutually_exclusive_group()
     clock.add_argument("--now", type=_instant, help="pin the clock to an ISO8601 time")
     clock.add_argument("--today", type=_day_start, dest="now", help="pin the clock to a date")
@@ -455,7 +560,7 @@ def main(argv: list | None = None, fetcher=fetch_https) -> int:
     return aggregate(
         mode=args.mode, sites_root=args.sites_root, output_dir=args.output_dir,
         now_utc=args.now or datetime.now(timezone.utc), include_past=args.include_past,
-        fetcher=fetcher)
+        fetcher=fetcher, scenes_root=args.scenes_root, manual_events_path=args.manual_events)
 
 
 if __name__ == "__main__":

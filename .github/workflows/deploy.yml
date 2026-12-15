@@ -9,10 +9,9 @@ permissions: {}
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write
       id-token: write
     uses: ./.github/workflows/_deploy-pages.yml
-    with:
-      ref: ${{ github.sha }}

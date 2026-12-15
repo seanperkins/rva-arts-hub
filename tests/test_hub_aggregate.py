@@ -11,6 +11,7 @@ import tempfile
 import unittest
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
@@ -22,6 +23,8 @@ _SPEC.loader.exec_module(agg)
 
 NOW = "2026-12-14T12:00:00Z"
 SCENES = ("burlesque", "dance", "figure-drawing")
+NATIVE_SCENES = ("film", "comedy", "makers", "drag-circus", "lit")
+ALL_SCENES = SCENES + NATIVE_SCENES
 STAMPS = {
     "burlesque": "2026-12-11T13:00:03Z",
     "dance": "2026-12-14T09:00:00Z",
@@ -30,7 +33,7 @@ STAMPS = {
 ADDRESS = "200 W Marshall Street, Richmond, VA 23220"
 OUTPUTS = sorted(
     ["events.json", "venues.json", "health.json", "feeds.json", "calendar.ics", "feed.xml"]
-    + [f"calendar-{s}.ics" for s in SCENES] + [f"feed-{s}.xml" for s in SCENES])
+    + [f"calendar-{s}.ics" for s in ALL_SCENES] + [f"feed-{s}.xml" for s in ALL_SCENES])
 
 
 def make_event(source="gallery5", title="Night Show", date="2026-12-20", **extra):
@@ -69,6 +72,10 @@ class HubTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.sites = Path(tmp.name) / "sites"
         self.out = Path(tmp.name) / "out"
+        self.native = Path(tmp.name) / "scenes"
+        self.native.mkdir()
+        self.manual = self.native / "manual-events.json"
+        self.manual.write_text('{"events": []}', encoding="utf-8")
         self.stderr = ""
 
     def write_vertical(self, scene, events=None, stamp=None, venues=None, health=None):
@@ -85,9 +92,18 @@ class HubTest(unittest.TestCase):
         for scene in SCENES:
             self.write_vertical(scene)
 
+    def write_native(self, scene, events, health=None):
+        data = self.native / scene / "data"
+        data.mkdir(parents=True, exist_ok=True)
+        documents = {"events": {"lastUpdated": NOW, "events": events}}
+        if health is not None:
+            documents["health"] = {"sources": health}
+        for name, document in documents.items():
+            (data / f"{name}.json").write_text(json.dumps(document), encoding="utf-8")
+
     def run_hub(self, *extra, now=NOW, mode="local", fetcher=None):
         argv = ["--mode", mode, "--sites-root", str(self.sites), "--output-dir", str(self.out),
-                "--now", now, *extra]
+                "--scenes-root", str(self.native), "--now", now, *extra]
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             code = agg.main(argv, fetcher=fetcher or self.no_network)
@@ -108,7 +124,7 @@ class HubTest(unittest.TestCase):
 
 
 class LocalAggregationTests(HubTest):
-    def test_merges_three_scenes_into_every_output(self):
+    def test_merges_external_calendars_and_emits_empty_native_feeds_at_bootstrap(self):
         self.write_all()
         self.assertEqual(self.run_hub(), 0)
         self.assertEqual(sorted(p.name for p in self.out.iterdir()), OUTPUTS)
@@ -126,7 +142,8 @@ class LocalAggregationTests(HubTest):
         self.assertEqual(event["venueKey"], "200 w marshall st richmond va 23220")
         self.assertRegex(event["id"], r"^dance:eventbrite:2026-12-20:2000:[0-9a-f]{8}$")
 
-        self.assertEqual(self.load("feeds.json"), [
+        feeds = self.load("feeds.json")
+        self.assertEqual(feeds[:4], [
             {"slug": None, "name": "All RVA Indie Arts", "file": "calendar.ics", "count": 4},
             {"slug": "burlesque", "name": "Burlesque",
              "file": "calendar-burlesque.ics", "count": 1},
@@ -134,6 +151,41 @@ class LocalAggregationTests(HubTest):
             {"slug": "figure-drawing", "name": "Figure Drawing",
              "file": "calendar-figure-drawing.ics", "count": 2},
         ])
+        self.assertEqual([f["slug"] for f in feeds[4:]], list(NATIVE_SCENES))
+        health = self.load("health.json")["scenes"]
+        for scene in NATIVE_SCENES:
+            self.assertEqual(
+                (health[scene]["status"], health[scene]["eventCount"], health[scene]["sources"]),
+                ("empty", 0, []))
+            ics = (self.out / f"calendar-{scene}.ics").read_text(encoding="utf-8")
+            self.assertTrue(ics.startswith("BEGIN:VCALENDAR\n"))
+            self.assertTrue(ics.endswith("END:VCALENDAR\n"))
+            self.assertNotIn("BEGIN:VEVENT", ics)
+            rss = ET.parse(self.out / f"feed-{scene}.xml")
+            self.assertEqual(rss.findtext("channel/description"),
+                             "Indie arts events across Richmond, VA.")
+            self.assertEqual(rss.findall("channel/item"), [])
+
+    def test_all_eight_scenes_are_aggregated_and_classified(self):
+        self.write_all()
+        for scene in NATIVE_SCENES:
+            self.write_native(scene, [make_event(title=f"Show in {scene}", url="")])
+        with mock.patch.object(agg, "validate_events", wraps=agg.validate_events) as validate:
+            self.assertEqual(self.run_hub(), 0)
+        for scene in NATIVE_SCENES:
+            self.assertTrue(any(call.args[1] is agg.NATIVE_PROFILES[scene]
+                                for call in validate.call_args_list))
+        events = self.load("events.json")["events"]
+        self.assertEqual({event["scene"] for event in events}, set(ALL_SCENES))
+        self.assertEqual({event["neighborhood"] for event in events}, {"arts-district"})
+        feeds = {entry["slug"]: entry["count"] for entry in self.load("feeds.json")}
+        for scene in ALL_SCENES:
+            with self.subTest(scene=scene):
+                ics = (self.out / f"calendar-{scene}.ics").read_text(encoding="utf-8")
+                rss = ET.parse(self.out / f"feed-{scene}.xml")
+                self.assertIn(r"X-WR-CALDESC:Indie arts events across Richmond\, VA.", ics)
+                self.assertEqual(ics.count("BEGIN:VEVENT"), feeds[scene])
+                self.assertEqual(len(rss.findall("channel/item")), feeds[scene])
 
     def test_second_run_is_byte_identical(self):
         self.write_all()
@@ -321,6 +373,26 @@ class UntrustedInputTests(HubTest):
 
 
 class DegradationTests(HubTest):
+    def test_empty_native_snapshot_with_all_sources_failed(self):
+        self.write_all()
+        self.write_native("film", [], health=[
+            {"id": "byrd", "status": "failed"},
+            {"id": "gallery5", "status": "failed"},
+        ])
+        self.write_native("lit", [], health=[
+            {"id": "poe", "status": "failed"},
+            {"id": "books", "status": "empty"},
+        ])
+        self.assertEqual(self.run_hub(), 0)
+        health = self.load("health.json")["scenes"]
+        self.assertEqual(health["film"]["status"], "failed")
+        self.assertEqual(health["lit"]["status"], "empty")
+
+    def test_published_empty_native_snapshot_counts_as_healthy(self):
+        self.write_native("film", [])
+        self.assertEqual(self.run_hub(), 0)
+        self.assertEqual(self.load("events.json")["events"], [])
+
     def test_missing_ancillary_files_keep_events_coordinates_and_sources(self):
         self.write_all()
         sources = {"sources": [{"id": "gallery5", "status": "ok", "eventCount": 1,
@@ -379,13 +451,16 @@ class DegradationTests(HubTest):
         self.assertEqual((health["status"], health["quarantined"], health["eventCount"]),
                          ("cached-fallback", 2, 1))
 
-    def test_every_scene_failing_with_nothing_cached_exits_non_zero(self):
+    def test_missing_native_bootstrap_does_not_bypass_all_failed_guard(self):
         def fetcher(url):
             raise urllib.error.URLError("offline")
 
         self.assertEqual(self.run_hub(mode="remote", fetcher=fetcher), 1)
         self.assertFalse(self.out.exists())
         self.assertIn("every scene failed", self.stderr)
+        self.write_native("film", [], health=[{"id": "byrd", "status": "failed"}])
+        self.assertEqual(self.run_hub(mode="remote", fetcher=fetcher), 1)
+        self.assertFalse(self.out.exists())
 
     def test_every_scene_failing_with_cached_events_still_publishes(self):
         self.write_all()
@@ -444,6 +519,110 @@ class DegradationTests(HubTest):
         with mock.patch.object(agg, "load_previous", side_effect=interleaved_load):
             self.assertEqual(self.run_hub(), 0)
         self.assertEqual(len(inner_errors), 1)
+
+
+class ManualEventTests(HubTest):
+    def setUp(self):
+        super().setUp()
+        self.write_all()
+
+    def manual_row(self, **overrides):
+        return {
+            "scene": "film", "title": "Community Screening", "date": "2026-12-22",
+            "location": "Community Hall", "address": "1 New St, Richmond, VA",
+            **overrides,
+        }
+
+    def write_manual(self, *rows):
+        self.manual.write_text(json.dumps({"events": rows}), encoding="utf-8")
+
+    def test_missing_unreadable_or_malformed_manual_file_degrades(self):
+        for contents in (None, "[bad json", '{"events": {}}'):
+            with self.subTest(contents=contents):
+                if contents is None:
+                    self.manual.unlink()
+                else:
+                    self.manual.write_text(contents, encoding="utf-8")
+                self.assertEqual(self.run_hub(), 0)
+                self.assertIn("manual-events.json unavailable", self.stderr)
+                self.assertEqual(len(self.load("events.json")["events"]), 4)
+        self.manual.unlink()
+        self.manual.mkdir()
+        self.assertEqual(self.run_hub(), 0)
+        self.assertIn("manual-events.json unavailable", self.stderr)
+
+    def test_dance_enrichment_invalid_rows_and_expiry_are_isolated(self):
+        self.write_manual(
+            self.manual_row(scene="dance", startTime="19:00"),
+            self.manual_row(scene="dance"),
+            self.manual_row(date="2026-12-12", lat=37.55, lng=-77.45),
+            self.manual_row(scene=["film"]),
+        )
+        self.assertEqual(self.run_hub("--include-past"), 0)
+        self.assertIn("row 2: missing required field 'startTime'", self.stderr)
+        self.assertNotIn("manual-events.json row 3", self.stderr)
+        self.assertIn("row 4: unknown scene", self.stderr)
+        manual, = [e for e in self.scene_events("dance") if e["source"] == "manual"]
+        self.assertEqual(manual["sourceUrl"], agg.HUB_SITE_URL)
+        self.assertEqual(manual["url"], agg.HUB_SITE_URL)
+        self.assertEqual(manual["description"], "Community Screening")
+        self.assertEqual(manual["danceStyles"], ["other"])
+        self.assertEqual((manual["eventType"], manual["level"], manual["status"], manual["startTime"]),
+                         ("social", "all-levels", "confirmed", "19:00"))
+        self.assertEqual(self.scene_events("film"), [])
+        self.assertNotIn(manual["venueKey"], self.load("venues.json"))
+
+    def test_unsafe_manual_links_are_rejected_before_validation_or_venue_merge(self):
+        self.write_manual(
+            self.manual_row(url="javascript:alert(1)", lat=37.6, lng=-77.5),
+            self.manual_row(sourceUrl="file:///etc/hosts", lat=37.6, lng=-77.5),
+            self.manual_row(title="", lat=37.6, lng=-77.5),
+            self.manual_row(address="2 New St, Richmond, VA"),
+        )
+        with mock.patch.object(agg, "validate_events", wraps=agg.validate_events) as validate:
+            self.assertEqual(self.run_hub(), 0)
+        submitted = [row for call in validate.call_args_list for row in call.args[0]]
+        self.assertTrue(all(row.get("url") != "javascript:alert(1)" and
+                            row.get("sourceUrl") != "file:///etc/hosts" for row in submitted))
+        self.assertEqual(self.stderr.count("unsafe sourceUrl or url"), 2)
+        self.assertNotIn("1 new st richmond va", self.load("venues.json"))
+        self.assertEqual([e["address"] for e in self.scene_events("film")],
+                         ["2 New St, Richmond, VA"])
+
+    def test_manual_venues_obey_bounds_and_keep_existing_coordinates(self):
+        self.write_vertical("burlesque", venues=venue())
+        self.write_manual(
+            self.manual_row(lat=37.75, lng=-77.45),
+            self.manual_row(date="2026-12-23", address=ADDRESS, lat=37.6, lng=-77.5,
+                            neighborhood="manchester"),
+            self.manual_row(date="2026-12-24", address="2 New St, Richmond, VA", lat=38, lng=-77.45),
+            self.manual_row(date="2026-12-25", address="3 New St, Richmond, VA", lat=True, lng=-77.45),
+            self.manual_row(date="2026-12-26", address="4 New St, Richmond, VA",
+                            lat=float("inf"), lng=-77.45),
+        )
+        self.assertEqual(self.run_hub(), 0)
+        venues = self.load("venues.json")
+        self.assertEqual(set(venues), {"1 new st richmond va", "200 w marshall st richmond va 23220"})
+        self.assertEqual((venues["1 new st richmond va"]["lat"], venues["1 new st richmond va"]["lng"]),
+                         (37.75, -77.45))
+        self.assertEqual(venues["200 w marshall st richmond va 23220"]["lat"], 37.5)
+        neighborhoods = {event["address"]: event["neighborhood"] for event in self.scene_events("film")}
+        self.assertEqual(neighborhoods["1 New St, Richmond, VA"], "greater-rva")
+        self.assertEqual(neighborhoods[ADDRESS], "manchester")
+        self.assertEqual(neighborhoods["2 New St, Richmond, VA"], "")
+
+    def test_manual_and_scraped_duplicates_merge_within_each_scene(self):
+        event = make_event()
+        self.write_native("film", [event])
+        self.write_manual(
+            {**event, "scene": "film", "source": "manual"},
+            {**event, "scene": "comedy", "source": "manual"},
+            {**event, "scene": "comedy", "source": "manual"},
+        )
+        self.assertEqual(self.run_hub(), 0)
+        for scene in ("film", "comedy"):
+            occurrence, = self.scene_events(scene)
+            self.assertTrue(occurrence["uid"].startswith(f"{scene}-"))
 
 
 class FakeResponse(io.BytesIO):
