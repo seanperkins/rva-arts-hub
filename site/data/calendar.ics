@@ -4,8 +4,7 @@ PRODID:-//RVA Indie Arts Hub//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:RVA Indie Arts Hub
-X-WR-CALDESC:Burlesque\, social dance and figure drawing events in Richmond
- \, VA.
+X-WR-CALDESC:Indie arts events across Richmond\, VA.
 X-WR-TIMEZONE:America/New_York
 BEGIN:VTIMEZONE
 TZID:America/New_York
