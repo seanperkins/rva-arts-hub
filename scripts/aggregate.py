@@ -9,7 +9,7 @@ import json
 import math
 import sys
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -29,8 +29,9 @@ from rva_calendar_core.lock import PipelineLock  # noqa: E402
 from rva_calendar_core.merge import dance_key, dedup_and_merge, sort_key  # noqa: E402
 from rva_calendar_core.rss import render_rss  # noqa: E402
 from rva_calendar_core.schema import (  # noqa: E402
-    NY, PROFILES, SLUG_RE, clean_text, is_active_at, is_safe_http_url, normalize_address,
-    normalize_venue_key, occurrence_discriminator, parse_date,
+    NY, PROFILES, SLUG_RE, clean_text, is_active_at, is_safe_http_url, is_tentative,
+    normalize_address, normalize_event, normalize_venue_key, occurrence_discriminator,
+    parse_date, resolve_effective_window,
 )
 from rva_calendar_core.validate import validate_events  # noqa: E402
 from scenes.registry import ALL_SCENES, NATIVE_PROFILES, NATIVE_SCENE_IDS, SCENE_IDS  # noqa: E402
@@ -48,6 +49,12 @@ SOURCE_STATUSES = frozenset({"ok", "empty", "cached-fallback", "failed"})
 FAILED_INGEST = ("cached-fallback", "failed")
 # Allowance for a vertical's clock running ahead before its timestamp is ignored.
 CLOCK_SKEW = timedelta(days=1)
+ARCHIVE_RETENTION_DAYS = 365
+_ARCHIVE_STR_FIELDS = (
+    "startTime", "endTime", "location", "address", "source",
+    "description", "cost", "url", "instructor", "eventType", "level", "status",
+)
+_ARCHIVE_LIST_FIELDS = ("tags", "danceStyles")
 
 
 @dataclass(frozen=True)
@@ -91,6 +98,7 @@ class SceneResult:
     last_updated: str | None
     sources: list
     quarantined: int = 0
+    ended_events: list = field(default_factory=list)
 
 
 def warn(message: str) -> None:
@@ -289,6 +297,22 @@ def load_previous(output_dir: Path) -> dict:
     return previous
 
 
+def load_previous_archive(output_dir: Path) -> tuple[list[dict], dict | None]:
+    """Return ``(scrubbed_events, raw_doc)`` from ``archive.json`` or ``([], None)``."""
+    raw = read_json(output_dir / "archive.json")
+    if not isinstance(raw, dict) or not isinstance(raw.get("events"), list):
+        return [], None
+    return [_scrub(r) for r in raw["events"] if isinstance(r, dict)], raw
+
+
+def load_previous_published_events(output_dir: Path) -> list[dict]:
+    """Return previously published events from ``events.json`` (including manual rows)."""
+    raw = _dict(read_json(output_dir / "events.json")).get("events")
+    if not isinstance(raw, list):
+        return []
+    return [_scrub(r) for r in raw if isinstance(r, dict)]
+
+
 # ── Ingest ──────────────────────────────────────────────────────────────────
 
 def ingest_scene(metadata: Scene, read, previous: SceneResult, now_utc: datetime,
@@ -325,12 +349,14 @@ def ingest_scene(metadata: Scene, read, previous: SceneResult, now_utc: datetime
 
     day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
     retained = [event for event in events if is_active_at(event, day_start)]
+    ended = [event for event in events if not is_active_at(event, day_start)]
     if failed or (all_sources_failed and not retained):
         status = "cached-fallback" if retained else "failed"
     else:
         status = "ok" if retained else "empty"
     return SceneResult(
-        status, events if include_past else retained, last_updated, sources, quarantined)
+        status, events if include_past else retained, last_updated, sources, quarantined,
+        ended_events=ended)
 
 
 def ingest_venues(readers: dict, existing: dict) -> dict:
@@ -343,8 +369,10 @@ def ingest_venues(readers: dict, existing: dict) -> dict:
     return venues
 
 
-def _load_manual_events(path: Path, venues: dict, now_utc: datetime) -> tuple[dict, bool]:
-    """Validate manual rows individually; return ``(by_scene, parsed_ok)``."""
+def _load_manual_events_split(
+    path: Path, venues: dict, now_utc: datetime,
+) -> tuple[dict, dict, bool]:
+    """Validate manual rows individually; return ``(active_by_scene, ended_by_scene, parsed_ok)``."""
     try:
         payload = parse_payload(path.read_bytes())
         rows = _dict(payload).get("events")
@@ -352,10 +380,11 @@ def _load_manual_events(path: Path, venues: dict, now_utc: datetime) -> tuple[di
             raise ValueError('manual-events.json needs an "events" list')
     except (OSError, ValueError, RecursionError) as exc:
         warn(f"{path.name} unavailable ({exc})")
-        return {}, False
+        return {}, {}, False
 
     day_start = datetime.combine(now_utc.astimezone(NY).date(), time.min, NY)
-    events = {}
+    active_events: dict[str, list] = {}
+    ended_events: dict[str, list] = {}
     for index, row in enumerate(rows, start=1):
         scene = _dict(row).get("scene")
         if scene not in SCENE_IDS:
@@ -394,19 +423,26 @@ def _load_manual_events(path: Path, venues: dict, now_utc: datetime) -> tuple[di
             warn(f"{path.name} row {index}: {', '.join(errors)}")
             continue
         event, = result.events
-        if not is_active_at(event, day_start):
-            continue
         lat, lng = event.pop("lat", None), event.pop("lng", None)
         if event.get("neighborhood") not in NEIGHBORHOOD_IDS:
             event.pop("neighborhood", None)
-        venue_key = normalize_venue_key(event["address"])
-        if (venue_key and type(lat) in (int, float) and type(lng) in (int, float)
-                and 37.25 <= lat <= 37.80 and -77.75 <= lng <= -77.15):
-            venues.setdefault(venue_key, {
-                "address": event["address"], "location": event["location"], "lat": lat, "lng": lng,
-            })
-        events.setdefault(scene, []).append(event)
-    return events, True
+        if is_active_at(event, day_start):
+            venue_key = normalize_venue_key(event["address"])
+            if (venue_key and type(lat) in (int, float) and type(lng) in (int, float)
+                    and 37.25 <= lat <= 37.80 and -77.75 <= lng <= -77.15):
+                venues.setdefault(venue_key, {
+                    "address": event["address"], "location": event["location"], "lat": lat, "lng": lng,
+                })
+            active_events.setdefault(scene, []).append(event)
+        else:
+            ended_events.setdefault(scene, []).append(event)
+    return active_events, ended_events, True
+
+
+def _load_manual_events(path: Path, venues: dict, now_utc: datetime) -> tuple[dict, bool]:
+    """Validate manual rows individually; return ``(by_scene, parsed_ok)``."""
+    active, _, ok = _load_manual_events_split(path, venues, now_utc)
+    return active, ok
 
 
 def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
@@ -416,27 +452,344 @@ def ingest_manual_events(path: Path, venues: dict, now_utc: datetime) -> dict:
 
 # ── Outputs ─────────────────────────────────────────────────────────────────
 
-def assign_event_uids(events: list, now_utc: datetime) -> list:
-    reserved_ids = {event["id"] for event in events}
-    occurrences = {}
+def _occurrence_sig(event: dict) -> tuple:
+    return (
+        event.get("scene"),
+        event.get("source") or "",
+        event.get("date"),
+        event.get("endDate"),
+        event.get("startTime"),
+        event.get("endTime"),
+        occurrence_discriminator(event),
+    )
+
+
+def _window_utc(event: dict) -> tuple[datetime, datetime] | None:
+    if event.get("dateTBA"):
+        return None
+    try:
+        window = resolve_effective_window(event)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    if window is None:
+        return None
+    return window[2], window[3]
+
+
+def _valid_archive_candidate(
+    raw, now_utc_cmp: datetime, cutoff_utc: datetime, venues: dict,
+) -> dict | None:
+    if not isinstance(raw, dict):
+        return None
+    event = dict(_scrub(raw))
+    scene = event.get("scene")
+    if not isinstance(scene, str) or scene not in SCENES:
+        return None
+    event_id = event.get("id")
+    if not isinstance(event_id, str) or not event_id:
+        return None
+    if not isinstance(event.get("title"), str):
+        return None
+    if any(event.get(k) is not None and not isinstance(event.get(k), str)
+           for k in _ARCHIVE_STR_FIELDS):
+        return None
+    if any(event.get(k) is not None and (
+            not isinstance(event.get(k), list)
+            or any(not isinstance(v, str) for v in event[k]))
+           for k in _ARCHIVE_LIST_FIELDS):
+        return None
+    uid = event.get("uid")
+    if not isinstance(uid, str) or not uid:
+        event.pop("uid", None)
+    bounds = _window_utc(event)
+    if bounds is None:
+        return None
+    _, end_utc = bounds
+    if not (cutoff_utc <= end_utc < now_utc_cmp):
+        return None
+    if event.get("neighborhood") not in NEIGHBORHOOD_IDS:
+        event["neighborhood"] = classify_neighborhood(event, venues)
+    return event
+
+
+def assign_event_uids(
+    events: list,
+    now_utc: datetime,
+    *,
+    reserved_ids: set[str] | None = None,
+    reserved_uids: set[str] | None = None,
+    prior_published: list[dict] | None = None,
+) -> list:
     for event in events:
         event.pop("uid", None)
+
+    claimed_ids: set[str] = set(reserved_ids or ())
+    claimed_uids: set[str] = set(reserved_uids or ())
+    batch_claimed_ids: set[str] = set()
+    batch_claimed_uids: set[str] = set()
+    locked_id_idx: set[int] = set()
+    locked_uid_idx: set[int] = set()
+
+    if prior_published:
+        prior_by_sig: dict[tuple, list[dict]] = {}
+        for prior in prior_published:
+            if not isinstance(prior, dict):
+                continue
+            pid = prior.get("id")
+            if not isinstance(pid, str) or not pid:
+                continue
+            try:
+                sig = _occurrence_sig(prior)
+            except (TypeError, AttributeError):
+                continue
+            prior_by_sig.setdefault(sig, []).append(prior)
+
+        for idx, event in enumerate(events):
+            bucket = prior_by_sig.get(_occurrence_sig(event))
+            if not bucket:
+                continue
+            chosen = None
+            for pos, prior in enumerate(bucket):
+                if prior["id"] not in batch_claimed_ids:
+                    chosen = bucket.pop(pos)
+                    break
+            if chosen is None:
+                continue
+            event["id"] = chosen["id"]
+            claimed_ids.add(chosen["id"])
+            batch_claimed_ids.add(chosen["id"])
+            locked_id_idx.add(idx)
+            puid = chosen.get("uid")
+            if (isinstance(puid, str) and puid and puid not in batch_claimed_uids
+                    and not event.get("dateTBA") and not is_tentative(event)
+                    and event.get("date")):
+                event["uid"] = puid
+                claimed_uids.add(puid)
+                batch_claimed_uids.add(puid)
+                locked_uid_idx.add(idx)
+
+    unlocked_base_ids = {events[i]["id"] for i in range(len(events)) if i not in locked_id_idx}
+    all_taken_ids = claimed_ids | unlocked_base_ids
+    occurrences: dict[str, int] = {}
+    for idx, event in enumerate(events):
+        if idx in locked_id_idx:
+            continue
         base = event["id"]
         occurrence = occurrences.get(base, 0) + 1
-        if occurrence > 1:
-            while f"{base}:{occurrence}" in reserved_ids:
-                occurrence += 1
-            event["id"] = f"{base}:{occurrence}"
+        if occurrence == 1 and base not in claimed_ids:
+            chosen_id = base
+        else:
+            counter = max(occurrence, 2)
+            while f"{base}:{counter}" in all_taken_ids:
+                counter += 1
+            chosen_id = f"{base}:{counter}"
+            occurrence = counter
+        event["id"] = chosen_id
+        claimed_ids.add(chosen_id)
+        all_taken_ids.add(chosen_id)
         occurrences[base] = occurrence
 
+    unlocked_for_uid = [events[i] for i in range(len(events)) if i not in locked_uid_idx]
+    uid_registry = {f"reserved|{i}": {"uid": uid} for i, uid in enumerate(sorted(claimed_uids))}
     assigned = assign_canonical_uids(
-        events, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=False)
-    uid_by_id = {norm["id"]: uid for norm, uid in assigned.items}
-    assert len(uid_by_id) == len(assigned.items)
-    for event in events:
-        if event["id"] in uid_by_id:
-            event["uid"] = uid_by_id[event["id"]]
-    return [(event, uid) for event, uid in assigned.items if is_active_at(event, now_utc)]
+        unlocked_for_uid, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc, future_only=False,
+        uid_registry=uid_registry or None)
+    norm_by_id = {norm["id"]: (norm, uid) for norm, uid in assigned.items}
+    assert len(norm_by_id) == len(assigned.items)
+    for event in unlocked_for_uid:
+        if event["id"] in norm_by_id:
+            event["uid"] = norm_by_id[event["id"]][1]
+
+    active_assigned = []
+    for idx, event in enumerate(events):
+        if "uid" not in event:
+            continue
+        norm = norm_by_id[event["id"]][0] if idx not in locked_uid_idx else normalize_event(event)
+        if is_active_at(norm, now_utc):
+            active_assigned.append((norm, event["uid"]))
+    return active_assigned
+
+
+def _reconcile_ended_events(
+    ended_by_scene: dict[str, list],
+    ended_manual_by_scene: dict[str, list],
+    prior_ended_pool: list[dict],
+    active_events: list[dict],
+    venues: dict,
+    now_utc: datetime,
+) -> list[dict]:
+    today_ny = now_utc.astimezone(NY).date()
+    now_utc_cmp = now_utc.astimezone(timezone.utc)
+    cutoff_utc = datetime.combine(
+        today_ny - timedelta(days=ARCHIVE_RETENTION_DAYS), time.min, NY,
+    ).astimezone(timezone.utc)
+
+    incoming: list[dict] = []
+    for scene in SCENES:
+        scraped = ended_by_scene.get(scene, [])
+        manual = ended_manual_by_scene.get(scene, [])
+        if not scraped and not manual:
+            continue
+        merged = _merge_manual_rows(scene, scraped, manual)
+        for row in merged:
+            wrapped = hub_event(row, SCENES[scene])
+            wrapped["neighborhood"] = classify_neighborhood(wrapped, venues)
+            candidate = _valid_archive_candidate(wrapped, now_utc_cmp, cutoff_utc, venues)
+            if candidate is not None:
+                incoming.append(candidate)
+
+    used_prior: set[int] = set()
+    reconciled_ended: list[dict] = []
+    promoted_needing_uid: list[dict] = []
+    truly_new_ended: list[dict] = []
+
+    for row in incoming:
+        match_idx = None
+        match_kind = None
+        row_sig = _occurrence_sig(row)
+        # 1. Exact occurrence signature match.
+        for idx, prior in enumerate(prior_ended_pool):
+            if idx not in used_prior and _occurrence_sig(prior) == row_sig:
+                match_idx, match_kind = idx, "exact"
+                break
+        # 2. Unambiguous effective-UTC-window + base identity match.
+        if match_idx is None:
+            row_win = _window_utc(row)
+            row_base = (
+                row["scene"], row.get("source") or "", row.get("date"),
+                row.get("startTime"), occurrence_discriminator(row),
+            )
+            window_matches = [
+                idx for idx, prior in enumerate(prior_ended_pool)
+                if idx not in used_prior
+                and (
+                    prior["scene"], prior.get("source") or "", prior.get("date"),
+                    prior.get("startTime"), occurrence_discriminator(prior),
+                ) == row_base
+                and _window_utc(prior) == row_win
+            ]
+            if len(window_matches) == 1:
+                match_idx, match_kind = window_matches[0], "window"
+        # 3. Cross-source dedup match (both manual->scraped and scraped->manual).
+        if match_idx is None:
+            for idx, prior in enumerate(prior_ended_pool):
+                if idx in used_prior or prior["scene"] != row["scene"]:
+                    continue
+                if row["scene"] == "dance" and dance_key(prior) != dance_key(row):
+                    continue
+                if len(dedup_and_merge([prior, row])) == 1:
+                    match_idx, match_kind = idx, "cross"
+                    break
+
+        if match_idx is not None:
+            used_prior.add(match_idx)
+            prior = prior_ended_pool[match_idx]
+            if match_kind == "cross":
+                reconciled = dict(dedup_and_merge([prior, row])[0])
+            else:
+                reconciled = dict(row)
+            reconciled["id"] = prior["id"]
+            reconciled["source"] = prior["source"]
+            if not is_tentative(row):
+                reconciled.pop("tentative", None)
+                if reconciled.get("status") == "tentative":
+                    reconciled["status"] = row.get("status") or "confirmed"
+            if not is_tentative(reconciled):
+                puid = prior.get("uid")
+                if isinstance(puid, str) and puid:
+                    reconciled["uid"] = puid
+                    reconciled_ended.append(reconciled)
+                else:
+                    reconciled.pop("uid", None)
+                    promoted_needing_uid.append(reconciled)
+            else:
+                reconciled.pop("uid", None)
+                reconciled_ended.append(reconciled)
+        else:
+            truly_new_ended.append(row)
+
+    taken_ids = (
+        {e["id"] for e in active_events if isinstance(e.get("id"), str)}
+        | {e["id"] for e in prior_ended_pool if isinstance(e.get("id"), str)}
+        | {e["id"] for e in reconciled_ended if isinstance(e.get("id"), str)}
+        | {e["id"] for e in promoted_needing_uid if isinstance(e.get("id"), str)}
+    )
+    taken_uids = (
+        {e["uid"] for e in active_events if isinstance(e.get("uid"), str) and e["uid"]}
+        | {e["uid"] for e in prior_ended_pool if isinstance(e.get("uid"), str) and e["uid"]}
+        | {e["uid"] for e in reconciled_ended if isinstance(e.get("uid"), str) and e["uid"]}
+    )
+
+    if promoted_needing_uid:
+        promoted_needing_uid.sort(key=lambda e: (*sort_key(e), e["scene"], e["id"]))
+        uid_registry = {f"reserved|{i}": {"uid": uid} for i, uid in enumerate(sorted(taken_uids))}
+        assigned = assign_canonical_uids(
+            promoted_needing_uid, domain=HUB_DOMAIN, mode="hub", now_utc=now_utc,
+            future_only=False, uid_registry=uid_registry or None)
+        uid_by_id = {norm["id"]: uid for norm, uid in assigned.items}
+        for event in promoted_needing_uid:
+            if event["id"] in uid_by_id:
+                event["uid"] = uid_by_id[event["id"]]
+                taken_uids.add(event["uid"])
+
+    if truly_new_ended:
+        truly_new_ended.sort(key=lambda e: (*sort_key(e), e["scene"], e["id"]))
+        # Ignore active-only return value; keep mutated newly-ended rows with canonical IDs/UIDs.
+        assign_event_uids(
+            truly_new_ended, now_utc, reserved_ids=taken_ids, reserved_uids=taken_uids)
+
+    return reconciled_ended + promoted_needing_uid + truly_new_ended
+
+
+def build_archive(
+    previous_archive: list[dict],
+    previous_events: list[dict],
+    newly_ended: list[dict],
+    active_events: list[dict],
+    venues: dict,
+    now_utc: datetime,
+) -> list[dict]:
+    """Assemble the rolling 365-day archive with dual-key deduplication."""
+    today_ny = now_utc.astimezone(NY).date()
+    now_utc_cmp = now_utc.astimezone(timezone.utc)
+    cutoff_utc = datetime.combine(
+        today_ny - timedelta(days=ARCHIVE_RETENTION_DAYS), time.min, NY,
+    ).astimezone(timezone.utc)
+
+    active_uids = {e["uid"] for e in active_events if isinstance(e.get("uid"), str) and e["uid"]}
+    active_ids = {e["id"] for e in active_events if isinstance(e.get("id"), str) and e["id"]}
+
+    slots: dict[int, dict] = {}
+    by_id: dict[str, int] = {}
+    by_uid: dict[str, int] = {}
+    next_slot = 0
+
+    for source_list in (previous_archive, previous_events, newly_ended):
+        for raw in source_list:
+            candidate = _valid_archive_candidate(raw, now_utc_cmp, cutoff_utc, venues)
+            if candidate is None:
+                continue
+            cid = candidate["id"]
+            cuid = candidate.get("uid")
+            if cid in active_ids or (cuid and cuid in active_uids):
+                continue
+            evict: set[int] = set()
+            if cid in by_id:
+                evict.add(by_id[cid])
+            if cuid and cuid in by_uid:
+                evict.add(by_uid[cuid])
+            for old_slot in evict:
+                old = slots.pop(old_slot)
+                by_id.pop(old["id"], None)
+                if old.get("uid"):
+                    by_uid.pop(old["uid"], None)
+            slots[next_slot] = candidate
+            by_id[cid] = next_slot
+            if cuid:
+                by_uid[cuid] = next_slot
+            next_slot += 1
+
+    return sorted(slots.values(), key=lambda e: (*sort_key(e), e["scene"], e["id"]))
 
 
 def build_feeds(active_assigned: list, last_updated: str) -> dict:
@@ -514,6 +867,8 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
     """Run one refresh. Returns non-zero, writing nothing, when no scene has any data."""
     with PipelineLock(output_dir.parent / f".{output_dir.name}.lock") as lock:
         previous = load_previous(output_dir)
+        previous_archive, existing_archive_doc = load_previous_archive(output_dir)
+        previous_published = load_previous_published_events(output_dir)
         readers = {
             scene: make_reader(vertical, mode, sites_root, fetcher)
             for scene, vertical in VERTICALS.items()
@@ -528,7 +883,7 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             for scene, metadata in SCENES.items()
         }
         venues = ingest_venues(readers, _dict(read_json(output_dir / "venues.json")))
-        manual, manual_parsed_ok = _load_manual_events(
+        manual, ended_manual, manual_parsed_ok = _load_manual_events_split(
             manual_events_path or scenes_root / "manual-events.json", venues, now_utc)
         if (not any(result.events for result in scenes.values())
                 and not any(manual.values())
@@ -554,6 +909,11 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             key=lambda e: (*sort_key(e), e["scene"], e["id"]))
         for event in events:
             event["neighborhood"] = classify_neighborhood(event, venues)
+
+        prior_ended_pool = build_archive(
+            previous_archive, previous_published, [], [], venues, now_utc)
+        prior_ended_ids = {e["id"] for e in prior_ended_pool}
+        prior_ended_uids = {e["uid"] for e in prior_ended_pool if e.get("uid")}
 
         last_updated = max(
             (r.last_updated for r in scenes.values() if r.last_updated), default=None)
@@ -583,7 +943,17 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
                 for scene, result in scenes.items()
             },
         }
-        active_assigned = assign_event_uids(events, now_utc)
+        active_assigned = assign_event_uids(
+            events, now_utc,
+            reserved_ids=prior_ended_ids,
+            reserved_uids=prior_ended_uids,
+            prior_published=previous_published,
+        )
+        ended_by_scene = {scene: result.ended_events for scene, result in scenes.items()}
+        newly_ended = _reconcile_ended_events(
+            ended_by_scene, ended_manual, prior_ended_pool, events, venues, now_utc)
+        archive_events = build_archive(
+            previous_archive, previous_published, newly_ended, events, venues, now_utc)
         outputs = build_feeds(active_assigned, last_updated)
         outputs["events.json"] = dump_json(
             {"lastUpdated": last_updated, "scenes": summaries, "events": events})
@@ -591,6 +961,9 @@ def aggregate(*, mode: str, sites_root: Path, output_dir: Path, now_utc: datetim
             {"lastUpdated": last_updated, "hasManual": any(manual.values()), "events": scraped_events})
         outputs["venues.json"] = dump_json(venues, sort_keys=True)
         batch = {output_dir / name: text for name, text in outputs.items()}
+        if existing_archive_doc is None or existing_archive_doc.get("events") != archive_events:
+            batch[output_dir / "archive.json"] = dump_json(
+                {"lastUpdated": last_updated, "events": archive_events})
         health_path = output_dir / "health.json"
         if read_json(health_path) != health:
             batch[health_path] = dump_json(health)

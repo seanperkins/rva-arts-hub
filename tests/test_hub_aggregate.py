@@ -32,8 +32,8 @@ STAMPS = {
 }
 ADDRESS = "200 W Marshall Street, Richmond, VA 23220"
 OUTPUTS = sorted(
-    ["events.json", "scraped-events.json", "venues.json", "health.json", "feeds.json",
-     "calendar.ics", "feed.xml"]
+    ["events.json", "scraped-events.json", "archive.json", "venues.json", "health.json",
+     "feeds.json", "calendar.ics", "feed.xml"]
     + [f"calendar-{s}.ics" for s in ALL_SCENES] + [f"feed-{s}.xml" for s in ALL_SCENES])
 
 
@@ -166,6 +166,7 @@ class LocalAggregationTests(HubTest):
             self.assertEqual(rss.findtext("channel/description"),
                              "Indie arts events across Richmond, VA.")
             self.assertEqual(rss.findall("channel/item"), [])
+        self.assertEqual(self.load("archive.json"), {"lastUpdated": STAMPS["dance"], "events": []})
 
     def test_all_eight_scenes_are_aggregated_and_classified(self):
         self.write_all()
@@ -800,6 +801,222 @@ class RemoteSecurityTests(unittest.TestCase):
                     "https://evil.example\\@seanperkins.github.io/events.json"):
             with self.assertRaises(ValueError):
                 redirect(url)
+
+
+class ArchiveTests(HubTest):
+    def write_manual(self, *rows):
+        self.manual.write_text(json.dumps({"events": list(rows)}), encoding="utf-8")
+
+    def archive_events(self):
+        return self.load("archive.json")["events"]
+
+    def test_three_refreshes_with_unchanged_expired_scraped_event_and_zero_churn(self):
+        show = make_event(source="studio-two-three", title="Letterpress 101", date="2026-12-15",
+                          startTime="18:00", endTime="21:00")
+        future = make_event(source="gallery5", title="Future Show", date="2026-12-28")
+        self.write_vertical("burlesque", [future])
+        self.write_native("makers", [show])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        published = self.scene_events("makers")[0]
+        self.assertEqual(self.archive_events(), [])
+
+        # Refresh 2: next day, unchanged snapshot still carries expired show.
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        self.assertEqual(self.scene_events("makers"), [])
+        archived = self.archive_events()
+        self.assertEqual(len(archived), 1)
+        self.assertEqual(archived[0]["id"], published["id"])
+        self.assertEqual(archived[0]["uid"], published["uid"])
+        archive_bytes_r2 = (self.out / "archive.json").read_bytes()
+
+        # Refresh 3: another day with newer stamp on another vertical; archive stays byte-identical.
+        self.write_vertical("burlesque", [future], stamp="2026-12-17T10:00:00Z")
+        self.assertEqual(self.run_hub(now="2026-12-17T15:00:00Z"), 0)
+        self.assertEqual(len(self.archive_events()), 1)
+        self.assertEqual((self.out / "archive.json").read_bytes(), archive_bytes_r2)
+
+    def test_same_day_overnight_event_pruned_upstream_is_archived_immediately(self):
+        overnight = dance_event(title="Line Dancing", date="2026-12-14",
+                                startTime="23:00", endTime="01:00")
+        future = dance_event(title="Future Dance", date="2026-12-20")
+        self.write_vertical("dance", [overnight, future], stamp="2026-12-14T22:00:00Z")
+        self.assertEqual(self.run_hub(now="2026-12-14T23:00:00Z"), 0)
+        published = next(e for e in self.scene_events("dance") if e["title"] == "Line Dancing")
+
+        # Next morning at 9 AM NY (14:00Z), upstream dance scraper pruned the 1 AM ended event.
+        self.write_vertical("dance", [future], stamp="2026-12-15T13:00:00Z")
+        self.assertEqual(self.run_hub(now="2026-12-15T14:00:00Z"), 0)
+        archived = self.archive_events()
+        self.assertEqual([(e["title"], e["id"], e["uid"]) for e in archived],
+                         [("Line Dancing", published["id"], published["uid"])])
+
+    def test_four_to_three_staggered_expiration_preserves_survivor_identities(self):
+        shows = [
+            make_event(source="gallery5", title="Multi", date="2026-12-20",
+                       startTime="20:00", endTime="21:00", endDate=f"2026-12-{day}")
+            for day in (20, 21, 22, 23)
+        ]
+        self.write_native("film", shows)
+        self.assertEqual(self.run_hub(now="2026-12-20T15:00:00Z"), 0)
+        r1 = sorted(self.scene_events("film"), key=lambda e: e["endDate"])
+        self.assertEqual(len({e["id"] for e in r1}), 4)
+        self.assertEqual(len({e["uid"] for e in r1}), 4)
+
+        # Dec 21: occurrence 1 (ending Dec 20) expired; 2, 3, 4 remain active.
+        self.write_native("film", shows[1:])
+        self.assertEqual(self.run_hub(now="2026-12-21T15:00:00Z"), 0)
+        r2 = sorted(self.scene_events("film"), key=lambda e: e["endDate"])
+        self.assertEqual([(e["id"], e["uid"]) for e in r2],
+                         [(e["id"], e["uid"]) for e in r1[1:]])
+        archived = self.archive_events()
+        self.assertEqual([(e["id"], e["uid"]) for e in archived],
+                         [(r1[0]["id"], r1[0]["uid"])])
+
+    def test_newly_ended_strips_forged_uid_and_disambiguates_duplicates(self):
+        future = make_event(title="Upcoming", date="2026-12-28")
+        ended_a = make_event(title="Same", date="2026-12-10", uid="forged-ended")
+        ended_b = make_event(title="Same", date="2026-12-10", endTime="23:00")
+        self.write_vertical("burlesque", [future, ended_a, ended_b])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        archived = self.archive_events()
+        self.assertEqual(len(archived), 2)
+        self.assertNotIn("forged-ended", [e.get("uid") for e in archived])
+        self.assertEqual(len({e["id"] for e in archived}), 2)
+        self.assertEqual(len({e["uid"] for e in archived}), 2)
+
+    def test_manual_and_scraped_expiration_reconciles_all_directions(self):
+        base = make_event(source="gallery5", title="Indie Night", date="2026-12-15",
+                          cost="", costValue=None)
+        future = make_event(title="Future", date="2026-12-28")
+        self.write_vertical("burlesque", [future])
+
+        # Case A: scraped wins over default manual; then scraped disappears upstream.
+        self.write_native("film", [make_event(source="gallery5", title="Indie Night",
+                                              date="2026-12-15", cost="$10", costValue=10)])
+        self.write_manual({**base, "scene": "film", "source": "manual"})
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        pub_a = self.scene_events("film")[0]
+        self.assertEqual(pub_a["source"], "gallery5")
+
+        self.write_native("film", [])
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        archived = self.archive_events()
+        self.assertEqual(len(archived), 1)
+        self.assertEqual((archived[0]["source"], archived[0]["id"], archived[0]["uid"]),
+                         (pub_a["source"], pub_a["id"], pub_a["uid"]))
+
+        # Case B: custom manual source (local-organizer) when scraped disappears upstream.
+        self.write_native("makers", [make_event(source="studio-two-three", title="Print Night",
+                                                date="2026-12-16", cost="$15", costValue=15)])
+        self.write_manual({**base, "scene": "makers", "source": "local-organizer",
+                           "title": "Print Night", "date": "2026-12-16"})
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        pub_b = self.scene_events("makers")[0]
+        self.assertEqual(pub_b["source"], "studio-two-three")
+
+        self.write_native("makers", [])
+        self.assertEqual(self.run_hub(now="2026-12-17T15:00:00Z"), 0)
+        makers_arch = [e for e in self.archive_events() if e["scene"] == "makers"]
+        self.assertEqual(len(makers_arch), 1)
+        self.assertEqual((makers_arch[0]["source"], makers_arch[0]["id"], makers_arch[0]["uid"]),
+                         (pub_b["source"], pub_b["id"], pub_b["uid"]))
+
+        # Case C: manual row wins richness (adds price), then manual is removed while scraped stays.
+        self.write_native("comedy", [make_event(source="csz", title="Late Improv",
+                                                date="2026-12-17", cost="", costValue=None)])
+        self.write_manual({**base, "scene": "comedy", "source": "manual",
+                           "title": "Late Improv", "date": "2026-12-17",
+                           "cost": "$20", "costValue": 20})
+        self.assertEqual(self.run_hub(now="2026-12-17T15:00:00Z"), 0)
+        pub_c = self.scene_events("comedy")[0]
+        self.assertEqual(pub_c["source"], "manual")
+
+        self.write_manual()
+        self.assertEqual(self.run_hub(now="2026-12-18T15:00:00Z"), 0)
+        comedy_arch = [e for e in self.archive_events() if e["scene"] == "comedy"]
+        self.assertEqual(len(comedy_arch), 1)
+        self.assertEqual((comedy_arch[0]["id"], comedy_arch[0]["uid"]),
+                         (pub_c["id"], pub_c["uid"]))
+
+    def test_implicit_end_time_correction_and_tentative_promotion_deduplicate(self):
+        future = make_event(title="Future", date="2026-12-28")
+        self.write_vertical("burlesque", [future])
+        # Tentative event with implicit 2h end time (20:00 -> 22:00).
+        tent = make_event(source="gallery5", title="Workshop", date="2026-12-15",
+                          startTime="20:00", endTime=None, status="tentative")
+        self.write_native("film", [tent])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        pub_tent = self.scene_events("film")[0]
+        self.assertNotIn("uid", pub_tent)
+        self.assertTrue(pub_tent.get("tentative"))
+
+        # Next day: confirmed with explicit endTime="22:00" and omitting "tentative" key.
+        confirmed = make_event(source="gallery5", title="Workshop", date="2026-12-15",
+                               startTime="20:00", endTime="22:00", status="confirmed")
+        self.write_native("film", [confirmed])
+        self.assertEqual(self.run_hub(now="2026-12-16T15:00:00Z"), 0)
+        archived = self.archive_events()
+        self.assertEqual(len(archived), 1)
+        self.assertEqual(archived[0]["id"], pub_tent["id"])
+        self.assertEqual(archived[0]["status"], "confirmed")
+        self.assertFalse(archived[0].get("tentative"))
+        self.assertTrue(archived[0].get("uid"))
+
+    def test_retention_365_days_and_tba_exclusion_and_outage_preservation(self):
+        future = make_event(title="Future", date="2026-12-28")
+        within = make_event(title="Within Year", date="2025-12-16")
+        too_old = make_event(title="Too Old", date="2025-12-14")
+        tba = make_event(title="Date TBA Show", date=None, dateTBA=True, startTime=None, endTime=None)
+        self.write_vertical("burlesque", [future, within, too_old, tba])
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        self.assertEqual([e["title"] for e in self.archive_events()], ["Within Year"])
+
+        # Scene outage preserves both cached fallback active events and existing archive.
+        (self.sites / "rva-burlesque-calendar/site/data/events.json").unlink()
+        self.assertEqual(self.run_hub(now="2026-12-15T16:00:00Z"), 0)
+        self.assertEqual([e["title"] for e in self.archive_events()], ["Within Year"])
+
+    def test_malformed_archive_rows_and_json_never_abort_publication(self):
+        future = make_event(title="Future", date="2026-12-28")
+        self.write_vertical("burlesque", [future])
+        self.out.mkdir(parents=True, exist_ok=True)
+        # 1. Invalid JSON recovers cleanly.
+        (self.out / "archive.json").write_text("{not json", encoding="utf-8")
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        self.assertEqual(self.archive_events(), [])
+
+        # 2. Malformed rows (types, overflow date, lone surrogate, bad uid) are filtered/repaired.
+        valid_bad_uid = {
+            **make_event(title="Valid Row", date="2026-12-10"),
+            "scene": "film", "id": "film:gallery5:2026-12-10:2000:11111111", "uid": 7,
+        }
+        malformed_rows = [
+            valid_bad_uid,
+            {**valid_bad_uid, "id": "bad-scene", "scene": ["film"]},
+            {**valid_bad_uid, "id": "bad-title", "title": 7},
+            {**valid_bad_uid, "id": "bad-addr", "address": 7},
+            {**valid_bad_uid, "id": "bad-source", "source": 7},
+            {**valid_bad_uid, "id": "bad-desc", "description": 7},
+            {**valid_bad_uid, "id": "bad-tags", "tags": 7},
+            {**valid_bad_uid, "id": "overflow-date", "date": "9999-12-31", "startTime": None, "endTime": None},
+            {"scene": "film", "title": "No ID", "date": "2026-12-10"},
+        ]
+        # Include an escaped lone surrogate in a valid archived row's description.
+        surrogate_row = {
+            **make_event(title="Surrogate Row", date="2026-12-11"),
+            "scene": "film", "id": "film:gallery5:2026-12-11:2000:22222222",
+            "description": "ok",
+        }
+        raw_text = json.dumps({"lastUpdated": NOW, "events": [*malformed_rows, surrogate_row]})
+        raw_text = raw_text.replace('"description": "ok"', '"description": "hi\\ud800there"')
+        (self.out / "archive.json").write_text(raw_text, encoding="utf-8")
+        # Also test manual row matching against the archive without crashing on malformed neighbors.
+        self.write_manual({**make_event(title="Surrogate Row", date="2026-12-11"), "scene": "film"})
+        self.assertEqual(self.run_hub(now="2026-12-15T15:00:00Z"), 0)
+        archived = self.archive_events()
+        self.assertEqual([e["title"] for e in archived], ["Valid Row", "Surrogate Row"])
+        self.assertNotIn("uid", archived[0])  # invalid numeric uid stripped & persisted to disk
+        self.assertNotIn("\ud800", archived[1]["description"])
 
 
 class WrapperTests(unittest.TestCase):
