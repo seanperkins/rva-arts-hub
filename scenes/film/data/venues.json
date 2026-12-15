@@ -4,5 +4,11 @@
     "lat": 37.5567,
     "lng": -77.4743,
     "location": "Cheek Theater, Virginia Museum of Fine Arts"
+  },
+  "Richmond, VA": {
+    "address": "Richmond, VA",
+    "lat": 37.5385087,
+    "lng": -77.43428,
+    "location": "Virginia Museum of Fine Arts, Leslie Cheek Theater"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T03:51:50Z",
+  "lastUpdated": "2026-12-15T04:16:46Z",
   "sources": [
     {
       "id": "byrd-theatre",
@@ -25,11 +25,10 @@
     },
     {
       "id": "james-river-film",
-      "status": "failed",
-      "eventCount": 0,
-      "lastSuccessAt": null,
-      "quarantined": 1,
-      "error": "validation failed"
+      "status": "ok",
+      "eventCount": 1,
+      "lastSuccessAt": "2026-12-15T04:16:46Z",
+      "quarantined": 0
     },
     {
       "id": "vmfa-film",

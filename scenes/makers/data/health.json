@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T03:57:20Z",
+  "lastUpdated": "2026-12-15T04:19:50Z",
   "sources": [
     {
       "id": "1708-gallery",
@@ -31,11 +31,10 @@
     },
     {
       "id": "scrap-rva",
-      "status": "failed",
-      "eventCount": 0,
-      "lastSuccessAt": null,
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
+      "status": "ok",
+      "eventCount": 6,
+      "lastSuccessAt": "2026-12-15T04:19:50Z",
+      "quarantined": 0
     },
     {
       "id": "studio-two-three",

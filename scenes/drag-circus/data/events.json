@@ -1,4 +1,116 @@
 {
-  "lastUpdated": "2026-12-15T03:59:55Z",
-  "events": []
+  "lastUpdated": "2026-12-15T04:20:31Z",
+  "events": [
+    {
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Wild Out Wednesday",
+      "date": "2026-12-16",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Drag show night at Godfrey's, announced as returning December 16th. The Nightlife page lists doors and happy hour at 8pm, DJs at 9pm, and showtime at 11pm, followed by dancing.",
+      "tags": [
+        "drag",
+        "nightlife"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "fallout-rva",
+      "sourceUrl": "https://www.falloutrva.com/",
+      "title": "Pantheon: Colosseum",
+      "date": "2026-12-22",
+      "startTime": "20:00",
+      "endTime": "23:00",
+      "location": "Fallout",
+      "address": "117 N 18th Street, Richmond, VA 23223",
+      "cost": "$7 Advance, $10 at the Door",
+      "costValue": 7,
+      "url": "https://sickening.events/e/colosseum",
+      "description": "Pantheon is a celebration of Alternative Drag! Hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.",
+      "tags": [
+        "drag",
+        "alternative drag",
+        "competition"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "rtriangle-drag",
+      "sourceUrl": "https://rtriangle.org/tickets/",
+      "title": "Ginger Minj, Tymisha Harris and Annie Daynow: \"Licked: For Gay\"",
+      "date": "2027-03-12",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
+      "address": "1300 Altamont Avenue, Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rtriangle.org/tickets/",
+      "description": "Special showcase performance listed on the RTP ticket page.",
+      "tags": [
+        "drag",
+        "showcase"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "rtriangle-drag",
+      "sourceUrl": "https://rtriangle.org/tickets/",
+      "title": "Ginger Minj, Tymisha Harris and Annie Daynow: \"Licked: For Gay\"",
+      "date": "2027-03-13",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
+      "address": "1300 Altamont Avenue, Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rtriangle.org/tickets/",
+      "description": "Special showcase performance listed on the RTP ticket page.",
+      "tags": [
+        "drag",
+        "showcase"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "rtriangle-drag",
+      "sourceUrl": "https://rtriangle.org/tickets/",
+      "title": "Ginger Minj, Tymisha Harris and Annie Daynow: \"Licked: For Gay\"",
+      "date": "2027-03-14",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
+      "address": "1300 Altamont Avenue, Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rtriangle.org/tickets/",
+      "description": "Special showcase performance listed on the RTP ticket page.",
+      "tags": [
+        "drag",
+        "showcase"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    }
+  ]
 }

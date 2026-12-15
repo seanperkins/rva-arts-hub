@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T03:51:50Z",
+  "lastUpdated": "2026-12-15T04:16:46Z",
   "events": [
     {
       "source": "vmfa-film",
@@ -21,6 +21,29 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "james-river-film",
+      "sourceUrl": "https://www.jamesriverfilm.org/",
+      "title": "James River Short Film Showcase: Finalists Awards Screening",
+      "date": "2027-01-15",
+      "startTime": "18:30",
+      "endTime": null,
+      "location": "Virginia Museum of Fine Arts, Leslie Cheek Theater",
+      "address": "Richmond, VA",
+      "cost": "Admission $8 / VMFA members $5 (tickets at door and in advance)",
+      "costValue": 8,
+      "url": "https://www.jamesriverfilm.org/",
+      "description": "Finalists Awards Screening for the 33rd James River Short Film Showcase. Awards judge: Todd Raviotta, filmmaker and educator.",
+      "tags": [
+        "indie film",
+        "short films",
+        "awards screening"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null
     },

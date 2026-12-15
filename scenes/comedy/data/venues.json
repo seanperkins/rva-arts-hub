@@ -1,9 +1,21 @@
 {
+  "11800 W Broad St #1090, Richmond, VA 23233": {
+    "address": "11800 W Broad St #1090, Richmond, VA 23233",
+    "lat": 37.6568146,
+    "lng": -77.6198264,
+    "location": "Funny Bone Comedy Club"
+  },
   "1800 Decatur St., Richmond, VA": {
     "address": "1800 Decatur St., Richmond, VA",
     "lat": 37.5167182,
     "lng": -77.4481915,
     "location": "Crescent Collective"
+  },
+  "321 W Broad St, Richmond, VA 23220": {
+    "address": "321 W Broad St, Richmond, VA 23220",
+    "lat": 37.5474475,
+    "lng": -77.4453233,
+    "location": "Black Iris"
   },
   "4811 Bethlehem Rd., Richmond, VA": {
     "address": "4811 Bethlehem Rd., Richmond, VA",

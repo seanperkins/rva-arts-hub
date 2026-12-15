@@ -22,5 +22,11 @@
     "lat": 37.5276,
     "lng": -77.4399,
     "location": "Art Works"
+  },
+  "322 W Brookland Park Blvd, Richmond, VA 23222": {
+    "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+    "lat": 37.571836,
+    "lng": -77.4370492,
+    "location": "SCRAP RVA"
   }
 }

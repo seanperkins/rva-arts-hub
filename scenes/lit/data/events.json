@@ -1,4 +1,28 @@
 {
-  "lastUpdated": "2026-12-15T04:00:38Z",
-  "events": []
+  "lastUpdated": "2026-12-15T04:21:36Z",
+  "events": [
+    {
+      "source": "rva-public-library-lit",
+      "sourceUrl": "https://rvalibrary.libcal.com/calendar/main?cid=7469&t=d&d=0000-00-00&cal=7469&ct=54971&inc=0",
+      "title": "Out of Rushmore's Shadow",
+      "date": "2027-01-26",
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "location": "Gellman Room - Main Library",
+      "address": "101 E Franklin St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rvalibrary.libcal.com/event/17411610",
+      "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
+      "tags": [
+        "Book Discussion",
+        "Lectures & Talks",
+        "Performances"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    }
+  ]
 }

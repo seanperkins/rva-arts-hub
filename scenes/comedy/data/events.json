@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T03:52:32Z",
+  "lastUpdated": "2026-12-15T04:16:59Z",
   "events": [
     {
       "date": "2026-12-15",
@@ -24,6 +24,28 @@
         "local",
         "rvacomedy",
         "sketch"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Sammy Obeid",
+      "date": "2026-12-17",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$37 to $53",
+      "costValue": 37,
+      "url": "https://calendar.richmondcultureworks.org/events/sammy-obeid/",
+      "description": "Stand-up from Sammy Obeid, host of Netflix's 100 Humans. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -91,6 +113,28 @@
       "endDate": null
     },
     {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Damon Williams",
+      "date": "2026-12-18",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$20.00",
+      "costValue": 20,
+      "url": "https://calendar.richmondcultureworks.org/events/damon-williams/",
+      "description": "Stand-up from Damon Williams. Shows Dec 18 at 7:00pm and 9:45pm, and Dec 19 at 6:30pm and 9:15pm. All ages.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": "2026-12-19"
+    },
+    {
       "date": "2026-12-18",
       "startTime": "19:30",
       "endTime": "20:30",
@@ -127,11 +171,11 @@
       "title": "Quick-Prov: Fast Paced Improv",
       "date": "2026-12-18",
       "startTime": "19:30",
-      "endTime": null,
+      "endTime": "20:30",
       "location": "Crescent Collective",
       "address": "1800 Decatur St., Richmond, VA",
-      "cost": "",
-      "costValue": null,
+      "cost": "$11",
+      "costValue": 11,
       "url": "https://www.bridge9theater.com/tickets",
       "description": "A fast-paced improv show where an all-star cast of improvisers turns audience suggestions into short games and scenes.",
       "tags": [
@@ -174,6 +218,29 @@
       "endDate": null
     },
     {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Mingle Bells",
+      "date": "2026-12-19",
+      "startTime": "19:00",
+      "endTime": "22:00",
+      "location": "Black Iris",
+      "address": "321 W Broad St, Richmond, VA 23220",
+      "cost": "$15",
+      "costValue": 15,
+      "url": "https://calendar.richmondcultureworks.org/events/mingle-bells/",
+      "description": "Interactive comedy show set at a three-story office holiday party. Held at Black Iris, not the Coalition Theater. 21+.",
+      "tags": [
+        "comedy",
+        "interactive",
+        "improv"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
       "date": "2026-12-19",
       "startTime": "19:00",
       "endTime": "20:00",
@@ -203,7 +270,8 @@
         "holidayparty",
         "immersive",
         "office",
-        "participation"
+        "participation",
+        "storytelling"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -216,11 +284,11 @@
       "title": "Shakes'n Not Stirred Presents: A Christmas Carol",
       "date": "2026-12-19",
       "startTime": "19:30",
-      "endTime": null,
+      "endTime": "21:45",
       "location": "Blue Bee Cider",
       "address": "4811 Bethlehem Rd., Richmond, VA",
-      "cost": "",
-      "costValue": null,
+      "cost": "In advance $16, $17 at the door",
+      "costValue": 16,
       "url": "https://www.bridge9theater.com/tickets",
       "description": "Shakes'n Not Stirred presents A Christmas Carol. Also listed for Dec 12, which has already passed.",
       "tags": [
@@ -267,6 +335,28 @@
       "endDate": null
     },
     {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Humbug: An Improvised Christmas Carol",
+      "date": "2026-12-19",
+      "startTime": "21:30",
+      "endTime": "22:30",
+      "location": "CSz Richmond Theater",
+      "address": "Richmond, VA",
+      "cost": "$11",
+      "costValue": 11,
+      "url": "https://calendar.richmondcultureworks.org/events/humbug-an-improvised-christmas-carol/",
+      "description": "Completely made-up improvised retelling of Dickens's A Christmas Carol. Ages 13+.",
+      "tags": [
+        "improv",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
       "date": "2026-12-26",
       "startTime": "21:00",
       "endTime": "22:30",
@@ -290,7 +380,8 @@
         "live",
         "local",
         "rvacomedy",
-        "standup"
+        "standup",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -327,6 +418,94 @@
       "endDate": null
     },
     {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Ryan Conner",
+      "date": "2027-01-21",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$27.00",
+      "costValue": 27,
+      "url": "https://calendar.richmondcultureworks.org/events/ryan-conner/",
+      "description": "Stand-up from Ryan Conner. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Dale Elliott Jr.",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$48.00",
+      "costValue": 48,
+      "url": "https://calendar.richmondcultureworks.org/events/dale-elliott-jr/",
+      "description": "Stand-up from Jamaican-American comedian Dale Elliott Jr. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Gareth Reynolds",
+      "date": "2027-01-27",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$27.00",
+      "costValue": 27,
+      "url": "https://calendar.richmondcultureworks.org/events/gareth-reynolds/",
+      "description": "Stand-up from Gareth Reynolds. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Red Grant",
+      "date": "2027-01-29",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$32.00",
+      "costValue": 32,
+      "url": "https://calendar.richmondcultureworks.org/events/red-grant/",
+      "description": "Stand-up from Red Grant. Shows Jan 29 at 7:00pm and 9:45pm, and Jan 30 at 6:30pm and 9:15pm. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": "2027-01-30"
+    },
+    {
       "date": "2027-01-29",
       "startTime": "19:30",
       "endTime": "20:30",
@@ -349,7 +528,8 @@
         "live",
         "rvacomedy",
         "stand_up",
-        "standup"
+        "standup",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -378,6 +558,94 @@
       "registrationStatus": "unknown",
       "instructor": null,
       "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Craig Robinson",
+      "date": "2027-02-04",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$44.00",
+      "costValue": 44,
+      "url": "https://calendar.richmondcultureworks.org/events/craig-robinson/",
+      "description": "Stand-up from Craig Robinson, with multiple shows Feb 4 to Feb 7. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": "2027-02-07"
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Rocky Dale Davis",
+      "date": "2027-02-11",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$32.00",
+      "costValue": 32,
+      "url": "https://calendar.richmondcultureworks.org/events/rocky-dale-davis/",
+      "description": "Stand-up from Rocky Dale Davis. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Shapel Lacey",
+      "date": "2027-02-20",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$27.00",
+      "costValue": 27,
+      "url": "https://calendar.richmondcultureworks.org/events/shapel-lacey/",
+      "description": "Stand-up from Shapel Lacey. Shows at 6:30pm and 9:15pm. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "cultureworks-comedy",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Geoffrey Asmus",
+      "date": "2027-02-26",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "Funny Bone Comedy Club",
+      "address": "11800 W Broad St #1090, Richmond, VA 23233",
+      "cost": "$32.00",
+      "costValue": 32,
+      "url": "https://calendar.richmondcultureworks.org/events/geoffrey-asmus/",
+      "description": "Stand-up from Geoffrey Asmus. Shows Feb 26 at 7:00pm and 9:45pm, and Feb 27 at 6:30pm and 9:15pm. 21+.",
+      "tags": [
+        "stand-up",
+        "comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": "2027-02-27"
     },
     {
       "date": "2027-03-06",

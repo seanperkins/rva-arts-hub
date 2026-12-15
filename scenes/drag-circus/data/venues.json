@@ -1,0 +1,20 @@
+{
+  "117 N 18th Street, Richmond, VA 23223": {
+    "address": "117 N 18th Street, Richmond, VA 23223",
+    "lat": 37.5341047,
+    "lng": -77.4261149,
+    "location": "Fallout"
+  },
+  "1300 Altamont Avenue, Richmond, VA": {
+    "address": "1300 Altamont Avenue, Richmond, VA",
+    "lat": 37.5652833,
+    "lng": -77.4718943,
+    "location": "Richmond Triangle Players (Robert B. Moss Theatre)"
+  },
+  "308 E Grace St, Richmond, VA 23219": {
+    "address": "308 E Grace St, Richmond, VA 23219",
+    "lat": 37.5430125,
+    "lng": -77.4395702,
+    "location": "Godfreys"
+  }
+}
