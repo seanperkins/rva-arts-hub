@@ -1,0 +1,159 @@
+[
+  {
+    "id": "studio-two-three",
+    "driver": "claude_browser",
+    "url": "https://www.studiotwothree.org/calendar",
+    "location": "Studio Two Three",
+    "address": "109 W 15th St, Richmond, VA 23224",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "check calendar and linked classes/workshops",
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "scrap-rva",
+    "driver": "claude_browser",
+    "url": "https://richmond.scrapcreativereuse.org/Events",
+    "location": "SCRAP RVA",
+    "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "square.site"
+    ]
+  },
+  {
+    "id": "visarts-events",
+    "driver": "claude_browser",
+    "url": "https://www.visarts.org/events/",
+    "location": "Visual Arts Center of Richmond",
+    "address": "1812 W Main St, Richmond, VA 23220",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "workshops, gallery openings, First Fridays, maker markets (excluding ongoing figure drawing sessions already in figure-drawing)",
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "1708-gallery",
+    "driver": "claude_browser",
+    "url": "https://www.1708gallery.org/",
+    "location": "1708 Gallery",
+    "address": "319 W Broad St, Richmond, VA 23220",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "artworks-rva",
+    "driver": "claude_browser",
+    "url": "https://artworksrva.com/",
+    "location": "Art Works",
+    "address": "320 Hull St, Richmond, VA 23224",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "Fourth Friday openings & gallery exhibitions"
+  },
+  {
+    "id": "poe-museum-events",
+    "driver": "tribe_events",
+    "url": "https://poemuseum.org/",
+    "feedUrl": "https://poemuseum.org/wp-json/tribe/events/v1/events",
+    "location": "Poe Museum",
+    "address": "1914 E Main St, Richmond, VA 23223",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "unhappy hour",
+      "craft",
+      "workshop",
+      "market",
+      "gala",
+      "exhibition",
+      "art opening"
+    ],
+    "excludeKeywords": [
+      "poetry",
+      "reading",
+      "book club",
+      "book launch",
+      "author",
+      "lecture",
+      "writing",
+      "storytelling"
+    ],
+    "allowedDomains": [
+      "eventbrite.com",
+      "zeffy.com"
+    ]
+  },
+  {
+    "id": "gallery5-galleries",
+    "driver": "squarespace_json",
+    "url": "https://gallery5arts.org/calendar",
+    "feedUrl": "https://gallery5arts.org/calendar?format=json",
+    "location": "Gallery5",
+    "address": "200 W Marshall St, Richmond, VA 23220",
+    "defaultTags": [
+      "makers"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "first friday",
+      "first fridays",
+      "exhibition",
+      "art show",
+      "art opening",
+      "craft",
+      "maker market",
+      "zine",
+      "workshop"
+    ],
+    "excludeKeywords": [
+      "burlesque",
+      "film",
+      "movie",
+      "screening",
+      "cinema",
+      "vhs",
+      "short films",
+      "comedy",
+      "improv",
+      "stand-up",
+      "standup",
+      "comedy open mic",
+      "drag",
+      "circus",
+      "aerial",
+      "variety",
+      "poetry",
+      "spoken word",
+      "slam",
+      "reading",
+      "writer",
+      "book launch",
+      "storytelling"
+    ],
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "byrd-theatre",
+    "driver": "claude_browser",
+    "url": "https://byrdtheatre.org/buy-movie-tickets-online/",
+    "location": "The Byrd Theatre",
+    "address": "2908 W Cary St, Richmond, VA 23221",
+    "defaultTags": [
+      "film"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "eventbrite.com",
+      "agileticketing.net"
+    ]
+  },
+  {
+    "id": "vmfa-film",
+    "driver": "claude_browser",
+    "url": "https://www.vmfa.museum/calendar/",
+    "location": "Virginia Museum of Fine Arts",
+    "address": "200 N Arthur Ashe Blvd, Richmond, VA 23220",
+    "defaultTags": [
+      "film"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "filter to film screenings & cinema talks"
+  },
+  {
+    "id": "ica-film",
+    "driver": "claude_browser",
+    "url": "https://icavcu.org/events/",
+    "location": "Institute for Contemporary Art at VCU",
+    "address": "601 W Broad St, Richmond, VA 23220",
+    "defaultTags": [
+      "film"
+    ],
+    "cacheTtlHours": 36,
+    "extraInstructions": "filter to film/screening/cinema events"
+  },
+  {
+    "id": "james-river-film",
+    "driver": "claude_browser",
+    "url": "https://www.jamesriverfilm.org/",
+    "location": "James River Film Society",
+    "address": "Richmond, VA",
+    "defaultTags": [
+      "film"
+    ],
+    "cacheTtlHours": 36,
+    "allowedDomains": [
+      "byrdtheatre.org",
+      "vmfa.museum",
+      "eventbrite.com"
+    ]
+  },
+  {
+    "id": "gallery5-film",
+    "driver": "squarespace_json",
+    "url": "https://gallery5arts.org/calendar",
+    "feedUrl": "https://gallery5arts.org/calendar?format=json",
+    "location": "Gallery5",
+    "address": "200 W Marshall St, Richmond, VA 23220",
+    "defaultTags": [
+      "film"
+    ],
+    "cacheTtlHours": 36,
+    "includeKeywords": [
+      "film",
+      "movie",
+      "screening",
+      "cinema",
+      "vhs",
+      "short films"
+    ],
+    "excludeKeywords": [
+      "burlesque"
+    ],
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
+  }
+]
