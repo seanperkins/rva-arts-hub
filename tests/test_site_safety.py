@@ -17,7 +17,7 @@ REDIRECT_DIR = ROOT / "scripts" / "gh-pages-redirect"
 WORKFLOWS = ROOT / ".github" / "workflows"
 TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 LEAFLET = "https://unpkg.com/leaflet@1.9.4/"
-FRONTEND_MODULES = ("app.mjs", "filter-engine.mjs")
+FRONTEND_MODULES = ("app.mjs", "filter-engine.mjs", "ics-render.mjs")
 DEPLOY_PERMISSIONS = {"contents": "read", "pages": "write", "id-token": "write"}
 
 
@@ -259,6 +259,25 @@ class FrontendSafetyTest(unittest.TestCase):
         robots = SITE / "robots.txt"
         if robots.exists():
             self.assertNotRegex(read(robots), r"(?im)^\s*disallow:\s*/calendar\.ics")
+
+    def test_combined_events_view_saved_chip_and_archive_status_structure(self):
+        self.assertIn('id="tab-events"', self.html)
+        self.assertIn('id="panel-events"', self.html)
+        self.assertNotIn('id="tab-list"', self.html)
+        self.assertNotIn('id="tab-calendar"', self.html)
+        self.assertIn('id="download-saved"', self.html)
+
+        saved_btn = re.search(r'<button\b[^>]*id="saved-filter"[^>]*>', self.html)
+        self.assertIsNotNone(saved_btn)
+        self.assertIn("scene-shared", saved_btn.group(0))
+        scene_chips = re.search(r'<div\b[^>]*id="scene-chips"[^>]*>(.*?)</div>', self.html, re.S)
+        self.assertIsNotNone(scene_chips)
+        self.assertNotIn('id="saved-filter"', scene_chips.group(1))
+
+        scope = re.search(r'<div\b[^>]*id="calendar-scope"[^>]*>(.*?)</div>', self.html, re.S)
+        self.assertIsNotNone(scope)
+        self.assertNotIn('id="archive-status"', scope.group(1))
+        self.assertIn('id="archive-status"', self.html)
 
 
 class RedirectSafetyTest(unittest.TestCase):

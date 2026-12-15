@@ -16,7 +16,8 @@ facts:
   builtWith: "Python and vanilla JS, written with Claude Code"
 ---
 
-- Covers Richmond burlesque, social dance, figure drawing, indie film, comedy & improv, makers & galleries, drag & circus, and spoken word & lit in list, month, and map views.
+- Covers Richmond burlesque, social dance, figure drawing, indie film, comedy & improv, makers & galleries, drag & circus, and spoken word & lit in a combined calendar-and-list view (with a rolling 12-month archive) plus an interactive map.
+- Lets visitors bookmark favorite shows locally and download a personal `.ics` calendar of saved events.
 - Filters listings and live calendar subscriptions by neighborhood.
 - Accepts community submissions for shows and recurring venues for review.
 - Generates dynamic live-filtered ICS subscriptions and shareable event deep-links on the fly.

@@ -1,13 +1,18 @@
 import {
   MAX_TAG_CHARS, NEIGHBORHOODS, NEIGHBORHOOD_IDS, SCENES, SCENE_IDS,
-  addDays, buildCanonicalQuery, canonicalVenueParam,
+  addDays, buildCanonicalQuery, canonicalVenueParam, dateWindow,
   describeFilterSummary, effectiveCost, eventKey, extractTags, filterEvents, googleCalendarUrl,
-  isActiveAt, isSafeHttpUrl, matchesCost, matchesTags, matchesVenue, parseQueryState,
-  resolveEffectiveWindow, richmondNow,
+  isActiveAt, isEventSaved, isIcsEligible, isSafeHttpUrl, matchesCost, matchesTags, matchesVenue,
+  mergeArchiveEvents, monthBounds, parseQueryState, resolveEffectiveWindow, resolveIcsWindow,
+  richmondNow, toggleSavedKey, windowLastLocalDate,
 } from "./filter-engine.mjs";
+import { isValidIcsTimestamp, renderCalendarIcs, safeDownloadSlug } from "./ics-render.mjs";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const CANONICAL_ORIGIN = "https://rva-arts-hub.netlify.app";
+const SAVED_STORAGE_KEY = "rva-arts-hub:saved-v1";
+const MAX_SAVED_ITEMS = 500;
+const MAX_SAVED_KEY_CHARS = 200;
 const STALE_DAYS = 7;
 const RICHMOND = [37.5407, -77.436];
 const PRICE_PRESETS = [10, 20, 35];
@@ -15,15 +20,25 @@ const neighborhoodLabels = new Map(NEIGHBORHOODS.map(({ id, label }) => [id, lab
 
 const state = {
   events: [],
+  archive: [],
   venues: new Map(),
   health: null,
+  lastUpdated: "",
   loaded: false,
   loadError: false,
+  archiveLoaded: false,
+  archiveLoading: false,
+  archiveError: false,
   filters: defaultFilters(),
   customPrice: false,
-  tab: "list",
+  tab: "events",
   month: "",
+  monthPinned: false,
   day: "",
+  calendarOpen: true,
+  saved: new Set(),
+  savedOnly: false,
+  showEndedSaved: false,
   event: "",
   modalPushed: false,
   map: null,
@@ -33,6 +48,7 @@ const state = {
 const byId = (id) => document.getElementById(id);
 const dialog = byId("event-modal");
 let suppressCloseHistory = false;
+let archivePromise = null;
 
 function safeHref(url) {
   return isSafeHttpUrl(url) ? url : null;
@@ -102,13 +118,65 @@ function defaultFilters() {
   return { scenes, neighborhoods, maxCost, cost, venue, tags, q, when };
 }
 
-function readUrl() {
+function loadSaved() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(SAVED_STORAGE_KEY);
+  } catch {
+    return;
+  }
+  const next = new Set();
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (typeof item === "string" && item.length > 0 && item.length <= MAX_SAVED_KEY_CHARS) {
+            next.add(item);
+            if (next.size >= MAX_SAVED_ITEMS) break;
+          }
+        }
+      }
+    } catch {
+      // Ignore corrupted localStorage values and start clean.
+    }
+  }
+  state.saved = next;
+}
+
+function persistSaved() {
+  try {
+    localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...state.saved].slice(0, MAX_SAVED_ITEMS)));
+  } catch {
+    // Storage can be blocked; saved state still works for this visit.
+  }
+}
+
+function toggleEventSaved(event) {
+  toggleSavedKey(event, state.saved);
+  persistSaved();
+  render();
+  if (dialog.open || state.event) renderEventModal();
+}
+
+function isMobileViewport() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(max-width: 680px)").matches;
+}
+
+function readUrl({ initCalendar = false } = {}) {
   const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when, view, month, day, event } = parseQueryState(location.search);
-  state.filters = { scenes, neighborhoods, maxCost, cost, venue, tags, q, when };
+  const normalizedWhen = month || day ? "all" : when;
+  state.filters = { scenes, neighborhoods, maxCost, cost, venue, tags, q, when: normalizedWhen };
   state.tab = view;
+  state.monthPinned = Boolean(month);
   state.month = month || day.slice(0, 7) || richmondNow().date.slice(0, 7);
   state.day = day.startsWith(state.month) ? day : "";
-  state.event = event;
+  if (initCalendar) {
+    state.calendarOpen = !isMobileViewport() || Boolean(month || state.day);
+  } else if (month || state.day) {
+    state.calendarOpen = true;
+  }
+  state.event = event || "";
   state.modalPushed = Boolean(history.state?.eventModal);
   state.customPrice = maxCost !== null && !PRICE_PRESETS.includes(maxCost);
   updateFilterInputs();
@@ -116,7 +184,11 @@ function readUrl() {
 
 function viewUrl() {
   const { query } = buildCanonicalQuery({
-    ...state.filters, view: state.tab, month: state.month, day: state.day, event: state.event,
+    ...state.filters,
+    view: state.tab,
+    month: state.monthPinned ? state.month : "",
+    day: state.day,
+    event: state.event,
   });
   return location.pathname + (query ? `?${query}` : "") + location.hash;
 }
@@ -128,17 +200,53 @@ function syncUrl() {
   }
 }
 
+function ensureArchiveLoaded({ force = false } = {}) {
+  if (state.archiveLoaded || state.archiveLoading || (state.archiveError && !force)) {
+    return archivePromise || Promise.resolve();
+  }
+  state.archiveLoading = true;
+  state.archiveError = false;
+  if (state.tab === "events") render();
+  archivePromise = (async () => {
+    try {
+      const response = await fetch("data/archive.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const raw = Array.isArray(data) ? data : data?.events;
+      if (!Array.isArray(raw)) throw new TypeError("Invalid archive payload");
+      state.archive = raw
+        .filter((event) =>
+          event && typeof event === "object" && Object.hasOwn(SCENES, event.scene)
+          && typeof event.title === "string" && resolveEffectiveWindow(event) !== null)
+        .sort((a, b) =>
+          `${a.date || "9999-12-31"} ${a.startTime || ""}`.localeCompare(`${b.date || "9999-12-31"} ${b.startTime || ""}`),
+        );
+      state.archiveLoaded = true;
+    } catch {
+      state.archiveError = true;
+    } finally {
+      state.archiveLoading = false;
+      archivePromise = null;
+      if (state.tab === "events") render();
+      if (state.event) renderEventModal();
+    }
+  })();
+  return archivePromise;
+}
+
 function eventTitle(event) {
   return event.status === "cancelled" ? `[CANCELLED] ${event.title}` : event.title;
 }
 
-function eventMeta(event, timing) {
+function eventMeta(event, timing, nowMs = Date.now()) {
   const price = effectiveCost(event);
   const neighborhood = neighborhoodLabels.get(event.neighborhood);
+  const past = !isActiveAt(event, nowMs);
   return el("div", { className: "card-meta" }, [
     scenePill(event.scene),
     neighborhood ? el("span", { className: "tag", text: neighborhood }) : null,
     el("span", { className: "mono", text: timing }),
+    past ? el("span", { className: "tag tag-past", text: "Past" }) : null,
     event.status === "tentative" || event.tentative ? el("span", { className: "tag", text: "Tentative" }) : null,
     event.status === "projected" ? el("span", { className: "tag", text: "Expected (recurring)" }) : null,
     event.cost || price !== null
@@ -159,17 +267,31 @@ function eventTiming(event) {
   return `${dayLabel(event.date, richmondNow().date)} · ${timeRange(event)}`;
 }
 
-function eventCard(event, inPopup = false) {
+function saveButton(event, className = "link-button save-button") {
+  if (!eventKey(event)) return null;
+  const saved = isEventSaved(event, state.saved);
+  const btn = action(saved ? "★ Saved" : "☆ Save", () => toggleEventSaved(event), className);
+  btn.setAttribute("aria-pressed", String(saved));
+  btn.setAttribute("aria-label", saved ? `Remove ${event.title} from saved` : `Save ${event.title}`);
+  return btn;
+}
+
+function eventCard(event, inPopup = false, nowMs = Date.now()) {
   const tags = extractTags(event);
+  const titleText = eventTitle(event);
+  const titleLink = externalLink(event.url, titleText);
+  const heading = titleLink
+    ? el("h3", { className: "card-title" }, [titleLink])
+    : el("h3", { className: "card-title", text: titleText });
   return el("article", { className: `card scene-${event.scene}` }, [
-    eventMeta(event, inPopup ? eventTiming(event) : isDateTBA(event) ? "Date TBA" : timeRange(event)),
-    el("h3", { text: eventTitle(event) }),
+    eventMeta(event, inPopup ? eventTiming(event) : isDateTBA(event) ? "Date TBA" : timeRange(event), nowMs),
+    heading,
     ...eventDescription(event, !inPopup),
     el("div", { className: "card-footer" }, [
       tags.length ? el("div", { className: "tags" }, tags.map((text) => el("span", { className: "tag", text }))) : null,
       el("div", { className: "card-links" }, [
+        saveButton(event),
         eventKey(event) ? action("Share / Details", () => openEvent(event), "link-button") : null,
-        externalLink(event.url, "Event details"),
       ]),
     ]),
   ]);
@@ -177,7 +299,13 @@ function eventCard(event, inPopup = false) {
 
 function emptyMessage() {
   if (!state.loaded) return "Loading events…";
-  return state.loadError ? "Event data could not be loaded. Try again later." : "No events match these filters.";
+  if (state.loadError) return "Event data could not be loaded. Try again later.";
+  if (state.savedOnly) {
+    return state.saved.size === 0
+      ? "No saved events yet. Click Save on any event to bookmark it."
+      : "No saved events match these filters.";
+  }
+  return "No events match these filters.";
 }
 
 function dateRail(date) {
@@ -191,20 +319,113 @@ function dateRail(date) {
   return title;
 }
 
-function renderList(events, today) {
+function resolveViewScope(nowMs) {
+  const today = richmondNow(nowMs).date;
+  const todayMonth = today.slice(0, 7);
+  const savedIds = state.savedOnly ? state.saved : null;
+  const bounds = monthBounds(state.month);
+
+  if (state.day) {
+    const isPast = state.day < today;
+    return {
+      today,
+      todayMonth,
+      pool: isPast ? mergeArchiveEvents(state.events, state.archive) : state.events,
+      dateRange: [state.day, state.day],
+      includeEnded: isPast,
+      isArchiveScope: isPast,
+      savedIds,
+      mode: "day",
+    };
+  }
+  if (state.monthPinned && bounds) {
+    const [first, last] = bounds;
+    if (state.month < todayMonth) {
+      return {
+        today,
+        todayMonth,
+        pool: mergeArchiveEvents(state.events, state.archive),
+        dateRange: [first, last],
+        includeEnded: true,
+        isArchiveScope: true,
+        savedIds,
+        mode: "month",
+      };
+    }
+    const rangeStart = state.month === todayMonth ? today : first;
+    return {
+      today,
+      todayMonth,
+      pool: state.events,
+      dateRange: [rangeStart, last],
+      includeEnded: false,
+      isArchiveScope: false,
+      savedIds,
+      mode: "month",
+    };
+  }
+  if (state.filters.when !== "all") {
+    return {
+      today,
+      todayMonth,
+      pool: state.events,
+      dateRange: dateWindow(state.filters.when, today),
+      includeEnded: false,
+      isArchiveScope: false,
+      savedIds,
+      mode: "when",
+    };
+  }
+  if (state.savedOnly && state.showEndedSaved) {
+    return {
+      today,
+      todayMonth,
+      pool: mergeArchiveEvents(state.events, state.archive),
+      dateRange: null,
+      includeEnded: true,
+      isArchiveScope: false,
+      savedIds,
+      mode: "saved-all",
+    };
+  }
+  return {
+    today,
+    todayMonth,
+    pool: state.events,
+    dateRange: null,
+    includeEnded: false,
+    isArchiveScope: false,
+    savedIds,
+    mode: "upcoming",
+  };
+}
+
+function renderList(events, scope, nowMs) {
+  const { today, dateRange, includeEnded, mode } = scope;
   const groups = new Map();
   for (const event of events) {
-    const key = isDateTBA(event) ? "tba" : event.date < today ? today : event.date;
+    let key;
+    if (mode === "day") {
+      key = state.day;
+    } else if (isDateTBA(event)) {
+      key = "tba";
+    } else if (dateRange) {
+      key = event.date < dateRange[0] ? dateRange[0] : event.date;
+    } else if (includeEnded) {
+      key = isActiveAt(event, nowMs) && event.date < today ? today : event.date;
+    } else {
+      key = event.date < today ? today : event.date;
+    }
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(event);
   }
   const sections = [...groups.keys()].sort().map((key) =>
     el("section", { className: "day-group" }, [
       dateRail(key),
-      el("div", { className: "day-cards" }, groups.get(key).map((event) => eventCard(event))),
+      el("div", { className: "day-cards" }, groups.get(key).map((event) => eventCard(event, false, nowMs))),
     ]),
   );
-  byId("panel-list").replaceChildren(...(sections.length ? sections : [el("p", { text: emptyMessage() })]));
+  byId("events-list").replaceChildren(...(sections.length ? sections : [el("p", { text: emptyMessage() })]));
 }
 
 function eventsByDay(events, first, last) {
@@ -212,8 +433,10 @@ function eventsByDay(events, first, last) {
   for (const event of events) {
     const window = resolveEffectiveWindow(event);
     if (!window) continue;
+    const endDate = windowLastLocalDate(window);
+    if (!endDate || endDate < first || window.startLocal.date > last) continue;
     const start = window.startLocal.date > first ? window.startLocal.date : first;
-    const end = window.endLocal.date < last ? window.endLocal.date : last;
+    const end = endDate < last ? endDate : last;
     for (let day = start; day <= end; day = addDays(day, 1)) {
       if (!days.has(day)) days.set(day, []);
       days.get(day).push(event);
@@ -223,29 +446,139 @@ function eventsByDay(events, first, last) {
   return days;
 }
 
-function renderCalendar(events, today) {
-  const first = `${state.month}-01`;
-  const lastDate = utcDate(first);
-  lastDate.setUTCMonth(lastDate.getUTCMonth() + 1, 0);
-  const last = lastDate.toISOString().slice(0, 10);
-  const days = eventsByDay(events, first, last);
+function resetToAllUpcoming() {
+  state.month = richmondNow().date.slice(0, 7);
+  state.monthPinned = false;
+  state.day = "";
+  state.showEndedSaved = false;
+  state.filters.when = "all";
+  updateFilterInputs();
+  filtersChanged();
+}
+
+function renderScopeAndStatus(scope, nowMs) {
+  const scopeBar = byId("calendar-scope");
+  if (state.day) {
+    const label = `Showing ${dayLabel(state.day, scope.today)}${state.day < scope.today ? " · Archive" : ""}`;
+    scopeBar.replaceChildren(
+      el("strong", { text: label }),
+      el("div", { className: "scope-actions" }, [
+        action("Show full month", () => {
+          state.monthPinned = true;
+          state.day = "";
+          if (state.month < scope.todayMonth) ensureArchiveLoaded({ force: true });
+          filtersChanged();
+        }, "button ghost"),
+        action("Show all upcoming", resetToAllUpcoming, "button"),
+      ]),
+    );
+    scopeBar.hidden = false;
+  } else if (state.monthPinned) {
+    const monthName = formatDay(`${state.month}-01`, { month: "long", year: "numeric" });
+    const label = `Showing ${monthName}${state.month < scope.todayMonth ? " · Archive" : ""}`;
+    scopeBar.replaceChildren(
+      el("strong", { text: label }),
+      el("div", { className: "scope-actions" }, [
+        action("Show all upcoming", resetToAllUpcoming, "button"),
+      ]),
+    );
+    scopeBar.hidden = false;
+  } else {
+    scopeBar.replaceChildren();
+    scopeBar.hidden = true;
+  }
+
+  const statusBar = byId("archive-status");
+  const items = [];
+  const wantsArchive = scope.isArchiveScope || state.month < scope.todayMonth || state.savedOnly;
+  if (state.archiveLoading && wantsArchive) {
+    items.push(el("span", { text: "Loading past events…" }));
+  } else if (state.archiveError && wantsArchive) {
+    items.push(
+      el("span", { text: "Past event archive could not be loaded." }),
+      action("Retry", () => ensureArchiveLoaded({ force: true }), "button ghost"),
+    );
+  }
+  if (state.savedOnly && !state.monthPinned && !state.day && state.filters.when === "all") {
+    const endedSaved = mergeArchiveEvents(state.events, state.archive)
+      .filter((event) => isEventSaved(event, state.saved) && !isActiveAt(event, nowMs));
+    if (endedSaved.length > 0) {
+      const noun = endedSaved.length === 1 ? "saved event has" : "saved events have";
+      items.push(
+        el("span", { text: `${endedSaved.length} ${noun} already ended.` }),
+        action(
+          state.showEndedSaved ? "Hide ended saved" : "Show ended saved",
+          () => {
+            state.showEndedSaved = !state.showEndedSaved;
+            render();
+          },
+          "button ghost",
+        ),
+      );
+    }
+  }
+  statusBar.replaceChildren(...items);
+  statusBar.hidden = items.length === 0;
+}
+
+function renderCalendar(scope, nowMs) {
+  const { today, todayMonth, savedIds } = scope;
+  const bounds = monthBounds(state.month) || monthBounds(todayMonth);
+  const [first, last] = bounds;
+
+  const toggle = byId("toggle-calendar");
+  toggle.setAttribute("aria-expanded", String(state.calendarOpen));
+  toggle.textContent = state.calendarOpen ? "Hide calendar" : "Show calendar";
+  byId("calendar-body").hidden = !state.calendarOpen;
+
+  const monthName = formatDay(first, { month: "long", year: "numeric" });
+  const summary = state.day
+    ? dayLabel(state.day, today)
+    : state.monthPinned
+      ? monthName
+      : `${monthName} · Pick a day or page months to trim the list`;
+  byId("calendar-summary").textContent = summary;
+
   byId("prev-month").disabled = state.month === "0001-01";
   byId("next-month").disabled = state.month === "9999-12";
-  byId("month-title").textContent = formatDay(first, { month: "long", year: "numeric" });
+  byId("month-title").textContent = monthName;
+  byId("today-month").hidden = state.month === todayMonth && !state.monthPinned && !state.day;
+
+  if (!state.calendarOpen) return;
+
+  const gridFilters = { ...state.filters, when: "all" };
+  const activeForGrid = filterEvents(state.events, gridFilters, { nowMs, savedIds });
+  const activeDays = eventsByDay(activeForGrid, first, last);
+
+  let pastDays = new Map();
+  if (state.month < todayMonth || state.archiveLoaded) {
+    const pastPool = mergeArchiveEvents(state.events, state.archive);
+    const pastForGrid = filterEvents(pastPool, gridFilters, { nowMs, includeEnded: true, savedIds });
+    pastDays = eventsByDay(pastForGrid, first, last);
+  }
+
+  const grid = byId("month-grid");
+  const focusedDay = grid.contains(document.activeElement)
+    ? document.activeElement.closest("button[data-day]")?.dataset.day ?? null
+    : null;
 
   const cells = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((name) =>
     el("div", { className: "weekday", text: name }),
   );
   for (let i = utcDate(first).getUTCDay(); i > 0; i -= 1) cells.push(el("div"));
   for (let day = first; day.startsWith(state.month); day = addDays(day, 1)) {
-    const list = days.get(day) || [];
+    const isPastDay = day < today;
+    const list = (isPastDay ? pastDays.get(day) : activeDays.get(day)) || [];
     const chips = list.slice(0, 3).map((event) =>
       el("span", { className: `event-chip scene-${event.scene}` }, [
         el("strong", { text: SCENES[event.scene].short }),
         el("span", { className: "event-title", text: ` ${event.title}` }),
       ]),
     );
-    const button = el("button", { className: `day${day === today ? " today" : ""}` }, [
+    const classes = ["day"];
+    if (day === today) classes.push("today");
+    if (isPastDay) classes.push("past-day");
+    const button = el("button", { className: classes.join(" ") }, [
       el("span", { className: "day-number", text: String(Number(day.slice(8))) }),
       ...chips,
       list.length > 3 ? el("span", { className: "meta", text: `+${list.length - 3} more` }) : null,
@@ -259,17 +592,10 @@ function renderCalendar(events, today) {
     );
     cells.push(button);
   }
-  byId("month-grid").replaceChildren(...cells);
-
-  const selected = state.day ? days.get(state.day) || [] : [];
-  byId("day-events").replaceChildren(
-    ...(state.day
-      ? [
-          el("h3", { className: "date-heading", text: dayLabel(state.day, today) }),
-          ...(selected.length ? selected.map((event) => eventCard(event)) : [el("p", { text: emptyMessage() })]),
-        ]
-      : [el("p", { className: "note", text: "Pick a day to see its events." })]),
-  );
+  grid.replaceChildren(...cells);
+  if (focusedDay) {
+    grid.querySelector(`[data-day="${focusedDay}"]`)?.focus();
+  }
 }
 
 function indexVenues(data) {
@@ -382,7 +708,6 @@ async function fetchJson(path) {
   }
 }
 
-
 function option(value, text) {
   const node = el("option", { text });
   node.value = value;
@@ -406,11 +731,15 @@ function updateFilterInputs() {
   byId("neighborhood").value = neighborhoods.join(",");
 }
 
-function renderFilters(nowMs) {
+function renderFilters(scope, nowMs) {
   const { scenes, neighborhoods, maxCost, cost, venue, tags, q, when } = state.filters;
   const allScenes = scenes.size === SCENE_IDS.length;
   const counts = new Map(SCENE_IDS.map((id) => [id, 0]));
-  const allMatches = filterEvents(state.events, { ...state.filters, scenes: SCENE_IDS }, { nowMs });
+  const filterOpts = state.tab === "map"
+    ? { nowMs, savedIds: scope.savedIds }
+    : { nowMs, includeEnded: scope.includeEnded, dateRange: scope.dateRange, savedIds: scope.savedIds };
+  const pool = state.tab === "map" ? state.events : scope.pool;
+  const allMatches = filterEvents(pool, { ...state.filters, scenes: SCENE_IDS }, filterOpts);
   for (const event of allMatches) {
     counts.set(event.scene, counts.get(event.scene) + 1);
   }
@@ -420,10 +749,17 @@ function renderFilters(nowMs) {
     chip.firstElementChild.textContent = id ? counts.get(id) : allMatches.length;
   }
 
+  const savedUpcomingCount = state.events.filter(
+    (event) => isActiveAt(event, nowMs) && isEventSaved(event, state.saved),
+  ).length;
+  const savedBtn = byId("saved-filter");
+  savedBtn.setAttribute("aria-pressed", String(state.savedOnly));
+  byId("saved-count").textContent = String(savedUpcomingCount);
+
   const venues = new Map();
   const neighborhoodCounts = new Map();
   const styles = new Map();
-  for (const event of state.events) {
+  for (const event of pool) {
     if (!scenes.has(event.scene)) continue;
     if (neighborhoodLabels.has(event.neighborhood)) {
       neighborhoodCounts.set(event.neighborhood, (neighborhoodCounts.get(event.neighborhood) || 0) + 1);
@@ -446,7 +782,8 @@ function renderFilters(nowMs) {
   updateChoices(byId("neighborhood"), neighborhoodChoices, neighborhoods.join(","), "All neighborhoods", selectedLabel);
   updateChoices(byId("tag"), styles, tags.join(","), "Any style", tags.join(", "));
   byId("reset-filters").hidden = allScenes && !neighborhoods.length && maxCost === null && cost === "all"
-    && !venue && !tags.length && !q.trim() && when === "all" && !state.customPrice;
+    && !venue && !tags.length && !q.trim() && when === "all" && !state.customPrice
+    && !state.savedOnly && !state.monthPinned && !state.day;
 }
 
 function filtersChanged() {
@@ -473,7 +810,25 @@ function setupFilters() {
     return chip;
   });
   byId("scene-chips").replaceChildren(...chips);
-  for (const key of ["when", "venue", "q"]) {
+
+  byId("saved-filter").addEventListener("click", () => {
+    state.savedOnly = !state.savedOnly;
+    if (!state.savedOnly) {
+      state.showEndedSaved = false;
+    } else if (state.saved.size > 0) {
+      ensureArchiveLoaded({ force: true });
+    }
+    render();
+  });
+
+  byId("when").addEventListener("change", (event) => {
+    state.filters.when = event.target.value;
+    state.day = "";
+    state.monthPinned = false;
+    state.month = richmondNow().date.slice(0, 7);
+    filtersChanged();
+  });
+  for (const key of ["venue", "q"]) {
     const input = byId(key);
     input.addEventListener(key === "q" ? "input" : "change", () => {
       state.filters[key] = input.value;
@@ -511,6 +866,11 @@ function setupFilters() {
   byId("reset-filters").addEventListener("click", () => {
     state.filters = defaultFilters();
     state.customPrice = false;
+    state.savedOnly = false;
+    state.showEndedSaved = false;
+    state.monthPinned = false;
+    state.day = "";
+    state.month = richmondNow().date.slice(0, 7);
     updateFilterInputs();
     filtersChanged();
     byId("price").focus();
@@ -525,6 +885,26 @@ function calendarOrigin() {
 
 function subscribeHref(calendarUrl) {
   return calendarUrl.replace(/^https?:\/\//, "webcal://");
+}
+
+function downloadIcsFile(events, filename, options = {}) {
+  const lastUpdated = isValidIcsTimestamp(state.lastUpdated)
+    ? state.lastUpdated
+    : new Date().toISOString();
+  const ics = renderCalendarIcs(events, { lastUpdated, ...options });
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = el("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function savedEligibleEvents(nowMs = Date.now()) {
+  return state.events.filter((event) => isEventSaved(event, state.saved) && isIcsEligible(event, nowMs));
 }
 
 function renderTicket(events, nowMs) {
@@ -546,7 +926,13 @@ function renderTicket(events, nowMs) {
   else subscribe.removeAttribute("href");
   subscribe.setAttribute("aria-disabled", String(!enabled));
   byId("copy-url").disabled = !enabled;
-  byId("window-note").hidden = when === "all";
+
+  const savedEligible = savedEligibleEvents(nowMs);
+  const downloadSaved = byId("download-saved");
+  downloadSaved.hidden = !state.loaded || savedEligible.length === 0;
+  downloadSaved.textContent = `Download saved (.ics) (${savedEligible.length})`;
+
+  byId("window-note").hidden = when === "all" && !state.monthPinned && !state.day && !state.savedOnly;
   byId("feed-limit").hidden = !exceedsLimit;
   byId("rss").href = scenes.size === 1 ? `data/feed-${[...scenes][0]}.xml` : "data/feed.xml";
   byId("copy-status").textContent = "";
@@ -568,10 +954,10 @@ async function copyLink(url, prefix = "") {
   }
 }
 
-function renderMap(events, target) {
+function renderMap(events, target, nowMs) {
   const leaflet = window.L;
   if (!leaflet) {
-    byId("map-note").textContent = "The map library could not be loaded. The list view has every event.";
+    byId("map-note").textContent = "The map library could not be loaded. The Events view has every event.";
     return;
   }
   if (!state.map) {
@@ -608,7 +994,7 @@ function renderMap(events, target) {
       weight: 2,
       fillColor: theme.getPropertyValue(`--stamp-${scene}`).trim(),
       fillOpacity: 0.95,
-    }).bindPopup(el("div", { className: "popup-events" }, list.map((event) => eventCard(event, true))), {
+    }).bindPopup(el("div", { className: "popup-events" }, list.map((event) => eventCard(event, true, nowMs))), {
       maxHeight: 260,
       maxWidth: 300,
     }).addTo(state.markers);
@@ -619,7 +1005,7 @@ function renderMap(events, target) {
     targetMarker.openPopup();
   }
   byId("map-note").textContent = unmapped
-    ? `${unmapped} matching event${unmapped === 1 ? " has" : "s have"} no map location; see the list view.`
+    ? `${unmapped} matching event${unmapped === 1 ? " has" : "s have"} no map location; see the Events view.`
     : "";
 }
 
@@ -645,6 +1031,10 @@ function showOnMap(event) {
   if (!matchesTags(event, filters.tags)) filters.tags = [];
   if (!filterEvents([event], { q: filters.q }, { nowMs }).length) filters.q = "";
   if (!filterEvents([event], { when: filters.when }, { nowMs }).length) filters.when = "all";
+  if (state.savedOnly && !isEventSaved(event, state.saved)) {
+    state.savedOnly = false;
+    state.showEndedSaved = false;
+  }
   state.tab = "map";
   state.event = "";
   state.modalPushed = false;
@@ -668,29 +1058,56 @@ function renderEventModal() {
   }
   if (!state.loaded) return;
 
-  const event = state.events.find(({ uid, id }) => uid === state.event || id === state.event);
+  const activeEvent = state.events.find(({ uid, id }) => uid === state.event || id === state.event);
+  const archivedEvent = activeEvent
+    ? null
+    : state.archive.find(({ uid, id }) => uid === state.event || id === state.event);
+  const event = activeEvent || archivedEvent;
+
+  if (!event && !state.archiveLoaded && !state.archiveError) {
+    ensureArchiveLoaded();
+  }
+
   byId("event-copy-value").hidden = true;
   byId("event-copy-status").textContent = "";
-  byId("event-title").textContent = event ? eventTitle(event) : "Event unavailable";
+  byId("event-title").textContent = event
+    ? eventTitle(event)
+    : state.archiveLoading ? "Loading event…" : "Event unavailable";
   const body = byId("event-body");
   if (!event) {
-    body.replaceChildren(el("p", { text: state.loadError
-      ? "Event data could not be loaded. Try again later."
-      : "This event could not be found. Close this window to browse upcoming events." }));
+    body.replaceChildren(el("p", {
+      text: state.archiveLoading
+        ? "Looking up this event in the past-event archive…"
+        : state.loadError
+          ? "Event data could not be loaded. Try again later."
+          : "This event could not be found. Close this window to browse upcoming events.",
+    }));
   } else {
+    const nowMs = Date.now();
     const eventUrl = `${calendarOrigin()}/?event=${encodeURIComponent(eventKey(event))}`;
     const google = event.uid ? externalLink(googleCalendarUrl(event), "Add to Google Calendar") : null;
     const details = externalLink(event.url, "Event details");
     google?.classList.add("button");
     details?.classList.add("button", "ghost");
+    let icsAction = null;
+    if (activeEvent && event.uid) {
+      icsAction = downloadLink(event.uid);
+    } else if (archivedEvent && resolveIcsWindow(event) !== null) {
+      icsAction = action("Download .ics", () => {
+        downloadIcsFile([event], `${safeDownloadSlug(event.title)}.ics`);
+      });
+    }
     body.replaceChildren(
-      eventMeta(event, eventTiming(event)),
+      eventMeta(event, eventTiming(event), nowMs),
       ...eventDescription(event, true).filter(Boolean),
       el("div", { className: "stub-actions" }, [
         action("Copy event link", () => copyLink(eventUrl, "event-"), "button primary"),
-        event.uid ? downloadLink(event.uid) : null,
+        saveButton(event, "button"),
+        icsAction,
         google,
-        venueFor(event) && isActiveAt(event, Date.now()) ? action("Show on Map", () => showOnMap(event)) : null,
+        activeEvent && venueFor(event) && isActiveAt(event, nowMs)
+          ? action("Show on Map", () => showOnMap(event))
+          : null,
         details,
       ]),
     );
@@ -800,13 +1217,26 @@ function render(target) {
     return;
   }
   const nowMs = Date.now();
-  const events = filterEvents(state.events, state.filters, { nowMs });
-  const today = richmondNow(nowMs).date;
-  renderFilters(nowMs);
+  const scope = resolveViewScope(nowMs);
+  if (state.tab === "events" && (scope.isArchiveScope || state.month < scope.todayMonth)) {
+    ensureArchiveLoaded();
+  }
+  const events = state.tab === "map"
+    ? filterEvents(state.events, state.filters, { nowMs, savedIds: scope.savedIds })
+    : filterEvents(scope.pool, state.filters, {
+      nowMs,
+      includeEnded: scope.includeEnded,
+      dateRange: scope.dateRange,
+      savedIds: scope.savedIds,
+    });
+  renderFilters(scope, nowMs);
   renderTicket(events, nowMs);
-  if (state.tab === "list") renderList(events, today);
-  if (state.tab === "calendar") renderCalendar(events, today);
-  if (state.tab === "map") renderMap(events, target);
+  if (state.tab === "events") {
+    renderCalendar(scope, nowMs);
+    renderScopeAndStatus(scope, nowMs);
+    renderList(events, scope, nowMs);
+  }
+  if (state.tab === "map") renderMap(events, target, nowMs);
 }
 
 function selectTab(tab) {
@@ -833,7 +1263,13 @@ function shiftMonth(delta) {
   const date = utcDate(`${state.month}-01`);
   date.setUTCMonth(date.getUTCMonth() + delta);
   state.month = date.toISOString().slice(0, 7);
+  state.monthPinned = true;
   state.day = "";
+  state.filters.when = "all";
+  updateFilterInputs();
+  if (state.month < richmondNow().date.slice(0, 7)) {
+    ensureArchiveLoaded({ force: true });
+  }
   filtersChanged();
   if (byId(delta < 0 ? "prev-month" : "next-month").disabled) {
     byId(delta < 0 ? "next-month" : "prev-month").focus();
@@ -841,38 +1277,75 @@ function shiftMonth(delta) {
 }
 
 async function init() {
+  loadSaved();
   setupTheme();
   setupFilters();
   setupTabs();
   setupDialog();
   setupSubmission();
-  readUrl();
+  readUrl({ initCalendar: true });
   render();
+
   window.addEventListener("popstate", () => {
     readUrl();
     render();
     renderEventModal();
   });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== SAVED_STORAGE_KEY) return;
+    loadSaved();
+    if (state.savedOnly && state.saved.size > 0) ensureArchiveLoaded();
+    render();
+    if (dialog.open || state.event) renderEventModal();
+  });
+
+  byId("toggle-calendar").addEventListener("click", () => {
+    state.calendarOpen = !state.calendarOpen;
+    render();
+  });
   byId("prev-month").addEventListener("click", () => shiftMonth(-1));
   byId("next-month").addEventListener("click", () => shiftMonth(1));
+  byId("today-month").addEventListener("click", resetToAllUpcoming);
   byId("month-grid").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-day]");
     if (!button) return;
-    state.day = button.dataset.day;
+    const clickedDay = button.dataset.day;
+    state.day = state.day === clickedDay ? "" : clickedDay;
+    state.month = clickedDay.slice(0, 7);
+    state.filters.when = "all";
+    updateFilterInputs();
+    if (state.day && state.day < richmondNow().date) {
+      ensureArchiveLoaded({ force: true });
+    }
     filtersChanged();
-    byId("month-grid").querySelector(`[data-day="${state.day}"]`).focus();
   });
+
   byId("copy-url").addEventListener("click", () => copyLink(byId("feed-url").textContent));
   byId("copy-view").addEventListener("click", () => copyLink(new URL(viewUrl(), location.href).href));
+  byId("download-saved").addEventListener("click", () => {
+    const eligible = savedEligibleEvents();
+    if (!eligible.length) {
+      byId("copy-status").textContent = "No upcoming calendar-ready saved events to export.";
+      return;
+    }
+    downloadIcsFile(eligible, "rva-saved-events.ics", {
+      calendarName: "RVA Indie Arts — Saved Events",
+    });
+    const noun = eligible.length === 1 ? "saved event" : "saved events";
+    byId("copy-status").textContent = `Downloaded ${eligible.length} ${noun} (.ics).`;
+  });
+
   byId("legend").replaceChildren(
     ...SCENE_IDS.map((id) => el("li", {}, [scenePill(id)])),
     el("li", {}, [el("span", { className: "pill scene-shared", text: "Shared venue" })]),
   );
+
   const [data, venues, health] = await Promise.all(
     ["events", "venues", "health"].map((name) => fetchJson(`data/${name}.json`)),
   );
   const events = Array.isArray(data) ? data : data?.events;
   state.loadError = !Array.isArray(events);
+  state.lastUpdated = isValidIcsTimestamp(data?.lastUpdated) ? data.lastUpdated : "";
   state.events = (Array.isArray(events) ? events : [])
     .filter((event) => event && Object.hasOwn(SCENES, event.scene))
     .sort((a, b) =>

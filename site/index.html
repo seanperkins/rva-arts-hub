@@ -52,7 +52,10 @@
     <main>
       <section class="control-deck" id="control-deck" aria-label="Filters and calendar subscription">
         <form id="filters" aria-label="Filter events">
-          <div class="chips" id="scene-chips" role="group" aria-label="Scenes"></div>
+          <div class="chips-row">
+            <div class="chips" id="scene-chips" role="group" aria-label="Scenes"></div>
+            <button type="button" id="saved-filter" class="chip chip-saved scene-shared" aria-pressed="false">★ Saved <span class="chip-count" id="saved-count">0</span></button>
+          </div>
           <div class="filter-grid">
             <label>Price
               <select id="price">
@@ -101,11 +104,12 @@
           <div class="stub-actions">
             <a class="button primary" id="webcal" rel="nofollow" aria-disabled="true" role="link">Subscribe (.ics)</a>
             <button type="button" class="button" id="copy-url" disabled>Copy ICS URL</button>
+            <button type="button" class="button" id="download-saved" hidden>Download saved (.ics)</button>
             <button type="button" class="button" id="copy-view">Copy view link</button>
             <a class="button ghost" id="rss" href="data/feed.xml">RSS</a>
           </div>
           <code id="feed-url" class="stub-url" hidden></code>
-          <p class="note" id="window-note" hidden>Date window applies to this page only; calendar feed stays evergreen.</p>
+          <p class="note" id="window-note" hidden>Page date/saved filters apply to this page only; calendar subscription feed stays evergreen.</p>
           <p class="note" id="feed-limit" hidden>Filter URL is too long to subscribe; shorten search text or clear a filter.</p>
           <p class="note" id="copy-status" role="status"></p>
           <input type="text" id="copy-value" class="copy-value" readonly aria-label="URL to copy" hidden>
@@ -113,23 +117,34 @@
       </section>
 
       <div class="tabs" role="tablist" aria-label="Views">
-        <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">List</button>
-        <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1">Calendar</button>
+        <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true">Events</button>
         <button type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
         <button type="button" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">Source health</button>
       </div>
 
-      <section role="tabpanel" id="panel-list" aria-labelledby="tab-list" tabindex="0">
-        <p>Loading events…</p>
-      </section>
-      <section role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" tabindex="0" hidden>
-        <div class="month-nav">
-          <button type="button" class="button" id="prev-month">Previous</button>
-          <h2 id="month-title" aria-live="polite"></h2>
-          <button type="button" class="button" id="next-month">Next</button>
+      <section role="tabpanel" id="panel-events" aria-labelledby="tab-events" tabindex="0">
+        <div class="calendar-shell">
+          <div class="calendar-bar">
+            <button type="button" class="button ghost" id="toggle-calendar" aria-expanded="true" aria-controls="calendar-body">Hide calendar</button>
+            <span class="note" id="calendar-summary"></span>
+          </div>
+          <div id="calendar-body">
+            <div class="month-nav">
+              <button type="button" class="button" id="prev-month">Previous</button>
+              <div class="month-nav-center">
+                <h2 id="month-title" aria-live="polite"></h2>
+                <button type="button" class="button ghost" id="today-month" hidden>Today</button>
+              </div>
+              <button type="button" class="button" id="next-month">Next</button>
+            </div>
+            <div class="month" id="month-grid"></div>
+          </div>
         </div>
-        <div class="month" id="month-grid"></div>
-        <div id="day-events"></div>
+        <div class="calendar-scope" id="calendar-scope" hidden></div>
+        <div class="status-banner" id="archive-status" role="status" hidden></div>
+        <div id="events-list">
+          <p>Loading events…</p>
+        </div>
       </section>
       <section role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0" hidden>
         <p class="note" id="map-note"></p>

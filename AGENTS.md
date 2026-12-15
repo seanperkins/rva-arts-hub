@@ -7,7 +7,7 @@ Read `README.md` for layout and commands. The design spec under `docs/superpower
 ```bash
 python3 -m unittest discover -s tests -v
 node --test tests/*.mjs
-for f in site/app.mjs site/filter-engine.mjs netlify/lib/ics-render.mjs netlify/functions/calendar-ics.mjs scripts/gh-pages-redirect/redirect.js; do
+for f in site/app.mjs site/filter-engine.mjs site/ics-render.mjs netlify/lib/ics-render.mjs netlify/functions/calendar-ics.mjs scripts/gh-pages-redirect/redirect.js; do
   node --check "$f" || exit 1
 done
 ```
