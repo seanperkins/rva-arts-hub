@@ -56,18 +56,17 @@
     ]
   },
   {
-    "id": "outrva-drag",
+    "id": "cultureworks-drag",
     "driver": "claude_browser",
-    "url": "https://www.visitrichmondva.com/outrva-coe-search/?view=list&sort=date",
-    "location": "OutRVA",
+    "url": "https://calendar.richmondcultureworks.org",
+    "location": "CultureWorks",
     "address": "Richmond, VA",
     "defaultTags": [
       "drag-circus"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "Extract upcoming drag, circus, aerial, cabaret, and queer nightlife/variety shows from the OutRVA event list (excluding burlesque-only shows already in burlesque). Use the visitrichmondva.com event detail URL or an allowed ticket URL — never emit a host outside your allowed domains.",
+    "extraInstructions": "Filter strictly to drag, circus, aerial, cabaret, and queer nightlife/variety stage shows in the Richmond area (excluding burlesque-only shows already in burlesque). For the event url field, always use the calendar.richmondcultureworks.org event detail URL or a ticket link on an allowed domain — never emit a host outside your allowed domains.",
     "allowedDomains": [
-      "outrva.com",
       "sickening.events",
       "humanitix.com",
       "eventbrite.com",
@@ -77,7 +76,11 @@
       "godfreysva.com",
       "rtriangle.org",
       "our.show",
-      "onthestage.tickets"
+      "onthestage.tickets",
+      "gallery5arts.org",
+      "firehousetheatre.org",
+      "falloutrva.com",
+      "hostofsparrows.com"
     ]
   },
   {

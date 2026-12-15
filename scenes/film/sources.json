@@ -2,15 +2,16 @@
   {
     "id": "byrd-theatre",
     "driver": "claude_browser",
-    "url": "https://byrdtheatre.org/buy-movie-tickets-online/",
+    "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
     "location": "The Byrd Theatre",
     "address": "2908 W Cary St, Richmond, VA 23221",
     "defaultTags": [
       "film"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "Showtimes and tickets load inside an embedded vivenu.com widget. Wait for the Vivenu widget to render, then extract upcoming movie screenings with dates, showtimes, ticket prices, and direct ticket URLs.",
+    "extraInstructions": "Extract upcoming movie screenings at The Byrd Theatre with dates, showtimes, ticket prices, and direct vivenushop.com ticket URLs.",
     "allowedDomains": [
+      "byrdtheatre.org",
       "vivenu.com",
       "eventbrite.com",
       "agileticketing.net"

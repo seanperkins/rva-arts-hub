@@ -35,15 +35,16 @@
   {
     "id": "csz-richmond",
     "driver": "claude_browser",
-    "url": "https://www.cszrichmond.com/",
+    "url": "https://cszrichmond.vbotickets.com/events",
     "location": "CSz Richmond",
     "address": "8906 W Broad St, Henrico, VA 23294",
     "defaultTags": [
       "comedy"
     ],
     "cacheTtlHours": 36,
-    "extraInstructions": "Wait for the VBO Tickets widget or follow the Shows/Tickets link to extract upcoming ComedySportz and improv shows with dates, times, ticket prices, and direct ticket links.",
+    "extraInstructions": "Extract upcoming ComedySportz and improv shows with dates, times, ticket prices, and direct vbotickets.com ticket URLs.",
     "allowedDomains": [
+      "cszrichmond.com",
       "vbotickets.com",
       "eventbrite.com",
       "crowdwork.com",
