@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 13:00:05 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 08:00:02 +0000</lastBuildDate>
   <item>
     <title>ComedySportz</title>
     <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=1e21db43-4172-4efc-a61f-3159aeda4e8c</link>
@@ -35,42 +35,6 @@
     <category>improv</category>
     <category>comedy</category>
     <category>holiday</category>
-  </item>
-  <item>
-    <title>Letterpress 101</title>
-    <link>https://www.studiotwothree.org/classes/p/letterpress-101-1215</link>
-    <guid isPermaLink="false">makers-2026-12-15-1800-studio-two-three-9ee05301@rva-arts-hub</guid>
-    <pubDate>Tue, 15 Dec 2026 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 6pm – 9pm</p><p><strong>Where:</strong> Studio Two Three, 109 W 15th St, Richmond, VA 23224</p><p><strong>Cost:</strong> $75.00</p><p>Learn your way around the letterpress shop, explore the type and image collection, and operate 2 of the 3 letterpresses. Each student leaves with a small edition of improvised letterpress posters. All materials provided. Instructor: August Oberon.</p>]]></description>
-    <category>class</category>
-    <category>workshop</category>
-    <category>letterpress</category>
-    <category>printmaking</category>
-  </item>
-  <item>
-    <title>Beginners Level Group Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">dance-2026-12-15-1900-arthurmurray-46c4b644@rva-arts-hub</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> See website</p><p>Beginners level group class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
-  <item>
-    <title>CLASS ACTION: Sketch Showcase</title>
-    <link>https://rvacomedy.com/show/class-action-sketch-showcase-3/</link>
-    <guid isPermaLink="false">comedy-2026-12-15-1930-coalition-theater-699cfdea@rva-arts-hub</guid>
-    <pubDate>Wed, 16 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 7:30pm – 8:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Featuring the Coalition&#x27;s latest class of Sketch 101 Students! The Coalition Theater’s session of comedy classes has come to a close, which means it’s time for the students to take the stage in another edition of the Coalition tradition, CLASS ACTION. Featured Class Sketch 101 with Nolan Hicks</p>]]></description>
-    <category>classaction</category>
-    <category>coalition</category>
-    <category>coalitiontheater</category>
-    <category>comedy</category>
-    <category>funny</category>
-    <category>live</category>
-    <category>local</category>
-    <category>rvacomedy</category>
-    <category>sketch</category>
   </item>
   <item>
     <title>Holiday Letterpress Cards</title>

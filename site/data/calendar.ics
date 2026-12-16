@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comedy-2021-07-24-0000-csz-richmond-99f707ae@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20210724
 DTEND;VALUE=DATE:20270228
 SUMMARY:ComedySportz
@@ -38,7 +38,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=1e21db43-4172-
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-04-0000-csz-richmond-6c0f3385@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261219
 SUMMARY:Improv Jam
@@ -51,7 +51,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=1e21db43-4172
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-05-0000-csz-richmond-ce162d82@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261227
 SUMMARY:Humbug: An Improvised Christmas Carol
@@ -63,49 +63,8 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=1e21db43-4172
  -4efc-a61f-3159aeda4e8c
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2026-12-15-1800-studio-two-three-9ee05301@rva-arts-hub
-DTSTAMP:20261215T130005Z
-DTSTART;TZID=America/New_York:20261215T180000
-DTEND;TZID=America/New_York:20261215T210000
-SUMMARY:Letterpress 101
-LOCATION:Studio Two Three\, 109 W 15th St\, Richmond\, VA 23224
-DESCRIPTION:Learn your way around the letterpress shop\, explore the type a
- nd image collection\, and operate 2 of the 3 letterpresses. Each student l
- eaves with a small edition of improvised letterpress posters. All material
- s provided. Instructor: August Oberon.\n\nCost: $75.00\n\nMore info: https
- ://www.studiotwothree.org/classes/p/letterpress-101-1215
-URL:https://www.studiotwothree.org/classes/p/letterpress-101-1215
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-15-1900-arthurmurray-46c4b644@rva-arts-hub
-DTSTAMP:20261215T130005Z
-DTSTART;TZID=America/New_York:20261215T190000
-DTEND;TZID=America/New_York:20261215T210000
-SUMMARY:Beginners Level Group Class
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
- \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
- s.php
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2026-12-15-1930-coalition-theater-699cfdea@rva-arts-hub
-DTSTAMP:20261215T130005Z
-DTSTART;TZID=America/New_York:20261215T193000
-DTEND;TZID=America/New_York:20261215T203000
-SUMMARY:CLASS ACTION: Sketch Showcase
-LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
-DESCRIPTION:Featuring the Coalition's latest class of Sketch 101 Students! 
- The Coalition Theater’s session of comedy classes has come to a close\, 
- which means it’s time for the students to take the stage in another edit
- ion of the Coalition tradition\, CLASS ACTION. Featured Class Sketch 101 w
- ith Nolan Hicks\n\nCost: $12.00\n\nMore info: https://rvacomedy.com/show/c
- lass-action-sketch-showcase-3/
-URL:https://rvacomedy.com/show/class-action-sketch-showcase-3/
-END:VEVENT
-BEGIN:VEVENT
 UID:makers-2026-12-16-1700-studio-two-three-88d1328e@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261216T170000
 DTEND;TZID=America/New_York:20261216T190000
 SUMMARY:Holiday Letterpress Cards
@@ -118,7 +77,7 @@ URL:https://www.studiotwothree.org/classes/p/holiday-letterpress-cards-1216
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2026-12-16-2000-godfreys-rva-6a54498c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261216T200000
 DTEND;TZID=America/New_York:20261216T220000
 SUMMARY:Wild Out Wednesday
@@ -131,7 +90,7 @@ URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-16-2030-arthurmurray-95f9cac9@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261216T203000
 DTEND;TZID=America/New_York:20261216T223000
 SUMMARY:Bronze 1&2 Class
@@ -143,7 +102,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-16-2300-parkrva-line-28f7b130@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261216T230000
 DTEND;TZID=America/New_York:20261217T010000
 SUMMARY:Line Dancing
@@ -157,7 +116,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-17-1700-scrap-rva-173e5896@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T170000
 DTEND;TZID=America/New_York:20261217T190000
 SUMMARY:Rhinestone & Chill - Crafterhours
@@ -171,7 +130,7 @@ URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-12-11-an
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-17-1800-studio-two-three-1d681e66@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T180000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Riso Holiday Cards
@@ -184,7 +143,7 @@ URL:https://www.studiotwothree.org/classes/p/riso-holiday-cards-1217
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-1830-cultureworks-comedy-adcbd4d6@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T183000
 DTEND;TZID=America/New_York:20261217T200000
 SUMMARY:Sammy Obeid
@@ -197,7 +156,7 @@ URL:https://calendar.richmondcultureworks.org/events/sammy-obeid/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-17-1900-arthurmurray-589b99ed@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Beginners Class & Social
@@ -209,7 +168,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Karaokque - Karaoke Sing & Striptactular
@@ -224,7 +183,7 @@ URL:https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-str
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-1930-coalition-theater-b361ca4a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T193000
 DTEND;TZID=America/New_York:20261217T203000
 SUMMARY:House Special: My Gentleman Caller & Beautiful Numbers
@@ -244,7 +203,7 @@ URL:https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-17-1930-rigbysjig-db3dc93c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T193000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:$5 Dance Party
@@ -257,7 +216,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-17-2100-coalition-theater-bb045baa@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261217T210000
 DTEND;TZID=America/New_York:20261217T220000
 SUMMARY:Community Night: Jambalaya
@@ -276,7 +235,7 @@ URL:https://rvacomedy.com/show/community-night-jambalaya-31/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-18-1600-scrap-rva-3c023c1c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T160000
 DTEND;TZID=America/New_York:20261218T180000
 SUMMARY:December Crafternoons
@@ -290,7 +249,7 @@ URL:https://events.humanitix.com/december-crafternoons-12-4-and-12-18
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-18-1900-arthurmurray-019662d2@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261218T210000
 SUMMARY:Amalgamations Class
@@ -302,7 +261,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1900-cultureworks-comedy-748a814b@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261219T203000
 SUMMARY:Damon Williams
@@ -315,7 +274,7 @@ URL:https://calendar.richmondcultureworks.org/events/damon-williams/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-18-1900-dancespace-4f2d9e69@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261218T210000
 SUMMARY:Country Dance with Becky
@@ -332,7 +291,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1930-coalition-theater-0d172069@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T193000
 DTEND;TZID=America/New_York:20261218T203000
 SUMMARY:Vignettes
@@ -348,7 +307,7 @@ URL:https://rvacomedy.com/show/vignettes-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-1930-bridge9-theater-208ace64@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T193000
 DTEND;TZID=America/New_York:20261218T203000
 SUMMARY:Quick-Prov: Fast Paced Improv
@@ -360,7 +319,7 @@ URL:https://www.bridge9theater.com/tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-2000-csz-richmond-0b9235bd@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T200000
 DTEND;TZID=America/New_York:20261218T220000
 SUMMARY:Bardalicious: The Real Housewives of Shakespeare
@@ -373,7 +332,7 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216327&s=1e21db43-4172
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-18-2030-rvadance-fridays-5b48342d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T203000
 DTEND;TZID=America/New_York:20261219T000000
 SUMMARY:RVA Dance Studio LLC
@@ -387,7 +346,7 @@ URL:https://www.rvadance.net/fridays
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-18-2100-coalition-theater-5e4e3428@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261218T210000
 DTEND;TZID=America/New_York:20261218T223000
 SUMMARY:Indie Improv Special!
@@ -406,7 +365,7 @@ URL:https://rvacomedy.com/show/indie-improv-special/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-19-1200-scrap-rva-0f977749@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T120000
 DTEND;TZID=America/New_York:20261219T140000
 SUMMARY:Cyanotype with Lace
@@ -419,7 +378,7 @@ URL:https://events.humanitix.com/cyanotype-with-lace-12-19
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-19-1500-scrap-rva-5c1296f6@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T150000
 DTEND;TZID=America/New_York:20261219T170000
 SUMMARY:Hand-Knotted Mala Bracelets
@@ -432,7 +391,7 @@ URL:https://events.humanitix.com/mala-inspired-bracelets-12-19
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1900-cultureworks-comedy-909e711b@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T190000
 DTEND;TZID=America/New_York:20261219T220000
 SUMMARY:Mingle Bells
@@ -444,7 +403,7 @@ URL:https://calendar.richmondcultureworks.org/events/mingle-bells/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1900-coalition-theater-0cb02fe7@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T190000
 DTEND;TZID=America/New_York:20261219T200000
 SUMMARY:Queeries
@@ -459,7 +418,7 @@ URL:https://rvacomedy.com/show/queeries-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-1930-bridge9-theater-07cb97a0@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T193000
 DTEND;TZID=America/New_York:20261219T214500
 SUMMARY:Shakes'n Not Stirred Presents: A Christmas Carol
@@ -471,7 +430,7 @@ URL:https://www.bridge9theater.com/tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T200000
 DTEND;TZID=America/New_York:20261219T230000
 SUMMARY:Lovely Holiday Four! | 18+
@@ -487,7 +446,7 @@ URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-19-2030-rvadance-saturdays-0bfab3de@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T203000
 DTEND;TZID=America/New_York:20261220T000000
 SUMMARY:RVA Dance Studio LLC
@@ -501,7 +460,7 @@ URL:https://www.rvadance.net/saturdays
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-2100-coalition-theater-e86c775a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T210000
 DTEND;TZID=America/New_York:20261219T223000
 SUMMARY:Improv Three-For-All: Comedy From a Can
@@ -533,7 +492,7 @@ URL:https://rvacomedy.com/show/improv-three-for-all-comedy-from-a-can/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-19-2130-cultureworks-comedy-01b082ce@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261219T213000
 DTEND;TZID=America/New_York:20261219T223000
 SUMMARY:Humbug: An Improvised Christmas Carol
@@ -546,7 +505,7 @@ URL:https://calendar.richmondcultureworks.org/events/humbug-an-improvised-c
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2026-12-20-1300-eventbrite-35de9dd1@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T130000
 DTEND;TZID=America/New_York:20261220T160000
 SUMMARY:Figure Drawing Open Session - December 20\, 2026
@@ -559,7 +518,7 @@ URL:https://www.eventbrite.com/e/figure-drawing-open-session-december-20-20
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-cc1607d3@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -573,7 +532,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-b7b179e8@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -587,7 +546,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-510fff2e@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -599,7 +558,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-bd5a8a21@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -613,7 +572,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-caeb4a74@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:TDS Holiday Dance
@@ -625,7 +584,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1900-dancespace-70c8939a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -639,7 +598,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1900-dancespace-9be158b7@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -653,7 +612,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1900-dancespace-b8edcae3@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -667,7 +626,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-20-1900-dancespace-ef3976d2@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -680,7 +639,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-21-1200-scrap-rva-a77a6b9d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261221T120000
 DTEND;TZID=America/New_York:20261222T160000
 SUMMARY:Camp SCRAP: Winter Camp! Ages 9-12
@@ -695,7 +654,7 @@ URL:https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-21-1945-arthurmurray-ad9d9e61@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261221T194500
 DTEND;TZID=America/New_York:20261221T214500
 SUMMARY:Bronze 2&3 Class
@@ -707,7 +666,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-22-1900-arthurmurray-97c8f4dc@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261222T190000
 DTEND;TZID=America/New_York:20261222T210000
 SUMMARY:Beginners Level Group Class
@@ -719,7 +678,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2026-12-22-2000-fallout-rva-6be2691c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261222T200000
 DTEND;TZID=America/New_York:20261222T230000
 SUMMARY:Pantheon: Colosseum
@@ -734,7 +693,7 @@ URL:https://sickening.events/e/colosseum
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-23-2030-arthurmurray-d66f0425@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261223T203000
 DTEND;TZID=America/New_York:20261223T223000
 SUMMARY:Bronze 1&2 Class
@@ -746,7 +705,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-23-2300-parkrva-line-09649ab9@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261223T230000
 DTEND;TZID=America/New_York:20261224T010000
 SUMMARY:Line Dancing
@@ -760,7 +719,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-24-1930-rigbysjig-c4d15f4e@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261224T193000
 DTEND;TZID=America/New_York:20261224T210000
 SUMMARY:$5 Dance Party
@@ -773,7 +732,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-25-2030-rvadance-fridays-5efc02ca@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261225T203000
 DTEND;TZID=America/New_York:20261226T000000
 SUMMARY:RVA Dance Studio LLC
@@ -788,7 +747,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-26-0000-tadams-612ff914@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261226T000000
 DTEND;TZID=America/New_York:20261226T235900
 SUMMARY:No 4th Saturday Dance 12/26/2026
@@ -802,7 +761,7 @@ URL:https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-26-2030-rvadance-saturdays-0d7dc0ee@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261226T203000
 DTEND;TZID=America/New_York:20261227T000000
 SUMMARY:RVA Dance Studio LLC
@@ -817,7 +776,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261226T210000
 DTEND;TZID=America/New_York:20261226T223000
 SUMMARY:Champions Comedy: Home for the Holidays!
@@ -837,7 +796,7 @@ URL:https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-27-0000-byrd-theatre-18497691@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:THE GRAND BUDAPEST HOTEL (2014)
@@ -850,7 +809,7 @@ URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2026-12-27-1100-scrap-rva-e76a4191@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T110000
 DTEND;TZID=America/New_York:20261227T130000
 SUMMARY:Sashiko Inspired Visible Mending
@@ -863,7 +822,7 @@ URL:https://events.humanitix.com/sashiko-inspired-visible-mending-12-27
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1800-dancespace-adf11c35@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -876,7 +835,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1800-dancespace-0680c546@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -890,7 +849,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1800-dancespace-a97e366f@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -903,7 +862,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1800-dancespace-9149aa14@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -917,7 +876,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1900-dancespace-1b44d691@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -931,7 +890,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1900-dancespace-ff6b9f8c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -945,7 +904,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1900-dancespace-1985b0a7@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -958,7 +917,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-27-1900-dancespace-b2d1bd31@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -972,7 +931,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-28-1945-arthurmurray-672613ef@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261228T194500
 DTEND;TZID=America/New_York:20261228T214500
 SUMMARY:Bronze 2&3 Class
@@ -984,7 +943,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-29-0000-byrd-theatre-a54edd2d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:FARGO (1996)
@@ -996,7 +955,7 @@ URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-199
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-29-1900-arthurmurray-beba5a17@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261229T190000
 DTEND;TZID=America/New_York:20261229T210000
 SUMMARY:Beginners Level Group Class
@@ -1008,7 +967,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-30-0000-byrd-theatre-d0ab77d7@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:EYES WIDE SHUT (1999)
@@ -1021,7 +980,7 @@ URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/eyes-wide
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-30-2030-arthurmurray-8d9559aa@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261230T203000
 DTEND;TZID=America/New_York:20261230T223000
 SUMMARY:Bronze 1&2 Class
@@ -1033,7 +992,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-30-2300-parkrva-line-4a258eba@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261230T230000
 DTEND;TZID=America/New_York:20261231T010000
 SUMMARY:Line Dancing
@@ -1047,7 +1006,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2026-12-31-1930-rigbysjig-19e37a3d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20261231T193000
 DTEND;TZID=America/New_York:20261231T210000
 SUMMARY:$5 Dance Party
@@ -1060,7 +1019,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-01-2030-rvadance-fridays-b55ef226@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270101T203000
 DTEND;TZID=America/New_York:20270102T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1075,7 +1034,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-1930-tadams-db5b4da2@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 1/2/2027
@@ -1092,7 +1051,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-1-2
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-1930-tadams-d72a51a4@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -1110,7 +1069,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-2030-rvadance-saturdays-ce8bc8c1@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270102T203000
 DTEND;TZID=America/New_York:20270103T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1125,7 +1084,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-62e15eaa@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -1139,7 +1098,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-dd4cd501@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -1153,7 +1112,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-919d9ead@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -1166,7 +1125,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-61b8b020@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -1180,7 +1139,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-00e2404a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -1194,7 +1153,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-7854011d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -1208,7 +1167,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-6be0ff84@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -1222,7 +1181,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-75f7ea5a@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -1236,7 +1195,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-04-2015-rvaswing-78d507fc@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270104T201500
 DTEND;TZID=America/New_York:20270104T221500
 SUMMARY:Collegiate Shag
@@ -1250,7 +1209,7 @@ URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-05-1800-rvaswing-abb84082@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270105T180000
 DTEND;TZID=America/New_York:20270105T200000
 SUMMARY:Intro to Jazz Dance
@@ -1264,7 +1223,7 @@ URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-05-1900-rvaswing-c6d8f0b1@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270105T190000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
@@ -1278,7 +1237,7 @@ URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-05-2015-rvaswing-7376e0e7@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270105T201500
 DTEND;TZID=America/New_York:20270105T221500
 SUMMARY:Lindy 2A: Swingouts & Turns
@@ -1292,7 +1251,7 @@ URL:https://rvaswing.blogspot.com/p/lindy-two.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-06-2300-parkrva-line-7e7a552b@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270106T230000
 DTEND;TZID=America/New_York:20270107T010000
 SUMMARY:Line Dancing
@@ -1306,7 +1265,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-07-1930-rigbysjig-8d312182@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270107T193000
 DTEND;TZID=America/New_York:20270107T210000
 SUMMARY:$5 Dance Party
@@ -1319,7 +1278,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-07-2015-rvaswing-5f8a62c1@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270107T201500
 DTEND;TZID=America/New_York:20270107T221500
 SUMMARY:Balboa 2A: Turns & Transitions
@@ -1334,7 +1293,7 @@ URL:https://rvaswing.blogspot.com/p/balboa-2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-08-2030-rvadance-fridays-67233eb5@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270108T203000
 DTEND;TZID=America/New_York:20270109T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1349,7 +1308,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270109T173000
 DTEND;TZID=America/New_York:20270109T183000
 SUMMARY:The Saturday Matinee
@@ -1398,7 +1357,7 @@ URL:https://rvacomedy.com/show/the-saturday-matinee-7/
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -1412,7 +1371,7 @@ URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-09-2030-rvadance-saturdays-b66a47c3@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270109T203000
 DTEND;TZID=America/New_York:20270110T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1427,7 +1386,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T130000
 DTEND;TZID=America/New_York:20270110T160000
 SUMMARY:Film | Van Gogh
@@ -1442,7 +1401,7 @@ URL:https://www.vmfa.museum/events/film-van-gogh
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1430-tadams-070e82d9@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T143000
 DTEND;TZID=America/New_York:20270110T173000
 SUMMARY:Sunday Contra Dance 1/10/2027 (LGRA)
@@ -1458,7 +1417,7 @@ URL:https://tadamsva.org/dance/sunday-contra-dance-1-10-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-4d6cb358@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -1472,7 +1431,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-0f432e11@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -1486,7 +1445,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-1b895e55@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -1499,7 +1458,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-ce250d4c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -1513,7 +1472,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-f31e2151@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -1527,7 +1486,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-41b8e2c2@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -1541,7 +1500,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-bae806c4@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -1555,7 +1514,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-5a0ee16d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -1569,7 +1528,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-12-1830-visarts-a8411544@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270112T183000
 DTEND;TZID=America/New_York:20270112T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 1 of 8)
@@ -1584,7 +1543,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T203000
 SUMMARY:James River Short Film Showcase: Finalists Awards Screening
@@ -1598,7 +1557,7 @@ URL:https://www.jamesriverfilm.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-19-1830-visarts-6e191aa9@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270119T183000
 DTEND;TZID=America/New_York:20270119T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 2 of 8)
@@ -1613,7 +1572,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270121T180000
 DTEND;TZID=America/New_York:20270121T190000
 SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
@@ -1630,7 +1589,7 @@ URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270121T190000
 DTEND;TZID=America/New_York:20270121T203000
 SUMMARY:Ryan Conner
@@ -1642,7 +1601,7 @@ URL:https://calendar.richmondcultureworks.org/events/ryan-conner/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270122T200000
 SUMMARY:4th Friday at Art Works
@@ -1657,7 +1616,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-23-1930-tadams-a9b311b2@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270123T193000
 DTEND;TZID=America/New_York:20270123T223000
 SUMMARY:Saturday Contra Dance 1/23/2027 (WEB)
@@ -1672,7 +1631,7 @@ URL:https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270124T180000
 DTEND;TZID=America/New_York:20270124T193000
 SUMMARY:Dale Elliott Jr.
@@ -1685,7 +1644,7 @@ URL:https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-26-1800-rva-public-library-lit-346ba3ac@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270126T180000
 DTEND;TZID=America/New_York:20270126T193000
 SUMMARY:Out of Rushmore's Shadow
@@ -1698,7 +1657,7 @@ URL:https://rvalibrary.libcal.com/event/17411610
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-26-1830-visarts-105415c1@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270126T183000
 DTEND;TZID=America/New_York:20270126T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 3 of 8)
@@ -1713,7 +1672,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270127T190000
 DTEND;TZID=America/New_York:20270127T203000
 SUMMARY:Gareth Reynolds
@@ -1725,7 +1684,7 @@ URL:https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-27-2015-rvaswing-49eb3c74@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270127T201500
 DTEND;TZID=America/New_York:20270127T221500
 SUMMARY:Intro to Swing Dancing: Lindy Hop
@@ -1739,7 +1698,7 @@ URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-28-1900-rvaswing-60cccd3b@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270128T190000
 DTEND;TZID=America/New_York:20270128T210000
 SUMMARY:Intro to Swing Dancing: Balboa
@@ -1754,7 +1713,7 @@ URL:https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270129T190000
 DTEND;TZID=America/New_York:20270130T203000
 SUMMARY:Red Grant
@@ -1767,7 +1726,7 @@ URL:https://calendar.richmondcultureworks.org/events/red-grant/
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow
@@ -1778,7 +1737,7 @@ URL:https://basiccityrva.com/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-1930-coalition-theater-65e0f3fd@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T203000
 SUMMARY:Benny Feldman
@@ -1797,7 +1756,7 @@ URL:https://rvacomedy.com/show/benny-feldman-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-02-1830-visarts-f68b924f@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270202T183000
 DTEND;TZID=America/New_York:20270202T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 4 of 8)
@@ -1812,7 +1771,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-03-0000-bridge9-theater-4b9d5a77@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Closing Night (improvised musical)
@@ -1824,7 +1783,7 @@ URL:https://www.bridge9theater.com/shows
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270204T190000
 DTEND;TZID=America/New_York:20270207T203000
 SUMMARY:Craig Robinson
@@ -1837,7 +1796,7 @@ URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-02-06-1930-tadams-1f76cd03@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270206T193000
 DTEND;TZID=America/New_York:20270206T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -1854,7 +1813,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-09-1830-visarts-6c722d38@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270209T183000
 DTEND;TZID=America/New_York:20270209T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 5 of 8)
@@ -1869,7 +1828,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270211T190000
 DTEND;TZID=America/New_York:20270211T203000
 SUMMARY:Rocky Dale Davis
@@ -1881,7 +1840,7 @@ URL:https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-02-14-1430-tadams-a04ce4c9@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270214T143000
 DTEND;TZID=America/New_York:20270214T173000
 SUMMARY:Sunday Contra Dance 2/14/2027 (LGRA)
@@ -1897,7 +1856,7 @@ URL:https://tadamsva.org/dance/sunday-contra-dance-2-14-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-16-1830-visarts-d27ecca8@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270216T183000
 DTEND;TZID=America/New_York:20270216T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 6 of 8)
@@ -1912,7 +1871,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270220T183000
 DTEND;TZID=America/New_York:20270220T200000
 SUMMARY:Shapel Lacey
@@ -1925,7 +1884,7 @@ URL:https://calendar.richmondcultureworks.org/events/shapel-lacey/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-20-1900-1708-gallery-03c2dbc4@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Cabin Fever: 1708 Gallery's Annual Art Auction
@@ -1937,7 +1896,7 @@ URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-23-1830-visarts-01c5b0ad@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270223T183000
 DTEND;TZID=America/New_York:20270223T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 7 of 8)
@@ -1952,7 +1911,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-1800-artworks-rva-643d5079@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270226T180000
 DTEND;TZID=America/New_York:20270226T200000
 SUMMARY:4th Friday at Art Works
@@ -1967,7 +1926,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270226T190000
 DTEND;TZID=America/New_York:20270227T203000
 SUMMARY:Geoffrey Asmus
@@ -1980,7 +1939,7 @@ URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-02-27-1930-tadams-77e1703e@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270227T193000
 DTEND;TZID=America/New_York:20270227T223000
 SUMMARY:Saturday Contra Dance 2/27/2027 (WEB)\, with Hollertones and TBA
@@ -1996,7 +1955,7 @@ URL:https://tadamsva.org/dance/saturday-contra-dance-2-27-2027-web-with-hol
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-03-02-1830-visarts-cf48f3a8@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270302T183000
 DTEND;TZID=America/New_York:20270302T210000
 SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 8 of 8)
@@ -2011,7 +1970,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270306T190000
 DTEND;TZID=America/New_York:20270306T203000
 SUMMARY:Charlie Flynn Live in Richmond
@@ -2032,7 +1991,7 @@ URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -2044,7 +2003,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -2056,7 +2015,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -2068,7 +2027,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-1800-artworks-rva-290f69eb@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270326T180000
 DTEND;TZID=America/New_York:20270326T200000
 SUMMARY:4th Friday at Art Works
@@ -2083,7 +2042,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-04-03-1000-vmfa-be791fb6@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270403T100000
 DTEND;TZID=America/New_York:20270403T160000
 SUMMARY:[31] Figure Drawing Workshop
@@ -2098,7 +2057,7 @@ URL:https://www.vmfa.museum/classes/31-figure-drawing-workshop
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-1800-artworks-rva-ff3b04d5@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270423T180000
 DTEND;TZID=America/New_York:20270423T200000
 SUMMARY:4th Friday at Art Works
@@ -2112,7 +2071,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-01-0000-visarts-events-3e414ca4@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Collectors' Night (41st Annual Collectors' Night)
@@ -2124,7 +2083,7 @@ URL:https://www.visarts.org/events/collectors-night/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270508T093000
 DTEND;TZID=America/New_York:20270509T163000
 SUMMARY:Clown Weekend
@@ -2163,7 +2122,7 @@ URL:https://rvacomedy.com/show/clown-weekend/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270528T180000
 DTEND;TZID=America/New_York:20270528T200000
 SUMMARY:4th Friday at Art Works
@@ -2178,7 +2137,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-1800-artworks-rva-c3e5f8ab@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
 SUMMARY:4th Friday at Art Works
@@ -2192,7 +2151,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270723T180000
 DTEND;TZID=America/New_York:20270723T200000
 SUMMARY:4th Friday at Art Works
@@ -2206,7 +2165,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-1800-artworks-rva-bd54dbff@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
 SUMMARY:4th Friday at Art Works
@@ -2220,7 +2179,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-1800-artworks-rva-8c07087f@rva-arts-hub
-DTSTAMP:20261215T130005Z
+DTSTAMP:20261216T080002Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
 SUMMARY:4th Friday at Art Works – 24th Anniversary

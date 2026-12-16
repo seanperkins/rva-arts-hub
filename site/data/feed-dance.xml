@@ -6,16 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-dance.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 13:00:05 +0000</lastBuildDate>
-  <item>
-    <title>Beginners Level Group Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">dance-2026-12-15-1900-arthurmurray-46c4b644@rva-arts-hub</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> See website</p><p>Beginners level group class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
+  <lastBuildDate>Wed, 16 Dec 2026 08:00:02 +0000</lastBuildDate>
   <item>
     <title>Bronze 1&amp;2 Class</title>
     <link>https://arthurmurrayrichmond.com/events.php</link>

@@ -6,18 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-makers.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 13:00:05 +0000</lastBuildDate>
-  <item>
-    <title>Letterpress 101</title>
-    <link>https://www.studiotwothree.org/classes/p/letterpress-101-1215</link>
-    <guid isPermaLink="false">makers-2026-12-15-1800-studio-two-three-9ee05301@rva-arts-hub</guid>
-    <pubDate>Tue, 15 Dec 2026 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 6pm – 9pm</p><p><strong>Where:</strong> Studio Two Three, 109 W 15th St, Richmond, VA 23224</p><p><strong>Cost:</strong> $75.00</p><p>Learn your way around the letterpress shop, explore the type and image collection, and operate 2 of the 3 letterpresses. Each student leaves with a small edition of improvised letterpress posters. All materials provided. Instructor: August Oberon.</p>]]></description>
-    <category>class</category>
-    <category>workshop</category>
-    <category>letterpress</category>
-    <category>printmaking</category>
-  </item>
+  <lastBuildDate>Wed, 16 Dec 2026 08:00:02 +0000</lastBuildDate>
   <item>
     <title>Holiday Letterpress Cards</title>
     <link>https://www.studiotwothree.org/classes/p/holiday-letterpress-cards-1216</link>
