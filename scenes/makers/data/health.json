@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T04:19:50Z",
+  "lastUpdated": "2026-12-16T08:00:02Z",
   "sources": [
     {
       "id": "1708-gallery",
@@ -39,7 +39,7 @@
     {
       "id": "studio-two-three",
       "status": "ok",
-      "eventCount": 3,
+      "eventCount": 2,
       "lastSuccessAt": "2026-12-15T03:57:20Z",
       "quarantined": 0
     },

@@ -1,30 +1,6 @@
 {
-  "lastUpdated": "2026-12-15T04:26:17Z",
+  "lastUpdated": "2026-12-16T08:00:02Z",
   "events": [
-    {
-      "source": "studio-two-three",
-      "sourceUrl": "https://www.studiotwothree.org/calendar",
-      "title": "Letterpress 101",
-      "date": "2026-12-15",
-      "startTime": "18:00",
-      "endTime": "21:00",
-      "location": "Studio Two Three",
-      "address": "109 W 15th St, Richmond, VA 23224",
-      "cost": "$75.00",
-      "costValue": 75,
-      "url": "https://www.studiotwothree.org/classes/p/letterpress-101-1215",
-      "description": "Learn your way around the letterpress shop, explore the type and image collection, and operate 2 of the 3 letterpresses. Each student leaves with a small edition of improvised letterpress posters. All materials provided. Instructor: August Oberon.",
-      "tags": [
-        "class",
-        "workshop",
-        "letterpress",
-        "printmaking"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
     {
       "source": "studio-two-three",
       "sourceUrl": "https://www.studiotwothree.org/calendar",

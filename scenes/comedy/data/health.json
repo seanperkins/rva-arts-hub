@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T04:25:55Z",
+  "lastUpdated": "2026-12-16T08:00:02Z",
   "sources": [
     {
       "id": "bridge9-theater",
@@ -11,7 +11,7 @@
     {
       "id": "coalition-theater",
       "status": "ok",
-      "eventCount": 12,
+      "eventCount": 11,
       "lastSuccessAt": "2026-12-15T03:52:32Z",
       "quarantined": 0
     },

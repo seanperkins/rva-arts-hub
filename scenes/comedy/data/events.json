@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T04:25:55Z",
+  "lastUpdated": "2026-12-16T08:00:02Z",
   "events": [
     {
       "source": "csz-richmond",
@@ -68,35 +68,6 @@
       "registrationStatus": "available",
       "instructor": null,
       "endDate": "2026-12-26"
-    },
-    {
-      "date": "2026-12-15",
-      "startTime": "19:30",
-      "endTime": "20:30",
-      "location": "Coalition Theater",
-      "address": "8 W Broad St, Richmond, VA, 23220",
-      "url": "https://rvacomedy.com/show/class-action-sketch-showcase-3/",
-      "cost": "$12.00",
-      "source": "coalition-theater",
-      "sourceUrl": "https://rvacomedy.com/upcoming/",
-      "title": "CLASS ACTION: Sketch Showcase",
-      "costValue": 12.0,
-      "description": "Featuring the Coalition's latest class of Sketch 101 Students! The Coalition Theater’s session of comedy classes has come to a close, which means it’s time for the students to take the stage in another edition of the Coalition tradition, CLASS ACTION. Featured Class Sketch 101 with Nolan Hicks",
-      "tags": [
-        "classaction",
-        "coalition",
-        "coalitiontheater",
-        "comedy",
-        "funny",
-        "live",
-        "local",
-        "rvacomedy",
-        "sketch"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
     },
     {
       "source": "cultureworks-comedy",
