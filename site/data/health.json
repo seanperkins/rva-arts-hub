@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T08:00:02Z",
+  "lastUpdated": "2026-12-17T13:00:06Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
@@ -290,7 +290,7 @@
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "lastUpdated": "2026-12-14T16:59:58Z",
-      "eventCount": 74,
+      "eventCount": 73,
       "status": "ok",
       "lastSuccessAt": "2026-12-14T16:59:58Z",
       "quarantined": 0,
@@ -391,12 +391,110 @@
     "figure-drawing": {
       "label": "Figure Drawing",
       "siteUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "lastUpdated": "2026-12-13T13:06:14Z",
+      "lastUpdated": "2026-12-17T13:00:06Z",
       "eventCount": 10,
       "status": "ok",
-      "lastSuccessAt": "2026-12-13T13:06:14Z",
+      "lastSuccessAt": "2026-12-17T13:00:06Z",
       "quarantined": 0,
-      "sources": []
+      "sources": [
+        {
+          "id": "artspace",
+          "source": "artspace",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:01:41Z"
+        },
+        {
+          "id": "artworks",
+          "source": "artworks",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:02:26Z"
+        },
+        {
+          "id": "drink-draw-rva",
+          "source": "drink-draw-rva",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-17T13:00:06Z"
+        },
+        {
+          "id": "eventbrite",
+          "source": "eventbrite",
+          "scene": "figure-drawing",
+          "status": "ok",
+          "eventCount": 1,
+          "lastSuccessAt": "2026-12-13T13:03:21Z"
+        },
+        {
+          "id": "gold-lion-rva",
+          "source": "gold-lion-rva",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:05:49Z"
+        },
+        {
+          "id": "hanover-arts",
+          "source": "hanover-arts",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:03:52Z"
+        },
+        {
+          "id": "manchester-studios-rva",
+          "source": "manchester-studios-rva",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:05:25Z"
+        },
+        {
+          "id": "studiotwothree",
+          "source": "studiotwothree",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:01:27Z"
+        },
+        {
+          "id": "unkindness-art",
+          "source": "unkindness-art",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:03:36Z"
+        },
+        {
+          "id": "vcu-open-figure-drawing",
+          "source": "vcu-open-figure-drawing",
+          "scene": "figure-drawing",
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-13T13:06:14Z"
+        },
+        {
+          "id": "visarts",
+          "source": "visarts",
+          "scene": "figure-drawing",
+          "status": "cached-fallback",
+          "eventCount": 8,
+          "lastSuccessAt": "2026-12-03T13:01:08Z",
+          "error": "scrape failed (ScrapeError)"
+        },
+        {
+          "id": "vmfa",
+          "source": "vmfa",
+          "scene": "figure-drawing",
+          "status": "ok",
+          "eventCount": 1,
+          "lastSuccessAt": "2026-12-13T13:01:12Z"
+        }
+      ]
     },
     "film": {
       "label": "Indie Film",
@@ -512,7 +610,7 @@
       "label": "Makers & Galleries",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
       "lastUpdated": "2026-12-16T08:00:02Z",
-      "eventCount": 19,
+      "eventCount": 18,
       "status": "ok",
       "lastSuccessAt": "2026-12-16T08:00:02Z",
       "quarantined": 0,
@@ -579,7 +677,7 @@
       "label": "Drag & Circus",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
       "lastUpdated": "2026-12-16T08:00:02Z",
-      "eventCount": 5,
+      "eventCount": 4,
       "status": "ok",
       "lastSuccessAt": "2026-12-16T08:00:02Z",
       "quarantined": 0,

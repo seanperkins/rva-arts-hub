@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T08:00:02Z",
+  "lastUpdated": "2026-12-17T13:00:06Z",
   "events": [
     {
       "source": "gallery5",
@@ -750,6 +750,97 @@
       "id": "comedy:coalition-theater:2026-12-15:1930:99823927",
       "neighborhood": "arts-district",
       "uid": "comedy-2026-12-15-1930-coalition-theater-699cfdea@rva-arts-hub"
+    },
+    {
+      "source": "studio-two-three",
+      "sourceUrl": "https://www.studiotwothree.org/calendar",
+      "title": "Holiday Letterpress Cards",
+      "date": "2026-12-16",
+      "startTime": "17:00",
+      "endTime": "19:00",
+      "location": "Studio Two Three",
+      "address": "109 W 15th St, Richmond, VA 23224",
+      "cost": "$25.00",
+      "costValue": 25,
+      "url": "https://www.studiotwothree.org/classes/p/holiday-letterpress-cards-1216",
+      "description": "Drop-in workshop (arrive before 6:30PM) to print holiday cards from the studio's historic type and image collection. All materials provided, no experience necessary.",
+      "tags": [
+        "class",
+        "workshop",
+        "letterpress",
+        "holiday"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "makers",
+      "sceneLabel": "Makers & Galleries",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "109 w 15th st richmond va 23224",
+      "id": "makers:studio-two-three:2026-12-16:1700:613e91b0",
+      "neighborhood": "manchester",
+      "uid": "makers-2026-12-16-1700-studio-two-three-88d1328e@rva-arts-hub"
+    },
+    {
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Wild Out Wednesday",
+      "date": "2026-12-16",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Drag show night at Godfrey's, announced as returning December 16th. The Nightlife page lists doors and happy hour at 8pm, DJs at 9pm, and showtime at 11pm, followed by dancing.",
+      "tags": [
+        "drag",
+        "nightlife"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "308 e grace st richmond va 23219",
+      "id": "drag-circus:godfreys-rva:2026-12-16:2000:0b7a4601",
+      "neighborhood": "arts-district",
+      "uid": "drag-circus-2026-12-16-2000-godfreys-rva-6a54498c@rva-arts-hub"
+    },
+    {
+      "source": "arthurmurray",
+      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
+      "title": "Bronze 1&2 Class",
+      "date": "2026-12-16",
+      "startTime": "20:30",
+      "endTime": null,
+      "location": "Arthur Murray Richmond",
+      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://arthurmurrayrichmond.com/events.php",
+      "description": "Bronze 1 & 2 level group dance class.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3983 deep rock rd richmond va 23233",
+      "id": "dance:arthurmurray:2026-12-16:2030:57becaa6",
+      "neighborhood": "greater-rva",
+      "uid": "dance-2026-12-16-2030-arthurmurray-95f9cac9@rva-arts-hub"
     }
   ]
 }

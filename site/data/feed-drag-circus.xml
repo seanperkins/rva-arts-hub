@@ -6,16 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-drag-circus.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Wed, 16 Dec 2026 08:00:02 +0000</lastBuildDate>
-  <item>
-    <title>Wild Out Wednesday</title>
-    <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2026-12-16-2000-godfreys-rva-6a54498c@rva-arts-hub</guid>
-    <pubDate>Thu, 17 Dec 2026 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 16, 2026 · 8pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>Drag show night at Godfrey&#x27;s, announced as returning December 16th. The Nightlife page lists doors and happy hour at 8pm, DJs at 9pm, and showtime at 11pm, followed by dancing.</p>]]></description>
-    <category>drag</category>
-    <category>nightlife</category>
-  </item>
+  <lastBuildDate>Thu, 17 Dec 2026 13:00:06 +0000</lastBuildDate>
   <item>
     <title>Pantheon: Colosseum</title>
     <link>https://sickening.events/e/colosseum</link>
