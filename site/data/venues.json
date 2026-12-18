@@ -41,6 +41,12 @@
     "lng": -77.4718943,
     "location": "Richmond Triangle Players (Robert B. Moss Theatre)"
   },
+  "1300 altamont ave richmond va 23230": {
+    "address": "1300 Altamont Ave, Richmond, VA 23230",
+    "lat": 37.5652833,
+    "lng": -77.4718943,
+    "location": "Richmond Triangle Players"
+  },
   "1407 cummings dr richmond va 23220": {
     "address": "1407 Cummings Drive, Richmond, VA 23220",
     "lat": 37.568191,
@@ -233,11 +239,23 @@
     "lng": -77.4801,
     "location": "Hanover Arts & Activities Center"
   },
+  "600 e grace st richmond va 23219": {
+    "address": "600 East Grace St, Richmond, VA 23219",
+    "lat": 37.5415059,
+    "lng": -77.4367884,
+    "location": "Dominion Energy Center"
+  },
   "6004 w broad st richmond va 23230": {
     "address": "6004 West Broad St, Richmond, VA 23230",
     "lat": 37.5756531,
     "lng": -77.4863219,
     "location": "The Dance Space"
+  },
+  "601 w broad st richmond va 23220": {
+    "address": "601 W Broad St, Richmond, VA 23220",
+    "lat": 37.5488434,
+    "lng": -77.4478757,
+    "location": "ICA Auditorium, Institute for Contemporary Art"
   },
   "6114 lakeside ave ste c henrico va 23228": {
     "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
@@ -256,6 +274,12 @@
     "lat": 37.545667,
     "lng": -77.442283,
     "location": "Coalition Theater"
+  },
+  "8906 w broad st richmond va 23294": {
+    "address": "8906 W Broad St, Richmond, VA 23294",
+    "lat": 37.6363958,
+    "lng": -77.5446375,
+    "location": "CSz Richmond Theater"
   },
   "richmond va": {
     "address": "Richmond, VA",

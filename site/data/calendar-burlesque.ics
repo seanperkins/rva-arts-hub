@@ -24,23 +24,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:burlesque-2026-12-17-1900-crescent-collective-51befb80@rva-arts-hub
-DTSTAMP:20261217T130006Z
-DTSTART;TZID=America/New_York:20261217T190000
-DTEND;TZID=America/New_York:20261217T210000
-SUMMARY:Karaokque - Karaoke Sing & Striptactular
-LOCATION:Crescent Collective\, 1800 Decatur St\, Richmond\, VA 23224
-DESCRIPTION:Karaoke party with burlesque from open to close\, hosted by Saf
- fron Soleil & Venessa Chevelle. Featuring Kayy Lovely\, Catleesi & Nostra 
- Dad Ass. Doors and sign-ups at 7PM\, karaoke at 7:30PM\, show at 8PM. Sobe
- r friendly.\n\nCost: $10 at the door\n\nMore info: https://www.rvacrescent
- collective.com/events/karaokque-karaoke-sing-striptactular
-URL:https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-str
- iptactular
-END:VEVENT
-BEGIN:VEVENT
 UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
-DTSTAMP:20261217T130006Z
+DTSTAMP:20261218T080923Z
 DTSTART;TZID=America/New_York:20261219T200000
 DTEND;TZID=America/New_York:20261219T230000
 SUMMARY:Lovely Holiday Four! | 18+
@@ -56,7 +41,7 @@ URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261217T130006Z
+DTSTAMP:20261218T080923Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -70,7 +55,7 @@ URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261217T130006Z
+DTSTAMP:20261218T080923Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow
