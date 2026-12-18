@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-18T08:09:23Z",
+  "lastUpdated": "2026-12-18T13:15:05Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-15T13:00:05Z",
+      "lastUpdated": "2026-12-18T13:00:03Z",
       "eventCount": 3,
       "status": "ok",
-      "lastSuccessAt": "2026-12-15T13:00:05Z",
+      "lastSuccessAt": "2026-12-18T13:00:03Z",
       "quarantined": 0,
       "sources": [
         {
@@ -41,7 +41,7 @@
           "scene": "burlesque",
           "status": "ok",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-14T22:59:07Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "burlesque-right-meow",
@@ -56,9 +56,9 @@
           "id": "crescent-collective",
           "source": "crescent-collective",
           "scene": "burlesque",
-          "status": "ok",
+          "status": "empty",
           "eventCount": 3,
-          "lastSuccessAt": "2026-12-14T22:54:06Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "dreamhaus",
@@ -83,7 +83,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-14T22:54:06Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "firehouse",
@@ -91,7 +91,7 @@
           "scene": "burlesque",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-14T22:59:07Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "galaxycon-richmond-after-dark",
@@ -107,7 +107,7 @@
           "scene": "burlesque",
           "status": "ok",
           "eventCount": 8,
-          "lastSuccessAt": "2026-12-14T22:54:06Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "grandstaff-stein",
@@ -191,7 +191,7 @@
           "scene": "burlesque",
           "status": "empty",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-14T22:54:06Z"
+          "lastSuccessAt": "2026-12-18T13:00:03Z"
         },
         {
           "id": "richmond-triangle-players",
@@ -289,10 +289,10 @@
     "dance": {
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "lastUpdated": "2026-12-14T16:59:58Z",
-      "eventCount": 70,
+      "lastUpdated": "2026-12-18T13:15:05Z",
+      "eventCount": 73,
       "status": "ok",
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-18T13:15:05Z",
       "quarantined": 0,
       "sources": [
         {
@@ -300,8 +300,8 @@
           "source": "arthurmurray",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 11,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "eventCount": 7,
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "dancespace",
@@ -309,7 +309,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 34,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "eventbrite",
@@ -326,7 +326,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 5,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "parkrva-salsa",
@@ -343,15 +343,15 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 4,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "rvadance-fridays",
           "source": "rvadance-fridays",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 4,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "eventCount": 5,
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "rvadance-saturdays",
@@ -359,15 +359,15 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 4,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "rvaswing",
           "source": "rvaswing",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 7,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "eventCount": 6,
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "tadams",
@@ -375,7 +375,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 8,
-          "lastSuccessAt": "2026-12-14T16:59:58Z"
+          "lastSuccessAt": "2026-12-18T13:15:05Z"
         },
         {
           "id": "westendballroom",

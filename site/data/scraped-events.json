@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T08:09:23Z",
+  "lastUpdated": "2026-12-18T13:15:05Z",
   "hasManual": false,
   "events": [
     {
@@ -251,7 +251,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "confirmed",
+      "status": "projected",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -296,6 +296,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "8 w broad st richmond va 23220",
       "id": "comedy:coalition-theater:2026-12-18:2100:b46ceb00"
+    },
+    {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-wednesday",
+      "date": "2026-12-18",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2026-12-18:2300:2ef19061"
     },
     {
       "source": "scrap-rva",
@@ -490,8 +519,9 @@
       "cost": "From $23.18",
       "costValue": 23.18,
       "url": "https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989",
-      "description": "Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her holiday misfits throw the Christmas party of the year. Doors 8pm, show 9pm, 18+ only. Cast: Jo'Rie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, and host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
+      "description": "Gallery5's 3rd Saturday burlesque night. Kayy Lovely and her holiday misfits return for the fourth annual Christmas party. Doors 8pm, show 9pm, 18+ only. Cast: Jorie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
       "tags": [
+        "variety",
         "themed",
         "adult",
         "recurring"
@@ -1105,7 +1135,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -2141,7 +2171,7 @@
       "cost": "See website",
       "costValue": null,
       "url": "https://rvaswing.blogspot.com/p/intermediate-classes_3.html",
-      "description": "Lindy 3: Improver Topics 4 week intermediate series Tuesdays at 7pm starting Jan 5th completion of Lindy 2A, 2B and 2C required Class Info & Registration",
+      "description": "Lindy 3: Improver Topics 4 week intermediate series Tuesdays at 7pm starting Jan 5th completion of Lindy 2A, 2B and 2C required Class Info & Registration Lindy 2A: Swingouts & Turns filling up! 4 week continuing-level series Tuesdays at 8:15pm starting Jan 5th completion of Intro to Swing: Lind",
       "danceStyles": [
         "lindy-hop",
         "east-coast-swing"
@@ -2158,36 +2188,6 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6114 lakeside ave ste c henrico va 23228",
       "id": "dance:rvaswing:2027-01-05:1900:00fbd269"
-    },
-    {
-      "source": "rvaswing",
-      "sourceUrl": "https://rvaswing.blogspot.com/",
-      "title": "Lindy 2A: Swingouts & Turns",
-      "date": "2027-01-05",
-      "startTime": "20:15",
-      "endTime": null,
-      "location": "RVA Swing",
-      "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://rvaswing.blogspot.com/p/lindy-two.html",
-      "description": "Lindy 2A: Swingouts & Turns 4 week continuing-level series Tuesdays at 8:15pm starting Jan 5th completion of Intro to Swing: Lindy Hop required Class Info & Registration",
-      "danceStyles": [
-        "lindy-hop",
-        "east-coast-swing"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6114 lakeside ave ste c henrico va 23228",
-      "id": "dance:rvaswing:2027-01-05:2015:44f3b24b"
     },
     {
       "source": "byrd-theatre",
@@ -2401,10 +2401,10 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 in advance, $25 day of show; $30 VIP",
+      "cost": "$20 adv / $25 day of show / $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
+      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats, hosted by Murphy Lawless. Features Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. VIP includes reserved seating in the front two rows, a raffle ticket and a gift. Ages 18+.",
       "tags": [
         "themed",
         "adult"
@@ -2816,6 +2816,35 @@
       "id": "film:byrd-theatre:2027-01-13:0000:90973883"
     },
     {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-wednesday",
+      "date": "2027-01-13",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2027-01-13:2300:e267bdd0"
+    },
+    {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
       "title": "MAGNOLIA (1999)",
@@ -2840,6 +2869,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-14:0000:43655fc3"
+    },
+    {
+      "source": "rigbysjig",
+      "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
+      "title": "$5 Dance Party",
+      "date": "2027-01-14",
+      "startTime": "19:30",
+      "endTime": "21:00",
+      "location": "Rigby's Jig Dance Studio",
+      "address": "2880 Mountain Road, Glen Allen, Virginia 23060",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://rigbysjig.com/pages/calendar.php",
+      "description": "$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance Studio",
+      "danceStyles": [
+        "other"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-thursday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "2880 mountain rd glen allen va 23060",
+      "id": "dance:rigbysjig:2027-01-14:1930:ba501363"
     },
     {
       "source": "james-river-film",
@@ -2868,6 +2926,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "richmond va",
       "id": "film:james-river-film:2027-01-15:1830:f7a0fa6e"
+    },
+    {
+      "source": "rvadance-fridays",
+      "sourceUrl": "https://www.rvadance.net/fridays",
+      "title": "RVA Dance Studio LLC",
+      "date": "2027-01-15",
+      "startTime": "20:30",
+      "endTime": "00:00",
+      "location": "ALOFT Richmond",
+      "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+      "cost": "$7",
+      "costValue": 7,
+      "url": "https://www.rvadance.net/fridays",
+      "description": "• Fridays 8:30pm-12am\n• Playing Bachata, Salsa, Merengue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-friday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3939 duckling dr glen allen va 23060",
+      "id": "dance:rvadance-fridays:2027-01-15:2030:034a3f33"
     },
     {
       "source": "byrd-theatre",
@@ -3237,7 +3324,7 @@
       "cost": "See website",
       "costValue": null,
       "url": "https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html",
-      "description": "🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level partnered series Thursdays at 7pm starting Jan 28th no dance experience or partner needed no dance experience or partner needed Class Info & Registration",
+      "description": "🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level partnered series Thursdays at 7pm starting Jan 28th no dance experience or partner needed no dance experience or partner needed Class Info & Registration RVA Swing Special EventsJanuary Balboa Workshops with Special Guests Kadie Pangburn &",
       "danceStyles": [
         "east-coast-swing",
         "lindy-hop"
