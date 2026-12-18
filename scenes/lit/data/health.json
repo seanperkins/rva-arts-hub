@@ -1,53 +1,54 @@
 {
-  "lastUpdated": "2026-12-15T04:21:36Z",
+  "lastUpdated": "2026-12-18T08:09:23Z",
   "sources": [
     {
       "id": "fountain-bookstore",
-      "status": "empty",
+      "status": "failed",
       "eventCount": 0,
       "lastSuccessAt": "2026-12-15T04:21:36Z",
-      "quarantined": 0
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
     },
     {
       "id": "gallery5-lit",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T04:00:38Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     },
     {
       "id": "james-river-writers",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T04:21:36Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     },
     {
       "id": "poe-museum-lit",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T04:00:38Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     },
     {
       "id": "richmond-zine-fest",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T04:21:36Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     },
     {
       "id": "rva-public-library-lit",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-15T04:21:36Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     },
     {
       "id": "small-friend-books",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T04:21:36Z",
+      "lastSuccessAt": "2026-12-18T08:09:23Z",
       "quarantined": 0
     }
   ]

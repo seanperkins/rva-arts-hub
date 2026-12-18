@@ -5,6 +5,18 @@
     "lng": -77.6198264,
     "location": "Funny Bone Comedy Club"
   },
+  "1300 Altamont Ave, Richmond, VA 23230": {
+    "address": "1300 Altamont Ave, Richmond, VA 23230",
+    "lat": 37.5652833,
+    "lng": -77.4718943,
+    "location": "Richmond Triangle Players"
+  },
+  "1800 Decatur St, Richmond, VA": {
+    "address": "1800 Decatur St, Richmond, VA",
+    "lat": 37.5167182,
+    "lng": -77.4481915,
+    "location": "Crescent Collective"
+  },
   "1800 Decatur St., Richmond, VA": {
     "address": "1800 Decatur St., Richmond, VA",
     "lat": 37.5167182,
@@ -17,17 +29,35 @@
     "lng": -77.4453233,
     "location": "Black Iris"
   },
+  "4811 Bethlehem Rd, Richmond, VA": {
+    "address": "4811 Bethlehem Rd, Richmond, VA",
+    "lat": 37.5916736,
+    "lng": -77.4888639,
+    "location": "Blue Bee Cider"
+  },
   "4811 Bethlehem Rd., Richmond, VA": {
     "address": "4811 Bethlehem Rd., Richmond, VA",
     "lat": 37.5916736,
     "lng": -77.4888639,
     "location": "Blue Bee Cider"
   },
+  "600 East Grace St, Richmond, VA 23219": {
+    "address": "600 East Grace St, Richmond, VA 23219",
+    "lat": 37.5415059,
+    "lng": -77.4367884,
+    "location": "Dominion Energy Center"
+  },
   "8 W Broad St, Richmond, VA, 23220": {
     "address": "8 W Broad St, Richmond, VA, 23220",
     "lat": 37.545667,
     "lng": -77.442283,
     "location": "Coalition Theater"
+  },
+  "8906 W Broad St, Richmond, VA 23294": {
+    "address": "8906 W Broad St, Richmond, VA 23294",
+    "lat": 37.6363958,
+    "lng": -77.5446375,
+    "location": "CSz Richmond Theater"
   },
   "8906 W Broad Street, Ste H, Richmond, VA 23294": {
     "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
