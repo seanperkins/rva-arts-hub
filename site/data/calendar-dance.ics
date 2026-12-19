@@ -24,63 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:dance-2026-12-18-1900-arthurmurray-019662d2@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261218T190000
-DTEND;TZID=America/New_York:20261218T210000
-SUMMARY:Amalgamations Class
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:Amalgamations dance class focused on fluid step combinations.\n
- \nClass • Ballroom\n\nCost: See website\n\nMore info: https://arthurmurr
- ayrichmond.com/events.php
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-18-1900-dancespace-4f2d9e69@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261218T190000
-DTEND;TZID=America/New_York:20261218T210000
-SUMMARY:Country Dance with Becky
-LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
-DESCRIPTION:Friday Dec 18\, 7-9pm No lesson Open dancing 7-9pm Cost: $10 pe
- r person Join us for line\, couples\, and pattern partner dancing! One end
-  of the floor is reserved for line dancing. This event is still evolving. 
- If you have any questions or suggestions\, you can email dancingbecky@yaho
- o.com. Line dance requests are welcome. If you'd like to see the dance sta
- rt earlier or run later\, let me know!\n\nSocial • Two Step\, Line Danci
- ng\n\nCost: $10\n\nMore info: https://sites.google.com/view/thedancespace/
- home
-URL:https://sites.google.com/view/thedancespace/home
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-18-2030-rvadance-fridays-5b48342d@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261218T203000
-DTEND;TZID=America/New_York:20261219T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
-  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
- ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
- n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
- ww.rvadance.net/fridays
-URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-18-2300-parkrva-line-9e3952c2@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261218T230000
-DTEND;TZID=America/New_York:20261219T010000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
- e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
- ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
- ine-dancing/
-URL:https://www.thepark.com/line-dancing/
-END:VEVENT
-BEGIN:VEVENT
 UID:dance-2026-12-19-2030-rvadance-saturdays-0bfab3de@rva-arts-hub
 DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261219T203000
