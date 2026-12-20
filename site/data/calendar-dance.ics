@@ -24,20 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:dance-2026-12-19-2030-rvadance-saturdays-0bfab3de@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261219T203000
-DTEND;TZID=America/New_York:20261220T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
- ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
- ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
- \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
- ance.net/saturdays
-URL:https://www.rvadance.net/saturdays
-END:VEVENT
-BEGIN:VEVENT
 UID:dance-2026-12-20-1800-dancespace-cc1607d3@rva-arts-hub
 DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T180000

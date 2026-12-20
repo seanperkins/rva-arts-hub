@@ -24,22 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:burlesque-2026-12-19-2000-gallery5-7eba680a@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261219T200000
-DTEND;TZID=America/New_York:20261219T230000
-SUMMARY:Lovely Holiday Four! | 18+
-LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA 23220
-DESCRIPTION:Gallery5's 3rd Saturday burlesque night. Kayy Lovely and her ho
- liday misfits return for the fourth annual Christmas party. Doors 8pm\, sh
- ow 9pm\, 18+ only. Cast: Jorie Tigerlily\, Jungle Julia\, Kayy Lovely\, Mx
- . Casey Camp\, Poppy la Fae\, Qing Blaze\, Storm Psycho 6\, host Venessa C
- hevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.
- \n\nCost: From $23.18\n\nMore info: https://www.eventbrite.com/e/lovely-ho
- liday-four-tickets-1975036048989
-URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
-END:VEVENT
-BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
 DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270109T200000

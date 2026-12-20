@@ -24,31 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:makers-2026-12-19-1200-scrap-rva-77c67ffc@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261219T120000
-DTEND;TZID=America/New_York:20261219T140000
-SUMMARY:Cyanotype with Lace 12/19
-LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Learn to make cyanotype images using lace. Ages 7+\, and crafte
- rs under 18 must be accompanied by a parent or guardian. Taught by Amy.\n\
- nCost: $25\, all materials provided\n\nMore info: https://events.humanitix
- .com/cyanotype-with-lace-12-19
-URL:https://events.humanitix.com/cyanotype-with-lace-12-19
-END:VEVENT
-BEGIN:VEVENT
-UID:makers-2026-12-19-1500-scrap-rva-93b55527@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261219T150000
-DTEND;TZID=America/New_York:20261219T170000
-SUMMARY:Hand-Knotted Mala Bracelets 12/19
-LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Learn to hand-knot a Mala bracelet with an adjustable closure k
- not. Ages 16+. Taught by Annie.\n\nCost: $25\, all materials provided\n\nM
- ore info: https://events.humanitix.com/mala-inspired-bracelets-12-19
-URL:https://events.humanitix.com/mala-inspired-bracelets-12-19
-END:VEVENT
-BEGIN:VEVENT
 UID:makers-2026-12-21-1200-scrap-rva-a17bb630@rva-arts-hub
 DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261221T120000
