@@ -69,6 +69,15 @@ class ParseTest(unittest.TestCase):
         self.assertEqual((event["title"], event["date"], warnings),
                          ("Puppet Slam", "2027-01-30", []))
 
+    def test_symlinked_mail_is_not_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mail = Path(tmp) / "mail"
+            mail.mkdir()
+            (Path(tmp) / "outside.txt").write_text("\nJan 9 secret show 8pm", encoding="utf-8")
+            (mail / "leak.eml").symlink_to(Path(tmp) / "outside.txt")
+            messages, errors = newsletter.read_eml_dir(mail, NOW)
+        self.assertEqual((messages, len(errors)), ([], 1))
+
     def test_eml_dir_reports_bad_files_and_keeps_going(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "good.eml").write_bytes(eml())
@@ -142,6 +151,36 @@ class ConcurrencyTest(unittest.TestCase):
             self.assertEqual(
                 newsletter.processed_keys(state),
                 {newsletter.message_key("<first@x>"), newsletter.message_key("<second@x>")})
+
+
+class ProvenanceTest(unittest.TestCase):
+    def test_model_read_mail_is_labelled_and_printed_safely(self):
+        answer = {"events": [{"title": "Model Show", "date": "2027-02-06"}]}
+        client = MagicMock(chat=MagicMock(return_value=json.dumps(answer)))
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = make_queue(Path(tmp))
+            newsletter.ingest_messages(
+                [parsed(message_id="<m@x>")], queue, state_path=Path(tmp) / "s.json",
+                client=client)
+            newsletter.ingest_messages(
+                [parsed()], queue, state_path=Path(tmp) / "s.json", scene="burlesque")
+            sources = [entry["sourceType"] for entry in queue.entries()]
+        self.assertEqual(sources, ["newsletter-model", "newsletter", "newsletter"])
+
+    def test_reports_cannot_write_terminal_sequences(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = make_queue(Path(tmp))
+            (Path(tmp) / "a\x1b]0;x.eml").write_bytes(b"x" * (newsletter.MAX_MESSAGE_BYTES + 1))
+            (Path(tmp) / "b.eml").write_bytes(eml().replace(
+                b"Subject: This month", b"Subject: =?utf-8?q?Hi=C2=9B31m?="))
+            with patch.dict("os.environ", {}, clear=True), \
+                    contextlib.redirect_stdout(io.StringIO()) as out, \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                ingest_newsletters.main(["--eml-dir", tmp], queue, Path(tmp) / "s.json")
+        printed = out.getvalue() + err.getvalue()
+        self.assertIn("Hi31m", printed)
+        self.assertNotIn("\x1b", printed)
+        self.assertNotIn("\x9b", printed)
 
 
 class CheckpointTest(unittest.TestCase):
@@ -267,7 +306,8 @@ class JmapTest(unittest.TestCase):
 
     def test_token_is_never_sent_elsewhere(self):
         for url in ("https://evil.example/api", "http://api.fastmail.com/x",
-                    "https://fastmail.com.evil.example/"):
+                    "https://fastmail.com.evil.example/", "https://other.fastmail.com/x",
+                    "https://api.fastmail.com:8443/x", "https://u:p@api.fastmail.com/x"):
             opener = self.opener({**self.SESSION, "apiUrl": url})
             with self.subTest(url=url), self.assertRaisesRegex(newsletter.JmapError, "refusing"):
                 newsletter.JmapClient("tok", opener).messages(NOW, to="events@example.org")

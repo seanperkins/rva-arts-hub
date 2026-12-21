@@ -8,15 +8,17 @@ from __future__ import annotations
 
 import fcntl
 import hashlib
-import ipaddress
 import json
+import os
 import re
+import stat
+import tempfile
 from contextlib import contextmanager
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from ..cache import atomic_write_batch, atomic_write_json, format_utc
+from ..cache import atomic_write_batch, dump_json, format_utc
 from ..merge import dance_key, dedup_and_merge
 from ..schema import (
     NY, clean_text, extract_host, host_allowed, is_safe_http_url, normalize_event, normalize_text,
@@ -25,6 +27,8 @@ from ..schema import (
 from ..validate import validate_events
 
 HIGH_CONFIDENCE = 0.8
+# Sources whose fields are parsed by code. Anything a model read is approved one at a time.
+BULK_APPROVABLE = frozenset({"biolink", "newsletter"})
 SHORTENERS = frozenset({
     "bit.ly", "bitly.com", "buff.ly", "cutt.ly", "goo.gl", "is.gd", "lnkd.in", "ow.ly",
     "rebrand.ly", "t.co", "tiny.cc", "tinyurl.com",
@@ -46,21 +50,67 @@ class QueueError(ValueError):
     """A queue operation was refused; no file was changed."""
 
 
+def printable(text: str) -> str:
+    """Drop control and direction-override characters (a zero-width joiner is kept)."""
+    return "".join(char for char in text if char.isprintable() or char == "\u200d")
+
+
+def private_dir(path) -> Path:
+    """Create ``path`` if needed and restrict it to its owner."""
+    path = Path(path)
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    os.chmod(path, 0o700)
+    return path
+
+
+def write_private(target, data: bytes) -> None:
+    """Atomically replace ``target`` with a file only its owner can read."""
+    target = Path(target)
+    handle, tmp = tempfile.mkstemp(dir=target.parent, prefix=".rva-tmp-", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(data)
+        os.replace(tmp, target)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def write_private_json(target, data) -> None:
+    write_private(target, dump_json(data).encode("utf-8"))
+
+
+def read_regular_file(path, limit: int) -> bytes:
+    """Read up to ``limit + 1`` bytes, refusing symlinks, pipes and devices."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+            raise ValueError(f"{Path(path).name} is not a regular file")
+        with os.fdopen(descriptor, "rb", closefd=False) as stream:
+            return stream.read(limit + 1)
+    finally:
+        os.close(descriptor)
+
+
 @contextmanager
 def file_lock(path: Path):
     """Hold an exclusive advisory lock on ``path`` across processes and threads."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "a+", encoding="utf-8") as guard:
-        fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
         yield
+    finally:
+        os.close(descriptor)
 
 
 def clean_url(url) -> str:
     """Return a publishable http(s) URL without tracking parameters, or ``""``.
 
-    Shorteners and non-public hosts are dropped rather than followed.
+    Shorteners, IP addresses and non-public hosts are dropped rather than followed.
     """
-    if not isinstance(url, str) or not is_safe_http_url(url.strip()):
+    if (not isinstance(url, str) or not is_safe_http_url(url.strip())
+            or printable(url.strip()) != url.strip()):
         return ""
     parts = urlsplit(url.strip())
     host = extract_host(url.strip())
@@ -68,15 +118,13 @@ def clean_url(url) -> str:
         return ""
     if host.endswith((".local", ".internal", ".localhost", ".ts.net")):
         return ""
-    try:
-        if not ipaddress.ip_address(host).is_global:
-            return ""
-    except ValueError:
-        if host.rsplit(".", 1)[-1].isdigit():
-            return ""
+    # A top-level name starts with a letter; every IPv4 spelling and IPv6 literal fails this.
+    top = host.rsplit(".", 1)[-1]
+    if ":" in host or not (top[:1].isascii() and top[:1].isalpha()):
+        return ""
     query = [
         (key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
-        if key not in _TRACKING_PARAMS and not key.startswith("utm_")
+        if key.lower() not in _TRACKING_PARAMS and not key.lower().startswith("utm_")
     ]
     return parts._replace(query=urlencode(query)).geturl()
 
@@ -107,7 +155,7 @@ def _plain(value, limit: int) -> str:
     if not isinstance(value, str):
         return ""
     text = re.sub(r"<[^>]*>", " ", clean_text(value))
-    return re.sub(r"\s+", " ", text).strip()[:limit]
+    return printable(re.sub(r"\s+", " ", text)).strip()[:limit]
 
 
 def sanitize_event(raw: dict) -> dict:
@@ -170,7 +218,7 @@ class InboxQueue:
     # ── Files ───────────────────────────────────────────────────────────────
 
     def _locked(self):
-        return file_lock(self.pending_path.with_name(".lock"))
+        return file_lock(private_dir(self.pending_path.parent) / ".lock")
 
     @staticmethod
     def _load(path: Path, keys: tuple) -> dict:
@@ -274,7 +322,7 @@ class InboxQueue:
         """
         source = {
             "sourceType": source_type,
-            "sourceRef": " ".join(clean_text(str(source_ref)).split())[:300],
+            "sourceRef": printable(" ".join(clean_text(str(source_ref)).split()))[:300],
             "sourceUrl": clean_url(source_url),
             "sourceDigest": source_digest,
         }
@@ -291,7 +339,7 @@ class InboxQueue:
                 for raw, warnings in candidates
             ]
             if not dry_run and any(result["status"] == "staged" for result in results):
-                atomic_write_json(self.pending_path, doc)
+                write_private_json(self.pending_path, doc)
         return results
 
     def _add(self, doc: dict, published: list, manual: list, raw: dict,
@@ -376,15 +424,17 @@ class InboxQueue:
             doc["approved"].append(entry["id"])
             atomic_write_batch({
                 self.manual_path: json.dumps(manual, indent=2, ensure_ascii=False) + "\n",
-                self.pending_path: json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
+                self.pending_path: dump_json(doc),
             })
+            os.chmod(self.pending_path, 0o600)
             return row
 
     def approve_all_high(self) -> tuple[list, list]:
-        """Approve entries at or above the confidence bar; return ``(rows, refusals)``."""
+        """Approve confident, code-parsed entries; return ``(rows, refusals)``."""
         rows, refusals = [], []
         for entry in self.entries():
-            if entry["confidence"] < HIGH_CONFIDENCE or entry["warnings"]:
+            if (entry["sourceType"] not in BULK_APPROVABLE
+                    or entry["confidence"] < HIGH_CONFIDENCE or entry["warnings"]):
                 continue
             try:
                 rows.append(self.approve(entry["id"]))
@@ -398,5 +448,5 @@ class InboxQueue:
             entry = self._find(doc, entry_id)
             doc["pending"].remove(entry)
             doc["rejected"].append({"id": entry["id"], "event": entry["event"]})
-            atomic_write_json(self.pending_path, doc)
+            write_private_json(self.pending_path, doc)
             return entry

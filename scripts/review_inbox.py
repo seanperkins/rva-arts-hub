@@ -10,7 +10,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from rva_calendar_core.ingest.queue import InboxQueue, QueueError  # noqa: E402
+from rva_calendar_core.ingest.queue import InboxQueue, QueueError, printable  # noqa: E402
 from rva_calendar_core.schema import PROFILES  # noqa: E402
 from scenes.registry import NATIVE_PROFILES, SITE_URL  # noqa: E402
 
@@ -41,12 +41,7 @@ def describe(entry: dict) -> str:
         lines.append(f"    description: {event['description']}")
     lines.extend(f"    ! {issue}" for issue in entry["issues"])
     lines.extend(f"    ? {warning}" for warning in entry["warnings"])
-    return "\n".join(_printable(line) for line in lines)
-
-
-def _printable(text: str) -> str:
-    """Drop terminal escapes and direction overrides from untrusted text."""
-    return "".join(char for char in text if char.isprintable())
+    return "\n".join(printable(line) for line in lines)
 
 
 def _parse_overrides(pairs: list) -> dict:
@@ -81,7 +76,7 @@ def main(argv=None, queue: InboxQueue | None = None) -> int:
             print("\n".join(describe(entry) for entry in entries) or "Queue is empty.")
         elif args.command == "reject":
             for entry_id in args.ids:
-                print(f"rejected {queue.reject(entry_id)['event']['title']}")
+                print(printable(f"rejected {queue.reject(entry_id)['event']['title']}"))
         else:
             overrides = _parse_overrides(args.set)
             if args.all_high == bool(args.ids) or (overrides and len(args.ids) != 1):
@@ -89,15 +84,15 @@ def main(argv=None, queue: InboxQueue | None = None) -> int:
             if args.all_high:
                 rows, refusals = queue.approve_all_high()
                 for refusal in refusals:
-                    print(f"skipped {refusal}", file=sys.stderr)
+                    print(printable(f"skipped {refusal}"), file=sys.stderr)
             else:
                 rows = [queue.approve(entry_id, overrides) for entry_id in args.ids]
             for row in rows:
-                print(f"approved {row['date']} {row['title']}")
+                print(printable(f"approved {row['date']} {row['title']}"))
             if rows:
                 print("Commit and push scenes/manual-events.json to publish.")
     except QueueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(printable(f"error: {exc}"), file=sys.stderr)
         failed = True
     return 1 if failed else 0
 

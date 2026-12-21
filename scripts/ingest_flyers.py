@@ -10,8 +10,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from rva_calendar_core.ingest.flyer_ocr import MlxClient, process_inbox  # noqa: E402
-from rva_calendar_core.ingest.queue import InboxQueue  # noqa: E402
+from rva_calendar_core.ingest.flyer_ocr import HANDLE_RE, MlxClient, process_inbox  # noqa: E402
+from rva_calendar_core.ingest.queue import InboxQueue, QueueError, printable  # noqa: E402
 from scenes.registry import SCENE_IDS  # noqa: E402
 from scripts.review_inbox import open_queue  # noqa: E402
 
@@ -23,7 +23,7 @@ def print_reports(reports: list) -> None:
         detail = report.get("error") or ", ".join(
             f"{result['status']} {result.get('title', '')}".strip()
             for result in report.get("results", []))
-        print(f"{report['file']}: {report['status']} {detail}".rstrip())
+        print(printable(f"{report['file']}: {report['status']} {detail}".rstrip()))
 
 
 def main(argv=None, queue: InboxQueue | None = None, client: MlxClient | None = None) -> int:
@@ -33,6 +33,9 @@ def main(argv=None, queue: InboxQueue | None = None, client: MlxClient | None = 
     parser.add_argument("--handle", default="", help="Instagram account the flyers came from")
     parser.add_argument("--dry-run", action="store_true", help="extract without writing anything")
     args = parser.parse_args(argv)
+    handle = args.handle.lstrip("@")
+    if handle and not HANDLE_RE.fullmatch(handle):
+        parser.error("--handle is not an Instagram handle")
     try:
         client = client or MlxClient.from_env()
     except ValueError as exc:
@@ -40,8 +43,12 @@ def main(argv=None, queue: InboxQueue | None = None, client: MlxClient | None = 
     if client is None:
         parser.error("set MLX_BASE_URL and MLX_MODEL")
 
-    reports = process_inbox(args.dir, queue or open_queue(), client, scene=args.scene,
-                            handle=args.handle.lstrip("@"), dry_run=args.dry_run)
+    try:
+        reports = process_inbox(args.dir, queue or open_queue(), client, scene=args.scene,
+                                handle=handle, dry_run=args.dry_run)
+    except QueueError as exc:
+        print(printable(f"error: {exc}"), file=sys.stderr)
+        return 1
     print_reports(reports)
     return 1 if any(report["status"] in ("retry", "failed") for report in reports) else 0
 

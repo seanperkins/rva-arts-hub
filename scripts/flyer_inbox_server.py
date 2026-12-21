@@ -15,9 +15,10 @@ import email.policy
 import hmac
 import json
 import os
-import re
+import socket
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -25,8 +26,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from rva_calendar_core.ingest.flyer_ocr import (  # noqa: E402
-    MAX_IMAGE_BYTES, ExtractionError, MlxClient, process_inbox, store_upload,
+    HANDLE_RE, MAX_IMAGE_BYTES, ExtractionError, MlxClient, process_inbox, store_upload,
 )
+from rva_calendar_core.ingest.queue import printable, private_dir  # noqa: E402
 from scenes.registry import SCENE_IDS  # noqa: E402
 from scripts.ingest_flyers import FLYER_DIR, print_reports  # noqa: E402
 from scripts.review_inbox import open_queue  # noqa: E402
@@ -34,7 +36,10 @@ from scripts.review_inbox import open_queue  # noqa: E402
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
 MIN_TOKEN_CHARS = 16
 RETRY_SECONDS = 300
-_HANDLE_RE = re.compile(r"[A-Za-z0-9._]{1,30}")
+MAX_CONNECTIONS = 8
+REQUEST_DEADLINE_SECONDS = 60
+DRAIN_BYTES = 16 * 1024
+DRAIN_SECONDS = 0.5
 
 
 def check_token(token: str) -> str:
@@ -60,6 +65,8 @@ def _image_from(content_type: str, body: bytes) -> bytes:
 
 def handle_upload(headers, read, *, token: str, inbox_dir: Path) -> tuple[int, dict]:
     """Authenticate and size-check before reading; ``read(n)`` returns body bytes."""
+    if any(len(headers.get_all(name) or []) > 1 for name in ("Authorization", "Content-Length")):
+        return 400, {"error": "duplicate header"}
     if not authorized(headers.get("Authorization", ""), token):
         return 401, {"error": "unauthorized"}
     length = headers.get("Content-Length", "")
@@ -72,7 +79,7 @@ def handle_upload(headers, read, *, token: str, inbox_dir: Path) -> tuple[int, d
         return 400, {"error": "incomplete upload"}
     handle = headers.get("X-RVA-Handle", "").strip().lstrip("@")
     scene = headers.get("X-RVA-Scene", "").strip().lower()
-    if handle and not _HANDLE_RE.fullmatch(handle):
+    if handle and not HANDLE_RE.fullmatch(handle):
         return 400, {"error": "X-RVA-Handle is not an Instagram handle"}
     if scene and scene not in SCENE_IDS:
         return 400, {"error": f"X-RVA-Scene must be one of {', '.join(SCENE_IDS)}"}
@@ -86,11 +93,35 @@ def handle_upload(headers, read, *, token: str, inbox_dir: Path) -> tuple[int, d
     return 202, {"status": "queued", "id": saved.stem}
 
 
-def make_handler(token: str, inbox_dir: Path, wake: threading.Event):
+def make_handler(token: str, inbox_dir: Path, wake: threading.Event,
+                 request_deadline: float = REQUEST_DEADLINE_SECONDS):
     class Handler(BaseHTTPRequestHandler):
         timeout = 30
         server_version = "RVAFlyerInbox"
         sys_version = ""
+
+        def setup(self):
+            super().setup()
+            # ``timeout`` bounds each read; this bounds a client that keeps trickling.
+            self._deadline = threading.Timer(request_deadline, self._cut_off)
+            self._deadline.daemon = True
+            self._deadline.start()
+
+        def handle(self):
+            try:
+                super().handle()
+            except OSError:
+                pass
+
+        def finish(self):
+            self._deadline.cancel()
+            super().finish()
+
+        def _cut_off(self):
+            try:
+                self.connection.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
 
         def _reply(self, status: int, payload: dict) -> None:
             body = json.dumps(payload).encode("utf-8")
@@ -125,16 +156,50 @@ def make_handler(token: str, inbox_dir: Path, wake: threading.Event):
                 self._discard_body()
 
         def _discard_body(self):
-            """Closing with unread data resets the connection and loses the reply."""
+            """Take a small unread body so closing does not reset the reply away.
+
+            Refused clients are not trusted, so a large or slow body is abandoned.
+            """
             length = self.headers.get("Content-Length", "")
-            left = min(int(length), MAX_BODY_BYTES) if length.isdecimal() else 0
+            left = min(int(length), DRAIN_BYTES) if length.isdecimal() else 0
+            end = time.monotonic() + DRAIN_SECONDS
             try:
-                while left > 0 and (chunk := self.rfile.read1(min(left, 65536))):
+                while left > 0 and (remaining := end - time.monotonic()) > 0:
+                    self.connection.settimeout(remaining)
+                    chunk = self.rfile.read1(min(left, 4096))
+                    if not chunk:
+                        break
                     left -= len(chunk)
             except OSError:
                 pass
 
     return Handler
+
+
+class BoundedServer(ThreadingHTTPServer):
+    """A threading server that drops connections beyond ``MAX_CONNECTIONS``."""
+
+    daemon_threads = True
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
 
 
 def drain(inbox_dir: Path, client: MlxClient, wake: threading.Event) -> None:
@@ -144,7 +209,7 @@ def drain(inbox_dir: Path, client: MlxClient, wake: threading.Event) -> None:
         try:
             print_reports(process_inbox(inbox_dir, queue, client))
         except Exception as exc:  # the worker must outlive one bad run
-            print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            print(printable(f"error: {type(exc).__name__}: {exc}"), file=sys.stderr)
         sys.stdout.flush()
         wake.wait(RETRY_SECONDS)
 
@@ -161,14 +226,14 @@ def main(argv=None) -> int:
     except ValueError as exc:
         parser.error(str(exc))
 
-    args.dir.mkdir(parents=True, exist_ok=True)
+    private_dir(args.dir)
     wake = threading.Event()
     if client:
         threading.Thread(target=drain, args=(args.dir, client, wake), daemon=True).start()
     else:
         print("MLX_BASE_URL is unset: uploads are saved for scripts/ingest_flyers.py",
               file=sys.stderr)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(token, args.dir, wake))
+    server = BoundedServer((args.host, args.port), make_handler(token, args.dir, wake))
     print(f"listening on {args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()

@@ -9,22 +9,32 @@ from __future__ import annotations
 import base64
 import hashlib
 import http.client
+import ipaddress
 import json
 import os
-import tempfile
+import re
 import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..cache import atomic_write_json, format_utc, read_json
-from ..schema import DATE_RE, NY, TIME_RE
-from .queue import InboxQueue, QueueError, file_lock, infer_year
+from ..cache import format_utc
+from ..drivers.biolink import EVENT_HOSTS
+from ..schema import DATE_RE, NY, TIME_RE, extract_host, host_allowed
+from .queue import (
+    InboxQueue, QueueError, clean_url, file_lock, infer_year, private_dir, read_regular_file,
+    write_private, write_private_json,
+)
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_MODEL_RESPONSE_BYTES = 1024 * 1024
 MAX_MODEL_EVENTS = 10
+MAX_SIDECAR_BYTES = 4096
+MAX_MANIFEST_BYTES = 20 * 1024 * 1024
+HANDLE_RE = re.compile(r"[A-Za-z0-9._]{1,30}")
+_LINK = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+_TAILNET = ipaddress.ip_network("100.64.0.0/10")
 MODEL_TIMEOUT_SECONDS = 180
 IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp", ".heic", ".heif"})
 _EXTENSIONS = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
@@ -64,11 +74,23 @@ def strict_opener(*handlers):
     return urllib.request.build_opener(_NoRedirect, *handlers)
 
 
+def _is_local_host(host: str) -> bool:
+    """Loopback, private-network and tailnet hosts, where plain HTTP stays on the network."""
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return "." not in host or host.endswith((".local", ".ts.net"))
+    return address.is_loopback or address.is_private or address in _TAILNET
+
+
 class MlxClient:
     def __init__(self, base_url: str, model: str, opener=None):
         parts = urlsplit(base_url)
-        if parts.scheme not in ("http", "https") or not parts.hostname:
-            raise ValueError("MLX_BASE_URL must be an http(s) URL")
+        if (parts.scheme not in ("http", "https") or not parts.hostname
+                or parts.username or parts.password):
+            raise ValueError("MLX_BASE_URL must be an http(s) URL without credentials")
+        if parts.scheme == "http" and not _is_local_host(parts.hostname):
+            raise ValueError("MLX_BASE_URL must use https for a host outside your network")
         path = parts.path.rstrip("/") or "/v1"
         self.url = parts._replace(path=f"{path}/chat/completions").geturl()
         self.model = model
@@ -152,6 +174,7 @@ def _resolve_date(value, weekday, anchor: date) -> tuple[str, list]:
 def model_candidate(item: dict, anchor: date, scene: str = "") -> tuple[dict, list]:
     """Map one model object to a candidate; an explicit ``scene`` wins over the model's."""
     candidate = {name: item.get(name) for name in _MODEL_FIELDS}
+    candidate["description"] = _LINK.sub("", str(candidate["description"] or ""))
     candidate["scene"] = scene or item.get("scene") or ""
     candidate["date"], warnings = _resolve_date(item.get("date"), item.get("weekday"), anchor)
     start = date.fromisoformat(candidate["date"]) if candidate["date"] else anchor
@@ -179,6 +202,8 @@ def sniff_image(data: bytes) -> str:
 def extract_flyer(data: bytes, client: MlxClient, anchor: date, scene: str = "",
                   handle: str = "") -> list:
     """Return ``[(candidate, warnings), ...]`` for one flyer image."""
+    if handle and not HANDLE_RE.fullmatch(handle):
+        raise ExtractionError("not an Instagram handle")
     mime = sniff_image(data)
     uri = f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
     hint = f"Posted by Instagram account @{handle}. " if handle else ""
@@ -186,7 +211,16 @@ def extract_flyer(data: bytes, client: MlxClient, anchor: date, scene: str = "",
         {"type": "text", "text": f"{hint}Today is {anchor.isoformat()}. Extract the events."},
         {"type": "image_url", "image_url": {"url": uri}},
     ])
-    return [model_candidate(item, anchor, scene) for item in parse_model_events(answer)]
+    found = []
+    for item in parse_model_events(answer):
+        candidate, warnings = model_candidate(item, anchor, scene)
+        url = clean_url(candidate["url"])
+        if url and not host_allowed(extract_host(url), EVENT_HOSTS):
+            warnings.append(f"dropped a link to {extract_host(url)}")
+            url = ""
+        candidate["url"] = url
+        found.append((candidate, warnings))
+    return found
 
 
 def _pair_lock(inbox_dir: Path):
@@ -196,19 +230,14 @@ def _pair_lock(inbox_dir: Path):
 
 def store_upload(inbox_dir, data: bytes, handle: str = "", scene: str = "") -> Path:
     """Save an uploaded image under its content hash, with its hints beside it."""
-    inbox_dir = Path(inbox_dir)
+    if handle and not HANDLE_RE.fullmatch(handle):
+        raise ExtractionError("not an Instagram handle")
     name = hashlib.sha256(data).hexdigest()[:20] + _EXTENSIONS[sniff_image(data)]
+    inbox_dir = private_dir(inbox_dir)
     target = inbox_dir / name
     with _pair_lock(inbox_dir):
-        atomic_write_json(target.with_suffix(".json"), {"handle": handle, "scene": scene})
-        handle_fd, tmp = tempfile.mkstemp(dir=inbox_dir, prefix=".rva-tmp-", suffix=".tmp")
-        try:
-            with os.fdopen(handle_fd, "wb") as stream:
-                stream.write(data)
-            os.replace(tmp, target)
-        except BaseException:
-            Path(tmp).unlink(missing_ok=True)
-            raise
+        write_private_json(target.with_suffix(".json"), {"handle": handle, "scene": scene})
+        write_private(target, data)
     return target
 
 
@@ -216,7 +245,7 @@ def _version(path: Path) -> tuple:
     stamps = []
     for item in (path, path.with_suffix(".json")):
         try:
-            stat = item.stat()
+            stat = item.lstat()
         except FileNotFoundError:
             stamps.append(None)
         else:
@@ -224,11 +253,45 @@ def _version(path: Path) -> tuple:
     return tuple(stamps)
 
 
+def _read_json_object(path: Path, limit: int) -> dict:
+    """Return the object in ``path``, ``{}`` if absent; anything else raises ValueError."""
+    try:
+        raw = read_regular_file(path, limit)
+    except FileNotFoundError:
+        return {}
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise ValueError(f"{path.name} does not hold a JSON object")
+    return value
+
+
 def _read_pair(path: Path) -> tuple[bytes, dict, tuple]:
     with _pair_lock(path.parent):
-        with open(path, "rb") as stream:
-            data = stream.read(MAX_IMAGE_BYTES + 1)
-        return data, read_json(path.with_suffix(".json")) or {}, _version(path)
+        data = read_regular_file(path, MAX_IMAGE_BYTES)
+        sidecar = _read_json_object(path.with_suffix(".json"), MAX_SIDECAR_BYTES)
+        return data, sidecar, _version(path)
+
+
+def _hints(sidecar: dict, scene: str, handle: str, scenes) -> dict:
+    """Merge explicit hints over the sidecar's and refuse anything unrecognised."""
+    hints = {"scene": scene or str(sidecar.get("scene") or ""),
+             "handle": handle or str(sidecar.get("handle") or "")}
+    if hints["handle"] and not HANDLE_RE.fullmatch(hints["handle"]):
+        raise ExtractionError("not an Instagram handle")
+    if hints["scene"] and hints["scene"] not in scenes:
+        raise ExtractionError("unknown scene")
+    return hints
+
+
+def _load_manifest(path: Path) -> dict:
+    try:
+        manifest = _read_json_object(path, MAX_MANIFEST_BYTES) or {"files": {}}
+        files = manifest.get("files")
+        if not isinstance(files, dict) or not all(isinstance(row, dict) for row in files.values()):
+            raise ValueError("'files' is not an object of records")
+    except (OSError, ValueError) as exc:
+        raise QueueError(f"unusable manifest {path}: {exc}") from exc
+    return manifest
 
 
 def _move(path: Path, folder: Path, digest: str, version: tuple) -> None:
@@ -236,13 +299,13 @@ def _move(path: Path, folder: Path, digest: str, version: tuple) -> None:
     with _pair_lock(path.parent):
         if _version(path) != version:
             return
-        folder.mkdir(exist_ok=True)
+        private_dir(folder)
         target = folder / path.name
         if target.exists():
             target = folder / f"{digest[:8]}-{path.name}"
         os.replace(path, target)
         sidecar = path.with_suffix(".json")
-        if sidecar.is_file():
+        if sidecar.is_file() and not sidecar.is_symlink():
             os.replace(sidecar, target.with_suffix(".json"))
 
 
@@ -257,15 +320,21 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
     reports = []
     with file_lock(inbox_dir / ".process.lock"):
         manifest_path = inbox_dir / "processed" / "manifest.json"
-        manifest = read_json(manifest_path) or {"files": {}}
+        manifest = _load_manifest(manifest_path)
         for path in sorted(inbox_dir.iterdir()):
             if (path.suffix.lower() not in IMAGE_SUFFIXES or path.is_symlink()
                     or not path.is_file() or path.name.startswith(".")):
                 continue
-            data, sidecar, version = _read_pair(path)
+            try:
+                data, sidecar, version = _read_pair(path)
+                hints = _hints(sidecar, scene, handle, queue.profiles)
+            except (OSError, ValueError) as exc:
+                reports.append({"file": path.name, "status": "failed", "error": str(exc)})
+                if not dry_run:
+                    name_digest = hashlib.sha256(os.fsencode(path.name)).hexdigest()
+                    _move(path, inbox_dir / "failed", name_digest, _version(path))
+                continue
             digest = hashlib.sha256(data).hexdigest()
-            hints = {"scene": scene or str(sidecar.get("scene") or ""),
-                     "handle": handle or str(sidecar.get("handle") or "")}
             record = manifest["files"].get(digest)
             if record:
                 previous = record.get("hints", {})
@@ -316,5 +385,5 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                     "hints": hints,
                 }
                 _move(path, inbox_dir / "processed", digest, version)
-                atomic_write_json(manifest_path, manifest)
+                write_private_json(manifest_path, manifest)
     return reports

@@ -13,7 +13,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from rva_calendar_core.drivers.base import ScrapeError  # noqa: E402
 from rva_calendar_core.drivers.biolink import BioLinkDriver  # noqa: E402
-from rva_calendar_core.ingest.queue import InboxQueue  # noqa: E402
+from rva_calendar_core.ingest.queue import InboxQueue, printable  # noqa: E402
 from scripts.review_inbox import open_queue  # noqa: E402
 
 WATCHLIST = REPO_ROOT / "data" / "biolink_watchlist.json"
@@ -44,16 +44,16 @@ def main(argv=None, queue: InboxQueue | None = None, driver: BioLinkDriver | Non
         try:
             candidates, errors = driver.scrape(entry)
         except ScrapeError as exc:
-            print(f"{entry['id']}: {exc}", file=sys.stderr)
+            print(printable(f"{entry['id']}: {exc}"), file=sys.stderr)
             failures += 1
             continue
         for error in errors:
-            print(f"{entry['id']}: {error}", file=sys.stderr)
+            print(printable(f"{entry['id']}: {error}"), file=sys.stderr)
         for candidate in candidates:
             result = queue.stage(
                 candidate, source_type="biolink", source_ref=entry["hubUrl"],
                 source_url=entry["hubUrl"], dry_run=args.dry_run)
-            print(f"{entry['id']}: {result['status']} {candidate.get('title')}")
+            print(printable(f"{entry['id']}: {result['status']} {candidate.get('title')}"))
     return 1 if attempted and failures == attempted else 0
 
 

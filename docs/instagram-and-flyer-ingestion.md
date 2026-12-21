@@ -20,7 +20,7 @@ python3 scripts/review_inbox.py approve --all-high
 python3 scripts/review_inbox.py reject ID
 ```
 
-`!` lines block approval until fixed with `--set`. `?` lines are warnings: check them against the source. `--all-high` approves only entries scoring 0.8 or more with no `!` or `?` lines. It does not check that a model read the flyer correctly, so prefer approving flyers one at a time.
+`!` lines block approval until fixed with `--set`. `?` lines are warnings: check them against the source. `--all-high` approves only bio-link and code-parsed newsletter entries scoring 0.8 or more with no `!` or `?` lines. Flyers and model-read newsletters are always approved one at a time. A link on a flyer is kept only if it points to a known ticketing host.
 
 Approval appends to `scenes/manual-events.json`. Commit and push that file to publish. Rejected events are remembered and not queued again.
 
@@ -59,6 +59,8 @@ Use a checkout of its own, not the clone that `scripts/update_native.py` manages
 4. The server listens on `127.0.0.1:8787` only. Publish it to your tailnet with HTTPS: `tailscale serve --bg 8787`.
 5. Check `https://breezy.<tailnet>.ts.net/healthz` from your phone.
 6. Review on breezy with `scripts/review_inbox.py`, then commit and push.
+
+`MLX_BASE_URL` may use plain `http` only for loopback, private-network and tailnet hosts. A refused upload with a large image can show as a connection error instead of the status code, because the server does not read bodies it refuses.
 
 Images wait in `data/inbox/flyers/` while the model is unreachable and are retried every five minutes. Finished ones move to `processed/`, unusable ones to `failed/`.
 

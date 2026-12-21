@@ -3,6 +3,8 @@
 import contextlib
 import io
 import json
+import os
+import stat
 import tempfile
 import unittest
 from datetime import date, datetime, timezone
@@ -42,8 +44,8 @@ class QueueTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.queue = make_queue(self.root)
 
-    def stage(self, **overrides):
-        return self.queue.stage(event(**overrides), source_type="flyer", source_ref="a.png")
+    def stage(self, source_type="flyer", **overrides):
+        return self.queue.stage(event(**overrides), source_type=source_type, source_ref="a.png")
 
     def manual_rows(self):
         return json.loads(self.queue.manual_path.read_text(encoding="utf-8"))["events"]
@@ -146,8 +148,9 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(queue.approve_all_high(), ([], []))
 
     def test_all_high_skips_weak_and_flagged_entries(self):
-        self.stage()
-        self.stage(title="Vague Night", date="2027-01-16", address="", url="", startTime="")
+        self.stage("biolink")
+        self.stage("biolink", title="Vague Night", date="2027-01-16", address="", url="",
+                   startTime="")
         rows, refusals = self.queue.approve_all_high()
         self.assertEqual([row["title"] for row in rows], ["Cellar Laughs"])
         self.assertEqual(refusals, [])
@@ -168,6 +171,31 @@ class QueueTest(unittest.TestCase):
         entry = self.stage(title="<img src=x onerror=1>Show &amp; Tell", sourceRef="leak")["entry"]
         self.assertEqual(entry["event"]["title"], "Show & Tell")
         self.assertNotIn("sourceRef", entry["event"])
+
+    def test_model_read_entries_are_never_bulk_approved(self):
+        for index, source_type in enumerate(("flyer", "newsletter-model")):
+            self.stage(source_type, title=f"Model Read {index}", date=f"2027-02-0{index + 1}")
+        self.assertEqual(self.queue.approve_all_high(), ([], []))
+        self.assertEqual(len(self.queue.entries()), 2)
+
+    def test_private_queue_is_readable_by_the_owner_only(self):
+        previous = os.umask(0o022)
+        self.addCleanup(os.umask, previous)
+        first = self.stage()["id"]
+        self.stage(title="Second", date="2027-01-23")
+        self.queue.reject(first)
+        inbox = self.queue.pending_path.parent
+        self.assertEqual(stat.S_IMODE(inbox.stat().st_mode), 0o700)
+        self.queue.approve(self.queue.entries()[0]["id"])
+        for path in inbox.iterdir():
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600, path.name)
+        self.assertEqual(stat.S_IMODE(self.queue.manual_path.stat().st_mode), 0o644)
+
+    def test_control_and_direction_characters_never_reach_published_text(self):
+        staged = self.stage(title="Show\x9b31m\u202ekcab\xa0Night", description="a\u2066b\x9d")
+        self.queue.approve(staged["id"])
+        row = self.manual_rows()[0]
+        self.assertEqual((row["title"], row["description"]), ("Show31mkcab Night", "ab"))
 
     def test_cli_reports_refusals_with_exit_status(self):
         staged = self.stage(address="", location="Nowhere")
@@ -190,6 +218,22 @@ class UrlAndDateTest(unittest.TestCase):
         ):
             with self.subTest(url=url):
                 self.assertEqual(clean_url(url), "")
+
+    def test_disguised_addresses_are_dropped(self):
+        for url in (
+            "http://127.0.0.0x1/admin", "http://0x7f.0x1/admin", "http://[64:ff9b::127.0.0.1]/a",
+            "http://[64:ff9b::169.254.169.254]/latest", "http://[2606:4700::1111]/",
+            "http://8.8.8.8/", "http://127.0.0.%31/", "https://example.com/\u202egpj.exe",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(clean_url(url), "")
+        self.assertEqual(clean_url("https://xn--caf-dma.xn--p1ai/x"),
+                         "https://xn--caf-dma.xn--p1ai/x")
+
+    def test_tracking_parameters_are_matched_in_any_case(self):
+        self.assertEqual(
+            clean_url("https://zeffy.com/x?MC_EID=subscriber&UTM_Source=ig&Fbclid=1&id=2"),
+            "https://zeffy.com/x?id=2")
 
     def test_yearless_dates_roll_into_next_year(self):
         anchor = date(2026, 12, 20)

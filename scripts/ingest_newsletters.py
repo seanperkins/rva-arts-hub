@@ -19,7 +19,7 @@ from rva_calendar_core.ingest.flyer_ocr import MlxClient  # noqa: E402
 from rva_calendar_core.ingest.newsletter import (  # noqa: E402
     JmapClient, JmapError, ingest_messages, message_key, processed_keys, read_eml_dir,
 )
-from rva_calendar_core.ingest.queue import InboxQueue  # noqa: E402
+from rva_calendar_core.ingest.queue import InboxQueue, printable  # noqa: E402
 from scenes.registry import SCENE_IDS  # noqa: E402
 from scripts.review_inbox import open_queue  # noqa: E402
 
@@ -57,19 +57,19 @@ def main(argv=None, queue: InboxQueue | None = None, state_path: Path = STATE_PA
         else:
             messages, errors = read_eml_dir(args.eml_dir, queue.now())
     except (JmapError, OSError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(printable(f"error: {exc}"), file=sys.stderr)
         return 1
     for error in errors:
-        print(f"error: {error}", file=sys.stderr)
+        print(printable(f"error: {error}"), file=sys.stderr)
 
     reports = ingest_messages(messages, queue, state_path=state_path, scene=args.scene,
                               client=client, dry_run=args.dry_run)
     for report in reports:
         if report["error"]:
-            print(f"{report['subject']}: model failed, will retry: {report['error']}",
+            print(printable(f"{report['subject']}: model failed, will retry: {report['error']}"),
                   file=sys.stderr)
         for result in report["results"]:
-            print(f"{report['subject']}: {result['status']} {result.get('title', '')}")
+            print(printable(f"{report['subject']}: {result['status']} {result.get('title', '')}"))
     print(f"{len(reports)} new message(s) of {len(messages)}")
     return 1 if errors or any(report["error"] for report in reports) else 0
 

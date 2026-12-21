@@ -19,15 +19,18 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..cache import atomic_write_json, format_utc, parse_timestamp, read_json
+from ..cache import format_utc, parse_timestamp, read_json
 from ..drivers.biolink import EVENT_HOSTS
 from ..drivers.feed_json import _cost
-from ..schema import NY, clean_text, extract_host, host_allowed
+from ..schema import NY, clean_text, extract_host, host_allowed, is_safe_http_url
 from .flyer_ocr import (
     ExtractionError, MlxClient, ModelUnavailable, model_candidate, parse_model_events,
     strict_opener,
 )
-from .queue import InboxQueue, clean_url, file_lock, infer_year
+from .queue import (
+    InboxQueue, clean_url, file_lock, infer_year, private_dir, read_regular_file,
+    write_private_json,
+)
 
 MAX_MESSAGE_BYTES = 2 * 1024 * 1024
 MAX_JMAP_RESPONSE_BYTES = 20 * 1024 * 1024
@@ -132,11 +135,10 @@ def read_eml_dir(path, now_utc: datetime) -> tuple[list, list]:
     """Return ``(messages, errors)`` for the ``.eml`` files in a folder."""
     messages, errors = [], []
     for item in sorted(Path(path).iterdir()):
-        if item.suffix.lower() != ".eml" or not item.is_file():
+        if item.suffix.lower() != ".eml":
             continue
         try:
-            with open(item, "rb") as stream:
-                messages.append(parse_eml(stream.read(MAX_MESSAGE_BYTES + 1), now_utc))
+            messages.append(parse_eml(read_regular_file(item, MAX_MESSAGE_BYTES), now_utc))
         except (OSError, ValueError, LookupError) as exc:
             errors.append(f"{item.name}: {exc}")
     return messages, errors
@@ -149,9 +151,9 @@ class JmapError(RuntimeError):
 
 
 def _fastmail_url(url) -> str:
-    parts = urlsplit(url if isinstance(url, str) else "")
-    host = parts.hostname or ""
-    if parts.scheme != "https" or not (host == "fastmail.com" or host.endswith(".fastmail.com")):
+    parts = urlsplit(url) if is_safe_http_url(url) else None
+    if not (parts and parts.scheme == "https" and parts.hostname == "api.fastmail.com"
+            and parts.port in (None, 443) and parts.username is None):
         raise JmapError(f"refusing to send the API token to {url!r}")
     return url
 
@@ -434,7 +436,6 @@ def extract_with_model(message: NewsletterMessage, client: MlxClient) -> list:
         candidate, warnings = model_candidate(item, anchor)
         url = _event_link(candidate.get("url"))
         candidate["url"] = url if url in message.links else ""
-        candidate["description"] = _URL.sub("", str(candidate.get("description") or ""))
         found.append((candidate, warnings))
     return found
 
@@ -455,10 +456,10 @@ def _record_processed(state_path, key: str) -> None:
     Keys are never evicted: forgetting one would let old mail use up a later run.
     """
     state_path = Path(state_path)
-    with file_lock(state_path.with_name(f"{state_path.name}.lock")):
+    with file_lock(private_dir(state_path.parent) / f"{state_path.name}.lock"):
         keys = (read_json(state_path) or {}).get("processed", [])
         if key not in keys:
-            atomic_write_json(state_path, {"processed": [*keys, key]})
+            write_private_json(state_path, {"processed": [*keys, key]})
 
 
 def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str = "",
@@ -470,18 +471,18 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
         key = message_key(message.message_id)
         if key in seen:
             continue
-        found, model_error = [], ""
+        found, model_error, source_type = [], "", "newsletter-model"
         if client:
             try:
                 found = extract_with_model(message, client)
             except (ModelUnavailable, ExtractionError) as exc:
                 model_error = str(exc)
         if not found:
-            found = extract_events(message)
+            found, source_type = extract_events(message), "newsletter"
         results = [
             queue.stage(
                 {**candidate, "scene": scene or candidate.get("scene", "")},
-                source_type="newsletter", source_ref=f"{message.sender}: {message.subject}",
+                source_type=source_type, source_ref=f"{message.sender}: {message.subject}",
                 warnings=warnings, dry_run=dry_run)
             for candidate, warnings in found
         ]
