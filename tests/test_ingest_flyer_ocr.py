@@ -69,6 +69,28 @@ class MlxClientTest(unittest.TestCase):
             flyer_ocr.MlxClient.from_env({"MLX_BASE_URL": "file:///x", "MLX_MODEL": "m"})
 
 
+class ModelErrorTest(unittest.TestCase):
+    def error_for(self, failure):
+        opener = MagicMock()
+        opener.open.side_effect = failure
+        with self.assertRaises((flyer_ocr.ModelUnavailable, flyer_ocr.ExtractionError)) as caught:
+            flyer_ocr.MlxClient("http://127.0.0.1:1", "m", opener).chat("x")
+        return type(caught.exception)
+
+    def test_only_endpoint_wide_failures_stop_a_run(self):
+        def http(code):
+            return urllib.error.HTTPError("u", code, "no", {}, None)
+
+        for failure, expected in (
+            (urllib.error.URLError("refused"), flyer_ocr.ModelUnavailable),
+            (http(404), flyer_ocr.ModelUnavailable),
+            (http(400), flyer_ocr.ExtractionError),
+            (http(500), flyer_ocr.ModelFailed),
+            (TimeoutError("slow"), flyer_ocr.ModelFailed),
+        ):
+            self.assertIs(self.error_for(failure), expected, failure)
+
+
 class ExtractionTest(unittest.TestCase):
     def test_fenced_json_is_parsed_and_the_year_inferred_from_the_weekday(self):
         client = FakeClient(f"```json\n{json.dumps(FLYER)}\n```")
@@ -84,6 +106,12 @@ class ExtractionTest(unittest.TestCase):
         ):
             item = {**FLYER["events"][0], **extra}
             self.assertEqual(flyer_ocr.model_candidate(item, anchor)[1], expected)
+
+    def test_end_date_is_resolved_from_the_start_date(self):
+        anchor = date(2026, 12, 20)
+        for end, expected in (("01-10", "2027-01-10"), ("01-09", None), ("soon", None)):
+            item = {**FLYER["events"][0], "endDate": end}
+            self.assertEqual(flyer_ocr.model_candidate(item, anchor)[0]["endDate"], expected, end)
 
     def test_bad_answers_and_bad_images_are_rejected(self):
         for answer in ("no", "[1]", '{"events": 3}', '{"other": []}'):
@@ -123,6 +151,20 @@ class InboxTest(unittest.TestCase):
         client = FakeClient(error=flyer_ocr.ModelUnavailable("down"))
         self.assertEqual(self.run_cli(client), 1)
         self.assertTrue((self.inbox / "a.png").exists())
+
+    def test_one_bad_image_does_not_block_the_rest(self):
+        for failure, left_in_place in (
+            (flyer_ocr.ModelFailed("500"), True), (flyer_ocr.ExtractionError("400"), False),
+        ):
+            (self.inbox / "a.png").write_bytes(PNG + b"a" + str(left_in_place).encode())
+            (self.inbox / "b.png").write_bytes(PNG + b"b" + str(left_in_place).encode())
+            client = FakeClient()
+            client.chat = MagicMock(side_effect=[failure, json.dumps(FLYER)])
+            self.run_cli(client)
+            self.assertEqual(client.chat.call_count, 2)
+            self.assertEqual((self.inbox / "a.png").exists(), left_in_place)
+            self.assertFalse((self.inbox / "b.png").exists())
+            (self.inbox / "a.png").unlink(missing_ok=True)
 
     def test_unusable_file_goes_to_failed(self):
         (self.inbox / "a.heic").write_bytes(b"heic")
@@ -195,6 +237,26 @@ class UploadTest(unittest.TestCase):
         self.assertEqual(self.post(b"#!/bin/sh")[0], 415)
         self.assertEqual(self.post(X_RVA_Handle="../x")[0], 400)
         self.assertEqual(self.post(X_RVA_Scene="nope")[0], 400)
+
+    def test_refused_body_is_discarded_only_if_it_was_not_read(self):
+        def send(body, authorization):
+            handler_class = flyer_inbox_server.make_handler(TOKEN, self.inbox, MagicMock())
+            handler = handler_class.__new__(handler_class)
+            handler.path, handler.headers = "/v1/flyer", Message()
+            handler.headers["Authorization"] = authorization
+            handler.headers["Content-Length"] = str(len(body))
+            stream = io.BytesIO(body + b"next")
+            handler.rfile = MagicMock(read=MagicMock(side_effect=stream.read),
+                                      read1=MagicMock(side_effect=stream.read1))
+            handler._reply = MagicMock()
+            handler.do_POST()
+            return handler.rfile, stream
+
+        rfile, stream = send(b"x" * 100, "Bearer wrong")
+        self.assertEqual(stream.tell(), 100)
+        rfile.read.assert_not_called()
+        rfile, stream = send(b"#!/bin/sh", f"Bearer {TOKEN}")
+        rfile.read1.assert_not_called()
 
     def test_server_refuses_to_start_without_a_real_token(self):
         for token in ("", "short", "REPLACE_WITH_A_LONG_RANDOM_SECRET"):

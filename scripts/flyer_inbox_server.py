@@ -107,15 +107,21 @@ def make_handler(token: str, inbox_dir: Path, wake: threading.Event):
                 self._reply(404, {"error": "not found"})
 
         def do_POST(self):
-            if self.path != "/v1/flyer":
-                self._reply(404, {"error": "not found"})
-                return
-            status, payload = handle_upload(
-                self.headers, self.rfile.read, token=token, inbox_dir=inbox_dir)
+            consumed = []
+
+            def read(size):
+                consumed.append(size)
+                return self.rfile.read(size)
+
+            if self.path == "/v1/flyer":
+                status, payload = handle_upload(
+                    self.headers, read, token=token, inbox_dir=inbox_dir)
+            else:
+                status, payload = 404, {"error": "not found"}
             self._reply(status, payload)
             if status == 202:
                 wake.set()
-            else:
+            if not consumed:
                 self._discard_body()
 
         def _discard_body(self):

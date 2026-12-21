@@ -111,6 +111,33 @@ class QueueTest(unittest.TestCase):
     def test_past_event_is_not_staged(self):
         self.assertEqual(self.stage(date="2026-10-01")["status"], "past")
 
+    def test_malformed_window_is_staged_with_an_issue_not_dropped_as_past(self):
+        for index, extra in enumerate((
+            {"endDate": "01-10"},
+            {"startTime": "21:00", "endTime": "01:00", "endDate": "2027-01-09"},
+        )):
+            result = self.stage(title=f"Late Show {index}", **extra)
+            self.assertEqual(result["status"], "staged", extra)
+            self.assertTrue(result["entry"]["issues"], extra)
+
+    def test_entry_approved_with_corrections_is_not_requeued(self):
+        staged = self.stage(date="")
+        self.queue.approve(staged["id"], {"date": "2027-01-09"})
+        self.assertEqual(self.stage(date="")["of"], "approved")
+
+    def test_zero_cost_can_be_set(self):
+        self.assertEqual(self.queue.approve(self.stage()["id"], {"costValue": "0"})["costValue"], 0)
+
+    def test_review_listing_shows_everything_that_would_publish(self):
+        self.queue.stage(
+            event(endDate="2027-01-10", endTime="23:00", cost="$40 cash", description="Fine print"),
+            source_type="newsletter", source_ref="x\x1b[2J <a@b.example>: hi\u202e")
+        text = review_inbox.describe(self.queue.entries()[0])
+        for expected in ("2027-01-10", "23:00", "$40 cash", "Fine print", "<a@b.example>"):
+            self.assertIn(expected, text)
+        self.assertNotIn("\x1b", text)
+        self.assertNotIn("\u202e", text)
+
     def test_address_is_filled_from_a_known_venue_and_flagged(self):
         queue = make_queue(self.root, [event(title="Other", date="2027-02-01")])
         entry = queue.stage(event(address=""), source_type="flyer", source_ref="d.png")["entry"]

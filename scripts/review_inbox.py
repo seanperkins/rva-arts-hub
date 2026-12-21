@@ -22,6 +22,9 @@ def open_queue(root: Path = REPO_ROOT) -> InboxQueue:
 def describe(entry: dict) -> str:
     event = entry["event"]
     when = " ".join(filter(None, (event.get("date") or "date?", event.get("startTime"))))
+    until = " ".join(filter(None, (event.get("endDate"), event.get("endTime"))))
+    if until:
+        when = f"{when} to {until}"
     lines = [
         f"{entry['id']}  {entry['confidence']:.2f}  [{event.get('scene') or 'scene?'}] "
         f"{when}  {event.get('title')}",
@@ -30,9 +33,20 @@ def describe(entry: dict) -> str:
     ]
     if event.get("url"):
         lines.append(f"    url {event['url']}")
+    cost = " ".join(str(part) for part in (event.get("cost"), event.get("costValue"))
+                    if part not in (None, ""))
+    if cost:
+        lines.append(f"    cost {cost}")
+    if event.get("description"):
+        lines.append(f"    description: {event['description']}")
     lines.extend(f"    ! {issue}" for issue in entry["issues"])
     lines.extend(f"    ? {warning}" for warning in entry["warnings"])
-    return "\n".join(lines)
+    return "\n".join(_printable(line) for line in lines)
+
+
+def _printable(text: str) -> str:
+    """Drop terminal escapes and direction overrides from untrusted text."""
+    return "".join(char for char in text if char.isprintable())
 
 
 def _parse_overrides(pairs: list) -> dict:

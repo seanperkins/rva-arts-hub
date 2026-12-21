@@ -216,10 +216,11 @@ class BioLinkDriver:
         for link in extract_event_links(text, final_url):
             try:
                 page_url, page = self.fetch(link, EVENT_HOSTS)
-            except ScrapeError as exc:
-                errors.append(str(exc))
+                events = parse_event_page(page, clean_url(page_url))
+            except (ScrapeError, ValueError, OverflowError, RecursionError) as exc:
+                errors.append(f"{link}: {exc}")
                 continue
-            for event in parse_event_page(page, clean_url(page_url)):
+            for event in events:
                 event["scene"] = entry.get("scene", "")
                 for name in ("location", "address"):
                     event[name] = event.get(name) or entry.get(name) or ""

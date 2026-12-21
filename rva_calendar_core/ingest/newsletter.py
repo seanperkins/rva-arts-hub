@@ -338,6 +338,12 @@ def _title_above(lines: list, index: int, floor: int) -> tuple[str, int]:
     return "", index
 
 
+def _event_link(url) -> str:
+    """A ticketing URL, or ``""``; other mail links can identify the subscriber."""
+    url = clean_url(url)
+    return url if url and host_allowed(extract_host(url), EVENT_HOSTS) else ""
+
+
 def extract_events(message: NewsletterMessage) -> list:
     """Return ``[(candidate, warnings), ...]``, one per dated block in the message."""
     lines = [line for line in message.text.split("\n") if line.strip()]
@@ -363,8 +369,7 @@ def extract_events(message: NewsletterMessage) -> list:
         address = _ADDRESS.search(block)
         url = next(
             (link for match in _URL.finditer(raw)
-             if (link := clean_url(match[1].rstrip(".,)")))
-             and host_allowed(extract_host(link), EVENT_HOSTS)), "")
+             if (link := _event_link(match[1].rstrip(".,)")))), "")
         location = venue[1].strip(" .,-") if venue else ""
         if not (day and (start_time or url or location)):
             continue
@@ -392,8 +397,9 @@ def extract_with_model(message: NewsletterMessage, client: MlxClient) -> list:
     found = []
     for item in parse_model_events(answer):
         candidate, warnings = model_candidate(item, anchor)
-        if clean_url(candidate.get("url")) not in message.links:
-            candidate["url"] = ""
+        url = _event_link(candidate.get("url"))
+        candidate["url"] = url if url in message.links else ""
+        candidate["description"] = _URL.sub("", str(candidate.get("description") or ""))
         found.append((candidate, warnings))
     return found
 

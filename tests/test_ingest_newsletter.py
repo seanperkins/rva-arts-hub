@@ -83,13 +83,20 @@ class ModelTest(unittest.TestCase):
                               "location": "Gallery5", "scene": "burlesque"}]}
         return MagicMock(chat=MagicMock(return_value=json.dumps(answer)))
 
-    def test_model_url_must_appear_in_the_email(self):
+    def test_model_url_must_be_an_event_link_from_the_email(self):
+        tracked = "https://click.list-manage.com/track?u=1"
         for url, expected in (
             ("https://www.zeffy.com/ticketing/winter", "https://www.zeffy.com/ticketing/winter"),
-            ("https://evil.example/pay", ""),
+            ("https://www.zeffy.com/ticketing/invented", ""),
+            (tracked, ""),
         ):
             (event, _), = newsletter.extract_with_model(parsed(), self.client(url))
-            self.assertEqual(event["url"], expected)
+            self.assertEqual(event["url"], expected, url)
+        client = self.client("")
+        client.chat.return_value = json.dumps({"events": [
+            {"title": "T", "date": "2027-02-06", "description": f"Join us {tracked} now"}]})
+        (event, _), = newsletter.extract_with_model(parsed(), client)
+        self.assertNotIn("list-manage", event["description"])
 
     def test_model_outage_falls_back_and_retries_next_run(self):
         client = MagicMock(chat=MagicMock(side_effect=ModelUnavailable("down")))

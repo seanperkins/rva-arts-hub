@@ -19,8 +19,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 from ..cache import atomic_write_batch, atomic_write_json, format_utc
 from ..merge import dance_key, dedup_and_merge
 from ..schema import (
-    NY, clean_text, extract_host, host_allowed, is_active_at, is_safe_http_url, normalize_event,
-    normalize_text,
+    NY, clean_text, extract_host, host_allowed, is_safe_http_url, normalize_event, normalize_text,
+    resolve_effective_window,
 )
 from ..validate import validate_events
 
@@ -186,7 +186,7 @@ class InboxQueue:
         return data
 
     def _queue_doc(self) -> dict:
-        return self._load(self.pending_path, ("pending", "rejected"))
+        return self._load(self.pending_path, ("pending", "rejected", "approved"))
 
     def _manual_doc(self) -> dict:
         return self._load(self.manual_path, ("events",))
@@ -226,14 +226,15 @@ class InboxQueue:
         return found
 
     def _is_past(self, event: dict) -> bool:
+        """Only a well-formed window can be past; a malformed one is kept for review."""
         if not event.get("date"):
             return False
         day_start = datetime.combine(self.now().astimezone(NY).date(), time.min, NY)
         try:
-            date.fromisoformat(event["date"])
-        except ValueError:
+            window = resolve_effective_window(normalize_event(event))
+        except (ValueError, OverflowError):
             return False
-        return not is_active_at(normalize_event(event), day_start)
+        return window is not None and window[3] < day_start
 
     def _known_address(self, location: str, published: list) -> str:
         wanted = normalize_text(location)
@@ -282,7 +283,9 @@ class InboxQueue:
                 normalize_text(event["title"]), normalize_text(event["location"]), event["url"],
             ))
             entry_id = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
-            if not duplicate and any(
+            if entry_id in doc["approved"]:
+                duplicate = duplicate or "approved"
+            elif not duplicate and any(
                     row["id"] == entry_id for row in doc["pending"] + doc["rejected"]):
                 duplicate = "pending queue"
             if duplicate:
@@ -294,7 +297,7 @@ class InboxQueue:
                 "warnings": warnings,
                 "issues": self.issues(event),
                 "sourceType": source_type,
-                "sourceRef": str(source_ref)[:300],
+                "sourceRef": " ".join(clean_text(str(source_ref)).split())[:300],
                 "sourceUrl": clean_url(source_url),
                 "extractedAt": format_utc(self.now()),
             }
@@ -325,7 +328,7 @@ class InboxQueue:
             merged = {**entry["event"], **(overrides or {})}
             event = sanitize_event(merged)
             for name, value in (overrides or {}).items():
-                if value and not event.get(name):
+                if value != "" and event.get(name) in (None, "", []):
                     raise QueueError(f"{name} value {value!r} is not usable")
             found = self.issues(event)
             if found:
@@ -338,6 +341,7 @@ class InboxQueue:
             row = self._manual_row(event, entry.get("sourceUrl", ""))
             manual["events"].append(row)
             doc["pending"].remove(entry)
+            doc["approved"].append(entry["id"])
             atomic_write_batch({
                 self.manual_path: json.dumps(manual, indent=2, ensure_ascii=False) + "\n",
                 self.pending_path: json.dumps(doc, indent=2, ensure_ascii=False) + "\n",

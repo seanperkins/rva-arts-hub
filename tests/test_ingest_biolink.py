@@ -111,6 +111,17 @@ class CliTest(unittest.TestCase):
             self.assertEqual(entry["issues"], [])
             self.assertEqual(queue.approve(entry["id"])["sourceUrl"], HUB)
 
+    def test_one_unparseable_page_does_not_abort_the_entry(self):
+        overflow = EVENT_PAGE.replace("2027-03-07T01:00:00Z", "0001-01-01T00:00:00Z")
+
+        def fetch(url, allowed):
+            if url == HUB:
+                return url, HUB_PAGE
+            return url, overflow if "zeffy" in url else EVENT_PAGE
+
+        candidates, errors = biolink.BioLinkDriver(fetch).scrape({"hubUrl": HUB})
+        self.assertEqual((len(candidates), len(errors)), (1, 1))
+
     def test_committed_watchlist_is_well_formed(self):
         entries = json.loads(ingest_biolinks.WATCHLIST.read_text(encoding="utf-8"))["entries"]
         self.assertEqual(len({entry["id"] for entry in entries}), len(entries))
