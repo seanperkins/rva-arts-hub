@@ -1,0 +1,20 @@
+{
+  "note": "Set hubUrl once you have opened an account's bio link yourself; entries with a null hubUrl are skipped. Handles come from the rva-burlesque-calendar source list.",
+  "entries": [
+    {
+      "id": "burlesque-right-meow",
+      "name": "Burlesque Right Meow",
+      "handle": null,
+      "hubUrl": "https://linktr.ee/burlesquerightmeow",
+      "scene": "burlesque",
+      "verified": false
+    },
+    {"id": "dreamhaus", "name": "Dreamhaus", "handle": "dreamhausrva", "hubUrl": null, "scene": "burlesque"},
+    {"id": "radqueer-productions", "name": "RadQueer Productions", "handle": "radqueerproductions", "hubUrl": null, "scene": "burlesque"},
+    {"id": "pink-faerie-productions", "name": "Pink Faerie Productions", "handle": "pinkfaerieproductions", "hubUrl": null, "scene": "burlesque"},
+    {"id": "afrotease", "name": "AfroTease", "handle": "afroteaserva", "hubUrl": null, "scene": "burlesque"},
+    {"id": "nu-rodeo-caldonia", "name": "Nu Rodeo Caldonia", "handle": "nurodeocaldonia", "hubUrl": null, "scene": "burlesque"},
+    {"id": "psycho-7-productions", "name": "Psycho 7 Productions", "handle": "psycho7productions", "hubUrl": null, "scene": "burlesque"},
+    {"id": "rva-burlesque", "name": "RVA Burlesque", "handle": "rvaburlesque", "hubUrl": null, "scene": "burlesque"}
+  ]
+}
