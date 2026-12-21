@@ -12,3 +12,5 @@ logs/
 .DS_Store
 *.tmp
 site/.data.lock*
+# Review queue and flyer uploads (may hold private email content)
+data/inbox/

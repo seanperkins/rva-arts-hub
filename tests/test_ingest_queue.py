@@ -1,0 +1,178 @@
+"""Offline tests for the review queue and its approval path into aggregate.py."""
+
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from rva_calendar_core.ingest.queue import QueueError, clean_url, infer_year
+from scripts import aggregate, review_inbox
+
+NOW = datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc)
+
+
+def make_queue(root: Path, published=()):
+    (root / "scenes").mkdir(parents=True, exist_ok=True)
+    (root / "site" / "data").mkdir(parents=True, exist_ok=True)
+    (root / "scenes" / "manual-events.json").write_text('{"events": []}', encoding="utf-8")
+    (root / "site" / "data" / "events.json").write_text(
+        json.dumps({"events": list(published)}), encoding="utf-8")
+    queue = review_inbox.open_queue(root)
+    queue._now_utc = NOW
+    return queue
+
+
+def event(**overrides):
+    row = {
+        "scene": "comedy", "title": "Cellar Laughs", "date": "2027-01-09", "startTime": "20:00",
+        "location": "Coalition Theater", "address": "8 W Broad St, Richmond, VA 23220",
+        "url": "https://www.eventbrite.com/e/cellar-laughs-1",
+    }
+    row.update(overrides)
+    return row
+
+
+class QueueTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.queue = make_queue(self.root)
+
+    def stage(self, **overrides):
+        return self.queue.stage(event(**overrides), source_type="flyer", source_ref="a.png")
+
+    def manual_rows(self):
+        return json.loads(self.queue.manual_path.read_text(encoding="utf-8"))["events"]
+
+    def test_stage_records_provenance_without_publishing(self):
+        entry = self.stage()["entry"]
+        self.assertEqual(entry["issues"], [])
+        self.assertEqual(entry["sourceType"], "flyer")
+        self.assertEqual(entry["extractedAt"], "2026-12-20T15:00:00Z")
+        self.assertEqual(entry["confidence"], 1.0)
+        self.assertEqual(self.manual_rows(), [])
+
+    def test_approved_rows_survive_the_aggregator(self):
+        native = self.stage(url="https://www.zeffy.com/ticketing/x?utm_source=ig&mc_eid=1")
+        dance = self.stage(
+            scene="dance", title="Friday Salsa Social", location="RVA Dance Studio", url="",
+            address="3000 W Cary St, Richmond, VA 23221")
+        self.queue.approve(native["id"])
+        self.queue.approve(dance["id"])
+        rows = self.manual_rows()
+        self.assertEqual(rows[0]["url"], "https://www.zeffy.com/ticketing/x")
+        self.assertEqual({row["source"] for row in rows}, {"manual"})
+        self.assertFalse(
+            {"confidence", "sourceRef", "sourceType", "warnings"} & set().union(*rows))
+        with contextlib.redirect_stderr(io.StringIO()) as stderr:
+            published = aggregate.ingest_manual_events(self.queue.manual_path, {}, NOW)
+        self.assertEqual(stderr.getvalue(), "")
+        self.assertEqual(sorted(published), ["comedy", "dance"])
+        self.assertEqual(self.queue.entries(), [])
+
+    def test_incomplete_entry_needs_a_correction_before_approval(self):
+        staged = self.stage(address="", location="A Basement")
+        with self.assertRaisesRegex(QueueError, "address is required"):
+            self.queue.approve(staged["id"])
+        self.assertEqual(self.manual_rows(), [])
+        self.queue.approve(staged["id"], {"address": "1 E Main St, Richmond, VA"})
+        self.assertEqual(self.manual_rows()[0]["address"], "1 E Main St, Richmond, VA")
+
+    def test_override_cannot_set_private_fields_or_unsafe_urls(self):
+        staged = self.stage()
+        for overrides in ({"source": "x"}, {"url": "javascript:alert(1)"}):
+            with self.subTest(overrides=overrides), self.assertRaises(QueueError):
+                self.queue.approve(staged["id"], overrides)
+        self.assertEqual(self.manual_rows(), [])
+
+    def test_duplicates_are_skipped_against_every_store(self):
+        queue = make_queue(self.root, [event(source="coalition-theater", title="Cellar Laughs!")])
+        result = queue.stage(event(), source_type="flyer", source_ref="b.png")
+        self.assertEqual((result["status"], result["of"]), ("duplicate", "events.json"))
+        queue = make_queue(self.root)
+        first = queue.stage(event(), source_type="flyer", source_ref="c.png")
+        self.assertEqual(self.stage()["of"], "pending queue")
+        queue.approve(first["id"])
+        self.assertEqual(self.stage()["of"], "manual-events.json")
+
+    def test_rejected_entry_is_not_requeued(self):
+        self.queue.reject(self.stage()["id"])
+        self.assertEqual(self.stage()["of"], "rejected")
+        self.assertEqual(self.queue.entries(), [])
+
+    def test_other_scene_at_same_venue_and_time_is_not_a_duplicate(self):
+        self.stage()
+        self.assertEqual(self.stage(scene="lit", title="Poetry Hour")["status"], "staged")
+
+    def test_past_event_is_not_staged(self):
+        self.assertEqual(self.stage(date="2026-10-01")["status"], "past")
+
+    def test_address_is_filled_from_a_known_venue_and_flagged(self):
+        queue = make_queue(self.root, [event(title="Other", date="2027-02-01")])
+        entry = queue.stage(event(address=""), source_type="flyer", source_ref="d.png")["entry"]
+        self.assertEqual(entry["event"]["address"], event()["address"])
+        self.assertEqual(entry["warnings"], ["address filled from a known venue"])
+        self.assertEqual(queue.approve_all_high(), ([], []))
+
+    def test_all_high_skips_weak_and_flagged_entries(self):
+        self.stage()
+        self.stage(title="Vague Night", date="2027-01-16", address="", url="", startTime="")
+        rows, refusals = self.queue.approve_all_high()
+        self.assertEqual([row["title"] for row in rows], ["Cellar Laughs"])
+        self.assertEqual(refusals, [])
+        self.assertEqual(len(self.queue.entries()), 1)
+
+    def test_corrupt_files_are_never_overwritten(self):
+        staged = self.stage()
+        self.queue.manual_path.write_text("{broken", encoding="utf-8")
+        with self.assertRaises(QueueError):
+            self.queue.approve(staged["id"])
+        self.assertEqual(self.queue.manual_path.read_text(encoding="utf-8"), "{broken")
+        self.queue.pending_path.write_text("[]", encoding="utf-8")
+        with self.assertRaises(QueueError):
+            self.stage(title="Another")
+        self.assertEqual(self.queue.pending_path.read_text(encoding="utf-8"), "[]")
+
+    def test_markup_is_stripped_from_untrusted_text(self):
+        entry = self.stage(title="<img src=x onerror=1>Show &amp; Tell", sourceRef="leak")["entry"]
+        self.assertEqual(entry["event"]["title"], "Show & Tell")
+        self.assertNotIn("sourceRef", entry["event"])
+
+    def test_cli_reports_refusals_with_exit_status(self):
+        staged = self.stage(address="", location="Nowhere")
+        with contextlib.redirect_stdout(io.StringIO()) as out, \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(review_inbox.main(["list"], self.queue), 0)
+            self.assertEqual(review_inbox.main(["approve", staged["id"]], self.queue), 1)
+            self.assertEqual(review_inbox.main(["approve"], self.queue), 1)
+            self.assertEqual(review_inbox.main(["reject", staged["id"]], self.queue), 0)
+        self.assertIn("address is required", out.getvalue() + err.getvalue())
+
+
+class UrlAndDateTest(unittest.TestCase):
+    def test_unsafe_and_shortened_urls_are_dropped(self):
+        for url in (
+            "https://bit.ly/abc", "https://www.tinyurl.com/x", "http://127.0.0.1/x",
+            "http://10.0.0.5/", "http://169.254.169.254/latest", "http://[::1]/",
+            "http://breezy.local/x", "http://localhost/x", "http://2130706433/",
+            "https://user:pw@example.com/", "ftp://example.com/",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(clean_url(url), "")
+
+    def test_yearless_dates_roll_into_next_year(self):
+        anchor = date(2026, 12, 20)
+        self.assertEqual(infer_year(1, 9, anchor), (date(2027, 1, 9), True))
+        self.assertEqual(infer_year(12, 31, anchor), (date(2026, 12, 31), True))
+        self.assertEqual(infer_year(1, 9, anchor, weekday=5), (date(2027, 1, 9), True))
+        self.assertFalse(infer_year(1, 9, anchor, weekday=0)[1])
+        with self.assertRaises(ValueError):
+            infer_year(2, 30, anchor)
+
+
+if __name__ == "__main__":
+    unittest.main()

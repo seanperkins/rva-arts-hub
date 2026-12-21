@@ -13,4 +13,4 @@ dependencies = []
 playwright = ["playwright>=1.48"]
 
 [tool.setuptools]
-packages = ["rva_calendar_core", "rva_calendar_core.drivers"]
+packages = ["rva_calendar_core", "rva_calendar_core.drivers", "rva_calendar_core.ingest"]
