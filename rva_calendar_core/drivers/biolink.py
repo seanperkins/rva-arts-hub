@@ -209,11 +209,12 @@ class BioLinkDriver:
         self.fetch = fetch or SafeFetcher()
 
     def scrape(self, entry: dict) -> tuple[list, list]:
-        """Return ``(candidates, errors)`` for one watchlist entry."""
+        """Return ``(candidates, errors)``; raise when every ticket page failed."""
         hub_url = entry.get("hubUrl") or ""
         final_url, text = self.fetch(hub_url, HUB_HOSTS)
         candidates, errors = [], []
-        for link in extract_event_links(text, final_url):
+        links = extract_event_links(text, final_url)
+        for link in links:
             try:
                 page_url, page = self.fetch(link, EVENT_HOSTS)
                 events = parse_event_page(page, clean_url(page_url))
@@ -225,4 +226,6 @@ class BioLinkDriver:
                 for name in ("location", "address"):
                     event[name] = event.get(name) or entry.get(name) or ""
                 candidates.append(event)
+        if links and len(errors) == len(links):
+            raise ScrapeError(f"all {len(links)} ticket pages failed: {'; '.join(errors[:3])}")
         return candidates, errors

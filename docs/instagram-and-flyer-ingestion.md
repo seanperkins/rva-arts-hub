@@ -73,4 +73,4 @@ Images wait in `data/inbox/flyers/` while the model is unreachable and are retri
    - Request body: **File** = the converted image
 4. Add **Show Notification** with the response.
 
-Take a screenshot of the Instagram post, then share it to the shortcut. A `202` response means it was saved. Uploads are limited to 10 MB.
+Take a screenshot of the Instagram post, then share it to the shortcut. A `202` response means it was saved. Uploads are limited to 10 MB. Sharing the same image again with a different handle or scene replaces its pending entries.

@@ -166,6 +166,32 @@ class InboxTest(unittest.TestCase):
             self.assertFalse((self.inbox / "b.png").exists())
             (self.inbox / "a.png").unlink(missing_ok=True)
 
+    def test_upload_during_extraction_is_kept_and_its_correction_applied(self):
+        saved = flyer_ocr.store_upload(self.inbox, PNG, "", "burlesque")
+
+        def answer(content):
+            if len(client.calls) == 0:
+                flyer_ocr.store_upload(self.inbox, PNG, "", "drag-circus")
+            client.calls.append(content)
+            return json.dumps(FLYER)
+
+        client = FakeClient()
+        client.chat = answer
+        self.run_cli(client)
+        self.assertTrue(saved.exists(), "the later upload must stay in the inbox")
+        self.run_cli(client)
+        entry, = self.queue.entries()
+        self.assertEqual(entry["event"]["scene"], "drag-circus")
+        self.assertFalse(saved.exists())
+
+    def test_reupload_without_new_hints_is_not_extracted_again(self):
+        flyer_ocr.store_upload(self.inbox, PNG, "gallery5", "burlesque")
+        client = FakeClient()
+        self.run_cli(client)
+        flyer_ocr.store_upload(self.inbox, PNG)
+        self.run_cli(client)
+        self.assertEqual(len(client.calls), 1)
+
     def test_unusable_file_goes_to_failed(self):
         (self.inbox / "a.heic").write_bytes(b"heic")
         self.assertEqual(self.run_cli(FakeClient()), 1)

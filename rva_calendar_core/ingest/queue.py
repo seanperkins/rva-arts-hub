@@ -46,6 +46,15 @@ class QueueError(ValueError):
     """A queue operation was refused; no file was changed."""
 
 
+@contextmanager
+def file_lock(path: Path):
+    """Hold an exclusive advisory lock on ``path`` across processes and threads."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a+", encoding="utf-8") as guard:
+        fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
+        yield
+
+
 def clean_url(url) -> str:
     """Return a publishable http(s) URL without tracking parameters, or ``""``.
 
@@ -160,12 +169,8 @@ class InboxQueue:
 
     # ── Files ───────────────────────────────────────────────────────────────
 
-    @contextmanager
     def _locked(self):
-        self.pending_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.pending_path.with_name(".lock"), "a+", encoding="utf-8") as guard:
-            fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
-            yield
+        return file_lock(self.pending_path.with_name(".lock"))
 
     @staticmethod
     def _load(path: Path, keys: tuple) -> dict:
@@ -256,7 +261,8 @@ class InboxQueue:
     # ── Operations ──────────────────────────────────────────────────────────
 
     def stage(self, raw: dict, *, source_type: str, source_ref: str,
-              warnings: list | None = None, source_url: str = "", dry_run: bool = False) -> dict:
+              warnings: list | None = None, source_url: str = "", source_digest: str = "",
+              dry_run: bool = False) -> dict:
         """Queue one extracted event; return ``{"status": "staged"|"duplicate"|"past", ...}``."""
         event = sanitize_event(raw)
         warnings = list(warnings or [])
@@ -299,12 +305,21 @@ class InboxQueue:
                 "sourceType": source_type,
                 "sourceRef": " ".join(clean_text(str(source_ref)).split())[:300],
                 "sourceUrl": clean_url(source_url),
+                "sourceDigest": source_digest,
                 "extractedAt": format_utc(self.now()),
             }
             if not dry_run:
                 doc["pending"].append(entry)
                 atomic_write_json(self.pending_path, doc)
             return {"status": "staged", "id": entry_id, "title": event["title"], "entry": entry}
+
+    def withdraw(self, source_digest: str) -> None:
+        """Drop pending entries from one source so a corrected extraction can replace them."""
+        with self._locked():
+            doc = self._queue_doc()
+            doc["pending"] = [
+                entry for entry in doc["pending"] if entry.get("sourceDigest") != source_digest]
+            atomic_write_json(self.pending_path, doc)
 
     def entries(self) -> list:
         with self._locked():

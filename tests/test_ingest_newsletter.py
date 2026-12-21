@@ -77,6 +77,22 @@ class ParseTest(unittest.TestCase):
         self.assertEqual((len(messages), len(errors)), (1, 1))
 
 
+class TimeRangeTest(unittest.TestCase):
+    def test_printed_ranges_keep_both_endpoints(self):
+        for printed, expected in (
+            ("8pm to 11pm", ("20:00", "23:00")),
+            ("7:00 PM - 9:30 PM", ("19:00", "21:30")),
+            ("10pm until 1am", ("22:00", "01:00")),
+            ("11-1am", ("23:00", "01:00")),
+            ("11-1pm", ("11:00", "13:00")),
+            ("Doors 7pm, show 8pm", ("20:00", None)),
+        ):
+            message = parsed(body=f"Jan 30, 2027 - Puppet Slam at Gallery5, {printed}\n",
+                             subtype="plain")
+            (event, _), = newsletter.extract_events(message)
+            self.assertEqual((event["startTime"], event["endTime"]), expected, printed)
+
+
 class ModelTest(unittest.TestCase):
     def client(self, url):
         answer = {"events": [{"title": "Model Show", "date": "2027-02-06", "url": url,
@@ -109,6 +125,25 @@ class ModelTest(unittest.TestCase):
             self.assertFalse(state.exists())
 
 
+class ConcurrencyTest(unittest.TestCase):
+    def test_overlapping_runs_keep_both_checkpoints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = make_queue(Path(tmp))
+            state = Path(tmp) / "state.json"
+
+            def interrupted(content):
+                newsletter.ingest_messages(
+                    [parsed(message_id="<second@x>")], queue, state_path=state)
+                return '{"events": []}'
+
+            newsletter.ingest_messages(
+                [parsed(message_id="<first@x>")], queue, state_path=state,
+                client=MagicMock(chat=interrupted))
+            self.assertEqual(
+                newsletter.processed_keys(state),
+                {newsletter.message_key("<first@x>"), newsletter.message_key("<second@x>")})
+
+
 class CliTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -138,6 +173,18 @@ class CliTest(unittest.TestCase):
         self.assertEqual(self.queue.entries(), [])
         self.assertFalse(self.state.exists())
 
+    def test_unresolved_model_failure_is_a_failed_run(self):
+        (self.root / "mail" / "a.eml").write_bytes(eml(body="<p>Nothing dated</p>"))
+        env = {"MLX_BASE_URL": "http://127.0.0.1:1/v1", "MLX_MODEL": "m"}
+        with patch.dict("os.environ", env, clear=True), \
+                patch.object(newsletter.MlxClient, "chat",
+                             side_effect=ModelUnavailable("down")), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            code = ingest_newsletters.main(
+                ["--eml-dir", str(self.root / "mail")], self.queue, self.state)
+        self.assertEqual(code, 1)
+
     def test_jmap_requires_a_filter(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             ingest_newsletters.main(["--jmap"], self.queue, self.state)
@@ -157,25 +204,55 @@ class JmapTest(unittest.TestCase):
         opener.open.side_effect = responses
         return opener
 
+    def server(self, count):
+        """A fake JMAP endpoint holding ``count`` messages, newest first."""
+        def open_(request, timeout):
+            if not request.data:
+                document = self.SESSION
+            else:
+                responses, ids = [], []
+                for name, args, call_id in json.loads(request.data)["methodCalls"]:
+                    self.calls.append((name, args))
+                    if name == "Mailbox/get":
+                        result = {"list": [{"id": "box1", "name": "Venues"}]}
+                    elif name == "Email/query":
+                        every = [f"M{n}" for n in range(count)]
+                        ids = every[args["position"]:args["position"] + args["limit"]]
+                        result = {"ids": ids}
+                    else:
+                        result = {"list": [{
+                            "id": key, "messageId": [f"{key}@x"], "subject": key,
+                            "receivedAt": "2026-12-20T12:00:00Z",
+                            "htmlBody": [{"partId": "1", "type": "text/html"}],
+                            "bodyValues": {"1": {"value": "<p>Jan 9 show 8pm</p>"}},
+                        } for key in args.get("ids", ids)]}
+                    responses.append([name, result, call_id])
+                document = {"methodResponses": responses}
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = json.dumps(document).encode()
+            return response
+
+        self.calls = []
+        return MagicMock(open=MagicMock(side_effect=open_))
+
     def test_reads_only_the_filtered_mailbox(self):
-        mail = {"id": "M1", "messageId": ["a@b"], "subject": "News",
-                "from": [{"email": "v@example.org"}], "receivedAt": "2026-12-20T12:00:00Z",
-                "htmlBody": [{"partId": "1", "type": "text/html"}],
-                "bodyValues": {"1": {"value": "<p>Jan 9 show 8pm</p>"}}}
-        opener = self.opener(
-            self.SESSION,
-            {"methodResponses": [["Mailbox/get", {"list": [
-                {"id": "box1", "name": "Venues"}]}, "mailboxes"]]},
-            {"methodResponses": [["Email/query", {"ids": ["M1"]}, "query"],
-                                 ["Email/get", {"list": [mail]}, "get"]]})
-        message, = newsletter.JmapClient("tok", opener).messages(NOW, mailbox="venues")
-        self.assertEqual((message.message_id, message.text), ("a@b", "Jan 9 show 8pm"))
-        requests = [call.args[0] for call in opener.open.call_args_list]
-        methods = [name for request in requests[1:]
-                   for name, _, _ in json.loads(request.data)["methodCalls"]]
-        self.assertEqual(methods, ["Mailbox/get", "Email/query", "Email/get"])
-        query = json.loads(requests[2].data)["methodCalls"][0][1]
+        client = newsletter.JmapClient("tok", self.server(1))
+        message, = client.messages(NOW, mailbox="venues")
+        self.assertEqual((message.message_id, message.text), ("M0@x", "Jan 9 show 8pm"))
+        self.assertEqual(
+            {name for name, _ in self.calls}, {"Mailbox/get", "Email/query", "Email/get"})
+        query = next(args for name, args in self.calls if name == "Email/query")
         self.assertIn({"inMailbox": "box1"}, query["filter"]["conditions"])
+
+    def test_pages_past_processed_mail_and_bounds_each_body_batch(self):
+        client = newsletter.JmapClient("tok", self.server(120))
+        found = client.messages(
+            NOW, to="events@example.org", skip=lambda mid: int(mid[1:-2]) < 100)
+        self.assertEqual([m.message_id for m in found], [f"M{n}@x" for n in range(100, 120)])
+        self.assertEqual(len(client.messages(NOW, to="events@example.org")), 120)
+        bodies = [args["ids"] for name, args in self.calls
+                  if name == "Email/get" and args.get("fetchHTMLBodyValues")]
+        self.assertLessEqual(max(map(len, bodies)), newsletter.BODY_BATCH)
 
     def test_token_is_never_sent_elsewhere(self):
         for url in ("https://evil.example/api", "http://api.fastmail.com/x",

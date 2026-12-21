@@ -27,13 +27,16 @@ from .flyer_ocr import (
     ExtractionError, MlxClient, ModelUnavailable, model_candidate, parse_model_events,
     strict_opener,
 )
-from .queue import InboxQueue, clean_url, infer_year
+from .queue import InboxQueue, clean_url, file_lock, infer_year
 
 MAX_MESSAGE_BYTES = 2 * 1024 * 1024
 MAX_JMAP_RESPONSE_BYTES = 20 * 1024 * 1024
 MAX_EVENTS_PER_MESSAGE = 20
 MAX_MODEL_CHARS = 12000
 MAX_PROCESSED_IDS = 5000
+MAX_MESSAGES_PER_RUN = 500
+QUERY_PAGE = 50
+BODY_BATCH = 4
 SESSION_URL = "https://api.fastmail.com/jmap/session"
 _MAIL = "urn:ietf:params:jmap:mail"
 _USING = ["urn:ietf:params:jmap:core", _MAIL]
@@ -187,8 +190,12 @@ class JmapClient:
         return results
 
     def messages(self, now_utc: datetime, *, mailbox: str = "", to: str = "",
-                 since_days: int = 30, limit: int = 50) -> list:
-        """Recent messages in ``mailbox`` and/or addressed to ``to``."""
+                 since_days: int = 30, skip=None, limit: int = MAX_MESSAGES_PER_RUN) -> list:
+        """Messages in ``mailbox`` and/or sent to ``to``, newest first.
+
+        Every page of the query is listed; bodies are fetched only for message
+        ids that ``skip`` does not claim.
+        """
         if not (mailbox or to):
             raise JmapError("refusing to read all mail: give a mailbox or an alias")
         session = self._json(SESSION_URL)
@@ -208,24 +215,53 @@ class JmapClient:
             if len(ids) != 1:
                 raise JmapError(f"{len(ids)} mailboxes are named {mailbox!r}")
             conditions.append({"inMailbox": ids[0]})
-        results = self._call(api_url, [
-            ["Email/query", {
+        wanted = self._unseen_ids(
+            api_url, account, {"operator": "AND", "conditions": conditions}, skip, limit)
+        messages = []
+        for start in range(0, len(wanted), BODY_BATCH):
+            batch = wanted[start:start + BODY_BATCH]
+            results = self._call(api_url, [["Email/get", {
                 "accountId": account,
-                "filter": {"operator": "AND", "conditions": conditions},
-                "sort": [{"property": "receivedAt", "isAscending": False}],
-                "limit": limit,
-            }, "query"],
-            ["Email/get", {
-                "accountId": account,
-                "#ids": {"resultOf": "query", "name": "Email/query", "path": "/ids"},
+                "ids": batch,
                 "properties": ["id", "messageId", "subject", "from", "receivedAt",
                                "htmlBody", "textBody", "bodyValues"],
                 "fetchHTMLBodyValues": True,
                 "fetchTextBodyValues": True,
                 "maxBodyValueBytes": MAX_MESSAGE_BYTES,
-            }, "get"],
-        ])
-        return [_from_jmap(item, now_utc) for item in results["get"]["list"]]
+            }, "get"]])
+            messages.extend(_from_jmap(item, now_utc) for item in results["get"]["list"])
+        return messages
+
+    def _unseen_ids(self, api_url: str, account: str, query: dict, skip, limit: int) -> list:
+        listed, wanted = set(), []
+        while len(wanted) < limit:
+            results = self._call(api_url, [
+                ["Email/query", {
+                    "accountId": account,
+                    "filter": query,
+                    "sort": [{"property": "receivedAt", "isAscending": False}],
+                    "position": len(listed),
+                    "limit": QUERY_PAGE,
+                }, "query"],
+                ["Email/get", {
+                    "accountId": account,
+                    "#ids": {"resultOf": "query", "name": "Email/query", "path": "/ids"},
+                    "properties": ["id", "messageId"],
+                }, "get"],
+            ])
+            page = [key for key in results["query"]["ids"] if key not in listed]
+            if not page:
+                break
+            listed.update(page)
+            message_ids = {item["id"]: _jmap_message_id(item) for item in results["get"]["list"]}
+            wanted.extend(
+                key for key in page
+                if key in message_ids and not (skip and skip(message_ids[key])))
+        return wanted[:limit]
+
+
+def _jmap_message_id(item: dict) -> str:
+    return (item.get("messageId") or [item.get("id", "")])[0]
 
 
 def _from_jmap(item: dict, now_utc: datetime) -> NewsletterMessage:
@@ -234,8 +270,7 @@ def _from_jmap(item: dict, now_utc: datetime) -> NewsletterMessage:
     is_html = any(part.get("type") == "text/html" for part in parts)
     body = "\n".join(values.get(part.get("partId"), {}).get("value", "") for part in parts)
     sender = (item.get("from") or [{}])[0].get("email", "")
-    message_id = (item.get("messageId") or [item.get("id", "")])[0]
-    return _message(message_id, item.get("subject"), sender,
+    return _message(_jmap_message_id(item), item.get("subject"), sender,
                     parse_timestamp(item.get("receivedAt")) or now_utc, body, is_html)
 
 
@@ -255,7 +290,8 @@ _NUMERIC_DATE = re.compile(
     re.IGNORECASE)
 _TIME = re.compile(
     r"(?<![\d$/:.])(?P<hour>1[0-2]|0?[1-9])(?::(?P<minute>[0-5]\d))?"
-    r"(?:\s*(?:-|–|—|to)\s*(?P<hour2>1[0-2]|0?[1-9])(?::(?P<minute2>[0-5]\d))?)?"
+    r"(?:(?:\s*(?P<first>[ap])\.?m\.?)?\s*(?:-|–|—|\bto\b|\btill?\b|\buntil\b)\s*"
+    r"(?P<hour2>1[0-2]|0?[1-9])(?::(?P<minute2>[0-5]\d))?)?"
     r"\s*(?P<half>[ap])\.?m\b\.?",
     re.IGNORECASE)
 _LABEL = re.compile(r"^(?:where|venue|location)\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
@@ -310,13 +346,13 @@ def _times(text: str) -> tuple[str | None, str | None]:
 
     chosen = next((m for m in matches if "show" in before(m) or "start" in before(m)), None)
     chosen = chosen or next((m for m in matches if "doors" not in before(m)), matches[0])
-    half = chosen["half"]
+    half = chosen["half"].lower()
     if not chosen["hour2"]:
         return _clock(chosen["hour"], chosen["minute"], half), None
-    start = _clock(chosen["hour"], chosen["minute"], half)
+    start = _clock(chosen["hour"], chosen["minute"], chosen["first"] or half)
     end = _clock(chosen["hour2"], chosen["minute2"], half)
-    if start > end and half.lower() == "p":
-        start = _clock(chosen["hour"], chosen["minute"], "a")
+    if not chosen["first"] and start > end:
+        start = _clock(chosen["hour"], chosen["minute"], "a" if half == "p" else "p")
     return start, end
 
 
@@ -406,14 +442,30 @@ def extract_with_model(message: NewsletterMessage, client: MlxClient) -> list:
 
 # ── Ingest ──────────────────────────────────────────────────────────────────
 
+def message_key(message_id: str) -> str:
+    return hashlib.sha256(message_id.encode("utf-8", "replace")).hexdigest()
+
+
+def processed_keys(state_path) -> set:
+    return set((read_json(state_path) or {}).get("processed", []))
+
+
+def _record_processed(state_path, key: str) -> None:
+    """Add one key to the state on disk, keeping what other runs have written."""
+    state_path = Path(state_path)
+    with file_lock(state_path.with_name(f"{state_path.name}.lock")):
+        keys = (read_json(state_path) or {}).get("processed", [])
+        if key not in keys:
+            atomic_write_json(state_path, {"processed": [*keys, key][-MAX_PROCESSED_IDS:]})
+
+
 def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str = "",
                     client: MlxClient | None = None, dry_run: bool = False) -> list:
     """Stage events from unseen messages; return one report per new message."""
-    state = read_json(state_path) or {"processed": []}
-    seen = set(state["processed"])
+    seen = processed_keys(state_path)
     reports = []
     for message in messages:
-        key = hashlib.sha256(message.message_id.encode("utf-8", "replace")).hexdigest()
+        key = message_key(message.message_id)
         if key in seen:
             continue
         found, model_error = [], ""
@@ -434,6 +486,5 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
         reports.append({"subject": message.subject, "results": results, "error": model_error})
         if not (dry_run or model_error):
             seen.add(key)
-            state["processed"] = [*state["processed"], key][-MAX_PROCESSED_IDS:]
-            atomic_write_json(state_path, state)
+            _record_processed(state_path, key)
     return reports

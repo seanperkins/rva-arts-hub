@@ -7,7 +7,6 @@ parsed strictly and every event goes through the queue's own checks.
 from __future__ import annotations
 
 import base64
-import fcntl
 import hashlib
 import http.client
 import json
@@ -15,14 +14,13 @@ import os
 import tempfile
 import urllib.error
 import urllib.request
-from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from ..cache import atomic_write_json, format_utc, read_json
 from ..schema import DATE_RE, NY, TIME_RE
-from .queue import InboxQueue, QueueError, infer_year
+from .queue import InboxQueue, QueueError, file_lock, infer_year
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_MODEL_RESPONSE_BYTES = 1024 * 1024
@@ -191,40 +189,61 @@ def extract_flyer(data: bytes, client: MlxClient, anchor: date, scene: str = "",
     return [model_candidate(item, anchor, scene) for item in parse_model_events(answer)]
 
 
+def _pair_lock(inbox_dir: Path):
+    """Guards an image and its sidecar while either side reads, writes or moves them."""
+    return file_lock(inbox_dir / ".pair.lock")
+
+
 def store_upload(inbox_dir, data: bytes, handle: str = "", scene: str = "") -> Path:
     """Save an uploaded image under its content hash, with its hints beside it."""
     inbox_dir = Path(inbox_dir)
     name = hashlib.sha256(data).hexdigest()[:20] + _EXTENSIONS[sniff_image(data)]
     target = inbox_dir / name
-    atomic_write_json(target.with_suffix(".json"), {"handle": handle, "scene": scene})
-    handle_fd, tmp = tempfile.mkstemp(dir=inbox_dir, prefix=".rva-tmp-", suffix=".tmp")
-    try:
-        with os.fdopen(handle_fd, "wb") as stream:
-            stream.write(data)
-        os.replace(tmp, target)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
+    with _pair_lock(inbox_dir):
+        atomic_write_json(target.with_suffix(".json"), {"handle": handle, "scene": scene})
+        handle_fd, tmp = tempfile.mkstemp(dir=inbox_dir, prefix=".rva-tmp-", suffix=".tmp")
+        try:
+            with os.fdopen(handle_fd, "wb") as stream:
+                stream.write(data)
+            os.replace(tmp, target)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
     return target
 
 
-@contextmanager
-def _processing(inbox_dir: Path):
-    inbox_dir.mkdir(parents=True, exist_ok=True)
-    with open(inbox_dir / ".process.lock", "a+", encoding="utf-8") as guard:
-        fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
-        yield
+def _version(path: Path) -> tuple:
+    stamps = []
+    for item in (path, path.with_suffix(".json")):
+        try:
+            stat = item.stat()
+        except FileNotFoundError:
+            stamps.append(None)
+        else:
+            stamps.append((stat.st_ino, stat.st_mtime_ns))
+    return tuple(stamps)
 
 
-def _move(path: Path, folder: Path, digest: str) -> None:
-    folder.mkdir(exist_ok=True)
-    target = folder / path.name
-    if target.exists():
-        target = folder / f"{digest[:8]}-{path.name}"
-    os.replace(path, target)
-    sidecar = path.with_suffix(".json")
-    if sidecar.is_file():
-        os.replace(sidecar, target.with_suffix(".json"))
+def _read_pair(path: Path) -> tuple[bytes, dict, tuple]:
+    with _pair_lock(path.parent):
+        with open(path, "rb") as stream:
+            data = stream.read(MAX_IMAGE_BYTES + 1)
+        return data, read_json(path.with_suffix(".json")) or {}, _version(path)
+
+
+def _move(path: Path, folder: Path, digest: str, version: tuple) -> None:
+    """File the pair away, unless a newer upload replaced it while it was processed."""
+    with _pair_lock(path.parent):
+        if _version(path) != version:
+            return
+        folder.mkdir(exist_ok=True)
+        target = folder / path.name
+        if target.exists():
+            target = folder / f"{digest[:8]}-{path.name}"
+        os.replace(path, target)
+        sidecar = path.with_suffix(".json")
+        if sidecar.is_file():
+            os.replace(sidecar, target.with_suffix(".json"))
 
 
 def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str = "",
@@ -236,31 +255,36 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
     """
     inbox_dir = Path(inbox_dir)
     reports = []
-    with _processing(inbox_dir):
+    with file_lock(inbox_dir / ".process.lock"):
         manifest_path = inbox_dir / "processed" / "manifest.json"
         manifest = read_json(manifest_path) or {"files": {}}
         for path in sorted(inbox_dir.iterdir()):
             if (path.suffix.lower() not in IMAGE_SUFFIXES or path.is_symlink()
                     or not path.is_file() or path.name.startswith(".")):
                 continue
-            with open(path, "rb") as stream:
-                data = stream.read(MAX_IMAGE_BYTES + 1)
+            data, sidecar, version = _read_pair(path)
             digest = hashlib.sha256(data).hexdigest()
-            if digest in manifest["files"]:
-                reports.append({"file": path.name, "status": "seen"})
-                if not dry_run:
-                    _move(path, inbox_dir / "processed", digest)
-                continue
-            hints = read_json(path.with_suffix(".json")) or {}
-            source = handle or str(hints.get("handle") or "")
-            ref = f"{path.name} @{source}" if source else path.name
+            hints = {"scene": scene or str(sidecar.get("scene") or ""),
+                     "handle": handle or str(sidecar.get("handle") or "")}
+            record = manifest["files"].get(digest)
+            if record:
+                previous = record.get("hints", {})
+                if all(not value or value == previous.get(key) for key, value in hints.items()):
+                    reports.append({"file": path.name, "status": "seen"})
+                    if not dry_run:
+                        _move(path, inbox_dir / "processed", digest, version)
+                    continue
+                hints = {key: value or previous.get(key, "") for key, value in hints.items()}
+            ref = f"{path.name} @{hints['handle']}" if hints["handle"] else path.name
             try:
                 found = extract_flyer(
-                    data, client, queue.now().astimezone(NY).date(),
-                    scene or str(hints.get("scene") or ""), source)
+                    data, client, queue.now().astimezone(NY).date(), hints["scene"],
+                    hints["handle"])
+                if record and not dry_run:
+                    queue.withdraw(digest)
                 results = [
                     queue.stage(candidate, source_type="flyer", source_ref=ref,
-                                warnings=warnings, dry_run=dry_run)
+                                warnings=warnings, source_digest=digest, dry_run=dry_run)
                     for candidate, warnings in found
                 ]
             except ModelFailed as exc:
@@ -274,7 +298,7 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
             except ExtractionError as exc:
                 reports.append({"file": path.name, "status": "failed", "error": str(exc)})
                 if not dry_run:
-                    _move(path, inbox_dir / "failed", digest)
+                    _move(path, inbox_dir / "failed", digest, version)
                 continue
             reports.append({"file": path.name, "status": "processed", "results": results})
             if not dry_run:
@@ -282,7 +306,8 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                     "name": path.name,
                     "processedAt": format_utc(queue.now()),
                     "results": [result["status"] for result in results],
+                    "hints": hints,
                 }
-                _move(path, inbox_dir / "processed", digest)
+                _move(path, inbox_dir / "processed", digest, version)
                 atomic_write_json(manifest_path, manifest)
     return reports

@@ -122,6 +122,24 @@ class CliTest(unittest.TestCase):
         candidates, errors = biolink.BioLinkDriver(fetch).scrape({"hubUrl": HUB})
         self.assertEqual((len(candidates), len(errors)), (1, 1))
 
+    def test_entry_whose_ticket_pages_all_fail_is_a_failed_run(self):
+        def fetch(url, allowed):
+            if url == HUB:
+                return url, HUB_PAGE
+            raise ScrapeError("boom")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            watchlist = Path(tmp) / "watch.json"
+            watchlist.write_text(json.dumps(
+                {"entries": [{"id": "example", "hubUrl": HUB, "scene": "burlesque"}]}),
+                encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                code = ingest_biolinks.main(
+                    ["--watchlist", str(watchlist)], make_queue(Path(tmp)),
+                    biolink.BioLinkDriver(fetch))
+        self.assertEqual(code, 1)
+        self.assertIn("boom", err.getvalue())
+
     def test_committed_watchlist_is_well_formed(self):
         entries = json.loads(ingest_biolinks.WATCHLIST.read_text(encoding="utf-8"))["entries"]
         self.assertEqual(len({entry["id"] for entry in entries}), len(entries))
