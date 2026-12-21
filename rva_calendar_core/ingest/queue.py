@@ -133,12 +133,8 @@ def _confidence(event: dict, warnings: list) -> float:
     return round(max(0.0, score - 0.1 * len(warnings)), 2)
 
 
-def _comparable(row: dict) -> dict:
-    return normalize_event(row)
-
-
 def _is_duplicate(event: dict, other: dict) -> bool:
-    a, b = _comparable(event), _comparable(other)
+    a, b = normalize_event(event), normalize_event(other)
     if not a["date"] or a["date"] != b["date"]:
         return False
     if a.get("scene") != b.get("scene"):
