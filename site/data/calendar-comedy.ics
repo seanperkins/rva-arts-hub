@@ -24,23 +24,23 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comedy-2026-12-19-1900-csz-richmond-eab16f77@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20261219T190000
-DTEND;TZID=America/New_York:20270227T235959
+UID:comedy-2026-12-26-0000-csz-richmond-511aceef@rva-arts-hub
+DTSTAMP:20261221T080834Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
 SUMMARY:ComedySportz
 LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
   23294
-DESCRIPTION:Fun\, fast-paced\, competitive improvisational comedy where aud
- ience suggestions drive the action. Saturday 7:00pm shows.\n\nCost: $5.00 
- - $12.00\n\nMore info: https://plugin.vbotickets.com/v5.0/event.asp?eid=55
- 759&s=1c3c03f2-002e-4ee5-916a-e02328bf42cd
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=1c3c03f2-002e-
- 4ee5-916a-e02328bf42cd
+DESCRIPTION:Fast-paced\, competitive improvisational comedy driven by audie
+ nce suggestions. The ticket page lists a run from Dec 26\, 2026 to Mar 6\,
+  2027.\n\nCost: $5.00 - $12.00\n\nMore info: https://plugin.vbotickets.com
+ /v5.0/event.asp?eid=55759&s=33299862-8a63-43e5-8429-3f04fa003656
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=33299862-8a63-
+ 43e5-8429-3f04fa003656
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20261226T210000
 DTEND;TZID=America/New_York:20261226T223000
 SUMMARY:Champions Comedy: Home for the Holidays!
@@ -53,14 +53,52 @@ DESCRIPTION:Warm up your holiday night with a fantastic showcase of Virgini
   a drink\, some snacks that aren't gravy-flavored\, and enjoy a top tier n
  ight of live stand-up comedy! Host: Sarah Ahmed Full Line-up: Mia Ross Bla
  ke Carlson Erica Dee Nadine Donnachie Taylor O’Sullivan Headliner - Lucy
-  Bonino PG-13 content Tickets $15 ($7 at door w/ student ID)\n\nCost: $15.
+  Bonino Meet the Headliner! Lucy Bonino is a Richmond-based stand-up comed
+ ian\, as hilarious as she is wonderful. Lucy's comedy is sharp and opinion
+ ated\; never what you expect and exactly what you want - she is a crowd fa
+ ve. Lucy performs regularly at Coalition Theater and Funny Bone in Richmon
+ d\, in addition to the many stages and local businesses who feature Bonino
+  on prime comedy showcases. Her comedy festival credits include San Franci
+ sco Sketchfest and Roanoke Comedy Fest. You could also find Lucy hosting h
+ er monthly showcase at Buskey Cider\, and follow her on Instagram at @lucy
+ bonino. PG-13 content Tickets $15 ($7 at door w/ student ID)\n\nCost: $15.
  00\n\nMore info: https://rvacomedy.com/show/champions-comedy-home-for-the-
  holidays-2/
 URL:https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2026-12-26-2130-csz-richmond-5c3142a3@rva-arts-hub
+DTSTAMP:20261221T080834Z
+DTSTART;TZID=America/New_York:20261226T213000
+DTEND;TZID=America/New_York:20261226T230000
+SUMMARY:Humbug: An Improvised Christmas Carol
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:A completely made-up improvised retelling of Dickens's A Christ
+ mas Carol\, built from audience suggestions. Ages 13 and up.\n\nCost: $11.
+ 00 (includes $1.00 fee)\n\nMore info: https://plugin.vbotickets.com/v5.0/e
+ vent.asp?eid=216328&s=33299862-8a63-43e5-8429-3f04fa003656
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=33299862-8a63
+ -43e5-8429-3f04fa003656
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
+DTSTAMP:20261221T080834Z
+DTSTART;TZID=America/New_York:20270101T183000
+DTEND;TZID=America/New_York:20270101T193000
+SUMMARY:Improv Jam
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:A featured stand-up set followed by an open improv jam where an
+ yone can put their name in the hat. Ages 18 and up.\n\nCost: $12.00 (inclu
+ des $1.00 fee)\n\nMore info: https://plugin.vbotickets.com/v5.0/event.asp?
+ eid=216331&s=A869F815-D272-4A02-870A-0D79A77D6BF1
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=A869F815-D272
+ -4A02-870A-0D79A77D6BF1
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270109T173000
 DTEND;TZID=America/New_York:20270109T183000
 SUMMARY:The Saturday Matinee
@@ -109,58 +147,58 @@ URL:https://rvacomedy.com/show/the-saturday-matinee-7/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270121T190000
 DTEND;TZID=America/New_York:20270121T203000
 SUMMARY:Ryan Conner
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Ryan Conner. Ages 21+.\n\nCost: $27.00\n\nMore in
- fo: https://calendar.richmondcultureworks.org/events/ryan-conner/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nMore info: https://c
+ alendar.richmondcultureworks.org/events/ryan-conner/
 URL:https://calendar.richmondcultureworks.org/events/ryan-conner/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270124T180000
 DTEND;TZID=America/New_York:20270124T193000
 SUMMARY:Dale Elliott Jr.
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Dale Elliott Jr. Ages 21+.\n\nCost: $48.00\n\nMor
- e info: https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nCost: $48.00\n\nMore
+  info: https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 URL:https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270127T190000
 DTEND;TZID=America/New_York:20270127T203000
 SUMMARY:Gareth Reynolds
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Gareth Reynolds. Ages 21+.\n\nCost: $27.00\n\nMor
- e info: https://calendar.richmondcultureworks.org/events/gareth-reynolds/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nCost: $27.00\n\nMore
+  info: https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 URL:https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270129T190000
-DTEND;TZID=America/New_York:20270130T203000
+DTEND;TZID=America/New_York:20270130T235959
 SUMMARY:Red Grant
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Red Grant. Shows Jan 29 at 7:00 PM and 9:45 PM\, 
- and Jan 30 at 6:30 PM and 9:15 PM. Ages 21+.\n\nCost: $32.00\n\nMore info:
-  https://calendar.richmondcultureworks.org/events/red-grant/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone\, Jan 29-30.\n\nCost: $3
+ 2.00\n\nMore info: https://calendar.richmondcultureworks.org/events/red-gr
+ ant/
 URL:https://calendar.richmondcultureworks.org/events/red-grant/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-29-1930-coalition-theater-65e0f3fd@rva-arts-hub
-DTSTAMP:20261218T131505Z
-DTSTART;TZID=America/New_York:20270129T193000
-DTEND;TZID=America/New_York:20270129T203000
+UID:comedy-2027-01-29-2100-coalition-theater-44aaf257@rva-arts-hub
+DTSTAMP:20261221T080834Z
+DTSTART;TZID=America/New_York:20270129T210000
+DTEND;TZID=America/New_York:20270129T223000
 SUMMARY:Benny Feldman
 LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
 DESCRIPTION:Benny Feldman returns to Coalition for another night of stand-u
@@ -172,91 +210,99 @@ DESCRIPTION:Benny Feldman returns to Coalition for another night of stand-u
  rt of their 2023 Stand-Up Featuring series\, and performed at the Netflix 
  is a Joke Festival in 2024. You can catch Feldman on tour\, migrating acro
  ss America like a monarch butterfly.\n\nCost: $20.00\n\nMore info: https:/
- /rvacomedy.com/show/benny-feldman-2/
-URL:https://rvacomedy.com/show/benny-feldman-2/
+ /rvacomedy.com/show/benny-feldman-3/
+URL:https://rvacomedy.com/show/benny-feldman-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-03-0000-bridge9-theater-4b9d5a77@rva-arts-hub
+DTSTAMP:20261221T080834Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Closing Night (improvised musical)
+LOCATION:Firehouse\, Richmond\, VA
+DESCRIPTION:Two-act musical improvised entirely from audience suggestions. 
+ The listing says 'Back February 3\, 2027 at Firehouse'.\n\nMore info: http
+ s://www.bridge9theater.com/shows
+URL:https://www.bridge9theater.com/shows
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270204T190000
 DTEND;TZID=America/New_York:20270207T203000
 SUMMARY:Craig Robinson
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Craig Robinson at Funny Bone. Shows Feb 4 to Feb 
- 7\, including multiple shows on Feb 5 and 6. Feb 7 is 6:00 PM to 7:00 PM.\
- n\nMore info: https://calendar.richmondcultureworks.org/events/craig-robin
- son/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone\, Feb 4-7.\n\nMore info:
+  https://calendar.richmondcultureworks.org/events/craig-robinson/
 URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-10-2000-cultureworks-comedy-588acca6@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270210T200000
 DTEND;TZID=America/New_York:20270306T220000
 SUMMARY:Messy White Gays
 LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
  0
-DESCRIPTION:Run at Richmond Triangle Players from Feb 10 to Mar 6\, 2027. T
- he calendar lists it under Comedy & Improv. Ages 13+ and 21+.\n\nCost: $15
-  student tickets\, $50 regular tickets\n\nMore info: https://calendar.rich
- mondcultureworks.org/events/messy-white-gays/
+DESCRIPTION:Listed under Comedy & Improv\, Feb 10 - Mar 6.\n\nCost: $15 Stu
+ dent Tickets\; $50 Regular Tickets\; Pay What You Will Show on March 3 ($5
+  Minimum)\; Group Discounts Available\n\nMore info: https://calendar.richm
+ ondcultureworks.org/events/messy-white-gays/
 URL:https://calendar.richmondcultureworks.org/events/messy-white-gays/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270211T190000
 DTEND;TZID=America/New_York:20270211T203000
 SUMMARY:Rocky Dale Davis
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Rocky Dale Davis at Funny Bone.\n\nMore info: htt
- ps://calendar.richmondcultureworks.org/events/rocky-dale-davis/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nMore info: https://c
+ alendar.richmondcultureworks.org/events/rocky-dale-davis/
 URL:https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270220T183000
 DTEND;TZID=America/New_York:20270220T200000
 SUMMARY:Shapel Lacey
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Shapel Lacey at Funny Bone. A second show runs 9:
- 15 PM to 10:45 PM.\n\nMore info: https://calendar.richmondcultureworks.org
- /events/shapel-lacey/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nMore info: https://c
+ alendar.richmondcultureworks.org/events/shapel-lacey/
 URL:https://calendar.richmondcultureworks.org/events/shapel-lacey/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270226T190000
 DTEND;TZID=America/New_York:20270227T203000
 SUMMARY:Geoffrey Asmus
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Geoffrey Asmus at Funny Bone. Feb 26 shows at 7:0
- 0 PM and 9:45 PM. Feb 27 shows at 6:30 PM and 9:15 PM.\n\nMore info: https
- ://calendar.richmondcultureworks.org/events/geoffrey-asmus/
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone\, Feb 26-27.\n\nMore inf
+ o: https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-28-2000-cultureworks-comedy-c1a5edd2@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
 SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
 LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
-DESCRIPTION:Comedy tour stop at Dominion Energy Center.\n\nMore info: https
- ://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-
- world-comedy-tour/
+DESCRIPTION:Seventh solo stand-up tour. Ages 16+.\n\nMore info: https://cal
+ endar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-
+ comedy-tour/
 URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
  -bitter-world-comedy-tour/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270306T190000
 DTEND;TZID=America/New_York:20270306T203000
 SUMMARY:Charlie Flynn Live in Richmond
@@ -277,7 +323,7 @@ URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
-DTSTAMP:20261218T131505Z
+DTSTAMP:20261221T080834Z
 DTSTART;TZID=America/New_York:20270508T093000
 DTEND;TZID=America/New_York:20270509T163000
 SUMMARY:Clown Weekend

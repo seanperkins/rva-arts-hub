@@ -1,368 +1,25 @@
 {
-  "lastUpdated": "2026-12-18T13:15:05Z",
+  "lastUpdated": "2026-12-21T08:08:34Z",
   "hasManual": false,
   "events": [
     {
-      "source": "csz-richmond",
-      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
-      "title": "ComedySportz",
-      "date": "2026-12-19",
-      "startTime": "19:00",
-      "endTime": null,
-      "location": "CSz Richmond Theater",
-      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$5.00 - $12.00",
-      "costValue": 5,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=1c3c03f2-002e-4ee5-916a-e02328bf42cd",
-      "description": "Fun, fast-paced, competitive improvisational comedy where audience suggestions drive the action. Saturday 7:00pm shows.",
-      "tags": [
-        "comedy",
-        "improv",
-        "ComedySportz"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": "2027-02-27",
-      "scene": "comedy",
-      "sceneLabel": "Comedy & Improv",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "8906 w broad st ste h richmond va 23294",
-      "id": "comedy:csz-richmond:2026-12-19:1900:8d1b8b6e"
-    },
-    {
-      "source": "rvadance-saturdays",
-      "sourceUrl": "https://www.rvadance.net/saturdays",
-      "title": "RVA Dance Studio LLC",
-      "date": "2026-12-19",
-      "startTime": "20:30",
-      "endTime": "00:00",
-      "location": "ALOFT Richmond",
-      "address": "3939 Duckling Drive, Glen Allen, VA 23060",
-      "cost": "$7",
-      "costValue": 7,
-      "url": "https://www.rvadance.net/saturdays",
-      "description": "• Saturdays 8:30pm-12am\n• Playing Salsa, Bachata, Merengue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060",
-      "danceStyles": [
-        "salsa"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "recurring": true,
-      "recurringSchedule": "every-saturday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "3939 duckling dr glen allen va 23060",
-      "id": "dance:rvadance-saturdays:2026-12-19:2030:623f4e99"
-    },
-    {
-      "source": "eventbrite",
-      "sourceUrl": "https://www.eventbrite.com/d/va--richmond/figure-drawing/",
-      "title": "Figure Drawing Open Session - December 20, 2026",
-      "date": "2026-12-20",
-      "startTime": "13:00",
-      "endTime": "16:00",
-      "location": "Art Works Inc",
-      "address": "320 Hull Street, Richmond, VA 23224",
-      "cost": "Paid (price not shown in page data)",
-      "costValue": null,
-      "url": "https://www.eventbrite.com/e/figure-drawing-open-session-december-20-2026-tickets-1979903053330",
-      "description": "Open Figure Drawing Session",
-      "tags": [
-        "open-session"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "figure-drawing",
-      "sceneLabel": "Figure Drawing",
-      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "venueKey": "320 hull st richmond va 23224",
-      "id": "figure-drawing:eventbrite:2026-12-20:1300:5e8578cb"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner East Coast Swing",
-      "date": "2026-12-20",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "east-coast-swing"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1800:e76911e3"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly",
-      "date": "2026-12-20",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "hustle"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1800:cc230f58"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Waltz",
-      "date": "2026-12-20",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1800:b4f9f2fe"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner West Coast Swing",
-      "date": "2026-12-20",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "west-coast-swing"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1800:20dabcb0"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "TDS Holiday Dance",
-      "date": "2026-12-20",
-      "startTime": "18:00",
-      "endTime": "21:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "TDS Holiday Dance — Sunday Dec 20, 6-9pm, TDS Holiday Lesson/Dance",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1800:5028cc9a"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Ballroom Mix with Bill Irwin",
-      "date": "2026-12-20",
-      "startTime": "19:00",
-      "endTime": "21:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$10 (includes 6pm beginner class)",
-      "costValue": 10,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1900:5dfe30c9"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — California Mix with Mike Recant",
-      "date": "2026-12-20",
-      "startTime": "19:00",
-      "endTime": "21:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$10 (includes 6pm beginner class)",
-      "costValue": 10,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "California Mix with Mike Recant. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1900:ebe8749c"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Country Mix with Becky Feuerborn",
-      "date": "2026-12-20",
-      "startTime": "19:00",
-      "endTime": "21:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$10 (includes 6pm beginner class)",
-      "costValue": 10,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Country Mix with Becky Feuerborn. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
-      "danceStyles": [
-        "two-step"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1900:69216a51"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Holiday Mix with Bing Bing Brown",
-      "date": "2026-12-20",
-      "startTime": "19:00",
-      "endTime": "21:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$10 (includes 6pm beginner class)",
-      "costValue": 10,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2026-12-20:1900:76470e40"
-    },
-    {
       "source": "scrap-rva",
       "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
-      "title": "Camp SCRAP: Winter Camp! Ages 9-12 - Dec 21st & 22nd",
+      "title": "Camp SCRAP: Winter Camp! ★ Ages 9-12 ★ Dec 21st & 22nd",
       "date": "2026-12-21",
       "startTime": "12:00",
       "endTime": "16:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "2-Day Package $95; Single Day $55; Early Bird $85 (ended Nov 30)",
+      "cost": "2-Day Package $95 (early bird $85); Single Day $55",
       "costValue": 55,
       "url": "https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-and-22nd",
-      "description": "Two-day winter-themed art and craft camp for youth ages 9-12. Daily drop-off is 12:00-12:15pm and pick-up is 4:00-4:15pm. The ticket page says sales ran through Dec 16 at noon.",
+      "description": "Two days of winter-themed art-making and crafts for youth ages 9-12. Campers take home their own creations. Daily schedule: drop-off 12:00-12:15pm, pick-up 4:00-4:15pm. Ticket sales were listed as available through Dec 16, 2026.",
       "tags": [
         "camp",
         "youth",
         "craft",
+        "creative reuse",
         "winter"
       ],
       "status": "confirmed",
@@ -438,11 +95,11 @@
       "sourceUrl": "https://www.falloutrva.com/",
       "title": "Pantheon: Colosseum",
       "date": "2026-12-22",
-      "startTime": "20:00",
+      "startTime": "21:00",
       "endTime": "23:00",
       "location": "Fallout",
       "address": "117 N 18th Street, Richmond, VA 23223",
-      "cost": "$7 advance, $10 at the door",
+      "cost": "$7 Advance, $10 at the Door",
       "costValue": 7,
       "url": "https://sickening.events/e/colosseum",
       "description": "Pantheon is a celebration of Alternative Drag, hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.",
@@ -457,7 +114,7 @@
       "sceneLabel": "Drag & Circus",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "117 n 18th st richmond va 23223",
-      "id": "drag-circus:fallout-rva:2026-12-22:2000:b907b0cb"
+      "id": "drag-circus:fallout-rva:2026-12-22:2100:f422c790"
     },
     {
       "source": "arthurmurray",
@@ -576,6 +233,34 @@
       "id": "dance:rvadance-fridays:2026-12-25:2030:dc53aefb"
     },
     {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2026-12-26",
+      "startTime": null,
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$5.00 - $12.00",
+      "costValue": 5,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=33299862-8a63-43e5-8429-3f04fa003656",
+      "description": "Fast-paced, competitive improvisational comedy driven by audience suggestions. The ticket page lists a run from Dec 26, 2026 to Mar 6, 2027.",
+      "tags": [
+        "comedy",
+        "improv",
+        "comedysportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "comedy",
+      "sceneLabel": "Comedy & Improv",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "8906 w broad st ste h richmond va 23294",
+      "id": "comedy:csz-richmond:2026-12-26:0000:bfe746a4"
+    },
+    {
       "source": "tadams",
       "sourceUrl": "https://tadamsva.org/dances/",
       "title": "No 4th Saturday Dance 12/26/2026",
@@ -603,6 +288,33 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "2300 john rolfe pkwy henrico va 23233",
       "id": "dance:tadams:2026-12-26:0000:fd244002"
+    },
+    {
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Saturday Drag Show at Godfreys (post-Christmas)",
+      "date": "2026-12-26",
+      "startTime": "20:00",
+      "endTime": "02:00",
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Nightlife feed post: \"Christmas may be over, but the queens aren't done serving! Join us Saturday, December 26th, for another fabulo...\" (text truncated). Nightly drag shows with DJs and dancing; the page lists doors and happy hour at 8pm, DJs at 9pm and showtime at 11pm.",
+      "tags": [
+        "drag",
+        "nightlife"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "308 e grace st richmond va 23219",
+      "id": "drag-circus:godfreys-rva:2026-12-26:2000:dcb07e5e"
     },
     {
       "source": "rvadance-saturdays",
@@ -645,7 +357,7 @@
       "sourceUrl": "https://rvacomedy.com/upcoming/",
       "title": "Champions Comedy: Home for the Holidays!",
       "costValue": 15.0,
-      "description": "Warm up your holiday night with a fantastic showcase of Virginia stand-up comedy. Need a fun escape from the decorating, the turkey, or the robust snoring coming outta Grandpa? Whether you're running away from home or looking for something great to do with the family, we've got you covered. Accessible, welcoming, and hearty laughs guaranteed. Come grab a drink, some snacks that aren't gravy-flavored, and enjoy a top tier night of live stand-up comedy! Host: Sarah Ahmed Full Line-up: Mia Ross Blake Carlson Erica Dee Nadine Donnachie Taylor O’Sullivan Headliner - Lucy Bonino PG-13 content Tickets $15 ($7 at door w/ student ID)",
+      "description": "Warm up your holiday night with a fantastic showcase of Virginia stand-up comedy. Need a fun escape from the decorating, the turkey, or the robust snoring coming outta Grandpa? Whether you're running away from home or looking for something great to do with the family, we've got you covered. Accessible, welcoming, and hearty laughs guaranteed. Come grab a drink, some snacks that aren't gravy-flavored, and enjoy a top tier night of live stand-up comedy! Host: Sarah Ahmed Full Line-up: Mia Ross Blake Carlson Erica Dee Nadine Donnachie Taylor O’Sullivan Headliner - Lucy Bonino Meet the Headliner! Lucy Bonino is a Richmond-based stand-up comedian, as hilarious as she is wonderful. Lucy's comedy is sharp and opinionated; never what you expect and exactly what you want - she is a crowd fave. Lucy performs regularly at Coalition Theater and Funny Bone in Richmond, in addition to the many stages and local businesses who feature Bonino on prime comedy showcases. Her comedy festival credits include San Francisco Sketchfest and Roanoke Comedy Fest. You could also find Lucy hosting her monthly showcase at Buskey Cider, and follow her on Instagram at @lucybonino. PG-13 content Tickets $15 ($7 at door w/ student ID)",
       "tags": [
         "champions",
         "coalition",
@@ -658,6 +370,7 @@
         "local",
         "rvacomedy",
         "standup",
+        "Comedy & Improv",
         "stand-up"
       ],
       "status": "confirmed",
@@ -671,6 +384,34 @@
       "id": "comedy:coalition-theater:2026-12-26:2100:0f341a73"
     },
     {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Humbug: An Improvised Christmas Carol",
+      "date": "2026-12-26",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$11.00 (includes $1.00 fee)",
+      "costValue": 11,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=33299862-8a63-43e5-8429-3f04fa003656",
+      "description": "A completely made-up improvised retelling of Dickens's A Christmas Carol, built from audience suggestions. Ages 13 and up.",
+      "tags": [
+        "comedy",
+        "improv",
+        "holiday"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "comedy",
+      "sceneLabel": "Comedy & Improv",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "8906 w broad st ste h richmond va 23294",
+      "id": "comedy:csz-richmond:2026-12-26:2130:d8d4017c"
+    },
+    {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
       "title": "THE GRAND BUDAPEST HOTEL (2014)",
@@ -682,7 +423,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz",
-      "description": "Robert Altman's 1971 Western drama. A gambler and a prostitute become business partners in a remote mining town. Doors open 1:30 PM, with a Mighty WurliTzer performance before the film.",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -708,12 +449,13 @@
       "cost": "$25, all materials provided",
       "costValue": 25,
       "url": "https://events.humanitix.com/sashiko-inspired-visible-mending-12-27",
-      "description": "Visible mending workshop for ages 18+. A second session runs the same day from 1pm to 3pm. Taught by Sue L.",
+      "description": "Ages 18+. Visible mending workshop for well-loved garments. Taught by instructor Sue L. All supplies included.",
       "tags": [
-        "craft",
         "workshop",
         "mending",
-        "sewing"
+        "sashiko",
+        "craft",
+        "creative reuse"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -724,6 +466,36 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "322 w brookland park blvd richmond va 23222",
       "id": "makers:scrap-rva:2026-12-27:1100:acd15bf3"
+    },
+    {
+      "source": "scrap-rva",
+      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
+      "title": "Sashiko Inspired Visible Mending 12/27",
+      "date": "2026-12-27",
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "location": "SCRAP RVA",
+      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+      "cost": "$25, all materials provided",
+      "costValue": 25,
+      "url": "https://events.humanitix.com/sashiko-inspired-visible-mending-12-27",
+      "description": "Ages 18+. Second session of the visible mending workshop. Taught by instructor Sue L. All supplies included.",
+      "tags": [
+        "workshop",
+        "mending",
+        "sashiko",
+        "craft",
+        "creative reuse"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "makers",
+      "sceneLabel": "Makers & Galleries",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "322 w brookland park blvd richmond va 23222",
+      "id": "makers:scrap-rva:2026-12-27:1300:4397d617"
     },
     {
       "source": "dancespace",
@@ -998,12 +770,12 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6",
-      "description": "",
+      "description": "Joel and Ethan Coen's crime drama (R, 1h 38m). Doors open 6:30 PM, with a Mighty WurliTzer performance before the film. No refunds.",
       "tags": [
         "Indie Film"
       ],
       "status": "confirmed",
-      "registrationStatus": "unknown",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null,
       "scene": "film",
@@ -1053,7 +825,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/eyes-wide-shut-1999-wmmkwj",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -1153,6 +925,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "2880 mountain rd glen allen va 23060",
       "id": "dance:rigbysjig:2026-12-31:1930:f1fe1ff1"
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Improv Jam",
+      "date": "2027-01-01",
+      "startTime": "18:30",
+      "endTime": "19:30",
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$12.00 (includes $1.00 fee)",
+      "costValue": 12,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=A869F815-D272-4A02-870A-0D79A77D6BF1",
+      "description": "A featured stand-up set followed by an open improv jam where anyone can put their name in the hat. Ages 18 and up.",
+      "tags": [
+        "comedy",
+        "improv",
+        "open-mic"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "comedy",
+      "sceneLabel": "Comedy & Improv",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "8906 w broad st ste h richmond va 23294",
+      "id": "comedy:csz-richmond:2027-01-01:1830:c9d7c3db"
     },
     {
       "source": "rvadance-fridays",
@@ -1282,7 +1082,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges-2008-907stf",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -1619,32 +1419,6 @@
       "id": "dance:rvaswing:2027-01-05:1900:00fbd269"
     },
     {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "CRASH (1996)",
-      "date": "2027-01-06",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crash-1996-s51lfe",
-      "description": "",
-      "tags": [
-        "Indie Film"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-06:0000:74c176f3"
-    },
-    {
       "source": "parkrva-line",
       "sourceUrl": "https://www.thepark.com/line-dancing/",
       "title": "Line Dancing",
@@ -1685,7 +1459,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-thread-2017-43g2j9",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -1878,32 +1652,6 @@
       "id": "dance:rvadance-saturdays:2027-01-09:2030:a1bdb8f0"
     },
     {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "SNATCH (2000)",
-      "date": "2027-01-10",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/snatch-2000-ikqh0f",
-      "description": "",
-      "tags": [
-        "Indie Film"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-10:0000:21799b7a"
-    },
-    {
       "source": "vmfa-film",
       "sourceUrl": "https://www.vmfa.museum/calendar/",
       "title": "Film | Van Gogh",
@@ -1915,11 +1663,10 @@
       "cost": "Member $5; General Admission $8",
       "costValue": 8,
       "url": "https://www.vmfa.museum/events/film-van-gogh",
-      "description": "Maurice Pialat's 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented alongside the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.",
+      "description": "Maurice Pialat's 1991 film (158 mins, rated R) about Vincent van Gogh's final 70 days in Auvers-sur-Oise. Presented with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.",
       "tags": [
         "film",
-        "screening",
-        "indie film"
+        "screening"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2230,7 +1977,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996-2skvo6",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -2274,32 +2021,6 @@
       "id": "dance:parkrva-line:2027-01-13:2300:e267bdd0"
     },
     {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "MAGNOLIA (1999)",
-      "date": "2027-01-14",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-1999-kxkmhb",
-      "description": "",
-      "tags": [
-        "Indie Film"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-14:0000:43655fc3"
-    },
-    {
       "source": "rigbysjig",
       "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
       "title": "$5 Dance Party",
@@ -2336,11 +2057,11 @@
       "startTime": "18:30",
       "endTime": null,
       "location": "Virginia Museum of Fine Arts, Leslie Cheek Theater",
-      "address": "Richmond, VA",
-      "cost": "$8 admission; $5 VMFA members (tickets at door and in advance)",
+      "address": "200 N Arthur Ashe Blvd, Richmond, VA 23220",
+      "cost": "$8 / VMFA members $5 (tickets at door and in advance)",
       "costValue": 8,
       "url": "https://www.jamesriverfilm.org/",
-      "description": "Finalists Awards Screening for the James River Short Film Showcase. Awards judge: Todd Raviotta, filmmaker and educator.",
+      "description": "Finalists awards screening for the James River Film Society's juried short film competition. Awards judge: Todd Raviotta, filmmaker and educator.",
       "tags": [
         "indie film",
         "short films",
@@ -2353,8 +2074,8 @@
       "scene": "film",
       "sceneLabel": "Indie Film",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "richmond va",
-      "id": "film:james-river-film:2027-01-15:1830:f7a0fa6e"
+      "venueKey": "200 n arthur ashe blvd richmond va 23220",
+      "id": "film:james-river-film:2027-01-15:1830:92418779"
     },
     {
       "source": "rvadance-fridays",
@@ -2384,32 +2105,6 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "3939 duckling dr glen allen va 23060",
       "id": "dance:rvadance-fridays:2027-01-15:2030:034a3f33"
-    },
-    {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "BURN AFTER READING (2008)",
-      "date": "2027-01-17",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/burn-after-reading-2008-bdaw1h",
-      "description": "",
-      "tags": [
-        "Indie Film"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-17:0000:c1e3517d"
     },
     {
       "source": "visarts",
@@ -2449,7 +2144,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-drunk-love-2002-37en78",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -2474,12 +2169,12 @@
       "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
       "cost": "Member Free",
       "costValue": null,
-      "url": "https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation",
-      "description": "Screening of the documentary Have You Seen My Gods? about the search for the stolen gods of Kathmandu. A 30-minute conversation and Q&A with director Amitabh Joshi and producer Bibhakar Shakya follows the roughly one-hour film.",
+      "url": "https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238",
+      "description": "Screening of the documentary Have You Seen My Gods?, about the search for the stolen gods of Kathmandu. A conversation and Q&A with director Amitabh Joshi and producer Bibhakar Shakya follows.",
       "tags": [
         "film",
         "screening",
-        "cinema talk",
+        "talk",
         "documentary"
       ],
       "status": "confirmed",
@@ -2501,13 +2196,13 @@
       "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "$27.00",
-      "costValue": 27,
+      "cost": "",
+      "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/ryan-conner/",
-      "description": "Stand-up from Ryan Conner. Ages 21+.",
+      "description": "Stand-up comedy at Richmond Funny Bone.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2531,7 +2226,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Opening reception with new exhibitions, live music and an evening with the artists. Featured: 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Parking is free.",
+      "description": "New exhibitions including 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and Community Bridge Project artist Florence Odessa Hott. Live music. Exhibits continue through February 20, 2027. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -2588,10 +2283,10 @@
       "cost": "$48.00",
       "costValue": 48,
       "url": "https://calendar.richmondcultureworks.org/events/dale-elliott-jr/",
-      "description": "Stand-up from Dale Elliott Jr. Ages 21+.",
+      "description": "Stand-up comedy at Richmond Funny Bone.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2612,15 +2307,15 @@
       "endTime": "19:30",
       "location": "Gellman Room - Main Library",
       "address": "101 E Franklin St, Richmond, VA 23219",
-      "cost": "",
-      "costValue": null,
+      "cost": "Free",
+      "costValue": 0,
       "url": "https://rvalibrary.libcal.com/event/17411610",
       "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
       "tags": [
-        "Book Discussion",
-        "Lectures & Talks",
-        "Performances",
-        "Adults"
+        "storytelling",
+        "lectures & talks",
+        "book discussion",
+        "adults"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2670,10 +2365,10 @@
       "cost": "$27.00",
       "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/gareth-reynolds/",
-      "description": "Stand-up from Gareth Reynolds. Ages 21+.",
+      "description": "Stand-up comedy at Richmond Funny Bone.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2727,7 +2422,7 @@
       "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u",
-      "description": "",
+      "description": "Film screening at The Byrd Theatre. Showtime not verified.",
       "tags": [
         "Indie Film"
       ],
@@ -2772,21 +2467,48 @@
       "id": "dance:rvaswing:2027-01-28:1900:775404f2"
     },
     {
+      "source": "cultureworks-drag",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "OZ Presented by SOUL Aerial & Performing Arts Center",
+      "date": "2027-01-29",
+      "startTime": "10:30",
+      "endTime": null,
+      "location": "Dominion Energy Center (Carpenter Theatre)",
+      "address": "600 East Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://calendar.richmondcultureworks.org/events/?s=aerial",
+      "description": "Family-friendly aerial cirque production of The Wizard of Oz with 50 aerialists, acrobats and dancers. Shows Fri Jan 29 10:30 AM, Sat Jan 30 11:00 AM and 7:30 PM, Sun Jan 31 2:00 PM.",
+      "tags": [
+        "aerial",
+        "circus"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": "2027-01-31",
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "600 e grace st richmond va 23219",
+      "id": "drag-circus:cultureworks-drag:2027-01-29:1030:cc0021b1"
+    },
+    {
       "source": "cultureworks-comedy",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Red Grant",
       "date": "2027-01-29",
       "startTime": "19:00",
-      "endTime": "20:30",
+      "endTime": null,
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
       "cost": "$32.00",
       "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/red-grant/",
-      "description": "Stand-up from Red Grant. Shows Jan 29 at 7:00 PM and 9:45 PM, and Jan 30 at 6:30 PM and 9:15 PM. Ages 21+.",
+      "description": "Stand-up comedy at Richmond Funny Bone, Jan 29-30.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2827,11 +2549,11 @@
     },
     {
       "date": "2027-01-29",
-      "startTime": "19:30",
-      "endTime": "20:30",
+      "startTime": "21:00",
+      "endTime": "22:30",
       "location": "Coalition Theater",
       "address": "8 W Broad St, Richmond, VA, 23220",
-      "url": "https://rvacomedy.com/show/benny-feldman-2/",
+      "url": "https://rvacomedy.com/show/benny-feldman-3/",
       "cost": "$20.00",
       "source": "coalition-theater",
       "sourceUrl": "https://rvacomedy.com/upcoming/",
@@ -2840,15 +2562,18 @@
       "description": "Benny Feldman returns to Coalition for another night of stand-up! Benny Feldman is a stand-up comedian known for his one-liners about butterflies, frogs, and such, and for performing with Tourette’s syndrome. Feldman’s debut stand-up special, Butterfly Pavilion, was just released in October of 2026. Feldman was named one of the New Faces at the 2022 Just For Laughs Festival in Montreal, performed on Comedy Central as part of their 2023 Stand-Up Featuring series, and performed at the Netflix is a Joke Festival in 2024. You can catch Feldman on tour, migrating across America like a monarch butterfly.",
       "tags": [
         "benny_feldman",
-        "butterfly_pavilion",
         "coalition",
         "coalitiontheater",
         "comedy",
-        "funny",
         "live",
+        "local",
+        "rva",
         "rvacomedy",
+        "standup",
+        "butterfly_pavilion",
+        "funny",
         "stand_up",
-        "standup"
+        "Comedy & Improv"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2858,33 +2583,7 @@
       "sceneLabel": "Comedy & Improv",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "8 w broad st richmond va 23220",
-      "id": "comedy:coalition-theater:2027-01-29:1930:fb5b578d"
-    },
-    {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "WILD HORSE NINE (2026)",
-      "date": "2027-01-31",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-horse-nine-2026-f9ya27",
-      "description": "",
-      "tags": [
-        "Indie Film"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-31:0000:b3830c2a"
+      "id": "comedy:coalition-theater:2027-01-29:2100:6df45832"
     },
     {
       "source": "visarts",
@@ -2913,6 +2612,34 @@
       "id": "figure-drawing:visarts:2027-02-02:1830:d1a98feb"
     },
     {
+      "source": "bridge9-theater",
+      "sourceUrl": "https://www.bridge9theater.com/",
+      "title": "Closing Night (improvised musical)",
+      "date": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "location": "Firehouse",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.bridge9theater.com/shows",
+      "description": "Two-act musical improvised entirely from audience suggestions. The listing says 'Back February 3, 2027 at Firehouse'.",
+      "tags": [
+        "comedy",
+        "improv",
+        "musical"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "comedy",
+      "sceneLabel": "Comedy & Improv",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "richmond va",
+      "id": "comedy:bridge9-theater:2027-02-03:0000:85e35620"
+    },
+    {
       "source": "cultureworks-comedy",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Craig Robinson",
@@ -2924,10 +2651,10 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/craig-robinson/",
-      "description": "Stand-up from Craig Robinson at Funny Bone. Shows Feb 4 to Feb 7, including multiple shows on Feb 5 and 6. Feb 7 is 6:00 PM to 7:00 PM.",
+      "description": "Stand-up comedy at Richmond Funny Bone, Feb 4-7.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -2975,12 +2702,12 @@
       "date": "2027-02-09",
       "startTime": "13:00",
       "endTime": "17:00",
-      "location": "ICA Auditorium, Institute for Contemporary Art",
+      "location": "ICA Auditorium, Institute for Contemporary Art at VCU",
       "address": "601 W Broad St, Richmond, VA 23220",
       "cost": "Free and open to the public",
       "costValue": 0,
       "url": "https://icavcu.org/events/tony-cokes-film-screening-face-value-series/",
-      "description": "Screenings Feb 9–14, 1–5 PM. Tony Cokes's Face Value series layers text, music, and appropriated imagery to reveal how racial identity is produced and circulated through media and popular culture.",
+      "description": "The ICA Auditorium presents Tony Cokes's Face Value series, which layers text, music, and appropriated imagery to reveal how racial identity is produced and circulated through media and popular culture. Screenings on February 9, 10, 11, 12, 13, and 14, 1–5 PM.",
       "tags": [
         "film",
         "screening",
@@ -2994,7 +2721,7 @@
       "sceneLabel": "Indie Film",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "601 w broad st richmond va 23220",
-      "id": "film:ica-film:2027-02-09:1300:b28a284c"
+      "id": "film:ica-film:2027-02-09:1300:e9f12b13"
     },
     {
       "source": "visarts",
@@ -3031,13 +2758,13 @@
       "endTime": "22:00",
       "location": "Richmond Triangle Players",
       "address": "1300 Altamont Ave, Richmond, VA 23230",
-      "cost": "$15 student tickets, $50 regular tickets",
-      "costValue": 50,
+      "cost": "$15 Student Tickets; $50 Regular Tickets; Pay What You Will Show on March 3 ($5 Minimum); Group Discounts Available",
+      "costValue": 15,
       "url": "https://calendar.richmondcultureworks.org/events/messy-white-gays/",
-      "description": "Run at Richmond Triangle Players from Feb 10 to Mar 6, 2027. The calendar lists it under Comedy & Improv. Ages 13+ and 21+.",
+      "description": "Listed under Comedy & Improv, Feb 10 - Mar 6.",
       "tags": [
-        "comedy",
-        "theatre"
+        "Comedy & Improv",
+        "LGBTQIA+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3061,10 +2788,10 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/rocky-dale-davis/",
-      "description": "Stand-up from Rocky Dale Davis at Funny Bone.",
+      "description": "Stand-up comedy at Richmond Funny Bone.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3143,10 +2870,10 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/shapel-lacey/",
-      "description": "Stand-up from Shapel Lacey at Funny Bone. A second show runs 9:15 PM to 10:45 PM.",
+      "description": "Stand-up comedy at Richmond Funny Bone.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3157,6 +2884,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "11800 w broad st 1090 richmond va 23233",
       "id": "comedy:cultureworks-comedy:2027-02-20:1830:7f5b8ac1"
+    },
+    {
+      "source": "1708-gallery",
+      "sourceUrl": "https://www.1708gallery.org/",
+      "title": "Cabin Fever: 1708 Gallery's Annual Art Auction",
+      "date": "2027-02-20",
+      "startTime": "19:00",
+      "endTime": "22:00",
+      "location": "1708 Gallery",
+      "address": "319 West Broad Street, Richmond, VA 23220",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.1708gallery.org/cabin-fever",
+      "description": "1708 Gallery's annual live and silent art auction featuring Richmond artists. It raises funds for the gallery's exhibitions and programs.",
+      "tags": [
+        "art auction",
+        "fundraiser",
+        "gallery"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "makers",
+      "sceneLabel": "Makers & Galleries",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "319 w broad st richmond va 23220",
+      "id": "makers:1708-gallery:2027-02-20:1900:9de9966f"
     },
     {
       "source": "visarts",
@@ -3196,7 +2951,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New lineup of exhibitions: nostalgic interiors, transformed everyday objects, imagined paper worlds, expressive landscapes and a playful menagerie of animals, plus the February All Media Show and Community Bridge Project exhibits. Live music. Free parking.",
+      "description": "New exhibitions: nostalgic interiors, everyday objects transformed with new meaning, imagined paper worlds, expressive landscapes, and a menagerie of animals, plus the February All Media Show and Community Bridge Project exhibits. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3224,10 +2979,10 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/geoffrey-asmus/",
-      "description": "Stand-up from Geoffrey Asmus at Funny Bone. Feb 26 shows at 7:00 PM and 9:45 PM. Feb 27 shows at 6:30 PM and 9:15 PM.",
+      "description": "Stand-up comedy at Richmond Funny Bone, Feb 26-27.",
       "tags": [
-        "stand-up",
-        "comedy"
+        "Comedy & Improv",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3280,9 +3035,11 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
-      "description": "Comedy tour stop at Dominion Energy Center.",
+      "description": "Seventh solo stand-up tour. Ages 16+.",
       "tags": [
-        "comedy"
+        "Comedy & Improv",
+        "LGBTQIA+",
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3293,6 +3050,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "600 e grace st richmond va 23219",
       "id": "comedy:cultureworks-comedy:2027-02-28:2000:feb32eeb"
+    },
+    {
+      "source": "cultureworks-drag",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Bianca Del Rio: It Gets Bitter – World Comedy Tour",
+      "date": "2027-02-28",
+      "startTime": "20:00",
+      "endTime": null,
+      "location": "Dominion Energy Center",
+      "address": "600 East Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
+      "description": "RuPaul's Drag Race winner Bianca Del Rio's seventh solo stand-up tour, celebrating 30 years of drag. Ages 16+.",
+      "tags": [
+        "drag",
+        "comedy",
+        "LGBTQIA+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "600 e grace st richmond va 23219",
+      "id": "drag-circus:cultureworks-drag:2027-02-28:2000:ffc5b6b8"
     },
     {
       "source": "visarts",
@@ -3361,7 +3146,7 @@
       "date": "2027-03-12",
       "startTime": "20:00",
       "endTime": null,
-      "location": "Richmond Triangle Players",
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
       "address": "1300 Altamont Avenue, Richmond, VA",
       "cost": "",
       "costValue": null,
@@ -3379,7 +3164,7 @@
       "sceneLabel": "Drag & Circus",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1300 altamont ave richmond va",
-      "id": "drag-circus:rtriangle-drag:2027-03-12:2000:60533b0d"
+      "id": "drag-circus:rtriangle-drag:2027-03-12:2000:5e88e326"
     },
     {
       "source": "rtriangle-drag",
@@ -3388,7 +3173,7 @@
       "date": "2027-03-13",
       "startTime": "20:00",
       "endTime": null,
-      "location": "Richmond Triangle Players",
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
       "address": "1300 Altamont Avenue, Richmond, VA",
       "cost": "",
       "costValue": null,
@@ -3406,7 +3191,7 @@
       "sceneLabel": "Drag & Circus",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1300 altamont ave richmond va",
-      "id": "drag-circus:rtriangle-drag:2027-03-13:2000:1247601e"
+      "id": "drag-circus:rtriangle-drag:2027-03-13:2000:dc22ba43"
     },
     {
       "source": "rtriangle-drag",
@@ -3415,7 +3200,7 @@
       "date": "2027-03-14",
       "startTime": "19:00",
       "endTime": null,
-      "location": "Richmond Triangle Players",
+      "location": "Richmond Triangle Players (Robert B. Moss Theatre)",
       "address": "1300 Altamont Avenue, Richmond, VA",
       "cost": "",
       "costValue": null,
@@ -3433,7 +3218,7 @@
       "sceneLabel": "Drag & Circus",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1300 altamont ave richmond va",
-      "id": "drag-circus:rtriangle-drag:2027-03-14:1900:4e7b342d"
+      "id": "drag-circus:rtriangle-drag:2027-03-14:1900:45cfb24f"
     },
     {
       "source": "artworks-rva",
@@ -3447,7 +3232,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions on stories of home and place. Dream Home by Lou Haney continues, along with the March All Media Show and a new Community Bridge Project artist. Live music. Free parking.",
+      "description": "Exhibitions on home and place, including Dream Home by Lou Haney, the March All Media Show and a new Community Bridge Project artist. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3502,7 +3287,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Exhibitions by graduating Henrico Center for the Arts students, Lena Pigareva, and Historic Richmond Plein Air artists, plus the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music. Free parking.",
+      "description": "Henrico Center for the Arts graduating students, Lena Pigareva, Historic Richmond Plein Air, the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3521,7 +3306,7 @@
     {
       "source": "visarts-events",
       "sourceUrl": "https://www.visarts.org/events/",
-      "title": "Collectors' Night",
+      "title": "Collectors' Night (41st Annual)",
       "date": "2027-05-01",
       "startTime": null,
       "endTime": null,
@@ -3530,11 +3315,12 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.visarts.org/events/collectors-night/",
-      "description": "VisArts' 41st annual gala and fundraiser with a cocktail reception, silent auction, and live auction of contemporary art and experiences.",
+      "description": "VisArts' annual gala and fundraiser with a cocktail reception, silent auction, and live auction of contemporary art.",
       "tags": [
-        "art auction",
-        "fundraiser",
-        "gala"
+        "gala",
+        "auction",
+        "art",
+        "fundraiser"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3544,7 +3330,7 @@
       "sceneLabel": "Makers & Galleries",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1812 w main st richmond va 23220",
-      "id": "makers:visarts-events:2027-05-01:0000:d10c4240"
+      "id": "makers:visarts-events:2027-05-01:0000:49bdd1d0"
     },
     {
       "date": "2027-05-08",
@@ -3591,7 +3377,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions ranging from ceramics and fiber art to layered abstractions and paintings on identity, memory and the open road, plus the May All Media Show and a Community Bridge Project exhibit. Live music. Free parking.",
+      "description": "New exhibitions spanning ceramics, fiber art, layered abstractions and paintings on identity, memory and the open road, plus the May All Media Show and a Community Bridge Project exhibit. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3619,7 +3405,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Summer exhibitions including painted folding tables visitors can rearrange, portraits layered with found imagery, repurposed textiles, textured paintings and works made with twine. Live music.",
+      "description": "Summer exhibitions including painted folding tables visitors can rearrange, portraits with found imagery, repurposed textiles, textured paintings and twine works. Live music; free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3647,7 +3433,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Coming Together continues with Alfonso Pérez Acosta's installation of painted folding tables. New shows from Ken Slazyk, Rachel Principe (motherhood), Jovan Bethel (mixed media) and Mike Bily (impressionistic landscapes). Live music.",
+      "description": "Alfonso Pérez Acosta's Coming Together continues, with new shows by Ken Slazyk, Rachel Principe, Jovan Bethel and Mike Bily. Live music; free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3666,7 +3452,7 @@
     {
       "source": "artworks-rva",
       "sourceUrl": "https://artworksrva.com/",
-      "title": "4th Friday at Art Works: Urban Academy: Orientation Day",
+      "title": "4th Friday at Art Works",
       "date": "2027-08-27",
       "startTime": "18:00",
       "endTime": "20:00",
@@ -3675,7 +3461,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Fashion designer Sherry Nguyen's Urban Academy: Orientation Day, a college-inspired world of fashion, art and performance. Also Anne Chamblin's Navigate, Kathleen Tyree's Woodland Walk, and the August All Media Show.",
+      "description": "Sherry Nguyen's Urban Academy: Orientation Day, Anne Chamblin's Navigate, Kathleen Tyree's Woodland Walk, and the August All Media Show. Free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -3690,12 +3476,12 @@
       "sceneLabel": "Makers & Galleries",
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "320 hull st richmond va 23224",
-      "id": "makers:artworks-rva:2027-08-27:1800:c9139eb5"
+      "id": "makers:artworks-rva:2027-08-27:1800:498053e0"
     },
     {
       "source": "artworks-rva",
       "sourceUrl": "https://artworksrva.com/",
-      "title": "4th Friday at Art Works: 24th Anniversary",
+      "title": "4th Friday at Art Works – 24th Anniversary",
       "date": "2027-09-24",
       "startTime": "18:00",
       "endTime": "20:00",
@@ -3704,12 +3490,11 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "24th anniversary reception. Convergence, Erica Zoe Loustau's immersive sculptural installation in the main gallery, plus new figurative and mixed-media work, The Space Between (with Safe Harbor), and the All Media Show.",
+      "description": "24th anniversary reception featuring Erica Zoe Loustau's Convergence installation, The Space Between in partnership with Safe Harbor, new figurative and mixed-media work, and the All Media Show. Free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition",
-        "anniversary"
+        "exhibition"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
