@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Flyer upload receiver for breezy. Not loaded automatically. To install:
+    cp scripts/launchd/com.rva-arts-hub.flyer-inbox.plist ~/Library/LaunchAgents/
+    chmod 600 ~/Library/LaunchAgents/com.rva-arts-hub.flyer-inbox.plist
+    (then fill in the three REPLACE values in the copy, never in the repo)
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.rva-arts-hub.flyer-inbox.plist
+  Edit the paths below if the checkout lives somewhere else.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.rva-arts-hub.flyer-inbox</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>/Users/sean/sites/rva-arts-hub/scripts/flyer_inbox_server.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/sean/sites/rva-arts-hub</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/sean/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>FLYER_INBOX_TOKEN</key>
+    <string>REPLACE_WITH_A_LONG_RANDOM_SECRET</string>
+    <key>MLX_BASE_URL</key>
+    <string>REPLACE_WITH_MLX_URL_LIKE_http://127.0.0.1:8080/v1</string>
+    <key>MLX_MODEL</key>
+    <string>REPLACE_WITH_VISION_MODEL_NAME</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/sean/Library/Logs/com.rva-arts-hub.flyer-inbox.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/sean/Library/Logs/com.rva-arts-hub.flyer-inbox.log</string>
+</dict>
+</plist>
