@@ -115,6 +115,18 @@ def make_handler(token: str, inbox_dir: Path, wake: threading.Event):
             self._reply(status, payload)
             if status == 202:
                 wake.set()
+            else:
+                self._discard_body()
+
+        def _discard_body(self):
+            """Closing with unread data resets the connection and loses the reply."""
+            length = self.headers.get("Content-Length", "")
+            left = min(int(length), MAX_BODY_BYTES) if length.isdecimal() else 0
+            try:
+                while left > 0 and (chunk := self.rfile.read1(min(left, 65536))):
+                    left -= len(chunk)
+            except OSError:
+                pass
 
     return Handler
 
