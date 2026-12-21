@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T08:09:23Z",
+  "lastUpdated": "2026-12-21T08:08:34Z",
   "events": [
     {
       "source": "rva-public-library-lit",
@@ -10,15 +10,15 @@
       "endTime": "19:30",
       "location": "Gellman Room - Main Library",
       "address": "101 E Franklin St, Richmond, VA 23219",
-      "cost": "",
-      "costValue": null,
+      "cost": "Free",
+      "costValue": 0,
       "url": "https://rvalibrary.libcal.com/event/17411610",
       "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
       "tags": [
-        "Book Discussion",
-        "Lectures & Talks",
-        "Performances",
-        "Adults"
+        "storytelling",
+        "lectures & talks",
+        "book discussion",
+        "adults"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

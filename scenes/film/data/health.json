@@ -1,39 +1,39 @@
 {
-  "lastUpdated": "2026-12-18T08:00:06Z",
+  "lastUpdated": "2026-12-21T08:00:05Z",
   "sources": [
     {
       "id": "byrd-theatre",
       "status": "ok",
-      "eventCount": 13,
-      "lastSuccessAt": "2026-12-18T08:00:06Z",
+      "eventCount": 8,
+      "lastSuccessAt": "2026-12-21T08:00:05Z",
       "quarantined": 0
     },
     {
       "id": "gallery5-film",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-18T08:00:06Z",
+      "lastSuccessAt": "2026-12-21T08:00:05Z",
       "quarantined": 0
     },
     {
       "id": "ica-film",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-18T08:00:06Z",
+      "lastSuccessAt": "2026-12-21T08:00:05Z",
       "quarantined": 0
     },
     {
       "id": "james-river-film",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-18T08:00:06Z",
+      "lastSuccessAt": "2026-12-21T08:00:05Z",
       "quarantined": 0
     },
     {
       "id": "vmfa-film",
       "status": "ok",
       "eventCount": 2,
-      "lastSuccessAt": "2026-12-18T08:00:06Z",
+      "lastSuccessAt": "2026-12-21T08:00:05Z",
       "quarantined": 0
     }
   ]

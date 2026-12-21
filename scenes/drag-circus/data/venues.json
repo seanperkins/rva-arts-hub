@@ -16,5 +16,11 @@
     "lat": 37.5430125,
     "lng": -77.4395702,
     "location": "Godfreys"
+  },
+  "600 East Grace St, Richmond, VA 23219": {
+    "address": "600 East Grace St, Richmond, VA 23219",
+    "lat": 37.5415059,
+    "lng": -77.4367884,
+    "location": "Dominion Energy Center (Carpenter Theatre)"
   }
 }

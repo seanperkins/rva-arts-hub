@@ -1,92 +1,24 @@
 {
-  "lastUpdated": "2026-12-18T08:04:51Z",
+  "lastUpdated": "2026-12-21T08:04:00Z",
   "events": [
     {
       "source": "scrap-rva",
       "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
-      "title": "December Crafternoons - 12/4 & 12/18",
-      "date": "2026-12-18",
-      "startTime": "16:00",
-      "endTime": "18:00",
-      "location": "SCRAP RVA",
-      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$5, all materials provided",
-      "costValue": 5,
-      "url": "https://events.humanitix.com/december-crafternoons-12-4-and-12-18",
-      "description": "Drop-in Friday craft at Ruby Scoops. The activity is announced on social media the day of the event. Ages 6+, and youth must be accompanied by an adult.",
-      "tags": [
-        "craft",
-        "workshop",
-        "family"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "scrap-rva",
-      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
-      "title": "Cyanotype with Lace 12/19",
-      "date": "2026-12-19",
-      "startTime": "12:00",
-      "endTime": "14:00",
-      "location": "SCRAP RVA",
-      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25, all materials provided",
-      "costValue": 25,
-      "url": "https://events.humanitix.com/cyanotype-with-lace-12-19",
-      "description": "Learn to make cyanotype images using lace. Ages 7+, and crafters under 18 must be accompanied by a parent or guardian. Taught by Amy.",
-      "tags": [
-        "craft",
-        "workshop",
-        "cyanotype"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "scrap-rva",
-      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
-      "title": "Hand-Knotted Mala Bracelets 12/19",
-      "date": "2026-12-19",
-      "startTime": "15:00",
-      "endTime": "17:00",
-      "location": "SCRAP RVA",
-      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25, all materials provided",
-      "costValue": 25,
-      "url": "https://events.humanitix.com/mala-inspired-bracelets-12-19",
-      "description": "Learn to hand-knot a Mala bracelet with an adjustable closure knot. Ages 16+. Taught by Annie.",
-      "tags": [
-        "craft",
-        "workshop",
-        "jewelry"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "scrap-rva",
-      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
-      "title": "Camp SCRAP: Winter Camp! Ages 9-12 - Dec 21st & 22nd",
+      "title": "Camp SCRAP: Winter Camp! ★ Ages 9-12 ★ Dec 21st & 22nd",
       "date": "2026-12-21",
       "startTime": "12:00",
       "endTime": "16:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "2-Day Package $95; Single Day $55; Early Bird $85 (ended Nov 30)",
+      "cost": "2-Day Package $95 (early bird $85); Single Day $55",
       "costValue": 55,
       "url": "https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-and-22nd",
-      "description": "Two-day winter-themed art and craft camp for youth ages 9-12. Daily drop-off is 12:00-12:15pm and pick-up is 4:00-4:15pm. The ticket page says sales ran through Dec 16 at noon.",
+      "description": "Two days of winter-themed art-making and crafts for youth ages 9-12. Campers take home their own creations. Daily schedule: drop-off 12:00-12:15pm, pick-up 4:00-4:15pm. Ticket sales were listed as available through Dec 16, 2026.",
       "tags": [
         "camp",
         "youth",
         "craft",
+        "creative reuse",
         "winter"
       ],
       "status": "confirmed",
@@ -106,12 +38,38 @@
       "cost": "$25, all materials provided",
       "costValue": 25,
       "url": "https://events.humanitix.com/sashiko-inspired-visible-mending-12-27",
-      "description": "Visible mending workshop for ages 18+. A second session runs the same day from 1pm to 3pm. Taught by Sue L.",
+      "description": "Ages 18+. Visible mending workshop for well-loved garments. Taught by instructor Sue L. All supplies included.",
       "tags": [
-        "craft",
         "workshop",
         "mending",
-        "sewing"
+        "sashiko",
+        "craft",
+        "creative reuse"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "scrap-rva",
+      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
+      "title": "Sashiko Inspired Visible Mending 12/27",
+      "date": "2026-12-27",
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "location": "SCRAP RVA",
+      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+      "cost": "$25, all materials provided",
+      "costValue": 25,
+      "url": "https://events.humanitix.com/sashiko-inspired-visible-mending-12-27",
+      "description": "Ages 18+. Second session of the visible mending workshop. Taught by instructor Sue L. All supplies included.",
+      "tags": [
+        "workshop",
+        "mending",
+        "sashiko",
+        "craft",
+        "creative reuse"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -130,11 +88,34 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Opening reception with new exhibitions, live music and an evening with the artists. Featured: 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Parking is free.",
+      "description": "New exhibitions including 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and Community Bridge Project artist Florence Odessa Hott. Live music. Exhibits continue through February 20, 2027. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
         "exhibition"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "1708-gallery",
+      "sourceUrl": "https://www.1708gallery.org/",
+      "title": "Cabin Fever: 1708 Gallery's Annual Art Auction",
+      "date": "2027-02-20",
+      "startTime": "19:00",
+      "endTime": "22:00",
+      "location": "1708 Gallery",
+      "address": "319 West Broad Street, Richmond, VA 23220",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.1708gallery.org/cabin-fever",
+      "description": "1708 Gallery's annual live and silent art auction featuring Richmond artists. It raises funds for the gallery's exhibitions and programs.",
+      "tags": [
+        "art auction",
+        "fundraiser",
+        "gallery"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -153,7 +134,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New lineup of exhibitions: nostalgic interiors, transformed everyday objects, imagined paper worlds, expressive landscapes and a playful menagerie of animals, plus the February All Media Show and Community Bridge Project exhibits. Live music. Free parking.",
+      "description": "New exhibitions: nostalgic interiors, everyday objects transformed with new meaning, imagined paper worlds, expressive landscapes, and a menagerie of animals, plus the February All Media Show and Community Bridge Project exhibits. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -176,7 +157,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions on stories of home and place. Dream Home by Lou Haney continues, along with the March All Media Show and a new Community Bridge Project artist. Live music. Free parking.",
+      "description": "Exhibitions on home and place, including Dream Home by Lou Haney, the March All Media Show and a new Community Bridge Project artist. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -199,7 +180,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Exhibitions by graduating Henrico Center for the Arts students, Lena Pigareva, and Historic Richmond Plein Air artists, plus the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music. Free parking.",
+      "description": "Henrico Center for the Arts graduating students, Lena Pigareva, Historic Richmond Plein Air, the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -213,7 +194,7 @@
     {
       "source": "visarts-events",
       "sourceUrl": "https://www.visarts.org/events/",
-      "title": "Collectors' Night",
+      "title": "Collectors' Night (41st Annual)",
       "date": "2027-05-01",
       "startTime": null,
       "endTime": null,
@@ -222,11 +203,12 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.visarts.org/events/collectors-night/",
-      "description": "VisArts' 41st annual gala and fundraiser with a cocktail reception, silent auction, and live auction of contemporary art and experiences.",
+      "description": "VisArts' annual gala and fundraiser with a cocktail reception, silent auction, and live auction of contemporary art.",
       "tags": [
-        "art auction",
-        "fundraiser",
-        "gala"
+        "gala",
+        "auction",
+        "art",
+        "fundraiser"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -245,7 +227,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions ranging from ceramics and fiber art to layered abstractions and paintings on identity, memory and the open road, plus the May All Media Show and a Community Bridge Project exhibit. Live music. Free parking.",
+      "description": "New exhibitions spanning ceramics, fiber art, layered abstractions and paintings on identity, memory and the open road, plus the May All Media Show and a Community Bridge Project exhibit. Live music; free reception and parking.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -268,7 +250,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Summer exhibitions including painted folding tables visitors can rearrange, portraits layered with found imagery, repurposed textiles, textured paintings and works made with twine. Live music.",
+      "description": "Summer exhibitions including painted folding tables visitors can rearrange, portraits with found imagery, repurposed textiles, textured paintings and twine works. Live music; free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -291,7 +273,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Coming Together continues with Alfonso Pérez Acosta's installation of painted folding tables. New shows from Ken Slazyk, Rachel Principe (motherhood), Jovan Bethel (mixed media) and Mike Bily (impressionistic landscapes). Live music.",
+      "description": "Alfonso Pérez Acosta's Coming Together continues, with new shows by Ken Slazyk, Rachel Principe, Jovan Bethel and Mike Bily. Live music; free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -305,7 +287,7 @@
     {
       "source": "artworks-rva",
       "sourceUrl": "https://artworksrva.com/",
-      "title": "4th Friday at Art Works: Urban Academy: Orientation Day",
+      "title": "4th Friday at Art Works",
       "date": "2027-08-27",
       "startTime": "18:00",
       "endTime": "20:00",
@@ -314,7 +296,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Fashion designer Sherry Nguyen's Urban Academy: Orientation Day, a college-inspired world of fashion, art and performance. Also Anne Chamblin's Navigate, Kathleen Tyree's Woodland Walk, and the August All Media Show.",
+      "description": "Sherry Nguyen's Urban Academy: Orientation Day, Anne Chamblin's Navigate, Kathleen Tyree's Woodland Walk, and the August All Media Show. Free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -329,7 +311,7 @@
     {
       "source": "artworks-rva",
       "sourceUrl": "https://artworksrva.com/",
-      "title": "4th Friday at Art Works: 24th Anniversary",
+      "title": "4th Friday at Art Works – 24th Anniversary",
       "date": "2027-09-24",
       "startTime": "18:00",
       "endTime": "20:00",
@@ -338,12 +320,11 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "24th anniversary reception. Convergence, Erica Zoe Loustau's immersive sculptural installation in the main gallery, plus new figurative and mixed-media work, The Space Between (with Safe Harbor), and the All Media Show.",
+      "description": "24th anniversary reception featuring Erica Zoe Loustau's Convergence installation, The Space Between in partnership with Safe Harbor, new figurative and mixed-media work, and the All Media Show. Free reception.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition",
-        "anniversary"
+        "exhibition"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
