@@ -260,66 +260,83 @@ class InboxQueue:
 
     # ── Operations ──────────────────────────────────────────────────────────
 
-    def stage(self, raw: dict, *, source_type: str, source_ref: str,
-              warnings: list | None = None, source_url: str = "", source_digest: str = "",
-              dry_run: bool = False) -> dict:
-        """Queue one extracted event; return ``{"status": "staged"|"duplicate"|"past", ...}``."""
+    def stage(self, raw: dict, *, warnings: list | None = None, **source) -> dict:
+        """Queue one extracted event; see ``stage_batch``."""
+        return self.stage_batch([(raw, warnings)], **source)[0]
+
+    def stage_batch(self, candidates: list, *, source_type: str, source_ref: str,
+                    source_url: str = "", source_digest: str = "",
+                    dry_run: bool = False) -> list:
+        """Queue ``(raw, warnings)`` pairs from one source in a single locked write.
+
+        Each result has a ``status`` of staged, duplicate, past or invalid. Pending
+        entries sharing ``source_digest`` are replaced, and only if something new is staged.
+        """
+        source = {
+            "sourceType": source_type,
+            "sourceRef": " ".join(clean_text(str(source_ref)).split())[:300],
+            "sourceUrl": clean_url(source_url),
+            "sourceDigest": source_digest,
+        }
+        with self._locked():
+            doc = self._queue_doc()
+            if source_digest:
+                doc["pending"] = [
+                    entry for entry in doc["pending"]
+                    if entry.get("sourceDigest") != source_digest]
+            published = self._published()
+            manual = self._manual_doc()["events"]
+            results = [
+                self._add(doc, published, manual, raw, warnings, source)
+                for raw, warnings in candidates
+            ]
+            if not dry_run and any(result["status"] == "staged" for result in results):
+                atomic_write_json(self.pending_path, doc)
+        return results
+
+    def _add(self, doc: dict, published: list, manual: list, raw: dict,
+             warnings: list | None, source: dict) -> dict:
+        """Append one candidate to ``doc["pending"]`` unless it should be skipped."""
         event = sanitize_event(raw)
         warnings = list(warnings or [])
-        with self._locked():
-            doc = self._queue_doc()
-            published = self._published()
-            if not event["address"]:
-                known = self._known_address(event["location"], published)
-                if known:
-                    event["address"] = known
-                    warnings.append("address filled from a known venue")
-            if not event["title"]:
-                return {"status": "invalid", "reason": "no title"}
-            if self._is_past(event):
-                return {"status": "past", "title": event["title"]}
-            duplicate = self._duplicate_of(event, (
-                ("events.json", published),
-                ("manual-events.json", self._manual_doc()["events"]),
-                ("pending queue", [entry["event"] for entry in doc["pending"]]),
-                ("rejected", [entry["event"] for entry in doc["rejected"]]),
-            ))
-            key = "|".join((
-                event["scene"], event["date"] or "", event["startTime"] or "",
-                normalize_text(event["title"]), normalize_text(event["location"]), event["url"],
-            ))
-            entry_id = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
-            if entry_id in doc["approved"]:
-                duplicate = duplicate or "approved"
-            elif not duplicate and any(
-                    row["id"] == entry_id for row in doc["pending"] + doc["rejected"]):
-                duplicate = "pending queue"
-            if duplicate:
-                return {"status": "duplicate", "of": duplicate, "title": event["title"]}
-            entry = {
-                "id": entry_id,
-                "event": event,
-                "confidence": _confidence(event, warnings),
-                "warnings": warnings,
-                "issues": self.issues(event),
-                "sourceType": source_type,
-                "sourceRef": " ".join(clean_text(str(source_ref)).split())[:300],
-                "sourceUrl": clean_url(source_url),
-                "sourceDigest": source_digest,
-                "extractedAt": format_utc(self.now()),
-            }
-            if not dry_run:
-                doc["pending"].append(entry)
-                atomic_write_json(self.pending_path, doc)
-            return {"status": "staged", "id": entry_id, "title": event["title"], "entry": entry}
-
-    def withdraw(self, source_digest: str) -> None:
-        """Drop pending entries from one source so a corrected extraction can replace them."""
-        with self._locked():
-            doc = self._queue_doc()
-            doc["pending"] = [
-                entry for entry in doc["pending"] if entry.get("sourceDigest") != source_digest]
-            atomic_write_json(self.pending_path, doc)
+        if not event["address"]:
+            known = self._known_address(event["location"], published)
+            if known:
+                event["address"] = known
+                warnings.append("address filled from a known venue")
+        if not event["title"]:
+            return {"status": "invalid", "reason": "no title"}
+        if self._is_past(event):
+            return {"status": "past", "title": event["title"]}
+        duplicate = self._duplicate_of(event, (
+            ("events.json", published),
+            ("manual-events.json", manual),
+            ("pending queue", [entry["event"] for entry in doc["pending"]]),
+            ("rejected", [entry["event"] for entry in doc["rejected"]]),
+        ))
+        key = "|".join((
+            event["scene"], event["date"] or "", event["startTime"] or "",
+            normalize_text(event["title"]), normalize_text(event["location"]), event["url"],
+        ))
+        entry_id = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
+        if entry_id in doc["approved"]:
+            duplicate = duplicate or "approved"
+        elif not duplicate and any(
+                row["id"] == entry_id for row in doc["pending"] + doc["rejected"]):
+            duplicate = "pending queue"
+        if duplicate:
+            return {"status": "duplicate", "of": duplicate, "title": event["title"]}
+        entry = {
+            "id": entry_id,
+            "event": event,
+            "confidence": _confidence(event, warnings),
+            "warnings": warnings,
+            "issues": self.issues(event),
+            **source,
+            "extractedAt": format_utc(self.now()),
+        }
+        doc["pending"].append(entry)
+        return {"status": "staged", "id": entry_id, "title": event["title"], "entry": entry}
 
     def entries(self) -> list:
         with self._locked():

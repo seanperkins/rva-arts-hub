@@ -33,7 +33,6 @@ MAX_MESSAGE_BYTES = 2 * 1024 * 1024
 MAX_JMAP_RESPONSE_BYTES = 20 * 1024 * 1024
 MAX_EVENTS_PER_MESSAGE = 20
 MAX_MODEL_CHARS = 12000
-MAX_PROCESSED_IDS = 5000
 MAX_MESSAGES_PER_RUN = 500
 QUERY_PAGE = 50
 BODY_BATCH = 4
@@ -451,12 +450,15 @@ def processed_keys(state_path) -> set:
 
 
 def _record_processed(state_path, key: str) -> None:
-    """Add one key to the state on disk, keeping what other runs have written."""
+    """Add one key to the state on disk, keeping what other runs have written.
+
+    Keys are never evicted: forgetting one would let old mail use up a later run.
+    """
     state_path = Path(state_path)
     with file_lock(state_path.with_name(f"{state_path.name}.lock")):
         keys = (read_json(state_path) or {}).get("processed", [])
         if key not in keys:
-            atomic_write_json(state_path, {"processed": [*keys, key][-MAX_PROCESSED_IDS:]})
+            atomic_write_json(state_path, {"processed": [*keys, key]})
 
 
 def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str = "",

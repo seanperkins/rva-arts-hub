@@ -280,13 +280,11 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 found = extract_flyer(
                     data, client, queue.now().astimezone(NY).date(), hints["scene"],
                     hints["handle"])
-                if record and not dry_run:
-                    queue.withdraw(digest)
-                results = [
-                    queue.stage(candidate, source_type="flyer", source_ref=ref,
-                                warnings=warnings, source_digest=digest, dry_run=dry_run)
-                    for candidate, warnings in found
-                ]
+                with _pair_lock(inbox_dir):
+                    current = _version(path) == version
+                    results = queue.stage_batch(
+                        found, source_type="flyer", source_ref=ref, source_digest=digest,
+                        dry_run=dry_run) if current else []
             except ModelFailed as exc:
                 reports.append({"file": path.name, "status": "retry", "error": str(exc)})
                 continue
@@ -297,6 +295,15 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 raise
             except ExtractionError as exc:
                 reports.append({"file": path.name, "status": "failed", "error": str(exc)})
+                if not dry_run:
+                    _move(path, inbox_dir / "failed", digest, version)
+                continue
+            if not current:
+                reports.append({"file": path.name, "status": "superseded"})
+                continue
+            if record and not any(result["status"] == "staged" for result in results):
+                reports.append({"file": path.name, "status": "failed",
+                                "error": "correction found nothing new; earlier entries kept"})
                 if not dry_run:
                     _move(path, inbox_dir / "failed", digest, version)
                 continue

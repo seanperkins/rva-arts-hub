@@ -144,6 +144,17 @@ class ConcurrencyTest(unittest.TestCase):
                 {newsletter.message_key("<first@x>"), newsletter.message_key("<second@x>")})
 
 
+class CheckpointTest(unittest.TestCase):
+    def test_old_checkpoints_are_never_evicted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = make_queue(Path(tmp))
+            state = Path(tmp) / "state.json"
+            earlier = [f"key{n}" for n in range(6000)]
+            state.write_text(json.dumps({"processed": earlier}), encoding="utf-8")
+            newsletter.ingest_messages([parsed()], queue, state_path=state)
+            self.assertEqual(len(newsletter.processed_keys(state)), 6001)
+
+
 class CliTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

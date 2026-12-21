@@ -1,6 +1,7 @@
 """Offline tests for flyer extraction and the upload receiver."""
 
 import contextlib
+import fcntl
 import io
 import json
 import plistlib
@@ -12,6 +13,7 @@ from email.message import Message
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from rva_calendar_core.cache import atomic_write_json
 from rva_calendar_core.ingest import flyer_ocr
 from scripts import flyer_inbox_server, ingest_flyers
 from tests.test_ingest_queue import make_queue
@@ -179,6 +181,7 @@ class InboxTest(unittest.TestCase):
         client.chat = answer
         self.run_cli(client)
         self.assertTrue(saved.exists(), "the later upload must stay in the inbox")
+        self.assertEqual(self.queue.entries(), [], "stale candidates must not be approvable")
         self.run_cli(client)
         entry, = self.queue.entries()
         self.assertEqual(entry["event"]["scene"], "drag-circus")
@@ -192,7 +195,46 @@ class InboxTest(unittest.TestCase):
         self.run_cli(client)
         self.assertEqual(len(client.calls), 1)
 
-    def test_unusable_file_goes_to_failed(self):
+    def extracted_then_corrected(self):
+        flyer_ocr.store_upload(self.inbox, PNG, "", "burlesque")
+        self.run_cli(FakeClient())
+        saved = flyer_ocr.store_upload(self.inbox, PNG, "", "drag-circus")
+        return saved, self.queue.entries()
+
+    def test_correction_with_nothing_usable_keeps_the_earlier_candidates(self):
+        saved, before = self.extracted_then_corrected()
+        self.assertEqual(self.run_cli(FakeClient('{"events": []}')), 1)
+        self.assertEqual(self.queue.entries(), before)
+        self.assertTrue((self.inbox / "failed" / saved.name).exists())
+
+    def test_failed_write_keeps_the_earlier_candidates(self):
+        saved, before = self.extracted_then_corrected()
+        def write(path, doc):
+            if doc["pending"]:
+                raise OSError("disk full")
+            atomic_write_json(path, doc)
+
+        with patch("rva_calendar_core.ingest.queue.atomic_write_json", side_effect=write), \
+                self.assertRaises(OSError):
+            self.run_cli(FakeClient())
+        self.assertEqual(self.queue.entries(), before)
+        self.assertTrue(saved.exists())
+
+    def test_uploads_wait_while_candidates_are_queued(self):
+        flyer_ocr.store_upload(self.inbox, PNG)
+        original = self.queue.stage_batch
+
+        def checked(*args, **kwargs):
+            with open(self.inbox / ".pair.lock", "a+") as guard, \
+                    self.assertRaises(BlockingIOError):
+                fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return original(*args, **kwargs)
+
+        with patch.object(self.queue, "stage_batch", side_effect=checked) as staged:
+            self.run_cli(FakeClient())
+        staged.assert_called_once()
+
+
         (self.inbox / "a.heic").write_bytes(b"heic")
         self.assertEqual(self.run_cli(FakeClient()), 1)
         self.assertTrue((self.inbox / "failed" / "a.heic").exists())
