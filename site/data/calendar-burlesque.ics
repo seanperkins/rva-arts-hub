@@ -24,24 +24,37 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:burlesque-2026-12-23-1900-dreamhaus-209055fb@rva-arts-hub
+DTSTAMP:20261222T131505Z
+DTSTART;TZID=America/New_York:20261223T190000
+DTEND;TZID=America/New_York:20261223T210000
+SUMMARY:The Untitled Christmas Show Encore!
+LOCATION:DreamHaus\, 110 N 18th St\, Richmond\, VA 23223
+DESCRIPTION:A Christmas cabaret hosted by Alvan and Kam\, with a lineup of 
+ performers. Doors at 5:30 PM. All ages. The listing doesn't mention burles
+ que acts.\n\nCost: From $20\n\nMore info: https://www.eventbrite.com/e/the
+ -untitled-christmas-show-encore-tickets-2006496474970
+URL:https://www.eventbrite.com/e/the-untitled-christmas-show-encore-tickets
+ -2006496474970
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261221T080834Z
+DTSTAMP:20261222T131505Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
 LOCATION:Firehouse Theatre\, 1609 West Broad Street\, Richmond\, VA 23220
 DESCRIPTION:Metal-themed burlesque show with thrashing guitars and dark\, h
- eavy beats\, hosted by Murphy Lawless. Features Betty Vou Plaît\, Hunny d
- u Bunns\, Kat Serpentine\, Leila Lovely\, Mother Other\, Nastya Nice\, Rub
- y Stardust\, Scarlet Starlet\, Siren St. Jupiter\, Spirit Nyx and Tarsenna
- . Doors at 7:30pm. VIP includes reserved seating in the front two rows\, a
-  raffle ticket and a gift. Ages 18+.\n\nCost: $20 adv / $25 day of show / 
- $30 VIP\n\nMore info: https://firehousetheatre.ludus.com/200560922
+ eavy beats. Featuring Betty Vou Plaît\, Hunny du Bunns\, Kat Serpentine\,
+  Leila Lovely\, Mother Other\, Nastya Nice\, Ruby Stardust\, Scarlet Starl
+ et\, Siren St. Jupiter\, Spirit Nyx and Tarsenna\, hosted by Murphy Lawles
+ s. Doors 7:30pm. 18+.\n\nCost: $20 in advance\, $25 day of show\, $30 VIP\
+ n\nMore info: https://firehousetheatre.ludus.com/200560922
 URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261221T080834Z
+DTSTAMP:20261222T131505Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow

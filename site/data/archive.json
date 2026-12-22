@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T08:08:34Z",
+  "lastUpdated": "2026-12-22T13:15:05Z",
   "events": [
     {
       "source": "gallery5",
@@ -2075,6 +2075,37 @@
       "id": "dance:dancespace:2026-12-20:1900:76470e40",
       "neighborhood": "near-west-end",
       "uid": "dance-2026-12-20-1900-dancespace-ef3976d2@rva-arts-hub"
+    },
+    {
+      "source": "arthurmurray",
+      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
+      "title": "Bronze 2&3 Class",
+      "date": "2026-12-21",
+      "startTime": "19:45",
+      "endTime": null,
+      "location": "Arthur Murray Richmond",
+      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://arthurmurrayrichmond.com/events.php",
+      "description": "Bronze 2 & 3 group dance class.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "intermediate",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3983 deep rock rd richmond va 23233",
+      "id": "dance:arthurmurray:2026-12-21:1945:662e4efd",
+      "neighborhood": "greater-rva",
+      "uid": "dance-2026-12-21-1945-arthurmurray-ad9d9e61@rva-arts-hub"
     }
   ]
 }

@@ -3,19 +3,19 @@
     "slug": null,
     "name": "All RVA Indie Arts",
     "file": "calendar.ics",
-    "count": 123
+    "count": 135
   },
   {
     "slug": "burlesque",
     "name": "Burlesque",
     "file": "calendar-burlesque.ics",
-    "count": 2
+    "count": 3
   },
   {
     "slug": "dance",
     "name": "Social Dance",
     "file": "calendar-dance.ics",
-    "count": 59
+    "count": 70
   },
   {
     "slug": "figure-drawing",

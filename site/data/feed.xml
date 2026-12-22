@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Mon, 21 Dec 2026 08:08:34 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 13:15:05 +0000</lastBuildDate>
   <item>
     <title>Camp SCRAP: Winter Camp! ★ Ages 9-12 ★ Dec 21st &amp; 22nd</title>
     <link>https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-and-22nd</link>
@@ -18,15 +18,6 @@
     <category>craft</category>
     <category>creative reuse</category>
     <category>winter</category>
-  </item>
-  <item>
-    <title>Bronze 2&amp;3 Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">dance-2026-12-21-1945-arthurmurray-ad9d9e61@rva-arts-hub</guid>
-    <pubDate>Tue, 22 Dec 2026 00:45:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Monday, December 21, 2026 · 7:45pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Bronze 2 &amp; 3 group dance class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
   </item>
   <item>
     <title>Beginners Level Group Class</title>
@@ -44,6 +35,24 @@
     <pubDate>Wed, 23 Dec 2026 02:00:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 9pm – 11pm</p><p><strong>Where:</strong> Fallout, 117 N 18th Street, Richmond, VA 23223</p><p><strong>Cost:</strong> $7 Advance, $10 at the Door</p><p>Pantheon is a celebration of Alternative Drag, hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.</p>]]></description>
     <category>drag</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">dance-2026-12-22-2300-parkrva-line-d74a26e6@rva-arts-hub</guid>
+    <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>The Untitled Christmas Show Encore!</title>
+    <link>https://www.eventbrite.com/e/the-untitled-christmas-show-encore-tickets-2006496474970</link>
+    <guid isPermaLink="false">burlesque-2026-12-23-1900-dreamhaus-209055fb@rva-arts-hub</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 23, 2026 · 7pm – 9pm</p><p><strong>Where:</strong> DreamHaus, 110 N 18th St, Richmond, VA 23223</p><p><strong>Cost:</strong> From $20</p><p>A Christmas cabaret hosted by Alvan and Kam, with a lineup of performers. Doors at 5:30 PM. All ages. The listing doesn&#x27;t mention burlesque acts.</p>]]></description>
+    <category>variety</category>
+    <category>themed</category>
   </item>
   <item>
     <title>Bronze 1&amp;2 Class</title>
@@ -119,7 +128,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://www.rvadance.net/saturdays</link>
     <guid isPermaLink="false">dance-2026-12-26-2030-rvadance-saturdays-0d7dc0ee@rva-arts-hub</guid>
     <pubDate>Sun, 27 Dec 2026 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, December 26, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Saturdays 8:30pm-12am
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Saturdays 8:30pm-12am
 • Playing Salsa, Bachata, Merengue and Kizomba
 • Smooth dance floor
 • Ambient lighting set up
@@ -347,6 +356,15 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Williamsburg/Norge Contra Dance, Saturday, 3/6/2027</title>
+    <link>https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-3-6-2027-2/</link>
+    <guid isPermaLink="false">dance-2027-01-02-1930-tadams-d4a0556c@rva-arts-hub</guid>
+    <pubDate>Sun, 03 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, January 2, 2027 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> Our Saviour’s Lutheran Church, 7479 Richmond Road, Williamsburg, Virginia, 23188</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10</p><p>&lt;p&gt;First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! This evening\&#x27;s contra dances will be taught and called by Ben Allbrandt of Norfolk, VA. Role Terms are Larks and Robins&lt;/p&gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>Williamsburg/Norge Contra Dance, Saturday, 2/6/2027</title>
     <link>https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6-2027/</link>
     <guid isPermaLink="false">dance-2027-01-02-1930-tadams-d72a51a4@rva-arts-hub</guid>
@@ -558,9 +576,10 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://firehousetheatre.ludus.com/200560922</link>
     <guid isPermaLink="false">burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub</guid>
     <pubDate>Sun, 10 Jan 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Firehouse Theatre, 1609 West Broad Street, Richmond, VA 23220</p><p><strong>Cost:</strong> $20 adv / $25 day of show / $30 VIP</p><p>Metal-themed burlesque show with thrashing guitars and dark, heavy beats, hosted by Murphy Lawless. Features Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. VIP includes reserved seating in the front two rows, a raffle ticket and a gift. Ages 18+.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Firehouse Theatre, 1609 West Broad Street, Richmond, VA 23220</p><p><strong>Cost:</strong> $20 in advance, $25 day of show, $30 VIP</p><p>Metal-themed burlesque show with thrashing guitars and dark, heavy beats. Featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna, hosted by Murphy Lawless. Doors 7:30pm. 18+.</p>]]></description>
     <category>themed</category>
     <category>adult</category>
+    <category>variety</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -721,6 +740,91 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
 • Intro Lesson 8:30-9pm $7 cash
 $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
     <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/saturdays</link>
+    <guid isPermaLink="false">dance-2027-01-16-2030-rvadance-saturdays-a2702e01@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 01:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, January 16, 2027 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Saturdays 8:30pm-12am
+• Playing Salsa, Bachata, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Class: Beginner Waltz</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1800-dancespace-2ae43f76@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> $5</p><p>Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.</p>]]></description>
+    <category>ballroom</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Class: Beginner East Coast Swing</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1800-dancespace-b448bc17@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Class • East Coast Swing • Beginner</p><p><strong>Cost:</strong> $5</p><p>Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Class: Beginner West Coast Swing</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1800-dancespace-e989ef54@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Class • West Coast Swing • Beginner</p><p><strong>Cost:</strong> $5</p><p>Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.</p>]]></description>
+    <category>west-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1800-dancespace-f4b839ec@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Class • Hustle • Beginner</p><p><strong>Cost:</strong> $5</p><p>Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.</p>]]></description>
+    <category>hustle</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Weekly Dance — Ballroom Mix with Bill Irwin</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1900-dancespace-0bb8fbcb@rva-arts-hub</guid>
+    <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 7pm – 9pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Social • Ballroom</p><p><strong>Cost:</strong> $10 (includes 6pm beginner class)</p><p>Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The Dance Space, 7pm–9pm.</p>]]></description>
+    <category>ballroom</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Weekly Dance — California Mix with Mike Recant</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1900-dancespace-13e94d14@rva-arts-hub</guid>
+    <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 7pm – 9pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Social • Ballroom</p><p><strong>Cost:</strong> $10 (includes 6pm beginner class)</p><p>California Mix with Mike Recant. Weekly Sunday social dance at The Dance Space, 7pm–9pm.</p>]]></description>
+    <category>ballroom</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Weekly Dance — Country Mix with Becky Feuerborn</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1900-dancespace-2516b30e@rva-arts-hub</guid>
+    <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 7pm – 9pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Social • Two Step</p><p><strong>Cost:</strong> $10 (includes 6pm beginner class)</p><p>Country Mix with Becky Feuerborn. Weekly Sunday social dance at The Dance Space, 7pm–9pm.</p>]]></description>
+    <category>two-step</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Weekly Dance — Holiday Mix with Bing Bing Brown</title>
+    <link>https://sites.google.com/view/thedancespace/home</link>
+    <guid isPermaLink="false">dance-2027-01-17-1900-dancespace-43a9ae44@rva-arts-hub</guid>
+    <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 7pm – 9pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Social • Ballroom</p><p><strong>Cost:</strong> $10 (includes 6pm beginner class)</p><p>Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.</p>]]></description>
+    <category>ballroom</category>
     <category>social</category>
   </item>
   <item>
@@ -1077,6 +1181,15 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>live</category>
     <category>richmond</category>
     <category>standup</category>
+  </item>
+  <item>
+    <title>Williamsburg/Norge Contra Dance, Saturday, 3/6/2027</title>
+    <link>https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-3-6-2027-2/</link>
+    <guid isPermaLink="false">dance-2027-03-06-1930-tadams-44787c9d@rva-arts-hub</guid>
+    <pubDate>Sun, 07 Mar 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 6, 2027 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> Our Saviour’s Lutheran Church, 7479 Richmond Road, Williamsburg, Virginia, 23188</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10</p><p>&lt;p&gt;First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! This evening\&#x27;s contra dances will be taught and called by Ben Allbrandt of Norfolk, VA. Role Terms are Larks and Robins&lt;/p&gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
