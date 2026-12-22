@@ -192,6 +192,26 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(entry["event"]["scene"], "drag-circus")
         self.assertFalse(saved.exists())
 
+    def test_upload_replacing_a_refused_pair_stays_for_the_next_run(self):
+        for failing, hint in (("_read_pair", "x" * flyer_ocr.MAX_SIDECAR_BYTES),
+                              ("_hints", "comdey")):
+            with self.subTest(failing=failing):
+                saved = flyer_ocr.store_upload(self.inbox, PNG + failing.encode(), "", hint)
+                real = getattr(flyer_ocr, failing)
+
+                def replaced_midway(*args):
+                    try:
+                        return real(*args)
+                    finally:
+                        flyer_ocr.store_upload(
+                            self.inbox, PNG + failing.encode(), "", "comedy")
+
+                with patch.object(flyer_ocr, failing, replaced_midway):
+                    self.assertEqual(self.run_cli(FakeClient()), 1)
+                self.assertTrue(saved.exists(), "the later upload must stay in the inbox")
+                self.run_cli(FakeClient())
+                self.assertTrue((self.inbox / "processed" / saved.name).exists())
+
     def test_reupload_without_new_hints_is_not_extracted_again(self):
         flyer_ocr.store_upload(self.inbox, PNG, "gallery5", "burlesque")
         client = FakeClient()

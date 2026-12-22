@@ -334,6 +334,8 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
             if (path.suffix.lower() not in IMAGE_SUFFIXES or path.is_symlink()
                     or not path.is_file() or path.name.startswith(".")):
                 continue
+            # Taken before reading, so a failed read can never move a newer upload.
+            version = _version(path)
             try:
                 data, sidecar, version = _read_pair(path)
                 hints = _hints(sidecar, scene, handle, queue.profiles)
@@ -341,7 +343,7 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 reports.append({"file": path.name, "status": "failed", "error": str(exc)})
                 if not dry_run:
                     name_digest = hashlib.sha256(os.fsencode(path.name)).hexdigest()
-                    _move(path, inbox_dir / "failed", name_digest, _version(path))
+                    _move(path, inbox_dir / "failed", name_digest, version)
                 continue
             digest = hashlib.sha256(data).hexdigest()
             record = manifest["files"].get(digest)
