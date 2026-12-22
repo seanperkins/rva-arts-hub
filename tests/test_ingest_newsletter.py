@@ -449,5 +449,69 @@ class PoisonCandidateMailTest(unittest.TestCase):
         self.assertEqual(report["results"][0]["status"], "staged", report["results"][0])
 
 
+class DateBesideTimeTest(unittest.TestCase):
+    def test_the_printed_day_is_never_read_as_a_start_hour(self):
+        for line, expected in (
+            ("Saturday, January 9 - 7pm", ("19:00", None)),
+            ("Friday, January 8 - 9pm", ("21:00", None)),
+            ("January 5 - 8pm", ("20:00", None)),
+            ("Jan 9 - 7-10pm", ("19:00", "22:00")),
+            ("Jan 9, 10-2am", ("22:00", "02:00")),
+            ("Jan 9 - Doors 7pm, show 8pm", ("20:00", None)),
+            ("January 8-10 - 7pm", ("19:00", None)),
+            ("Jan 8 & 9 - 7pm", ("19:00", None)),
+            ("Jan 9 - Puppet Slam at Gallery5 - 8pm", ("20:00", None)),
+            ("Studio 5 Jan 9 - 7pm", ("19:00", None)),
+        ):
+            with self.subTest(line=line):
+                message = parsed(body=f"Big Show\n{line}\n", subtype="plain")
+                (event, _), = newsletter.extract_events(message)
+                self.assertEqual((event["startTime"], event["endTime"]), expected)
+                self.assertIn(" ".join(line.split()), event["description"])
+
+
+class ModelTextLimitTest(unittest.TestCase):
+    LONG = "Filler words. " * 1000 + "\n\nBig Show\nJan 9, 2027 at Gallery5, 8pm\n"
+
+    def client(self, count=1):
+        client = MagicMock()
+        client.chat.return_value = json.dumps({"events": [{
+            "title": f"Puppet Slam {number}", "date": "2027-01-09", "startTime": "20:00",
+            "location": "Gallery5", "scene": "burlesque"} for number in range(count)]})
+        return client
+
+    def ingest(self, body, client):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "state.json"
+            report, = newsletter.ingest_messages(
+                [parsed(body=body, subtype="plain")], make_queue(Path(tmp)), state_path=state,
+                client=client)
+            return report, len(newsletter.processed_keys(state))
+
+    def test_text_the_model_never_saw_is_reported(self):
+        client = self.client()
+        report, checkpoints = self.ingest(self.LONG, client)
+        self.assertNotIn("Big Show", client.chat.call_args[0][0])
+        self.assertIn("not read by the model", report["warning"])
+        self.assertEqual((report["error"], checkpoints), ("", 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "long.eml").write_bytes(eml(body=self.LONG, subtype="plain"))
+            with patch.object(ingest_newsletters.MlxClient, "from_env", return_value=client), \
+                    contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                ingest_newsletters.main(
+                    ["--eml-dir", tmp], make_queue(Path(tmp)), Path(tmp) / "state.json")
+        self.assertIn("not read by the model", err.getvalue())
+
+    def test_a_short_mail_has_no_warning(self):
+        report, _ = self.ingest("Big Show\nJan 9, 2027 at Gallery5, 8pm\n", self.client())
+        self.assertNotIn("warning", report)
+
+    def test_both_limits_are_reported_together(self):
+        report, _ = self.ingest(self.LONG, self.client(23))
+        self.assertIn("not read by the model", report["warning"])
+        self.assertIn("3 more", report["warning"])
+
+
 if __name__ == "__main__":
     unittest.main()

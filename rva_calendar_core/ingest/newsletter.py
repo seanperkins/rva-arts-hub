@@ -300,8 +300,15 @@ _NUMERIC_DATE = re.compile(
     rf"\b(?P<weekday>{_WEEKDAY}),?\s+(?P<month>\d{{1,2}})/(?P<day>\d{{1,2}})"
     r"(?:/(?P<year>(?:20)?\d\d))?(?![\d/])",
     re.IGNORECASE)
+# A date and any second day ("8-10", "8 & 9"), removed before times are read.
+_DATE_TEXT = tuple(
+    re.compile(
+        pattern.pattern
+        + r"(?:(?:[-–]|\s*(?:&|and)\s*)\d{1,2}(?:st|nd|rd|th)?(?!\d|:|\s*[ap]\.?m))?",
+        re.IGNORECASE)
+    for pattern in (_DATE, _NUMERIC_DATE))
 _TIME = re.compile(
-    r"(?<![\d$/:.])(?P<hour>1[0-2]|0?[1-9])(?::(?P<minute>[0-5]\d))?"
+    r"(?<![\w$/:.])(?P<hour>1[0-2]|0?[1-9])(?::(?P<minute>[0-5]\d))?"
     r"(?:(?:\s*(?P<first>[ap])\.?m\.?)?\s*(?:-|–|—|\bto\b|\btill?\b|\buntil\b)\s*"
     r"(?P<hour2>1[0-2]|0?[1-9])(?::(?P<minute2>[0-5]\d))?)?"
     r"\s*(?P<half>[ap])\.?m\b\.?",
@@ -411,7 +418,10 @@ def extract_events(message: NewsletterMessage) -> list:
         raw = "\n".join(lines[start:min(following, index + 8)])
         block = _URL.sub(" ", raw)
         day, warnings = _resolve(_date_match(lines[index]), anchor)
-        start_time, end_time = _times(block)
+        timed = block
+        for pattern in _DATE_TEXT:
+            timed = pattern.sub(" | ", timed)
+        start_time, end_time = _times(timed)
         label = _LABEL.search(block)
         venue = label or _AT.search(block)
         address = _ADDRESS.search(block)
@@ -492,15 +502,19 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
         key = message_key(message.message_id)
         if key in seen:
             continue
-        found, model_error, source_type = [], "", "newsletter-model"
+        found, model_error, source_type, cut = [], "", "newsletter-model", ""
         if client:
             try:
                 found = extract_with_model(message, client)
+                unread = len(message.text) - MAX_MODEL_CHARS
+                if unread > 0:
+                    cut = f"{unread} characters were not read by the model"
             except (ModelUnavailable, ExtractionError) as exc:
                 model_error = str(exc)
         if not found:
             found, source_type = extract_events(message), "newsletter"
-        found, warning = cap_events(found)
+        found, capped = cap_events(found)
+        warning = "; ".join(part for part in (cut, capped) if part)
         results = [
             _stage(
                 queue, {**candidate, "scene": scene or candidate.get("scene", "")},
