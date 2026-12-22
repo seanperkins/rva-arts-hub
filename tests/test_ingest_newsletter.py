@@ -414,5 +414,40 @@ class PoisonMailTest(unittest.TestCase):
             self.assertIn("5 more", err.getvalue())
 
 
+class PoisonCandidateMailTest(unittest.TestCase):
+    def test_one_unstorable_candidate_does_not_abort_the_batch(self):
+        messages = [
+            parsed(body=f"Jan {day}, 2027 - Puppet Slam {day} at Gallery5, 8pm\n",
+                   subtype="plain", message_id=f"<m{day}@example.org>")
+            for day in (8, 9)]
+        with tempfile.TemporaryDirectory() as tmp:
+            queue, state = make_queue(Path(tmp)), Path(tmp) / "state.json"
+            real = queue.stage
+
+            def stage(candidate, **source):
+                if candidate["date"] == "2027-01-08":
+                    raise OverflowError("date value out of range")
+                return real(candidate, **source)
+
+            queue.stage = stage
+            first, second = newsletter.ingest_messages(messages, queue, state_path=state)
+            self.assertEqual(
+                (first["results"][0]["status"], second["results"][0]["status"], first["error"]),
+                ("invalid", "staged", ""))
+            self.assertIn("out of range", first["results"][0]["reason"])
+            self.assertEqual(len(newsletter.processed_keys(state)), 2)
+
+    def test_model_read_extreme_date_is_staged_or_reported(self):
+        client = MagicMock()
+        client.chat.return_value = json.dumps({"events": [{
+            "title": "Far Future", "date": "9999-12-31", "startTime": "23:00",
+            "endDate": "01-10", "location": "Gallery5", "scene": "burlesque"}]})
+        with tempfile.TemporaryDirectory() as tmp:
+            report, = newsletter.ingest_messages(
+                [parsed()], make_queue(Path(tmp)), state_path=Path(tmp) / "state.json",
+                client=client)
+        self.assertEqual(report["results"][0]["status"], "staged", report["results"][0])
+
+
 if __name__ == "__main__":
     unittest.main()

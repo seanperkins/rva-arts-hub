@@ -71,7 +71,8 @@ def main(argv=None, queue: InboxQueue | None = None, state_path: Path = STATE_PA
         if report.get("warning"):
             print(printable(f"{report['subject']}: {report['warning']}"), file=sys.stderr)
         for result in report["results"]:
-            print(printable(f"{report['subject']}: {result['status']} {result.get('title', '')}"))
+            line = f"{report['subject']}: {result['status']} {result.get('title', '')}"
+            print(printable(f"{line} {result.get('reason', '')}".rstrip()))
     print(f"{len(reports)} new message(s) of {len(messages)}")
     return 1 if errors or any(report["error"] for report in reports) else 0
 

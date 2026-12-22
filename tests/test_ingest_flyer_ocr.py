@@ -530,7 +530,7 @@ class PoisonFlyerTest(unittest.TestCase):
             self.answer(date="99999999999-99999999999"),
             self.answer(date="9999-12-31", startTime="23:00", endDate="01-10"),
             self.answer(), published=published)
-        self.assertEqual(len(reports), 5)
+        self.assertEqual([report["status"] for report in reports], ["processed"] * 5)
         self.assertEqual(reports[-1]["results"][0]["status"], "staged")
         self.assertEqual(list(self.inbox.glob("*.png")), [])
 

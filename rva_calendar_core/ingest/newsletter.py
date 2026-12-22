@@ -28,7 +28,7 @@ from .flyer_ocr import (
     parse_model_events, strict_opener,
 )
 from .queue import (
-    InboxQueue, clean_url, file_lock, infer_year, private_dir, read_regular_file,
+    InboxQueue, QueueError, clean_url, file_lock, infer_year, private_dir, read_regular_file,
     write_private_json,
 )
 
@@ -473,6 +473,16 @@ def _record_processed(state_path, key: str) -> None:
             write_private_json(state_path, {"processed": [*keys, key]})
 
 
+def _stage(queue: InboxQueue, candidate: dict, **source) -> dict:
+    """Queue one candidate; data that cannot be stored must not stop the other messages."""
+    try:
+        return queue.stage(candidate, **source)
+    except QueueError:
+        raise
+    except (ValueError, OverflowError) as exc:
+        return {"status": "invalid", "reason": str(exc), "title": candidate.get("title", "")}
+
+
 def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str = "",
                     client: MlxClient | None = None, dry_run: bool = False) -> list:
     """Stage events from unseen messages; return one report per new message."""
@@ -492,8 +502,8 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
             found, source_type = extract_events(message), "newsletter"
         found, warning = cap_events(found)
         results = [
-            queue.stage(
-                {**candidate, "scene": scene or candidate.get("scene", "")},
+            _stage(
+                queue, {**candidate, "scene": scene or candidate.get("scene", "")},
                 source_type=source_type, source_ref=f"{message.sender}: {message.subject}",
                 warnings=warnings, dry_run=dry_run)
             for candidate, warnings in found
