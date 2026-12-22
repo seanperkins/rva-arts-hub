@@ -66,6 +66,19 @@ Images wait in `data/inbox/flyers/` while the model is unreachable and are retri
 
 ## iOS Share Sheet shortcut
 
+Generate and sign a ready-to-import `.shortcut` file on macOS (it prompts for your URL and token on import via native Shortcuts Setup Questions — no secrets are committed):
+
+```bash
+python3 scripts/build_ios_shortcut.py \
+  --url "https://breezy.<your-tailnet>.ts.net/v1/flyer" \
+  --out data/inbox/Send-to-RVA-Arts-Hub.shortcut \
+  --sign
+```
+
+Open `data/inbox/Send-to-RVA-Arts-Hub.shortcut` on your Mac (it syncs via iCloud to iPhone) or AirDrop it straight to your iPhone.
+
+Or build it manually:
+
 1. New Shortcut, enable **Show in Share Sheet**, accept **Images**.
 2. Add **Convert Image** to JPEG (iPhone photos are HEIC, which is refused).
 3. Add **Get Contents of URL**:
