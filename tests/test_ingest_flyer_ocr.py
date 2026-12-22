@@ -306,6 +306,11 @@ class UploadTest(unittest.TestCase):
         self.assertEqual(self.post(PNG + b"\0" * flyer_ocr.MAX_IMAGE_BYTES)[0], 413)
         self.assertEqual(list(self.inbox.iterdir()), [])
 
+    def test_truncated_upload_stores_nothing(self):
+        status, payload, _ = self.post(PNG[:-1], Content_Length=str(len(PNG)))
+        self.assertEqual((status, payload), (400, {"error": "incomplete upload"}))
+        self.assertEqual(list(self.inbox.iterdir()), [])
+
     def test_bad_content_and_hints_are_refused(self):
         self.assertEqual(self.post(b"#!/bin/sh")[0], 415)
         self.assertEqual(self.post(X_RVA_Handle="../x")[0], 400)
@@ -493,6 +498,81 @@ class ServerLimitTest(unittest.TestCase):
                 server.process_request(MagicMock(), ("test", 0))
         self.assertEqual(start.call_count, flyer_inbox_server.MAX_CONNECTIONS)
         self.assertEqual(drop.call_count, 2)
+
+
+class PoisonFlyerTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.inbox = self.root / "flyers"
+        self.inbox.mkdir()
+
+    def process(self, *answers, published=()):
+        queue = make_queue(self.root, published)
+        for index in range(len(answers)):
+            (self.inbox / f"{index}.png").write_bytes(PNG + bytes([index]))
+        client = FakeClient()
+        client.chat = MagicMock(side_effect=list(answers))
+        return flyer_ocr.process_inbox(self.inbox, queue, client)
+
+    def answer(self, **overrides):
+        return json.dumps({"events": [{**FLYER["events"][0], "weekday": "", **overrides}]})
+
+    def test_impossible_dates_never_block_the_inbox(self):
+        published = [{
+            "scene": "burlesque", "title": "Old", "date": day, "startTime": "23:00",
+            "location": "Gallery5",
+        } for day in ("0001-01-09", "9999-12-31")]
+        reports = self.process(
+            self.answer(date="0001-01-09", endDate="01-10"),
+            self.answer(date="99999999999-01"),
+            self.answer(date="99999999999-99999999999"),
+            self.answer(date="9999-12-31", startTime="23:00", endDate="01-10"),
+            self.answer(), published=published)
+        self.assertEqual(len(reports), 5)
+        self.assertEqual(reports[-1]["results"][0]["status"], "staged")
+        self.assertEqual(list(self.inbox.glob("*.png")), [])
+
+    def test_an_item_that_cannot_be_stored_fails_alone(self):
+        queue = make_queue(self.root)
+        for name in ("a", "b"):
+            (self.inbox / f"{name}.png").write_bytes(PNG + name.encode())
+        real = queue.stage_batch
+
+        def stage_batch(found, **source):
+            if source["source_ref"] == "a.png":
+                raise UnicodeEncodeError("utf-8", "\ud83d", 0, 1, "surrogates not allowed")
+            return real(found, **source)
+
+        queue.stage_batch = stage_batch
+        reports = flyer_ocr.process_inbox(self.inbox, queue, FakeClient())
+        self.assertEqual([report["status"] for report in reports], ["failed", "processed"])
+        self.assertTrue((self.inbox / "failed" / "a.png").exists())
+
+    def test_events_over_the_limit_are_reported_not_silently_lost(self):
+        def many(count):
+            return json.dumps({"events": [
+                {**FLYER["events"][0], "title": f"Show Number {number}"}
+                for number in range(count)]})
+
+        first, second = self.process(many(15), many(23))
+        self.assertEqual(len(first["results"]), 15)
+        self.assertNotIn("warning", first)
+        self.assertEqual(len(second["results"]), 20)
+        self.assertIn("3 more", second["warning"])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            ingest_flyers.print_reports([second])
+        self.assertIn("3 more", output.getvalue())
+
+    def test_symlinked_image_is_left_alone(self):
+        outside = self.root / "outside.png"
+        outside.write_bytes(PNG)
+        (self.inbox / "link.png").symlink_to(outside)
+        reports = flyer_ocr.process_inbox(self.inbox, make_queue(self.root), FakeClient())
+        self.assertEqual(reports, [])
+        self.assertTrue((self.inbox / "link.png").is_symlink())
 
 
 if __name__ == "__main__":

@@ -1,15 +1,19 @@
 """Offline tests for the review queue and its approval path into aggregate.py."""
 
 import contextlib
+import fcntl
 import io
 import json
 import os
 import stat
 import tempfile
+import time
 import unittest
 from datetime import date, datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
+from rva_calendar_core.ingest import queue as queue_module
 from rva_calendar_core.ingest.queue import QueueError, clean_url, infer_year
 from scripts import aggregate, review_inbox
 
@@ -243,6 +247,65 @@ class UrlAndDateTest(unittest.TestCase):
         self.assertFalse(infer_year(1, 9, anchor, weekday=0)[1])
         with self.assertRaises(ValueError):
             infer_year(2, 30, anchor)
+
+
+class PoisonAndRejectionTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.queue = make_queue(Path(self.tmp.name))
+
+    def stage(self, source_ref="a.png", **overrides):
+        return self.queue.stage(event(**overrides), source_type="flyer", source_ref=source_ref)
+
+    def test_lone_surrogates_never_reach_the_queue_file(self):
+        entry = self.stage(
+            source_ref="mail \ud83d", description="fun \ud83d", title="Cellar \udc00Laughs",
+        )["entry"]
+        self.assertEqual(
+            (entry["sourceRef"], entry["event"]["description"], entry["event"]["title"]),
+            ("mail", "fun", "Cellar Laughs"))
+        self.assertEqual(len(self.queue.entries()), 1)
+
+    def test_rejecting_a_misread_does_not_hide_the_real_event_in_its_slot(self):
+        self.queue.reject(self.stage(title="Misread Garbage")["id"])
+        self.assertEqual(self.stage(title="Real Improv Championship")["status"], "staged")
+
+    def test_a_rejected_title_stays_rejected_with_new_details(self):
+        self.queue.reject(self.stage()["id"])
+        again = self.stage(title="CELLAR LAUGHS!", url="")
+        self.assertEqual((again["status"], again.get("of")), ("duplicate", "rejected"))
+        self.assertEqual(self.stage()["of"], "rejected")
+        self.assertEqual(self.stage(date="2027-01-16")["status"], "staged")
+
+    def test_long_markup_runs_are_bounded_before_stripping(self):
+        started = time.monotonic()
+        entry = self.stage(description="<" * 200_000)["entry"]
+        self.assertLess(time.monotonic() - started, 2)
+        self.assertEqual(len(entry["event"]["description"]), 1000)
+
+    def test_undecodable_published_events_are_a_queue_error(self):
+        self.queue.events_path.write_bytes(b"\xff\xfe")
+        with self.assertRaises(QueueError):
+            self.stage()
+
+    def test_pending_writes_happen_under_an_exclusive_lock(self):
+        real, held = queue_module.write_private_json, []
+
+        def write(target, data):
+            descriptor = os.open(self.queue.pending_path.parent / ".lock", os.O_RDWR)
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                held.append(False)
+            except BlockingIOError:
+                held.append(True)
+            finally:
+                os.close(descriptor)
+            real(target, data)
+
+        with patch.object(queue_module, "write_private_json", write):
+            self.stage()
+        self.assertEqual(held, [True])
 
 
 if __name__ == "__main__":

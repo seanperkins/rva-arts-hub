@@ -24,8 +24,8 @@ from ..drivers.biolink import EVENT_HOSTS
 from ..drivers.feed_json import _cost
 from ..schema import NY, clean_text, extract_host, host_allowed, is_safe_http_url
 from .flyer_ocr import (
-    ExtractionError, MlxClient, ModelUnavailable, model_candidate, parse_model_events,
-    strict_opener,
+    MAX_MODEL_EVENTS, ExtractionError, MlxClient, ModelUnavailable, cap_events, model_candidate,
+    parse_model_events, strict_opener,
 )
 from .queue import (
     InboxQueue, clean_url, file_lock, infer_year, private_dir, read_regular_file,
@@ -34,7 +34,7 @@ from .queue import (
 
 MAX_MESSAGE_BYTES = 2 * 1024 * 1024
 MAX_JMAP_RESPONSE_BYTES = 20 * 1024 * 1024
-MAX_EVENTS_PER_MESSAGE = 20
+MAX_EVENTS_PER_MESSAGE = MAX_MODEL_EVENTS
 MAX_MODEL_CHARS = 12000
 MAX_MESSAGES_PER_RUN = 500
 QUERY_PAGE = 50
@@ -57,17 +57,24 @@ class NewsletterMessage:
 # ── Text ────────────────────────────────────────────────────────────────────
 
 class _Text(HTMLParser):
-    _BLOCKS = frozenset({"br", "p", "div", "li", "tr", "table", "h1", "h2", "h3", "h4", "hr"})
-    _SKIP = frozenset({"script", "style", "head", "title"})
+    _BLOCKS = frozenset(
+        {"br", "p", "div", "li", "tr", "table", "h1", "h2", "h3", "h4", "h5", "h6", "hr"})
+    _SKIP = frozenset({"script", "style", "title"})
+    _HEAD_TAGS = frozenset(
+        {"head", "title", "meta", "link", "style", "script", "base", "noscript", "template"})
 
     def __init__(self):
         super().__init__()
         self.parts: list = []
         self.links: list = []
         self._hidden = 0
+        self._in_head = False
         self._href = ""
 
     def handle_starttag(self, tag, attrs):
+        # ``</head>`` is optional, so any body tag also ends the head.
+        if tag == "head" or tag not in self._HEAD_TAGS:
+            self._in_head = tag == "head"
         if tag in self._SKIP:
             self._hidden += 1
         elif tag in self._BLOCKS:
@@ -76,6 +83,8 @@ class _Text(HTMLParser):
             self._href = clean_url(dict(attrs).get("href") or "")
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self._in_head = False
         if tag in self._SKIP:
             self._hidden = max(0, self._hidden - 1)
         elif tag in self._BLOCKS:
@@ -86,7 +95,7 @@ class _Text(HTMLParser):
             self._href = ""
 
     def handle_data(self, data):
-        if not self._hidden:
+        if not (self._hidden or self._in_head):
             self.parts.append(data.replace("\n", " "))
 
 
@@ -102,7 +111,9 @@ def html_to_text(html: str) -> tuple[str, list]:
 _URL = re.compile(r"<?(https?://[^\s<>\"']+)>?")
 
 
-def _message(message_id, subject, sender, moment, body, is_html) -> NewsletterMessage:
+def _message(message_id, subject, sender, moment, body, is_html, now_utc) -> NewsletterMessage:
+    if not 2000 <= moment.year <= 2100:  # later date arithmetic overflows at the extremes
+        moment = now_utc
     if is_html:
         text, links = html_to_text(body)
     else:
@@ -122,13 +133,13 @@ def parse_eml(raw: bytes, now_utc: datetime) -> NewsletterMessage:
         raise ValueError("message has no text body")
     try:
         moment = email.utils.parsedate_to_datetime(str(parsed["Date"]))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         moment = now_utc
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     message_id = str(parsed["Message-ID"] or "").strip() or hashlib.sha256(raw).hexdigest()
     return _message(message_id, str(parsed["Subject"] or ""), str(parsed["From"] or ""), moment,
-                    body.get_content(), body.get_content_subtype() == "html")
+                    body.get_content(), body.get_content_subtype() == "html", now_utc)
 
 
 def read_eml_dir(path, now_utc: datetime) -> tuple[list, list]:
@@ -139,7 +150,7 @@ def read_eml_dir(path, now_utc: datetime) -> tuple[list, list]:
             continue
         try:
             messages.append(parse_eml(read_regular_file(item, MAX_MESSAGE_BYTES), now_utc))
-        except (OSError, ValueError, LookupError) as exc:
+        except (OSError, ValueError, LookupError, OverflowError) as exc:
             errors.append(f"{item.name}: {exc}")
     return messages, errors
 
@@ -272,7 +283,7 @@ def _from_jmap(item: dict, now_utc: datetime) -> NewsletterMessage:
     body = "\n".join(values.get(part.get("partId"), {}).get("value", "") for part in parts)
     sender = (item.get("from") or [{}])[0].get("email", "")
     return _message(_jmap_message_id(item), item.get("subject"), sender,
-                    parse_timestamp(item.get("receivedAt")) or now_utc, body, is_html)
+                    parse_timestamp(item.get("receivedAt")) or now_utc, body, is_html, now_utc)
 
 
 # ── Deterministic extraction ────────────────────────────────────────────────
@@ -325,7 +336,7 @@ def _resolve(match, anchor: date) -> tuple[str, list]:
             day, matches = infer_year(number, int(match["day"]), anchor, weekday)
             if weekday is None:
                 warnings.append("year inferred")
-    except ValueError:
+    except (ValueError, OverflowError):
         return "", []
     if not matches:
         warnings.append("printed weekday does not match the date")
@@ -395,7 +406,7 @@ def extract_events(message: NewsletterMessage) -> list:
         floor = index
 
     found = []
-    for position, (start, index, title) in enumerate(heads[:MAX_EVENTS_PER_MESSAGE]):
+    for position, (start, index, title) in enumerate(heads):
         following = heads[position + 1][0] if position + 1 < len(heads) else len(lines)
         raw = "\n".join(lines[start:min(following, index + 8)])
         block = _URL.sub(" ", raw)
@@ -479,6 +490,7 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
                 model_error = str(exc)
         if not found:
             found, source_type = extract_events(message), "newsletter"
+        found, warning = cap_events(found)
         results = [
             queue.stage(
                 {**candidate, "scene": scene or candidate.get("scene", "")},
@@ -486,7 +498,10 @@ def ingest_messages(messages: list, queue: InboxQueue, *, state_path, scene: str
                 warnings=warnings, dry_run=dry_run)
             for candidate, warnings in found
         ]
-        reports.append({"subject": message.subject, "results": results, "error": model_error})
+        report = {"subject": message.subject, "results": results, "error": model_error}
+        if warning:
+            report["warning"] = warning
+        reports.append(report)
         if not (dry_run or model_error):
             seen.add(key)
             _record_processed(state_path, key)

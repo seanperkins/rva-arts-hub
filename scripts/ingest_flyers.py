@@ -24,6 +24,8 @@ def print_reports(reports: list) -> None:
             f"{result['status']} {result.get('title', '')}".strip()
             for result in report.get("results", []))
         print(printable(f"{report['file']}: {report['status']} {detail}".rstrip()))
+        if report.get("warning"):
+            print(printable(f"{report['file']}: {report['warning']}"))
 
 
 def main(argv=None, queue: InboxQueue | None = None, client: MlxClient | None = None) -> int:

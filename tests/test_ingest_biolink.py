@@ -148,5 +148,36 @@ class CliTest(unittest.TestCase):
                 self.assertIn(biolink.extract_host(entry["hubUrl"]), biolink.HUB_HOSTS)
 
 
+class PoisonCandidateTest(unittest.TestCase):
+    def test_one_unstorable_candidate_does_not_abort_the_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = make_queue(Path(tmp))
+            watchlist = Path(tmp) / "watch.json"
+            watchlist.write_text(json.dumps({"entries": [
+                {"id": name, "hubUrl": HUB, "scene": "burlesque"} for name in ("bad-hub", "a", "b")
+            ]}), encoding="utf-8")
+            driver = MagicMock()
+            driver.scrape.side_effect = [
+                ValueError("unreadable hub page"),
+                ([{"title": "Poison"}], []),
+                ([{"title": "Fine Show", "date": "2027-03-07", "scene": "burlesque"}], []),
+            ]
+            real = queue.stage
+
+            def stage(candidate, **source):
+                if candidate["title"] == "Poison":
+                    raise OverflowError("date value out of range")
+                return real(candidate, **source)
+
+            queue.stage = stage
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                code = ingest_biolinks.main(["--watchlist", str(watchlist)], queue, driver)
+            self.assertEqual(code, 1)
+            self.assertIn("unreadable hub page", err.getvalue())
+            self.assertIn("out of range", err.getvalue())
+            self.assertEqual([entry["event"]["title"] for entry in queue.entries()], ["Fine Show"])
+
+
 if __name__ == "__main__":
     unittest.main()

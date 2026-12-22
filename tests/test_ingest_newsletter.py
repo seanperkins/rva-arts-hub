@@ -5,7 +5,9 @@ import io
 import json
 import tempfile
 import unittest
-from email.message import EmailMessage
+import urllib.request
+import urllib.response
+from email.message import EmailMessage, Message
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -304,6 +306,32 @@ class JmapTest(unittest.TestCase):
                   if name == "Email/get" and args.get("fetchHTMLBodyValues")]
         self.assertLessEqual(max(map(len, bodies)), newsletter.BODY_BATCH)
 
+    def test_redirects_are_never_followed_with_the_token(self):
+        sent = []
+
+        class Redirector(urllib.request.HTTPSHandler):
+            def https_open(self, request):
+                sent.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "https://evil.example/collect"
+                response = urllib.response.addinfourl(
+                    io.BytesIO(b"{}"), headers, request.full_url, 302 if len(sent) == 1 else 200)
+                response.msg = "Found"
+                return response
+
+        client = newsletter.JmapClient("tok", newsletter.strict_opener(Redirector))
+        with self.assertRaises(newsletter.JmapError):
+            client.messages(NOW, to="events@example.org")
+        self.assertEqual(sent, [newsletter.SESSION_URL])
+
+    def test_two_mailboxes_with_the_same_name_are_refused(self):
+        boxes = {"list": [{"id": "a", "name": "Venues"}, {"id": "b", "name": "VENUES"}]}
+        opener = self.opener(
+            self.SESSION, {"methodResponses": [["Mailbox/get", boxes, "mailboxes"]]})
+        with self.assertRaisesRegex(newsletter.JmapError, "2 mailboxes"):
+            newsletter.JmapClient("tok", opener).messages(NOW, mailbox="venues")
+        self.assertEqual(opener.open.call_count, 2)
+
     def test_token_is_never_sent_elsewhere(self):
         for url in ("https://evil.example/api", "http://api.fastmail.com/x",
                     "https://fastmail.com.evil.example/", "https://other.fastmail.com/x",
@@ -318,6 +346,72 @@ class JmapTest(unittest.TestCase):
             newsletter.JmapClient("")
         with self.assertRaises(newsletter.JmapError):
             newsletter.JmapClient("tok", self.opener()).messages(NOW)
+
+
+class PoisonMailTest(unittest.TestCase):
+    def message(self, header):
+        return eml().replace(b"Date: Sun, 20 Dec 2026 09:00:00 -0500", b"Date: " + header)
+
+    def test_impossible_date_headers_never_abort_the_batch(self):
+        headers = (
+            b"Fri, 31 Dec 9999 23:59:00 -0500", b"Mon, 1 Jan 0001 00:00:00 +0500",
+            b"Fri, 9 Jan 0001 12:00:00 -0500", b"Fri, 1 Jan 99999999999999999999 00:00:00 -0500",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            mail = Path(tmp) / "mail"
+            mail.mkdir()
+            for index, header in enumerate(headers):
+                (mail / f"{index}.eml").write_bytes(
+                    self.message(header).replace(b"n1@", f"n{index}@".encode()))
+            (mail / "z.eml").write_bytes(eml(message_id="<good@example.org>"))
+            messages, errors = newsletter.read_eml_dir(mail, NOW)
+            reports = newsletter.ingest_messages(
+                messages, make_queue(Path(tmp)), state_path=Path(tmp) / "state.json")
+        self.assertEqual((len(reports), errors), (len(headers) + 1, []))
+
+    def test_impossible_printed_date_is_skipped(self):
+        message = parsed(body="Jan 30 - Puppet Slam at Gallery5, 8pm\n", subtype="plain")
+        with patch.object(newsletter, "infer_year", side_effect=OverflowError):
+            self.assertEqual(newsletter.extract_events(message), [])
+
+    def test_ranges_ending_in_the_morning_start_the_evening_before(self):
+        for text, expected in (
+            ("10-2am", ("22:00", "02:00")), ("9-1am", ("21:00", "01:00")),
+            ("12-2am", ("00:00", "02:00")), ("8-11am", ("08:00", "11:00")),
+            ("10-2pm", ("10:00", "14:00")), ("8-11pm", ("20:00", "23:00")),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(newsletter._times(f"Neon Dance Party {text}"), expected)
+
+    def test_omitted_head_end_tag_does_not_hide_the_body(self):
+        head = "<html><head><meta charset=utf-8><title>Secret title</title><style>p{}</style>"
+        for body in ("<body><h2>Big Show</h2>", "<h5>Big Show</h5>", "<center>Big Show</center>",
+                     "<table><tr><td>Big Show</td></tr></table>"):
+            with self.subTest(body=body):
+                text, _ = newsletter.html_to_text(head + body + "<p>Jan 9 show 8pm</p>")
+                self.assertIn("Big Show", text)
+                self.assertIn("Jan 9 show 8pm", text)
+                self.assertNotIn("Secret", text)
+                self.assertNotIn("p{}", text)
+
+    def test_events_over_the_limit_are_reported_and_still_checkpointed(self):
+        body = "".join(
+            f"Jan {day}, 2027 - Puppet Slam {day} at Gallery5, 8pm\n\n" for day in range(1, 26))
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "state.json"
+            report, = newsletter.ingest_messages(
+                [parsed(body=body, subtype="plain")], make_queue(Path(tmp)), state_path=state)
+            self.assertEqual(len(report["results"]), newsletter.MAX_EVENTS_PER_MESSAGE)
+            self.assertIn("5 more", report["warning"])
+            self.assertEqual(report["error"], "")
+            self.assertEqual(len(newsletter.processed_keys(state)), 1)
+            (Path(tmp) / "long.eml").write_bytes(eml(body=body, subtype="plain"))
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                ingest_newsletters.main(
+                    ["--eml-dir", tmp, "--no-llm"], make_queue(Path(tmp)),
+                    Path(tmp) / "cli-state.json")
+            self.assertIn("5 more", err.getvalue())
 
 
 if __name__ == "__main__":

@@ -154,7 +154,8 @@ def infer_year(month: int, day: int, anchor: date, weekday: int | None = None):
 def _plain(value, limit: int) -> str:
     if not isinstance(value, str):
         return ""
-    text = re.sub(r"<[^>]*>", " ", clean_text(value))
+    # The tag pattern is quadratic on runs of "<", so cut the input before running it.
+    text = re.sub(r"<[^>]*>", " ", clean_text(value[:limit * 10]))
     return printable(re.sub(r"\s+", " ", text)).strip()[:limit]
 
 
@@ -224,11 +225,9 @@ class InboxQueue:
     def _load(path: Path, keys: tuple) -> dict:
         """Read a JSON document. A corrupt file raises so it is never overwritten."""
         try:
-            text = path.read_text(encoding="utf-8")
+            data = json.loads(path.read_text(encoding="utf-8"))
         except FileNotFoundError:
             return {key: [] for key in keys}
-        try:
-            data = json.loads(text)
         except ValueError as exc:
             raise QueueError(f"{path} is not valid JSON: {exc}") from exc
         if not isinstance(data, dict):
@@ -322,7 +321,7 @@ class InboxQueue:
         """
         source = {
             "sourceType": source_type,
-            "sourceRef": printable(" ".join(clean_text(str(source_ref)).split()))[:300],
+            "sourceRef": printable(" ".join(clean_text(str(source_ref)).split())).strip()[:300],
             "sourceUrl": clean_url(source_url),
             "sourceDigest": source_digest,
         }
@@ -360,8 +359,13 @@ class InboxQueue:
             ("events.json", published),
             ("manual-events.json", manual),
             ("pending queue", [entry["event"] for entry in doc["pending"]]),
-            ("rejected", [entry["event"] for entry in doc["rejected"]]),
         ))
+        # A venue and time slot is not enough here: rejecting a misread must not hide
+        # the real event in that slot.
+        if not duplicate and any(
+                normalize_text(row["event"]["title"]) == normalize_text(event["title"])
+                and _is_duplicate(event, row["event"]) for row in doc["rejected"]):
+            duplicate = "rejected"
         key = "|".join((
             event["scene"], event["date"] or "", event["startTime"] or "",
             normalize_text(event["title"]), normalize_text(event["location"]), event["url"],
@@ -369,8 +373,9 @@ class InboxQueue:
         entry_id = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
         if entry_id in doc["approved"]:
             duplicate = duplicate or "approved"
-        elif not duplicate and any(
-                row["id"] == entry_id for row in doc["pending"] + doc["rejected"]):
+        elif not duplicate and any(row["id"] == entry_id for row in doc["rejected"]):
+            duplicate = "rejected"
+        elif not duplicate and any(row["id"] == entry_id for row in doc["pending"]):
             duplicate = "pending queue"
         if duplicate:
             return {"status": "duplicate", "of": duplicate, "title": event["title"]}

@@ -29,7 +29,7 @@ from .queue import (
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_MODEL_RESPONSE_BYTES = 1024 * 1024
-MAX_MODEL_EVENTS = 10
+MAX_MODEL_EVENTS = 20
 MAX_SIDECAR_BYTES = 4096
 MAX_MANIFEST_BYTES = 20 * 1024 * 1024
 HANDLE_RE = re.compile(r"[A-Za-z0-9._]{1,30}")
@@ -109,7 +109,7 @@ class MlxClient:
         body = json.dumps({
             "model": self.model,
             "temperature": 0,
-            "max_tokens": 2000,
+            "max_tokens": 6000,
             "messages": [
                 {"role": "system", "content": EVENT_INSTRUCTIONS},
                 {"role": "user", "content": content},
@@ -148,7 +148,16 @@ def parse_model_events(text: str) -> list:
         raise ExtractionError(f"model answer is not the expected JSON: {exc}") from exc
     if not isinstance(events, list):
         raise ExtractionError("model 'events' is not a list")
-    return [item for item in events if isinstance(item, dict)][:MAX_MODEL_EVENTS]
+    return [item for item in events if isinstance(item, dict)]
+
+
+def cap_events(found: list) -> tuple[list, str]:
+    """Return the events to queue from one source, and a warning naming any left out."""
+    dropped = len(found) - MAX_MODEL_EVENTS
+    if dropped <= 0:
+        return found, ""
+    return found[:MAX_MODEL_EVENTS], (
+        f"{dropped} more events over the {MAX_MODEL_EVENTS} limit were not queued")
 
 
 def _resolve_date(value, weekday, anchor: date) -> tuple[str, list]:
@@ -164,7 +173,7 @@ def _resolve_date(value, weekday, anchor: date) -> tuple[str, list]:
             month, _, number = text.removeprefix("--").partition("-")
             day, matches = infer_year(int(month), int(number), anchor, wanted)
             warnings = [] if wanted is not None else ["year inferred"]
-    except ValueError:
+    except (ValueError, OverflowError):
         return "", []
     if not matches:
         warnings.append("printed weekday does not match the date")
@@ -346,9 +355,9 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 hints = {key: value or previous.get(key, "") for key, value in hints.items()}
             ref = f"{path.name} @{hints['handle']}" if hints["handle"] else path.name
             try:
-                found = extract_flyer(
+                found, warning = cap_events(extract_flyer(
                     data, client, queue.now().astimezone(NY).date(), hints["scene"],
-                    hints["handle"])
+                    hints["handle"]))
                 with _pair_lock(inbox_dir):
                     current = _version(path) == version
                     results = queue.stage_batch(
@@ -362,7 +371,7 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 break
             except QueueError:
                 raise
-            except ExtractionError as exc:
+            except (ValueError, OverflowError) as exc:
                 reports.append({"file": path.name, "status": "failed", "error": str(exc)})
                 if not dry_run:
                     _move(path, inbox_dir / "failed", digest, version)
@@ -376,13 +385,17 @@ def process_inbox(inbox_dir, queue: InboxQueue, client: MlxClient, *, scene: str
                 if not dry_run:
                     _move(path, inbox_dir / "failed", digest, version)
                 continue
-            reports.append({"file": path.name, "status": "processed", "results": results})
+            report = {"file": path.name, "status": "processed", "results": results}
+            if warning:
+                report["warning"] = warning
+            reports.append(report)
             if not dry_run:
                 manifest["files"][digest] = {
                     "name": path.name,
                     "processedAt": format_utc(queue.now()),
                     "results": [result["status"] for result in results],
                     "hints": hints,
+                    "warning": warning,
                 }
                 _move(path, inbox_dir / "processed", digest, version)
                 write_private_json(manifest_path, manifest)

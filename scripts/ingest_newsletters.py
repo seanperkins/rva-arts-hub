@@ -68,6 +68,8 @@ def main(argv=None, queue: InboxQueue | None = None, state_path: Path = STATE_PA
         if report["error"]:
             print(printable(f"{report['subject']}: model failed, will retry: {report['error']}"),
                   file=sys.stderr)
+        if report.get("warning"):
+            print(printable(f"{report['subject']}: {report['warning']}"), file=sys.stderr)
         for result in report["results"]:
             print(printable(f"{report['subject']}: {result['status']} {result.get('title', '')}"))
     print(f"{len(reports)} new message(s) of {len(messages)}")

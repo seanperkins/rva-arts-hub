@@ -22,7 +22,7 @@ python3 scripts/review_inbox.py reject ID
 
 `!` lines block approval until fixed with `--set`. `?` lines are warnings: check them against the source. `--all-high` approves only bio-link and code-parsed newsletter entries scoring 0.8 or more with no `!` or `?` lines. Flyers and model-read newsletters are always approved one at a time. A link on a flyer is kept only if it points to a known ticketing host.
 
-Approval appends to `scenes/manual-events.json`. Commit and push that file to publish. Rejected events are remembered and not queued again.
+Approval appends to `scenes/manual-events.json`. Commit and push that file to publish. A rejected event is not queued again under the same title on that date; a different title at the same venue and time still is. One flyer or message queues at most 20 events, and the run reports how many were left out.
 
 ## Bio-link watchlist
 
