@@ -1,40 +1,19 @@
 {
-  "lastUpdated": "2026-12-21T08:06:43Z",
+  "lastUpdated": "2026-12-23T08:06:34Z",
   "events": [
-    {
-      "source": "fallout-rva",
-      "sourceUrl": "https://www.falloutrva.com/",
-      "title": "Pantheon: Colosseum",
-      "date": "2026-12-22",
-      "startTime": "21:00",
-      "endTime": "23:00",
-      "location": "Fallout",
-      "address": "117 N 18th Street, Richmond, VA 23223",
-      "cost": "$7 Advance, $10 at the Door",
-      "costValue": 7,
-      "url": "https://sickening.events/e/colosseum",
-      "description": "Pantheon is a celebration of Alternative Drag, hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.",
-      "tags": [
-        "drag"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
     {
       "source": "godfreys-rva",
       "sourceUrl": "https://godfreysva.com/drag-brunch/",
-      "title": "Saturday Drag Show at Godfreys (post-Christmas)",
+      "title": "Sinqueerly Yours",
       "date": "2026-12-26",
-      "startTime": "20:00",
-      "endTime": "02:00",
+      "startTime": "23:00",
+      "endTime": null,
       "location": "Godfreys",
       "address": "308 E Grace St, Richmond, VA 23219",
-      "cost": "",
-      "costValue": null,
+      "cost": "FREE before 10PM, $5 after",
+      "costValue": 0,
       "url": "https://godfreysva.com/nightlife/",
-      "description": "Nightlife feed post: \"Christmas may be over, but the queens aren't done serving! Join us Saturday, December 26th, for another fabulo...\" (text truncated). Nightly drag shows with DJs and dancing; the page lists doors and happy hour at 8pm, DJs at 9pm and showtime at 11pm.",
+      "description": "Drag show hosted by Javon Love, featuring Lavender Menace, You'Neek Nu'York and Crystal Cryptid, with DJ Reflexxion. Doors 8PM, happy hour until 9PM. 21+.",
       "tags": [
         "drag",
         "nightlife"
@@ -45,26 +24,49 @@
       "endDate": null
     },
     {
-      "source": "cultureworks-drag",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "OZ Presented by SOUL Aerial & Performing Arts Center",
-      "date": "2027-01-29",
-      "startTime": "10:30",
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "New Year's Eve Cabaret Drag Show",
+      "date": "2026-12-31",
+      "startTime": "23:15",
       "endTime": null,
-      "location": "Dominion Energy Center (Carpenter Theatre)",
-      "address": "600 East Grace St, Richmond, VA 23219",
-      "cost": "",
-      "costValue": null,
-      "url": "https://calendar.richmondcultureworks.org/events/?s=aerial",
-      "description": "Family-friendly aerial cirque production of The Wizard of Oz with 50 aerialists, acrobats and dancers. Shows Fri Jan 29 10:30 AM, Sat Jan 30 11:00 AM and 7:30 PM, Sun Jan 31 2:00 PM.",
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "FREE before 10PM, $10 after",
+      "costValue": 0,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Hosted by Alvion Arnell Davenport with Zyon Starr and DJ Diamond. Happy hour at 8PM, balloon drop at midnight. 21+.",
       "tags": [
-        "aerial",
-        "circus"
+        "drag",
+        "nightlife",
+        "new-years-eve"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
       "instructor": null,
-      "endDate": "2027-01-31"
+      "endDate": null
+    },
+    {
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Hung the Hell Over Drag Brunch",
+      "date": "2027-01-01",
+      "startTime": "12:00",
+      "endTime": null,
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "New Year's Day drag brunch hosted by Alvion Arnell Davenport with Zyon Starr, Drew Friday and Monica Darling. Reservations required.",
+      "tags": [
+        "drag",
+        "brunch"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "cultureworks-drag",
@@ -101,7 +103,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "",
+      "description": "Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.",
       "tags": [
         "drag",
         "cabaret"
@@ -123,7 +125,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "",
+      "description": "Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.",
       "tags": [
         "drag",
         "cabaret"
@@ -145,7 +147,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "",
+      "description": "Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.",
       "tags": [
         "drag",
         "cabaret"

@@ -1,6 +1,27 @@
 {
-  "lastUpdated": "2026-12-21T08:08:34Z",
+  "lastUpdated": "2026-12-23T08:08:00Z",
   "events": [
+    {
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "23:00",
+      "location": "Gallery5",
+      "address": "200 West Marshall Street, Richmond, VA, 23220",
+      "url": "https://www.eventbrite.com/e/night-hawk-sneaky-miles-and-johanna-wacker-tickets-2005244031879",
+      "cost": "$15 / $18",
+      "source": "gallery5-lit",
+      "sourceUrl": "https://gallery5arts.org/calendar",
+      "title": "Night Hawk, Sneaky Miles and Johanna Wacker",
+      "costValue": 15.0,
+      "description": "Gather together for warmth around some quality folk songwriting and lyrical storytelling $15 adv / $18 dos. Get Tickets #block-yui_3_17_2_1_1797985980777_57123 { --sqs-block-content-flex: 0; } #block-yui_3_17_2_1_1797985980777_57123 { --opacity: 100%; --translate-x: 0px; --translate-y: 0px; --rotation: 0deg; --scale-x: 100%; --scale-y: 100%; --skew-x: 0deg; --skew-y: 0deg; --origin-x: 50%; --origin-y: 50%; --block-transform: none; opacity: var(--opacity, 1); transform: var(--block-transform); transform-origin: var(--origin-x) var(--origin-y); } #block-yui_3_17_2_1_1797985980777_57812 { --opacity: 100%; --translate-x: 0px; --translate-y: 0px; --rotation: 0deg; --scale-x: 100%; --scale-y: 100%; --skew-x: 0deg; --skew-y: 0deg; --origin-x: 50%; --origin-y: 50%; --block-transform: none; opacity: var(--opacity, 1); transform: var(--block-transform); transform-origin: var(--origin-x) var(--origin-y); }",
+      "tags": [
+        "lit"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
     {
       "source": "rva-public-library-lit",
       "sourceUrl": "https://rvalibrary.libcal.com/calendar/main?cid=7469&t=d&d=0000-00-00&cal=7469&ct=54971&inc=0",
@@ -10,15 +31,15 @@
       "endTime": "19:30",
       "location": "Gellman Room - Main Library",
       "address": "101 E Franklin St, Richmond, VA 23219",
-      "cost": "Free",
-      "costValue": 0,
+      "cost": "",
+      "costValue": null,
       "url": "https://rvalibrary.libcal.com/event/17411610",
       "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
       "tags": [
         "storytelling",
-        "lectures & talks",
+        "theater",
         "book discussion",
-        "adults"
+        "lectures & talks"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

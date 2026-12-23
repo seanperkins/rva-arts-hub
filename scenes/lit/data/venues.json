@@ -4,5 +4,11 @@
     "lat": 37.5428035,
     "lng": -77.4424099,
     "location": "Gellman Room - Main Library"
+  },
+  "200 West Marshall Street, Richmond, VA, 23220": {
+    "address": "200 West Marshall Street, Richmond, VA, 23220",
+    "lat": 37.5476996,
+    "lng": -77.4428649,
+    "location": "Gallery5"
   }
 }

@@ -1,29 +1,6 @@
 {
-  "lastUpdated": "2026-12-21T08:01:22Z",
+  "lastUpdated": "2026-12-23T08:01:44Z",
   "events": [
-    {
-      "source": "csz-richmond",
-      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
-      "title": "ComedySportz",
-      "date": "2026-12-26",
-      "startTime": null,
-      "endTime": null,
-      "location": "CSz Richmond Theater",
-      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$5.00 - $12.00",
-      "costValue": 5,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=33299862-8a63-43e5-8429-3f04fa003656",
-      "description": "Fast-paced, competitive improvisational comedy driven by audience suggestions. The ticket page lists a run from Dec 26, 2026 to Mar 6, 2027.",
-      "tags": [
-        "comedy",
-        "improv",
-        "comedysportz"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
     {
       "date": "2026-12-26",
       "startTime": "21:00",
@@ -49,7 +26,6 @@
         "local",
         "rvacomedy",
         "standup",
-        "Comedy & Improv",
         "stand-up"
       ],
       "status": "confirmed",
@@ -66,14 +42,37 @@
       "endTime": "23:00",
       "location": "CSz Richmond Theater",
       "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$11.00 (includes $1.00 fee)",
+      "cost": "$11.00",
       "costValue": 11,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=33299862-8a63-43e5-8429-3f04fa003656",
-      "description": "A completely made-up improvised retelling of Dickens's A Christmas Carol, built from audience suggestions. Ages 13 and up.",
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=9ca2099f-f3b0-4959-aa0d-c56df07e7831",
+      "description": "A completely made-up improvised retelling of Dickens's A Christmas Carol, built from audience suggestions. Ages 13 and up. Doors open 9:00 PM.",
       "tags": [
-        "comedy",
         "improv",
+        "comedy",
         "holiday"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz - New Year's Eve Show",
+      "date": "2026-12-31",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$5.00 (child under 12) - $12.00",
+      "costValue": 5,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=DD5618AD-650E-4695-A7E3-33C275901A93",
+      "description": "ComedySportz New Year's Eve show. Doors open 6:30 PM. The listing runs through 2027-03-06, but only this date was visible on the event page.",
+      "tags": [
+        "comedysportz",
+        "improv",
+        "comedy"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -89,14 +88,14 @@
       "endTime": "19:30",
       "location": "CSz Richmond Theater",
       "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$12.00 (includes $1.00 fee)",
+      "cost": "$12.00",
       "costValue": 12,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=A869F815-D272-4A02-870A-0D79A77D6BF1",
-      "description": "A featured stand-up set followed by an open improv jam where anyone can put their name in the hat. Ages 18 and up.",
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=6553BAB0-2744-47A6-B4EA-88436FD0319A",
+      "description": "Open improv jam with a featured stand-up set, then audience members can put their names in a hat to play improv games. Ages 18 and up. Doors open 6:15 PM.",
       "tags": [
-        "comedy",
         "improv",
-        "open-mic"
+        "comedy",
+        "open-jam"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -141,12 +140,12 @@
       "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "",
-      "costValue": null,
+      "cost": "$27.00",
+      "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/ryan-conner/",
-      "description": "Stand-up comedy at Richmond Funny Bone.",
+      "description": "Stand-up from Ryan Conner. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -166,9 +165,9 @@
       "cost": "$48.00",
       "costValue": 48,
       "url": "https://calendar.richmondcultureworks.org/events/dale-elliott-jr/",
-      "description": "Stand-up comedy at Richmond Funny Bone.",
+      "description": "Stand-up from Dale Elliott Jr. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -188,9 +187,9 @@
       "cost": "$27.00",
       "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/gareth-reynolds/",
-      "description": "Stand-up comedy at Richmond Funny Bone.",
+      "description": "Stand-up from Gareth Reynolds. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -204,15 +203,15 @@
       "title": "Red Grant",
       "date": "2027-01-29",
       "startTime": "19:00",
-      "endTime": null,
+      "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
       "cost": "$32.00",
       "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/red-grant/",
-      "description": "Stand-up comedy at Richmond Funny Bone, Jan 29-30.",
+      "description": "Stand-up from Red Grant. Shows Jan 29 at 7:00pm and 9:45pm, Jan 30 at 6:30pm and 9:15pm. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -246,7 +245,7 @@
         "butterfly_pavilion",
         "funny",
         "stand_up",
-        "Comedy & Improv"
+        "stand-up"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -256,7 +255,7 @@
     {
       "source": "bridge9-theater",
       "sourceUrl": "https://www.bridge9theater.com/",
-      "title": "Closing Night (improvised musical)",
+      "title": "Closing Night",
       "date": "2027-02-03",
       "startTime": null,
       "endTime": null,
@@ -265,7 +264,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.bridge9theater.com/shows",
-      "description": "Two-act musical improvised entirely from audience suggestions. The listing says 'Back February 3, 2027 at Firehouse'.",
+      "description": "Two-act improvised musical based entirely on audience suggestions. Listed as 'Back February 3, 2027 at Firehouse'.",
       "tags": [
         "comedy",
         "improv",
@@ -285,12 +284,12 @@
       "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "",
-      "costValue": null,
+      "cost": "$44.00",
+      "costValue": 44,
       "url": "https://calendar.richmondcultureworks.org/events/craig-robinson/",
-      "description": "Stand-up comedy at Richmond Funny Bone, Feb 4-7.",
+      "description": "Stand-up from Craig Robinson. Shows Feb 4 at 7:00pm; Feb 5 at 7:00pm and 9:45pm; Feb 6 at 6:30pm and 9:15pm; Feb 7 at 6:00pm. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -306,14 +305,14 @@
       "startTime": "20:00",
       "endTime": "22:00",
       "location": "Richmond Triangle Players",
-      "address": "1300 Altamont Ave, Richmond, VA 23230",
-      "cost": "$15 Student Tickets; $50 Regular Tickets; Pay What You Will Show on March 3 ($5 Minimum); Group Discounts Available",
+      "address": "Richmond, VA",
+      "cost": "$15 student; $50 regular; pay-what-you-will on March 3 ($5 minimum)",
       "costValue": 15,
       "url": "https://calendar.richmondcultureworks.org/events/messy-white-gays/",
-      "description": "Listed under Comedy & Improv, Feb 10 - Mar 6.",
+      "description": "Dark comedy play listed under Comedy & Improv. Runs Feb 10 to Mar 6, 2027.",
       "tags": [
-        "Comedy & Improv",
-        "LGBTQIA+"
+        "comedy",
+        "theatre"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -329,12 +328,12 @@
       "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "",
-      "costValue": null,
+      "cost": "$32.00",
+      "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/rocky-dale-davis/",
-      "description": "Stand-up comedy at Richmond Funny Bone.",
+      "description": "Stand-up from Rocky Dale Davis. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -351,12 +350,12 @@
       "endTime": "20:00",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "",
-      "costValue": null,
+      "cost": "$27.00",
+      "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/shapel-lacey/",
-      "description": "Stand-up comedy at Richmond Funny Bone.",
+      "description": "Stand-up from Shapel Lacey. Shows at 6:30pm and 9:15pm. 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -373,12 +372,12 @@
       "endTime": "20:30",
       "location": "Funny Bone Comedy Club",
       "address": "11800 W Broad St #1090, Richmond, VA 23233",
-      "cost": "",
-      "costValue": null,
+      "cost": "$32.00",
+      "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/geoffrey-asmus/",
-      "description": "Stand-up comedy at Richmond Funny Bone, Feb 26-27.",
+      "description": "Stand-up from Geoffrey Asmus. Feb 26 at 7:00pm and 9:45pm, Feb 27 at 6:30pm (a later Feb 27 show is probably listed but I didn't see it). 21+.",
       "tags": [
-        "Comedy & Improv",
+        "comedy",
         "stand-up"
       ],
       "status": "confirmed",
@@ -398,11 +397,9 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
-      "description": "Seventh solo stand-up tour. Ages 16+.",
+      "description": "Comedy tour stop. Ages 16+.",
       "tags": [
-        "Comedy & Improv",
-        "LGBTQIA+",
-        "stand-up"
+        "comedy"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
