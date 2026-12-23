@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T13:15:05Z",
+  "lastUpdated": "2026-12-23T08:08:00Z",
   "events": [
     {
       "source": "gallery5",
@@ -2077,6 +2077,38 @@
       "uid": "dance-2026-12-20-1900-dancespace-ef3976d2@rva-arts-hub"
     },
     {
+      "source": "scrap-rva",
+      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
+      "title": "Camp SCRAP: Winter Camp! ★ Ages 9-12 ★ Dec 21st & 22nd",
+      "date": "2026-12-21",
+      "startTime": "12:00",
+      "endTime": "16:00",
+      "location": "SCRAP RVA",
+      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+      "cost": "2-Day Package $95 (early bird $85); Single Day $55",
+      "costValue": 55,
+      "url": "https://events.humanitix.com/camp-scrap-winter-camp-ages-9-12-dec-21st-and-22nd",
+      "description": "Two days of winter-themed art-making and crafts for youth ages 9-12. Campers take home their own creations. Daily schedule: drop-off 12:00-12:15pm, pick-up 4:00-4:15pm. Ticket sales were listed as available through Dec 16, 2026.",
+      "tags": [
+        "camp",
+        "youth",
+        "craft",
+        "creative reuse",
+        "winter"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "closed",
+      "instructor": null,
+      "endDate": "2026-12-22",
+      "scene": "makers",
+      "sceneLabel": "Makers & Galleries",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "322 w brookland park blvd richmond va 23222",
+      "id": "makers:scrap-rva:2026-12-21:1200:50e46588",
+      "neighborhood": "northside",
+      "uid": "makers-2026-12-21-1200-scrap-rva-a17bb630@rva-arts-hub"
+    },
+    {
       "source": "arthurmurray",
       "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
       "title": "Bronze 2&3 Class",
@@ -2106,6 +2138,65 @@
       "id": "dance:arthurmurray:2026-12-21:1945:662e4efd",
       "neighborhood": "greater-rva",
       "uid": "dance-2026-12-21-1945-arthurmurray-ad9d9e61@rva-arts-hub"
+    },
+    {
+      "source": "arthurmurray",
+      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
+      "title": "Beginners Level Group Class",
+      "date": "2026-12-22",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "Arthur Murray Richmond",
+      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://arthurmurrayrichmond.com/events.php",
+      "description": "Beginners level group class.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3983 deep rock rd richmond va 23233",
+      "id": "dance:arthurmurray:2026-12-22:1900:42bd9697",
+      "neighborhood": "greater-rva",
+      "uid": "dance-2026-12-22-1900-arthurmurray-97c8f4dc@rva-arts-hub"
+    },
+    {
+      "source": "fallout-rva",
+      "sourceUrl": "https://www.falloutrva.com/",
+      "title": "Pantheon: Colosseum",
+      "date": "2026-12-22",
+      "startTime": "21:00",
+      "endTime": "23:00",
+      "location": "Fallout",
+      "address": "117 N 18th Street, Richmond, VA 23223",
+      "cost": "$7 Advance, $10 at the Door",
+      "costValue": 7,
+      "url": "https://sickening.events/e/colosseum",
+      "description": "Pantheon is a celebration of Alternative Drag, hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.",
+      "tags": [
+        "drag"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "117 n 18th st richmond va 23223",
+      "id": "drag-circus:fallout-rva:2026-12-22:2100:f422c790",
+      "neighborhood": "shockoe",
+      "uid": "drag-circus-2026-12-22-2100-fallout-rva-8ecdf272@rva-arts-hub"
     }
   ]
 }

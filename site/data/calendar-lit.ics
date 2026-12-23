@@ -24,8 +24,33 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:lit-2027-01-24-1900-gallery5-lit-25bd444e@rva-arts-hub
+DTSTAMP:20261223T080800Z
+DTSTART;TZID=America/New_York:20270124T190000
+DTEND;TZID=America/New_York:20270124T230000
+SUMMARY:Night Hawk\, Sneaky Miles and Johanna Wacker
+LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA\, 23220
+DESCRIPTION:Gather together for warmth around some quality folk songwriting
+  and lyrical storytelling $15 adv / $18 dos. Get Tickets #block-yui_3_17_2
+ _1_1797985980777_57123 { --sqs-block-content-flex: 0\; } #block-yui_3_17_2
+ _1_1797985980777_57123 { --opacity: 100%\; --translate-x: 0px\; --translat
+ e-y: 0px\; --rotation: 0deg\; --scale-x: 100%\; --scale-y: 100%\; --skew-x
+ : 0deg\; --skew-y: 0deg\; --origin-x: 50%\; --origin-y: 50%\; --block-tran
+ sform: none\; opacity: var(--opacity\, 1)\; transform: var(--block-transfo
+ rm)\; transform-origin: var(--origin-x) var(--origin-y)\; } #block-yui_3_1
+ 7_2_1_1797985980777_57812 { --opacity: 100%\; --translate-x: 0px\; --trans
+ late-y: 0px\; --rotation: 0deg\; --scale-x: 100%\; --scale-y: 100%\; --ske
+ w-x: 0deg\; --skew-y: 0deg\; --origin-x: 50%\; --origin-y: 50%\; --block-t
+ ransform: none\; opacity: var(--opacity\, 1)\; transform: var(--block-tran
+ sform)\; transform-origin: var(--origin-x) var(--origin-y)\; }\n\nCost: $1
+ 5 / $18\n\nMore info: https://www.eventbrite.com/e/night-hawk-sneaky-miles
+ -and-johanna-wacker-tickets-2005244031879
+URL:https://www.eventbrite.com/e/night-hawk-sneaky-miles-and-johanna-wacker
+ -tickets-2005244031879
+END:VEVENT
+BEGIN:VEVENT
 UID:lit-2027-01-26-1800-rva-public-library-lit-346ba3ac@rva-arts-hub
-DTSTAMP:20261222T131505Z
+DTSTAMP:20261223T080800Z
 DTSTART;TZID=America/New_York:20270126T180000
 DTEND;TZID=America/New_York:20270126T193000
 SUMMARY:Out of Rushmore's Shadow
@@ -33,8 +58,7 @@ LOCATION:Gellman Room - Main Library\, 101 E Franklin St\, Richmond\, VA 23
  219
 DESCRIPTION:A one-man show about the life of Luigi Del Bianco\, the master 
  carver of Mount Rushmore\, that weaves multi-media\, storytelling and thea
- ter.\n\nCost: Free\n\nMore info: https://rvalibrary.libcal.com/event/17411
- 610
+ ter.\n\nMore info: https://rvalibrary.libcal.com/event/17411610
 URL:https://rvalibrary.libcal.com/event/17411610
 END:VEVENT
 END:VCALENDAR

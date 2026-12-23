@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T13:15:05Z",
+  "lastUpdated": "2026-12-23T08:08:00Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
@@ -291,7 +291,7 @@
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "lastUpdated": "2026-12-22T13:15:05Z",
-      "eventCount": 70,
+      "eventCount": 69,
       "status": "ok",
       "lastSuccessAt": "2026-12-22T13:15:05Z",
       "quarantined": 0,
@@ -500,10 +500,10 @@
     "film": {
       "label": "Indie Film",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-21T08:00:05Z",
-      "eventCount": 12,
+      "lastUpdated": "2026-12-23T08:00:06Z",
+      "eventCount": 10,
       "status": "ok",
-      "lastSuccessAt": "2026-12-21T08:00:05Z",
+      "lastSuccessAt": "2026-12-23T08:00:06Z",
       "quarantined": 0,
       "sources": [
         {
@@ -511,8 +511,8 @@
           "source": "byrd-theatre",
           "scene": "film",
           "status": "ok",
-          "eventCount": 8,
-          "lastSuccessAt": "2026-12-21T08:00:05Z"
+          "eventCount": 6,
+          "lastSuccessAt": "2026-12-23T08:00:06Z"
         },
         {
           "id": "gallery5-film",
@@ -520,7 +520,7 @@
           "scene": "film",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:00:05Z"
+          "lastSuccessAt": "2026-12-23T08:00:06Z"
         },
         {
           "id": "ica-film",
@@ -528,7 +528,7 @@
           "scene": "film",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:00:05Z"
+          "lastSuccessAt": "2026-12-23T08:00:06Z"
         },
         {
           "id": "james-river-film",
@@ -536,7 +536,7 @@
           "scene": "film",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:00:05Z"
+          "lastSuccessAt": "2026-12-23T08:00:06Z"
         },
         {
           "id": "vmfa-film",
@@ -544,17 +544,17 @@
           "scene": "film",
           "status": "ok",
           "eventCount": 2,
-          "lastSuccessAt": "2026-12-21T08:00:05Z"
+          "lastSuccessAt": "2026-12-23T08:00:06Z"
         }
       ]
     },
     "comedy": {
       "label": "Comedy & Improv",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-21T08:01:22Z",
+      "lastUpdated": "2026-12-23T08:01:44Z",
       "eventCount": 19,
       "status": "ok",
-      "lastSuccessAt": "2026-12-21T08:01:22Z",
+      "lastSuccessAt": "2026-12-23T08:01:44Z",
       "quarantined": 0,
       "sources": [
         {
@@ -563,7 +563,7 @@
           "scene": "comedy",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         },
         {
           "id": "coalition-theater",
@@ -571,7 +571,7 @@
           "scene": "comedy",
           "status": "ok",
           "eventCount": 5,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         },
         {
           "id": "csz-richmond",
@@ -579,7 +579,7 @@
           "scene": "comedy",
           "status": "ok",
           "eventCount": 3,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         },
         {
           "id": "cultureworks-comedy",
@@ -587,7 +587,7 @@
           "scene": "comedy",
           "status": "ok",
           "eventCount": 10,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         },
         {
           "id": "gallery5-comedy",
@@ -595,7 +595,7 @@
           "scene": "comedy",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         },
         {
           "id": "sandman-comedy",
@@ -603,17 +603,17 @@
           "scene": "comedy",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:01:22Z"
+          "lastSuccessAt": "2026-12-23T08:01:44Z"
         }
       ]
     },
     "makers": {
       "label": "Makers & Galleries",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-21T08:04:00Z",
-      "eventCount": 14,
+      "lastUpdated": "2026-12-23T08:04:46Z",
+      "eventCount": 7,
       "status": "ok",
-      "lastSuccessAt": "2026-12-21T08:04:00Z",
+      "lastSuccessAt": "2026-12-23T08:04:46Z",
       "quarantined": 0,
       "sources": [
         {
@@ -622,23 +622,23 @@
           "scene": "makers",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "artworks-rva",
           "source": "artworks-rva",
           "scene": "makers",
           "status": "ok",
-          "eventCount": 9,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "eventCount": 1,
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "gallery5-galleries",
           "source": "gallery5-galleries",
           "scene": "makers",
-          "status": "empty",
-          "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "status": "ok",
+          "eventCount": 2,
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "poe-museum-events",
@@ -646,15 +646,15 @@
           "scene": "makers",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "scrap-rva",
           "source": "scrap-rva",
           "scene": "makers",
           "status": "ok",
-          "eventCount": 3,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "eventCount": 2,
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "studio-two-three",
@@ -662,7 +662,7 @@
           "scene": "makers",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         },
         {
           "id": "visarts-events",
@@ -670,17 +670,17 @@
           "scene": "makers",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:04:00Z"
+          "lastSuccessAt": "2026-12-23T08:04:46Z"
         }
       ]
     },
     "drag-circus": {
       "label": "Drag & Circus",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-21T08:06:43Z",
+      "lastUpdated": "2026-12-23T08:06:34Z",
       "eventCount": 7,
       "status": "ok",
-      "lastSuccessAt": "2026-12-21T08:06:43Z",
+      "lastSuccessAt": "2026-12-23T08:06:34Z",
       "quarantined": 0,
       "sources": [
         {
@@ -688,16 +688,16 @@
           "source": "cultureworks-drag",
           "scene": "drag-circus",
           "status": "ok",
-          "eventCount": 2,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "eventCount": 1,
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "fallout-rva",
           "source": "fallout-rva",
           "scene": "drag-circus",
-          "status": "ok",
-          "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "status": "empty",
+          "eventCount": 0,
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "firehouse-drag",
@@ -705,7 +705,7 @@
           "scene": "drag-circus",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "gallery5-drag",
@@ -713,15 +713,15 @@
           "scene": "drag-circus",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "godfreys-rva",
           "source": "godfreys-rva",
           "scene": "drag-circus",
           "status": "ok",
-          "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "eventCount": 3,
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "host-of-sparrows",
@@ -729,7 +729,7 @@
           "scene": "drag-circus",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         },
         {
           "id": "rtriangle-drag",
@@ -737,17 +737,17 @@
           "scene": "drag-circus",
           "status": "ok",
           "eventCount": 3,
-          "lastSuccessAt": "2026-12-21T08:06:43Z"
+          "lastSuccessAt": "2026-12-23T08:06:34Z"
         }
       ]
     },
     "lit": {
       "label": "Spoken Word & Lit",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
-      "lastUpdated": "2026-12-21T08:08:34Z",
-      "eventCount": 1,
+      "lastUpdated": "2026-12-23T08:08:00Z",
+      "eventCount": 2,
       "status": "ok",
-      "lastSuccessAt": "2026-12-21T08:08:34Z",
+      "lastSuccessAt": "2026-12-23T08:08:00Z",
       "quarantined": 0,
       "sources": [
         {
@@ -763,9 +763,9 @@
           "id": "gallery5-lit",
           "source": "gallery5-lit",
           "scene": "lit",
-          "status": "empty",
-          "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "status": "ok",
+          "eventCount": 1,
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         },
         {
           "id": "james-river-writers",
@@ -773,7 +773,7 @@
           "scene": "lit",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         },
         {
           "id": "poe-museum-lit",
@@ -781,7 +781,7 @@
           "scene": "lit",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         },
         {
           "id": "richmond-zine-fest",
@@ -789,7 +789,7 @@
           "scene": "lit",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         },
         {
           "id": "rva-public-library-lit",
@@ -797,7 +797,7 @@
           "scene": "lit",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         },
         {
           "id": "small-friend-books",
@@ -805,7 +805,7 @@
           "scene": "lit",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-21T08:08:34Z"
+          "lastSuccessAt": "2026-12-23T08:08:00Z"
         }
       ]
     }

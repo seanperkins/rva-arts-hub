@@ -6,32 +6,34 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-drag-circus.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 22 Dec 2026 13:15:05 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
   <item>
-    <title>Pantheon: Colosseum</title>
-    <link>https://sickening.events/e/colosseum</link>
-    <guid isPermaLink="false">drag-circus-2026-12-22-2100-fallout-rva-8ecdf272@rva-arts-hub</guid>
-    <pubDate>Wed, 23 Dec 2026 02:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 9pm – 11pm</p><p><strong>Where:</strong> Fallout, 117 N 18th Street, Richmond, VA 23223</p><p><strong>Cost:</strong> $7 Advance, $10 at the Door</p><p>Pantheon is a celebration of Alternative Drag, hosted by Artemis Lazuli. Doors 8pm, show 9pm. Guest judges: Melanin Monroe, Javon Love, Baby Angel. Contenders: Euphoria Lazuli, Knightress Oxide, Cinnamon Ice, Liquid Skin, MJ Dispenceri, Deet Wentz. 18+, no membership required.</p>]]></description>
-    <category>drag</category>
-  </item>
-  <item>
-    <title>Saturday Drag Show at Godfreys (post-Christmas)</title>
+    <title>Sinqueerly Yours</title>
     <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2026-12-26-2000-godfreys-rva-5e0f5181@rva-arts-hub</guid>
-    <pubDate>Sun, 27 Dec 2026 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 8pm – 2am</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>Nightlife feed post: &quot;Christmas may be over, but the queens aren&#x27;t done serving! Join us Saturday, December 26th, for another fabulo...&quot; (text truncated). Nightly drag shows with DJs and dancing; the page lists doors and happy hour at 8pm, DJs at 9pm and showtime at 11pm.</p>]]></description>
+    <guid isPermaLink="false">drag-circus-2026-12-26-2300-godfreys-rva-2b6d8671@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 11pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, $5 after</p><p>Drag show hosted by Javon Love, featuring Lavender Menace, You&#x27;Neek Nu&#x27;York and Crystal Cryptid, with DJ Reflexxion. Doors 8PM, happy hour until 9PM. 21+.</p>]]></description>
     <category>drag</category>
     <category>nightlife</category>
   </item>
   <item>
-    <title>OZ Presented by SOUL Aerial &amp; Performing Arts Center</title>
-    <link>https://calendar.richmondcultureworks.org/events/?s=aerial</link>
-    <guid isPermaLink="false">drag-circus-2027-01-29-1030-cultureworks-drag-5abdc86a@rva-arts-hub</guid>
-    <pubDate>Fri, 29 Jan 2027 15:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 10:30am</p><p><strong>Where:</strong> Dominion Energy Center (Carpenter Theatre), 600 East Grace St, Richmond, VA 23219</p><p>Family-friendly aerial cirque production of The Wizard of Oz with 50 aerialists, acrobats and dancers. Shows Fri Jan 29 10:30 AM, Sat Jan 30 11:00 AM and 7:30 PM, Sun Jan 31 2:00 PM.</p>]]></description>
-    <category>aerial</category>
-    <category>circus</category>
+    <title>New Year's Eve Cabaret Drag Show</title>
+    <link>https://godfreysva.com/nightlife/</link>
+    <guid isPermaLink="false">drag-circus-2026-12-31-2315-godfreys-rva-579cf932@rva-arts-hub</guid>
+    <pubDate>Fri, 01 Jan 2027 04:15:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026 · 11:15pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, $10 after</p><p>Hosted by Alvion Arnell Davenport with Zyon Starr and DJ Diamond. Happy hour at 8PM, balloon drop at midnight. 21+.</p>]]></description>
+    <category>drag</category>
+    <category>nightlife</category>
+    <category>new-years-eve</category>
+  </item>
+  <item>
+    <title>Hung the Hell Over Drag Brunch</title>
+    <link>https://godfreysva.com/nightlife/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-01-1200-godfreys-rva-8f0fa917@rva-arts-hub</guid>
+    <pubDate>Fri, 01 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 12pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>New Year&#x27;s Day drag brunch hosted by Alvion Arnell Davenport with Zyon Starr, Drew Friday and Monica Darling. Reservations required.</p>]]></description>
+    <category>drag</category>
+    <category>brunch</category>
   </item>
   <item>
     <title>Bianca Del Rio: It Gets Bitter – World Comedy Tour</title>
@@ -48,7 +50,7 @@
     <link>https://rtriangle.org/tickets/</link>
     <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub</guid>
     <pubDate>Sat, 13 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>
@@ -57,7 +59,7 @@
     <link>https://rtriangle.org/tickets/</link>
     <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>
@@ -66,7 +68,7 @@
     <link>https://rtriangle.org/tickets/</link>
     <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>

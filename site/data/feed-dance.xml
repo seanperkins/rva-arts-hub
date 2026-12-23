@@ -6,25 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-dance.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 22 Dec 2026 13:15:05 +0000</lastBuildDate>
-  <item>
-    <title>Beginners Level Group Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">dance-2026-12-22-1900-arthurmurray-97c8f4dc@rva-arts-hub</guid>
-    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> See website</p><p>Beginners level group class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
-  <item>
-    <title>Line Dancing</title>
-    <link>https://www.thepark.com/line-dancing/</link>
-    <guid isPermaLink="false">dance-2026-12-22-2300-parkrva-line-d74a26e6@rva-arts-hub</guid>
-    <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 22, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
-    <category>line-dancing</category>
-    <category>social</category>
-  </item>
+  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
   <item>
     <title>Bronze 1&amp;2 Class</title>
     <link>https://arthurmurrayrichmond.com/events.php</link>
