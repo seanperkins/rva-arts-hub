@@ -24,32 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:dance-2026-12-23-2030-arthurmurray-d66f0425@rva-arts-hub
-DTSTAMP:20261223T080800Z
-DTSTART;TZID=America/New_York:20261223T203000
-DTEND;TZID=America/New_York:20261223T223000
-SUMMARY:Bronze 1&2 Class
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
- Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
- p
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-23-2300-parkrva-line-09649ab9@rva-arts-hub
-DTSTAMP:20261223T080800Z
-DTSTART;TZID=America/New_York:20261223T230000
-DTEND;TZID=America/New_York:20261224T010000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
- e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
- ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
- ine-dancing/
-URL:https://www.thepark.com/line-dancing/
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
 UID:dance-2026-12-24-1930-rigbysjig-c4d15f4e@rva-arts-hub
 DTSTAMP:20261223T080800Z
 DTSTART;TZID=America/New_York:20261224T193000
