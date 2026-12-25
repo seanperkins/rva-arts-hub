@@ -1,6 +1,51 @@
 {
-  "lastUpdated": "2026-12-23T08:08:00Z",
+  "lastUpdated": "2026-12-25T08:09:58Z",
   "events": [
+    {
+      "date": "2027-01-13",
+      "startTime": "17:30",
+      "endTime": "19:30",
+      "location": "Online Class via Zoom",
+      "address": "The Comfort of Your Home, VA",
+      "url": "https://jamesriverwriters.org/event/online-writers-wednesday-january-2027-programs-preview/",
+      "cost": "",
+      "source": "james-river-writers",
+      "sourceUrl": "https://jamesriverwriters.org/",
+      "title": "ONLINE WRITERS WEDNESDAY | January 2027 – Programs Preview",
+      "costValue": null,
+      "description": "",
+      "tags": [
+        "lit"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "date": "2027-01-22",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "location": "Visual Arts Center",
+      "address": "1812 West Main Street, Richmond, VA, 23220",
+      "url": "https://jamesriverwriters.org/event/january-22-2027-sustaining-inspiration-building-refining-your-creative-practice-in-person-writing-show/",
+      "cost": "",
+      "source": "james-river-writers",
+      "sourceUrl": "https://jamesriverwriters.org/",
+      "title": "January 22, 2027 | Sustaining Inspiration: Building & Refining Your Creative Practice (In-Person Writing Show)",
+      "costValue": null,
+      "description": "",
+      "tags": [
+        "JRW",
+        "the writing show",
+        "Writing Show",
+        "lit"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
     {
       "date": "2027-01-24",
       "startTime": "19:00",
@@ -37,9 +82,9 @@
       "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
       "tags": [
         "storytelling",
-        "theater",
+        "lectures & talks",
         "book discussion",
-        "lectures & talks"
+        "performances"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

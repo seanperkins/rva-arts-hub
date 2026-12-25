@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T08:00:06Z",
+  "lastUpdated": "2026-12-25T08:00:05Z",
   "events": [
     {
       "source": "byrd-theatre",
@@ -10,14 +10,14 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/mccabe-mrs-miller-1971-0ctgpu",
-      "description": "Robert Altman's Western about a gambler and a prostitute who become business partners in a remote mining town. Doors open 1:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Robert Altman's 1971 Western drama. A gambler and a prostitute become business partners in a remote mining town until a large corporation arrives. Doors 1:30 PM, with a Mighty Wurlitzer performance before the film.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Drama",
+        "Western"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -33,14 +33,14 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz",
-      "description": "Wes Anderson's comedy about a legendary hotel concierge and his protégé. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Comedy and drama. Doors 6:30 PM.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Comedy",
+        "Drama"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -56,14 +56,15 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6",
-      "description": "Joel Coen's crime drama about a Minnesota car salesman whose schemes spiral out of control. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Crime, drama and thriller. Doors 6:30 PM.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Crime",
+        "Drama",
+        "Thriller"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -79,14 +80,38 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges-2008-907stf",
-      "description": "Martin McDonagh's dark comedy about two hit men waiting for their next assignment in Bruges. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Comedy, drama and crime. Doors 6:30 PM.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Comedy",
+        "Drama",
+        "Crime"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "PHANTOM THREAD (2017)",
+      "date": "2027-01-07",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-thread-2017-43g2j9",
+      "description": "Drama and romance. Doors 6:30 PM.",
+      "tags": [
+        "Indie Film",
+        "Drama",
+        "Romance"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -105,14 +130,36 @@
       "cost": "Member $5; General Admission $8",
       "costValue": 8,
       "url": "https://www.vmfa.museum/events/film-van-gogh",
-      "description": "Maurice Pialat's 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the special exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.",
+      "description": "Maurice Pialat's 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.",
       "tags": [
         "film",
-        "screening",
-        "VMFA"
+        "screening"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS",
+      "date": "2027-01-11",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-virginia-the-brownsburg-conversations-xsi5pn",
+      "description": "Documentary screening in the Scene in Virginia series. Doors 6:30 PM.",
+      "tags": [
+        "Indie Film",
+        "Documentary",
+        "Local Filmmaker"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null
     },
@@ -125,17 +172,63 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996-2skvo6",
-      "description": "Greg Mottola's comedy-drama about a family road trip to confront a daughter's husband over a mysterious love note. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Comedy and drama. Doors 6:30 PM.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Comedy",
+        "Drama"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "MAGNOLIA (1999)",
+      "date": "2027-01-14",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-1999-kxkmhb",
+      "description": "Drama. Doors 6:30 PM.",
+      "tags": [
+        "Indie Film",
+        "Drama"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "vmfa-film",
+      "sourceUrl": "https://www.vmfa.museum/calendar/",
+      "title": "James River Short Films Showcase",
+      "date": "2027-01-15",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Cheek Theater, Virginia Museum of Fine Arts",
+      "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.vmfa.museum/events/james-river-short-films-showcase",
+      "description": "The James River Film Society has presented this competition since 1994. Finalist short films of 20 minutes or less will be screened. Guest judge Todd Raviotta will divide a $3,000 award among the winners, and the audience will also pick favorites.",
+      "tags": [
+        "film",
+        "short films",
+        "screening",
+        "indie film"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
       "instructor": null,
       "endDate": null
     },
@@ -148,7 +241,7 @@
       "endTime": null,
       "location": "Virginia Museum of Fine Arts, Leslie Cheek Theater",
       "address": "Richmond, VA",
-      "cost": "$8; VMFA members $5 (tickets at door & in advance)",
+      "cost": "$8 / VMFA members $5 (tickets at door & in advance)",
       "costValue": 8,
       "url": "https://www.jamesriverfilm.org/",
       "description": "Finalists Awards Screening for the James River Short Film Showcase. Awards Judge: Todd Raviotta, Filmmaker and Educator.",
@@ -174,16 +267,61 @@
       "cost": "Member Free",
       "costValue": null,
       "url": "https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation",
-      "description": "A documentary screening (about one hour) followed by a 30-minute conversation and Q&A with director Amitabh Joshi and producer Bibhakar Shakya. The film follows Joshi's quest to find the stolen gods of Kathmandu.",
+      "description": "The director Amitabh Joshi and producer Bibhakar Shakya will screen their documentary about the search for the stolen gods of Kathmandu. A Q&A follows. The page lists the event as in person and on Zoom. It is open to members at the Friends Circle level and above.",
       "tags": [
         "film",
-        "screening",
-        "talk",
         "documentary",
-        "VMFA"
+        "talk",
+        "screening"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "PUNCH-DRUNK LOVE (2002)",
+      "date": "2027-01-21",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-drunk-love-2002-37en78",
+      "description": "Romance, drama and comedy. Doors 6:30 PM.",
+      "tags": [
+        "Indie Film",
+        "Romance",
+        "Drama",
+        "Comedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "YOU CAN SEE EVERYTHING (2026)",
+      "date": "2027-01-28",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u",
+      "description": "Documentary. Doors 6:30 PM.",
+      "tags": [
+        "Indie Film",
+        "Documentary"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null
     },
@@ -196,14 +334,15 @@
       "endTime": null,
       "location": "The Byrd Theatre",
       "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "from $10.43",
+      "cost": "$10.43",
       "costValue": 10.43,
       "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-horse-nine-2026-f9ya27",
-      "description": "Martin McDonagh's comedy-thriller about two CIA agents sent to Easter Island shortly before the 1973 Chilean coup. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.",
+      "description": "Comedy, crime and thriller. Doors 6:30 PM.",
       "tags": [
         "Indie Film",
-        "Film",
-        "Screening"
+        "Comedy",
+        "Crime",
+        "Thriller"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -219,14 +358,15 @@
       "endTime": "17:00",
       "location": "ICA Auditorium, Institute for Contemporary Art at VCU",
       "address": "601 W Broad St, Richmond, VA 23220",
-      "cost": "Free and open to the public",
+      "cost": "Free",
       "costValue": 0,
       "url": "https://icavcu.org/events/tony-cokes-film-screening-face-value-series/",
-      "description": "The ICA Auditorium presents Tony Cokes's Face Value series, which layers text, music, and appropriated imagery to reveal how racial identity is produced and circulated through media and popular culture. Screenings run Feb 9–14, 1–5 PM.",
+      "description": "Screenings on February 9, 10, 11, 12, 13 and 14, 1–5 PM. The ICA Auditorium presents Tony Cokes's Face Value series, which layers text, music and appropriated imagery to show how racial identity is produced and circulated through media and popular culture.",
       "tags": [
         "film",
         "screening",
-        "video art"
+        "experimental",
+        "art"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

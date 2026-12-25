@@ -5,10 +5,22 @@
     "lng": -77.4424099,
     "location": "Gellman Room - Main Library"
   },
+  "1812 West Main Street, Richmond, VA, 23220": {
+    "address": "1812 West Main Street, Richmond, VA, 23220",
+    "lat": 37.5515,
+    "lng": -77.4628,
+    "location": "Visual Arts Center"
+  },
   "200 West Marshall Street, Richmond, VA, 23220": {
     "address": "200 West Marshall Street, Richmond, VA, 23220",
     "lat": 37.5476996,
     "lng": -77.4428649,
     "location": "Gallery5"
+  },
+  "The Comfort of Your Home, VA": {
+    "address": "The Comfort of Your Home, VA",
+    "lat": null,
+    "lng": null,
+    "location": "Online Class via Zoom"
   }
 }
