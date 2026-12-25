@@ -6,19 +6,28 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-dance.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 13:15:05 +0000</lastBuildDate>
   <item>
     <title>RVA Dance Studio LLC</title>
     <link>https://www.rvadance.net/fridays</link>
     <guid isPermaLink="false">dance-2026-12-25-2030-rvadance-fridays-5efc02ca@rva-arts-hub</guid>
     <pubDate>Sat, 26 Dec 2026 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, December 25, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, December 25, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
 • Playing Bachata, Salsa, Merengue and Kizomba
 • Smooth dance floor
 • Ambient lighting set up
 • Intro Lesson 8:30-9pm $7 cash
 $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
     <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">dance-2026-12-25-2300-parkrva-line-db139653@rva-arts-hub</guid>
+    <pubDate>Sat, 26 Dec 2026 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 25, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
+    <category>line-dancing</category>
     <category>social</category>
   </item>
   <item>
@@ -165,7 +174,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://www.rvadance.net/fridays</link>
     <guid isPermaLink="false">dance-2027-01-01-2030-rvadance-fridays-b55ef226@rva-arts-hub</guid>
     <pubDate>Sat, 02 Jan 2027 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, January 1, 2027 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
 • Playing Bachata, Salsa, Merengue and Kizomba
 • Smooth dance floor
 • Ambient lighting set up
@@ -567,6 +576,38 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
     <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, January 17, 2027 · 7pm – 9pm</p><p><strong>Where:</strong> The Dance Space, 6004 West Broad St, Richmond, VA 23230</p><p><strong>What:</strong> Social • Ballroom</p><p><strong>Cost:</strong> $10 (includes 6pm beginner class)</p><p>Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.</p>]]></description>
     <category>ballroom</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">dance-2027-01-20-2300-parkrva-line-e2813b8b@rva-arts-hub</guid>
+    <pubDate>Thu, 21 Jan 2027 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, January 20, 2027 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">dance-2027-01-21-1930-rigbysjig-0a115da8@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">dance-2027-01-22-2030-rvadance-fridays-1ad0eba2@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 01:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, January 22, 2027 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm $7 cash
+$7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
     <category>social</category>
   </item>
   <item>

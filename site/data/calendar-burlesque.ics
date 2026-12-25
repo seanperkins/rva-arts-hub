@@ -25,22 +25,37 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
 LOCATION:Firehouse Theatre\, 1609 West Broad Street\, Richmond\, VA 23220
-DESCRIPTION:Metal-themed burlesque show with thrashing guitars and dark\, h
- eavy beats. Featuring Betty Vou Plaît\, Hunny du Bunns\, Kat Serpentine\,
-  Leila Lovely\, Mother Other\, Nastya Nice\, Ruby Stardust\, Scarlet Starl
- et\, Siren St. Jupiter\, Spirit Nyx and Tarsenna\, hosted by Murphy Lawles
- s. Doors 7:30pm. 18+.\n\nCost: $20 in advance\, $25 day of show\, $30 VIP\
- n\nMore info: https://firehousetheatre.ludus.com/200560922
+DESCRIPTION:Firehouse Fringe metal-themed burlesque show hosted by Murphy L
+ awless\, featuring Betty Vou Plaît\, Hunny du Bunns\, Kat Serpentine\, Le
+ ila Lovely\, Mother Other\, Nastya Nice\, Ruby Stardust\, Scarlet Starlet\
+ , Siren St. Jupiter\, Spirit Nyx and Tarsenna. Doors at 7:30pm. Ages 18+. 
+ VIP includes reserved front-two-row seating and a raffle ticket.\n\nCost: 
+ $20 adv / $25 day of show\; $30 VIP\n\nMore info: https://firehousetheatre
+ .ludus.com/200560922
 URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
+UID:burlesque-2027-01-16-2000-gallery5-ad80db70@rva-arts-hub
+DTSTAMP:20261225T131505Z
+DTSTART;TZID=America/New_York:20270116T200000
+DTEND;TZID=America/New_York:20270116T220000
+SUMMARY:Welcome to Draglesque!!
+LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA 23220
+DESCRIPTION:Draglesque presented by Vera Vandertunt and Red Herring\, hoste
+ d by Vera Vandertunt & Red Herring. 18+ only. Listed in Eventbrite's 'Burl
+ esque at Gallery5' collection.\n\nCost: From $17.85\n\nMore info: https://
+ www.eventbrite.com/e/welcome-to-draglesque-tickets-2007771623975
+URL:https://www.eventbrite.com/e/welcome-to-draglesque-tickets-200777162397
+ 5
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow
@@ -48,5 +63,20 @@ LOCATION:Basic City RVA\, 212 W 6th St\, Richmond\, VA 23224
 DESCRIPTION:Burlesque Right Meow show listed on the Basic City RVA public e
  vents calendar.\n\nMore info: https://basiccityrva.com/calendar
 URL:https://basiccityrva.com/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2027-09-23-0000-rva-burlesque-festival-bcb8d4af@rva-arts-hub
+DTSTAMP:20261225T131505Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:RVA Burlesque Festival 2027 (Thursday\, September 23 – Saturday\,
+  September 25)
+LOCATION:Richmond\, VA\, Richmond\, VA
+DESCRIPTION:The homepage says the 2027 RVA Burlesque Festival will take pla
+ ce Thursday September 23rd through Saturday September 25th in Richmond\, V
+ A. Applications open March 1st. No venues\, show times\, ticket links or s
+ atellite events were listed on the page.\n\nMore info: https://rvaburlesqu
+ efestival.com/
+URL:https://rvaburlesquefestival.com/
 END:VEVENT
 END:VCALENDAR

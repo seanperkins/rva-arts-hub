@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:makers-2026-12-27-1100-scrap-rva-64efd77b@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20261227T110000
 DTEND;TZID=America/New_York:20261227T130000
 SUMMARY:Sashiko Inspired Visible Mending 12/27
@@ -38,7 +38,7 @@ URL:https://events.humanitix.com/sashiko-inspired-visible-mending-12-27
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
 SUMMARY:Collage a Vision Board 1/7
@@ -50,7 +50,7 @@ URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -80,7 +80,7 @@ URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
 SUMMARY:Build It with Paper 1/9
@@ -92,7 +92,7 @@ URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
 SUMMARY:Punch Needle Embroidery 1/10
@@ -105,7 +105,7 @@ URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
 SUMMARY:Novice Needlepoint 1/17
@@ -117,7 +117,7 @@ URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
 SUMMARY:SCRAPPY Hour Collage Night! @ The Camel - 1/19
@@ -130,7 +130,7 @@ URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270221
 SUMMARY:Life Goes On: Flowers to Seeds by Bollin Millner
@@ -143,7 +143,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270221
 SUMMARY:Remnants by Emmy Turner
@@ -155,7 +155,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270218T200000
 SUMMARY:January 2027 All Media Show
@@ -167,7 +167,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
 SUMMARY:Postcard Prompts 1/23
@@ -180,7 +180,7 @@ URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
 SUMMARY:Decoupage & Drink 1/28
@@ -192,7 +192,7 @@ URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
 SUMMARY:Silk Tie Dye Transfer 1/30
@@ -204,7 +204,7 @@ URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -243,7 +243,7 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-01-0000-visarts-events-50419b47@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Collectors' Night

@@ -6,16 +6,25 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-burlesque.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 13:15:05 +0000</lastBuildDate>
   <item>
     <title>Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening</title>
     <link>https://firehousetheatre.ludus.com/200560922</link>
     <guid isPermaLink="false">burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub</guid>
     <pubDate>Sun, 10 Jan 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Firehouse Theatre, 1609 West Broad Street, Richmond, VA 23220</p><p><strong>Cost:</strong> $20 in advance, $25 day of show, $30 VIP</p><p>Metal-themed burlesque show with thrashing guitars and dark, heavy beats. Featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna, hosted by Murphy Lawless. Doors 7:30pm. 18+.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Firehouse Theatre, 1609 West Broad Street, Richmond, VA 23220</p><p><strong>Cost:</strong> $20 adv / $25 day of show; $30 VIP</p><p>Firehouse Fringe metal-themed burlesque show hosted by Murphy Lawless, featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. Ages 18+. VIP includes reserved front-two-row seating and a raffle ticket.</p>]]></description>
     <category>themed</category>
     <category>adult</category>
+  </item>
+  <item>
+    <title>Welcome to Draglesque!!</title>
+    <link>https://www.eventbrite.com/e/welcome-to-draglesque-tickets-2007771623975</link>
+    <guid isPermaLink="false">burlesque-2027-01-16-2000-gallery5-ad80db70@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 16, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA 23220</p><p><strong>Cost:</strong> From $17.85</p><p>Draglesque presented by Vera Vandertunt and Red Herring, hosted by Vera Vandertunt &amp; Red Herring. 18+ only. Listed in Eventbrite&#x27;s &#x27;Burlesque at Gallery5&#x27; collection.</p>]]></description>
     <category>variety</category>
+    <category>adult</category>
+    <category>recurring</category>
   </item>
   <item>
     <title>Burlesque Right Meow</title>
@@ -24,6 +33,15 @@
     <pubDate>Sat, 30 Jan 2027 00:30:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7:30pm – 10pm</p><p><strong>Where:</strong> Basic City RVA, 212 W 6th St, Richmond, VA 23224</p><p>Burlesque Right Meow show listed on the Basic City RVA public events calendar.</p>]]></description>
     <category>variety</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>RVA Burlesque Festival 2027 (Thursday, September 23 – Saturday, September 25)</title>
+    <link>https://rvaburlesquefestival.com/</link>
+    <guid isPermaLink="false">burlesque-2027-09-23-0000-rva-burlesque-festival-bcb8d4af@rva-arts-hub</guid>
+    <pubDate>Thu, 23 Sep 2027 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, September 23, 2027</p><p><strong>Where:</strong> Richmond, VA, Richmond, VA</p><p>The homepage says the 2027 RVA Burlesque Festival will take place Thursday September 23rd through Saturday September 25th in Richmond, VA. Applications open March 1st. No venues, show times, ticket links or satellite events were listed on the page.</p>]]></description>
+    <category>festival</category>
     <category>adult</category>
   </item>
 </channel>

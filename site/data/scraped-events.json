@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T08:09:58Z",
+  "lastUpdated": "2026-12-25T13:15:05Z",
   "hasManual": false,
   "events": [
     {
@@ -20,7 +20,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "confirmed",
+      "status": "projected",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -30,6 +30,35 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "3939 duckling dr glen allen va 23060",
       "id": "dance:rvadance-fridays:2026-12-25:2030:dc53aefb"
+    },
+    {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-wednesday",
+      "date": "2026-12-25",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2026-12-25:2300:7c94c6e4"
     },
     {
       "source": "csz-richmond",
@@ -784,7 +813,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -1676,14 +1705,13 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 in advance, $25 day of show, $30 VIP",
+      "cost": "$20 adv / $25 day of show; $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats. Featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna, hosted by Murphy Lawless. Doors 7:30pm. 18+.",
+      "description": "Firehouse Fringe metal-themed burlesque show hosted by Murphy Lawless, featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. Ages 18+. VIP includes reserved front-two-row seating and a raffle ticket.",
       "tags": [
         "themed",
-        "adult",
-        "variety"
+        "adult"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -2432,6 +2460,34 @@
       "id": "dance:rvadance-fridays:2027-01-15:2030:034a3f33"
     },
     {
+      "source": "gallery5",
+      "sourceUrl": "https://gallery5arts.org/calendar",
+      "title": "Welcome to Draglesque!!",
+      "date": "2027-01-16",
+      "startTime": "20:00",
+      "endTime": "22:00",
+      "location": "Gallery5",
+      "address": "200 West Marshall Street, Richmond, VA 23220",
+      "cost": "From $17.85",
+      "costValue": 17.85,
+      "url": "https://www.eventbrite.com/e/welcome-to-draglesque-tickets-2007771623975",
+      "description": "Draglesque presented by Vera Vandertunt and Red Herring, hosted by Vera Vandertunt & Red Herring. 18+ only. Listed in Eventbrite's 'Burlesque at Gallery5' collection.",
+      "tags": [
+        "variety",
+        "adult",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "200 w marshall st richmond va 23220",
+      "id": "burlesque:gallery5:2027-01-16:2000:0c8cbe5f"
+    },
+    {
       "source": "rvadance-saturdays",
       "sourceUrl": "https://www.rvadance.net/saturdays",
       "title": "RVA Dance Studio LLC",
@@ -2776,6 +2832,35 @@
       "id": "figure-drawing:visarts:2027-01-19:1830:17049e6a"
     },
     {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-wednesday",
+      "date": "2027-01-20",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2027-01-20:2300:2f259725"
+    },
+    {
       "source": "vmfa-film",
       "sourceUrl": "https://www.vmfa.museum/calendar/",
       "title": "Circle Lecture | Have You Seen My Gods? Screening & Conversation",
@@ -2858,6 +2943,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-21:1900:3839a6fa"
+    },
+    {
+      "source": "rigbysjig",
+      "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
+      "title": "$5 Dance Party",
+      "date": "2027-01-21",
+      "startTime": "19:30",
+      "endTime": "21:00",
+      "location": "Rigby's Jig Dance Studio",
+      "address": "2880 Mountain Road, Glen Allen, Virginia 23060",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://rigbysjig.com/pages/calendar.php",
+      "description": "$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance Studio",
+      "danceStyles": [
+        "other"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-thursday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "2880 mountain rd glen allen va 23060",
+      "id": "dance:rigbysjig:2027-01-21:1930:c899da84"
     },
     {
       "source": "artworks-rva",
@@ -2975,6 +3089,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1812 w main st richmond va 23220",
       "id": "lit:james-river-writers:2027-01-22:1800:eaf71a58"
+    },
+    {
+      "source": "rvadance-fridays",
+      "sourceUrl": "https://www.rvadance.net/fridays",
+      "title": "RVA Dance Studio LLC",
+      "date": "2027-01-22",
+      "startTime": "20:30",
+      "endTime": "00:00",
+      "location": "ALOFT Richmond",
+      "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+      "cost": "$7",
+      "costValue": 7,
+      "url": "https://www.rvadance.net/fridays",
+      "description": "• Fridays 8:30pm-12am\n• Playing Bachata, Salsa, Merengue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-friday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3939 duckling dr glen allen va 23060",
+      "id": "dance:rvadance-fridays:2027-01-22:2030:bb2bf813"
     },
     {
       "source": "scrap-rva",
@@ -4277,6 +4420,33 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "8 w broad st richmond va 23220",
       "id": "comedy:coalition-theater:2027-05-08:0930:479a1774"
+    },
+    {
+      "source": "rva-burlesque-festival",
+      "sourceUrl": "https://rvaburlesquefestival.com/",
+      "title": "RVA Burlesque Festival 2027 (Thursday, September 23 – Saturday, September 25)",
+      "date": "2027-09-23",
+      "startTime": null,
+      "endTime": null,
+      "location": "Richmond, VA",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rvaburlesquefestival.com/",
+      "description": "The homepage says the 2027 RVA Burlesque Festival will take place Thursday September 23rd through Saturday September 25th in Richmond, VA. Applications open March 1st. No venues, show times, ticket links or satellite events were listed on the page.",
+      "tags": [
+        "festival",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:rva-burlesque-festival:2027-09-23:0000:b983c911"
     }
   ]
 }

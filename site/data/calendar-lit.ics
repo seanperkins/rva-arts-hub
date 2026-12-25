@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:lit-2027-01-13-1730-james-river-writers-32242c74@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270113T173000
 DTEND;TZID=America/New_York:20270113T193000
 SUMMARY:ONLINE WRITERS WEDNESDAY | January 2027 – Programs Preview
@@ -37,7 +37,7 @@ URL:https://jamesriverwriters.org/event/online-writers-wednesday-january-20
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-22-1800-james-river-writers-49dfb868@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270122T200000
 SUMMARY:January 22\, 2027 | Sustaining Inspiration: Building & Refining You
@@ -51,7 +51,7 @@ URL:https://jamesriverwriters.org/event/january-22-2027-sustaining-inspirat
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-24-1900-gallery5-lit-25bd444e@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270124T190000
 DTEND;TZID=America/New_York:20270124T230000
 SUMMARY:Night Hawk\, Sneaky Miles and Johanna Wacker
@@ -76,7 +76,7 @@ URL:https://www.eventbrite.com/e/night-hawk-sneaky-miles-and-johanna-wacker
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-26-1800-rva-public-library-lit-346ba3ac@rva-arts-hub
-DTSTAMP:20261225T080958Z
+DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270126T180000
 DTEND;TZID=America/New_York:20270126T193000
 SUMMARY:Out of Rushmore's Shadow
