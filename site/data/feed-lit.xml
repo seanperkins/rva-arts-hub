@@ -6,7 +6,26 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-lit.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
+  <item>
+    <title>ONLINE WRITERS WEDNESDAY | January 2027 – Programs Preview</title>
+    <link>https://jamesriverwriters.org/event/online-writers-wednesday-january-2027-programs-preview/</link>
+    <guid isPermaLink="false">lit-2027-01-13-1730-james-river-writers-32242c74@rva-arts-hub</guid>
+    <pubDate>Wed, 13 Jan 2027 22:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 5:30pm – 7:30pm</p><p><strong>Where:</strong> Online Class via Zoom, The Comfort of Your Home, VA</p>]]></description>
+    <category>lit</category>
+  </item>
+  <item>
+    <title>January 22, 2027 | Sustaining Inspiration: Building &amp; Refining Your Creative Practice (In-Person Writing Show)</title>
+    <link>https://jamesriverwriters.org/event/january-22-2027-sustaining-inspiration-building-refining-your-creative-practice-in-person-writing-show/</link>
+    <guid isPermaLink="false">lit-2027-01-22-1800-james-river-writers-49dfb868@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Visual Arts Center, 1812 West Main Street, Richmond, VA, 23220</p>]]></description>
+    <category>JRW</category>
+    <category>the writing show</category>
+    <category>Writing Show</category>
+    <category>lit</category>
+  </item>
   <item>
     <title>Night Hawk, Sneaky Miles and Johanna Wacker</title>
     <link>https://www.eventbrite.com/e/night-hawk-sneaky-miles-and-johanna-wacker-tickets-2005244031879</link>
@@ -22,9 +41,9 @@
     <pubDate>Tue, 26 Jan 2027 23:00:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Tuesday, January 26, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Gellman Room - Main Library, 101 E Franklin St, Richmond, VA 23219</p><p>A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.</p>]]></description>
     <category>storytelling</category>
-    <category>theater</category>
-    <category>book discussion</category>
     <category>lectures &amp; talks</category>
+    <category>book discussion</category>
+    <category>performances</category>
   </item>
 </channel>
 </rss>

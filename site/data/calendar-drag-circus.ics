@@ -24,90 +24,68 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:drag-circus-2026-12-26-2300-godfreys-rva-2b6d8671@rva-arts-hub
-DTSTAMP:20261223T080800Z
-DTSTART;TZID=America/New_York:20261226T230000
-DTEND;TZID=America/New_York:20261227T010000
-SUMMARY:Sinqueerly Yours
-LOCATION:Godfreys\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Drag show hosted by Javon Love\, featuring Lavender Menace\, Yo
- u'Neek Nu'York and Crystal Cryptid\, with DJ Reflexxion. Doors 8PM\, happy
-  hour until 9PM. 21+.\n\nCost: FREE before 10PM\, $5 after\n\nMore info: h
- ttps://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
-END:VEVENT
-BEGIN:VEVENT
-UID:drag-circus-2026-12-31-2315-godfreys-rva-579cf932@rva-arts-hub
-DTSTAMP:20261223T080800Z
-DTSTART;TZID=America/New_York:20261231T231500
-DTEND;TZID=America/New_York:20270101T011500
-SUMMARY:New Year's Eve Cabaret Drag Show
-LOCATION:Godfreys\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Hosted by Alvion Arnell Davenport with Zyon Starr and DJ Diamon
- d. Happy hour at 8PM\, balloon drop at midnight. 21+.\n\nCost: FREE before
-  10PM\, $10 after\n\nMore info: https://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
-END:VEVENT
-BEGIN:VEVENT
-UID:drag-circus-2027-01-01-1200-godfreys-rva-8f0fa917@rva-arts-hub
-DTSTAMP:20261223T080800Z
-DTSTART;TZID=America/New_York:20270101T120000
-DTEND;TZID=America/New_York:20270101T140000
-SUMMARY:Hung the Hell Over Drag Brunch
-LOCATION:Godfreys\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:New Year's Day drag brunch hosted by Alvion Arnell Davenport wi
- th Zyon Starr\, Drew Friday and Monica Darling. Reservations required.\n\n
- More info: https://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
+UID:drag-circus-2026-12-31-2030-cultureworks-drag-ad5e61d0@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20261231T203000
+DTEND;TZID=America/New_York:20261231T223000
+SUMMARY:Susan Sanford: Ringing in the New Year Cabaret!
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Richmond performer Susan Sanford helps ring in the New Year wit
+ h a cabaret at Richmond Triangle Players.\n\nCost: $15 Student Tickets\; $
+ 50 Regular Tickets\n\nMore info: https://calendar.richmondcultureworks.org
+ /events/susan-sanford-ringing-in-the-new-year-cabaret/
+URL:https://calendar.richmondcultureworks.org/events/susan-sanford-ringing-
+ in-the-new-year-cabaret/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
-SUMMARY:Bianca Del Rio: It Gets Bitter – World Comedy Tour
+SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
 LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
 DESCRIPTION:RuPaul's Drag Race winner Bianca Del Rio's seventh solo stand-u
- p tour\, celebrating 30 years of drag. Ages 16+.\n\nMore info: https://cal
- endar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-
- comedy-tour/
+ p tour\, marking 30 years in drag. Ages 16+.\n\nMore info: https://calenda
+ r.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-come
+ dy-tour/
 URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
  -bitter-world-comedy-tour/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub
-DTSTAMP:20261223T080800Z
+UID:drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players (Robert B. Moss Theatre)\, 1300 Altamont
-  Avenue\, Richmond\, VA
-DESCRIPTION:Drag cabaret showcase with Ginger Minj\, Tymisha Harris and Ann
- ie Daynow.\n\nMore info: https://rtriangle.org/tickets/
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Drag and cabaret performance. Also listed 2027-03-13 at 20:00 a
+ nd 2027-03-14 at 19:00.\n\nMore info: https://rtriangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub
-DTSTAMP:20261223T080800Z
+UID:drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players (Robert B. Moss Theatre)\, 1300 Altamont
-  Avenue\, Richmond\, VA
-DESCRIPTION:Drag cabaret showcase with Ginger Minj\, Tymisha Harris and Ann
- ie Daynow.\n\nMore info: https://rtriangle.org/tickets/
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Drag and cabaret performance.\n\nMore info: https://rtriangle.o
+ rg/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub
-DTSTAMP:20261223T080800Z
+UID:drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players (Robert B. Moss Theatre)\, 1300 Altamont
-  Avenue\, Richmond\, VA
-DESCRIPTION:Drag cabaret showcase with Ginger Minj\, Tymisha Harris and Ann
- ie Daynow.\n\nMore info: https://rtriangle.org/tickets/
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Drag and cabaret performance.\n\nMore info: https://rtriangle.o
+ rg/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 END:VCALENDAR

@@ -6,30 +6,27 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-makers.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
   <item>
     <title>Sashiko Inspired Visible Mending 12/27</title>
     <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
     <guid isPermaLink="false">makers-2026-12-27-1100-scrap-rva-64efd77b@rva-arts-hub</guid>
     <pubDate>Sun, 27 Dec 2026 16:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Breathe new life into well-loved garments with Sashiko-inspired visible mending repairs. All supplies are included. Ages 18+. Taught by Sue L.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn sashiko-inspired visible mending to repair well-loved garments. All materials provided. Ages 18+. A second session runs 1pm-3pm the same day.</p>]]></description>
     <category>workshop</category>
     <category>mending</category>
     <category>sewing</category>
     <category>upcycle</category>
-    <category>craft</category>
   </item>
   <item>
-    <title>Sashiko Inspired Visible Mending 12/27</title>
-    <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
-    <guid isPermaLink="false">makers-2026-12-27-1300-scrap-rva-c2bcb051@rva-arts-hub</guid>
-    <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 1pm – 3pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Second session of the Sashiko-inspired visible mending workshop. All supplies are included. Ages 18+. Taught by Sue L.</p>]]></description>
+    <title>Collage a Vision Board 1/7</title>
+    <link>https://events.humanitix.com/collage-a-vision-board-1-7</link>
+    <guid isPermaLink="false">makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub</guid>
+    <pubDate>Thu, 07 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Adults-only evening to make a personalized vision board from collage materials. Ages 21+, BYO beverage.</p>]]></description>
     <category>workshop</category>
-    <category>mending</category>
-    <category>sewing</category>
-    <category>upcycle</category>
-    <category>craft</category>
+    <category>collage</category>
+    <category>adults</category>
   </item>
   <item>
     <title>First Fridays: "No Prompt Required"</title>
@@ -40,15 +37,111 @@
     <category>makers</category>
   </item>
   <item>
-    <title>4th Friday at Art Works</title>
-    <link>https://artworksrva.com/calendar-of-events/</link>
-    <guid isPermaLink="false">makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub</guid>
+    <title>Build It with Paper 1/9</title>
+    <link>https://events.humanitix.com/build-it-with-paper-1-9</link>
+    <guid isPermaLink="false">makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Make paper sculptures by folding, layering, wrapping, cutting and gluing. All materials included. Ages 8+, youth with an adult.</p>]]></description>
+    <category>workshop</category>
+    <category>paper</category>
+    <category>family</category>
+  </item>
+  <item>
+    <title>Punch Needle Embroidery 1/10</title>
+    <link>https://events.humanitix.com/punch-needle-embroidery-1-10</link>
+    <guid isPermaLink="false">makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn punch needle embroidery and make a decorative wall hanging or rug with yarn. All materials provided. Ages 12+, youth with an adult.</p>]]></description>
+    <category>workshop</category>
+    <category>embroidery</category>
+    <category>textile</category>
+  </item>
+  <item>
+    <title>Novice Needlepoint 1/17</title>
+    <link>https://events.humanitix.com/novice-needlepoint</link>
+    <guid isPermaLink="false">makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 16:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 17, 2027 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn the foundational needlepoint skills to start and finish a first small project. Ages 16+.</p>]]></description>
+    <category>workshop</category>
+    <category>needlepoint</category>
+    <category>textile</category>
+  </item>
+  <item>
+    <title>SCRAPPY Hour Collage Night! @ The Camel - 1/19</title>
+    <link>https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19</link>
+    <guid isPermaLink="false">makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub</guid>
+    <pubDate>Tue, 19 Jan 2027 21:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, January 19, 2027 · 4pm – 6pm</p><p><strong>Where:</strong> The Camel, 1621 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> $8 in advance, $10 at the door</p><p>Offsite freeform collage happy hour in the bar area at The Camel. All materials provided. Ages 21+.</p>]]></description>
+    <category>collage</category>
+    <category>social</category>
+    <category>adults</category>
+    <category>offsite</category>
+  </item>
+  <item>
+    <title>Life Goes On: Flowers to Seeds by Bollin Millner</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Art Works – Centre Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Photography following flowers from vibrant blossoms to fading petals and delicate seed forms, celebrating nature&#x27;s cycle of growth and renewal.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>photography</category>
+  </item>
+  <item>
+    <title>Remnants by Emmy Turner</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Art Works – Corner Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Paintings exploring the idea that nothing truly disappears, turning attention to the overlooked, unfinished and discarded.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>painting</category>
+  </item>
+  <item>
+    <title>January 2027 All Media Show</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub</guid>
     <pubDate>Fri, 22 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Art Works, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>4th Friday returns with new exhibitions, live music, and an evening with the artists. Featured exhibitions include 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Reception and parking are free.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Art Works – Skylight Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Monthly juried open-call show with no theme and cash prizes; any topic and any medium.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>juried show</category>
+    <category>Black History Month</category>
     <category>4th Friday</category>
     <category>opening reception</category>
-    <category>gallery exhibitions</category>
     <category>live music</category>
+  </item>
+  <item>
+    <title>Postcard Prompts 1/23</title>
+    <link>https://events.humanitix.com/postcard-prompts-1-23</link>
+    <guid isPermaLink="false">makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $15</p><p>Creative writing workshop with author Joyce Miller, drawing storytelling inspiration from postcard images. All materials included. Ages 16+.</p>]]></description>
+    <category>workshop</category>
+    <category>writing</category>
+    <category>poetry</category>
+  </item>
+  <item>
+    <title>Decoupage &amp; Drink 1/28</title>
+    <link>https://events.humanitix.com/decoupage-and-drink-1-28</link>
+    <guid isPermaLink="false">makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub</guid>
+    <pubDate>Thu, 28 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>After-hours collage and decoupage using NSFW vintage materials. All materials provided. Ages 21+, BYO beverage.</p>]]></description>
+    <category>workshop</category>
+    <category>collage</category>
+    <category>decoupage</category>
+    <category>adults</category>
+  </item>
+  <item>
+    <title>Silk Tie Dye Transfer 1/30</title>
+    <link>https://events.humanitix.com/silk-tie-dye-transfer-1-30</link>
+    <guid isPermaLink="false">makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $40</p><p>Limited-edition workshop transferring patterns from vintage silk ties onto white silk scarves. All materials provided. Ages 18+.</p>]]></description>
+    <category>workshop</category>
+    <category>silk</category>
+    <category>dye</category>
+    <category>fashion</category>
   </item>
   <item>
     <title>Activism in Action - Planning Your Spring Garden with Sara &amp; Rae</title>
@@ -60,24 +153,15 @@
     <category>makers</category>
   </item>
   <item>
-    <title>Cabin Fever: 1708 Gallery's Annual Art Auction</title>
-    <link>https://www.1708gallery.org/cabin-fever</link>
-    <guid isPermaLink="false">makers-2027-02-20-1900-1708-gallery-03c2dbc4@rva-arts-hub</guid>
-    <pubDate>Sun, 21 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 7pm – 10pm</p><p><strong>Where:</strong> 1708 Gallery, 319 West Broad Street, Richmond, VA 23220</p><p>1708 Gallery&#x27;s annual live and silent art auction featuring work by Richmond artists. It raises funds for the gallery&#x27;s exhibitions and programs.</p>]]></description>
-    <category>art auction</category>
-    <category>fundraiser</category>
-    <category>gallery</category>
-  </item>
-  <item>
-    <title>Collectors' Night (41st Annual)</title>
+    <title>Collectors' Night</title>
     <link>https://www.visarts.org/events/collectors-night/</link>
-    <guid isPermaLink="false">makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub</guid>
+    <guid isPermaLink="false">makers-2027-05-01-0000-visarts-events-50419b47@rva-arts-hub</guid>
     <pubDate>Sat, 01 May 2027 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, May 1, 2027</p><p><strong>Where:</strong> Visual Arts Center of Richmond, 1812 W Main St, Richmond, VA 23220</p><p>VisArts&#x27; annual gala fundraiser with a cocktail reception, silent auction, and live auction of contemporary art and experiences.</p>]]></description>
-    <category>gallery</category>
-    <category>art auction</category>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 1, 2027</p><p><strong>Where:</strong> Visual Arts Center of Richmond, 1812 W Main St, Richmond, VA 23220</p><p>41st Annual Collectors&#x27; Night, VisArts&#x27; annual gala and fundraiser. It includes a cocktail reception, a silent auction and a live auction of contemporary art and experiences.</p>]]></description>
+    <category>gala</category>
+    <category>auction</category>
     <category>fundraiser</category>
+    <category>art</category>
   </item>
 </channel>
 </rss>

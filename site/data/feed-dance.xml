@@ -6,16 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-dance.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
-  <item>
-    <title>$5 Dance Party</title>
-    <link>https://rigbysjig.com/pages/calendar.php</link>
-    <guid isPermaLink="false">dance-2026-12-24-1930-rigbysjig-c4d15f4e@rva-arts-hub</guid>
-    <pubDate>Fri, 25 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 24, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
-    <category>other</category>
-    <category>social</category>
-  </item>
+  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
   <item>
     <title>RVA Dance Studio LLC</title>
     <link>https://www.rvadance.net/fridays</link>

@@ -25,64 +25,74 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:film-2026-12-27-1400-byrd-theatre-2d46356c@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20261227T140000
 DTEND;TZID=America/New_York:20261227T160000
 SUMMARY:MCCABE & MRS. MILLER (1971)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Robert Altman's Western about a gambler and a prostitute who be
- come business partners in a remote mining town. Doors open 1:30 PM\, with 
- a Mighty Wurlitzer performance before the film.\n\nCost: from $10.43\n\nMo
- re info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/mcc
- abe-mrs-miller-1971-0ctgpu
+DESCRIPTION:Robert Altman's 1971 Western drama. A gambler and a prostitute 
+ become business partners in a remote mining town until a large corporation
+  arrives. Doors 1:30 PM\, with a Mighty Wurlitzer performance before the f
+ ilm.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-317
+ 9.vivenushop.com/event/mccabe-mrs-miller-1971-0ctgpu
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/mccabe-mr
  s-miller-1971-0ctgpu
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-27-1900-byrd-theatre-d26e072c@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:THE GRAND BUDAPEST HOTEL (2014)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Wes Anderson's comedy about a legendary hotel concierge and his
-  protégé. Doors open 6:30 PM\, with a Mighty Wurlitzer performance befor
- e the film.\n\nCost: from $10.43\n\nMore info: https://the-byrd-theatre-fo
- undation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz
+DESCRIPTION:Comedy and drama. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: 
+ https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-bu
+ dapest-hotel-2014-0dqlpz
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand
  -budapest-hotel-2014-0dqlpz
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-29-1900-byrd-theatre-2d6d38ca@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20261229T190000
 DTEND;TZID=America/New_York:20261229T210000
 SUMMARY:FARGO (1996)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Joel Coen's crime drama about a Minnesota car salesman whose sc
- hemes spiral out of control. Doors open 6:30 PM\, with a Mighty Wurlitzer 
- performance before the film.\n\nCost: from $10.43\n\nMore info: https://th
- e-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6
+DESCRIPTION:Crime\, drama and thriller. Doors 6:30 PM.\n\nCost: $10.43\n\nM
+ ore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fa
+ rgo-1996-uqjgp6
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-199
  6-uqjgp6
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-03-1900-byrd-theatre-3d82b678@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:IN BRUGES (2008)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Martin McDonagh's dark comedy about two hit men waiting for the
- ir next assignment in Bruges. Doors open 6:30 PM\, with a Mighty Wurlitzer
-  performance before the film.\n\nCost: from $10.43\n\nMore info: https://t
- he-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges-2008-907stf
+DESCRIPTION:Comedy\, drama and crime. Doors 6:30 PM.\n\nCost: $10.43\n\nMor
+ e info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-b
+ ruges-2008-907stf
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges
  -2008-907stf
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-07-1900-byrd-theatre-657c8138@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270107T190000
+DTEND;TZID=America/New_York:20270107T210000
+SUMMARY:PHANTOM THREAD (2017)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Drama and romance. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info:
+  https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-thr
+ ead-2017-43g2j9
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-t
+ hread-2017-43g2j9
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270110T130000
 DTEND;TZID=America/New_York:20270110T160000
 SUMMARY:Film | Van Gogh
@@ -90,85 +100,149 @@ LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
 DESCRIPTION:Maurice Pialat's 1991 film (158 mins\, rated R) portrays Vincen
  t van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with t
- he special exhibition The Impressionist Revolution: Monet to Matisse from 
- the Dallas Museum of Art.\n\nCost: Member $5\; General Admission $8\n\nMor
- e info: https://www.vmfa.museum/events/film-van-gogh
+ he exhibition The Impressionist Revolution: Monet to Matisse from the Dall
+ as Museum of Art.\n\nCost: Member $5\; General Admission $8\n\nMore info: 
+ https://www.vmfa.museum/events/film-van-gogh
 URL:https://www.vmfa.museum/events/film-van-gogh
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270111T190000
+DTEND;TZID=America/New_York:20270111T210000
+SUMMARY:SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Documentary screening in the Scene in Virginia series. Doors 6:
+ 30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3
+ 179.vivenushop.com/event/scene-in-virginia-the-brownsburg-conversations-xs
+ i5pn
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-
+ virginia-the-brownsburg-conversations-xsi5pn
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270113T190000
 DTEND;TZID=America/New_York:20270113T210000
 SUMMARY:THE DAYTRIPPERS (1996)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Greg Mottola's comedy-drama about a family road trip to confron
- t a daughter's husband over a mysterious love note. Doors open 6:30 PM\, w
- ith a Mighty Wurlitzer performance before the film.\n\nCost: from $10.43\n
- \nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event
- /the-daytrippers-1996-2skvo6
+DESCRIPTION:Comedy and drama. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: 
+ https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytripp
+ ers-1996-2skvo6
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytr
  ippers-1996-2skvo6
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-14-1900-byrd-theatre-a4cf0d42@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270114T190000
+DTEND;TZID=America/New_York:20270114T210000
+SUMMARY:MAGNOLIA (1999)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Drama. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https://the
+ -byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-1999-kxkmhb
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-
+ 1999-kxkmhb
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270115T183000
+DTEND;TZID=America/New_York:20270115T210000
+SUMMARY:James River Short Films Showcase
+LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
+ oulevard\, Richmond\, VA 23220
+DESCRIPTION:The James River Film Society has presented this competition sin
+ ce 1994. Finalist short films of 20 minutes or less will be screened. Gues
+ t judge Todd Raviotta will divide a $3\,000 award among the winners\, and 
+ the audience will also pick favorites.\n\nCost: Free\n\nMore info: https:/
+ /www.vmfa.museum/events/james-river-short-films-showcase
+URL:https://www.vmfa.museum/events/james-river-short-films-showcase
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T203000
 SUMMARY:James River Short Film Showcase Finalists Awards Screening
 LOCATION:Virginia Museum of Fine Arts\, Leslie Cheek Theater\, Richmond\, V
  A
 DESCRIPTION:Finalists Awards Screening for the James River Short Film Showc
- ase. Awards Judge: Todd Raviotta\, Filmmaker and Educator.\n\nCost: $8\; V
+ ase. Awards Judge: Todd Raviotta\, Filmmaker and Educator.\n\nCost: $8 / V
  MFA members $5 (tickets at door & in advance)\n\nMore info: https://www.ja
  mesriverfilm.org/
 URL:https://www.jamesriverfilm.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270121T180000
 DTEND;TZID=America/New_York:20270121T190000
 SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:A documentary screening (about one hour) followed by a 30-minut
- e conversation and Q&A with director Amitabh Joshi and producer Bibhakar S
- hakya. The film follows Joshi's quest to find the stolen gods of Kathmandu
- .\n\nCost: Member Free\n\nMore info: https://www.vmfa.museum/events/circle
- -lecture-have-you-seen-my-gods-screening-conversation
+DESCRIPTION:The director Amitabh Joshi and producer Bibhakar Shakya will sc
+ reen their documentary about the search for the stolen gods of Kathmandu. 
+ A Q&A follows. The page lists the event as in person and on Zoom. It is op
+ en to members at the Friends Circle level and above.\n\nCost: Member Free\
+ n\nMore info: https://www.vmfa.museum/events/circle-lecture-have-you-seen-
+ my-gods-screening-conversation
 URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
  eening-conversation
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-21-1900-byrd-theatre-2b19ecae@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270121T190000
+DTEND;TZID=America/New_York:20270121T210000
+SUMMARY:PUNCH-DRUNK LOVE (2002)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Romance\, drama and comedy. Doors 6:30 PM.\n\nCost: $10.43\n\nM
+ ore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pu
+ nch-drunk-love-2002-37en78
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-dru
+ nk-love-2002-37en78
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-28-1900-byrd-theatre-10400c9d@rva-arts-hub
+DTSTAMP:20261225T080958Z
+DTSTART;TZID=America/New_York:20270128T190000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:YOU CAN SEE EVERYTHING (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Documentary. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https
+ ://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-see-every
+ thing-2026-wlax5u
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-s
+ ee-everything-2026-wlax5u
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-31-1900-byrd-theatre-edef588f@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270131T190000
 DTEND;TZID=America/New_York:20270131T210000
 SUMMARY:WILD HORSE NINE (2026)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Martin McDonagh's comedy-thriller about two CIA agents sent to 
- Easter Island shortly before the 1973 Chilean coup. Doors open 6:30 PM\, w
- ith a Mighty Wurlitzer performance before the film.\n\nCost: from $10.43\n
- \nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event
- /wild-horse-nine-2026-f9ya27
+DESCRIPTION:Comedy\, crime and thriller. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/w
+ ild-horse-nine-2026-f9ya27
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-hors
  e-nine-2026-f9ya27
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub
-DTSTAMP:20261223T080800Z
+DTSTAMP:20261225T080958Z
 DTSTART;TZID=America/New_York:20270209T130000
 DTEND;TZID=America/New_York:20270214T170000
 SUMMARY:Tony Cokes Film Screening: Face Value Series
 LOCATION:ICA Auditorium\, Institute for Contemporary Art at VCU\, 601 W Bro
  ad St\, Richmond\, VA 23220
-DESCRIPTION:The ICA Auditorium presents Tony Cokes's Face Value series\, wh
- ich layers text\, music\, and appropriated imagery to reveal how racial id
- entity is produced and circulated through media and popular culture. Scree
- nings run Feb 9–14\, 1–5 PM.\n\nCost: Free and open to the public\n\nM
- ore info: https://icavcu.org/events/tony-cokes-film-screening-face-value-s
- eries/
+DESCRIPTION:Screenings on February 9\, 10\, 11\, 12\, 13 and 14\, 1–5 PM.
+  The ICA Auditorium presents Tony Cokes's Face Value series\, which layers
+  text\, music and appropriated imagery to show how racial identity is prod
+ uced and circulated through media and popular culture.\n\nCost: Free\n\nMo
+ re info: https://icavcu.org/events/tony-cokes-film-screening-face-value-se
+ ries/
 URL:https://icavcu.org/events/tony-cokes-film-screening-face-value-series/
 END:VEVENT
 END:VCALENDAR

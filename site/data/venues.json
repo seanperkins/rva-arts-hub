@@ -65,6 +65,12 @@
     "lng": -77.4568289,
     "location": "Firehouse Theatre"
   },
+  "1621 w broad st richmond va 23220": {
+    "address": "1621 W Broad St, Richmond, VA 23220",
+    "lat": 37.5544496,
+    "lng": -77.457242,
+    "location": "The Camel"
+  },
   "1800 decatur st richmond va": {
     "address": "1800 Decatur St., Richmond, VA",
     "lat": 37.5167182,
@@ -78,10 +84,10 @@
     "location": "Crescent Collective"
   },
   "1812 w main st richmond va 23220": {
-    "address": "1812 W Main St, Richmond, VA 23220",
+    "address": "1812 West Main Street, Richmond, VA, 23220",
     "lat": 37.5515,
     "lng": -77.4628,
-    "location": "Visual Arts Center of Richmond"
+    "location": "Visual Arts Center"
   },
   "1914 w main st richmond va": {
     "address": "1914 W. Main St., Richmond, VA",

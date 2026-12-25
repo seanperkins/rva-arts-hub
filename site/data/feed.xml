@@ -6,16 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:08:00 +0000</lastBuildDate>
-  <item>
-    <title>$5 Dance Party</title>
-    <link>https://rigbysjig.com/pages/calendar.php</link>
-    <guid isPermaLink="false">dance-2026-12-24-1930-rigbysjig-c4d15f4e@rva-arts-hub</guid>
-    <pubDate>Fri, 25 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 24, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
-    <category>other</category>
-    <category>social</category>
-  </item>
+  <lastBuildDate>Fri, 25 Dec 2026 08:09:58 +0000</lastBuildDate>
   <item>
     <title>RVA Dance Studio LLC</title>
     <link>https://www.rvadance.net/fridays</link>
@@ -31,6 +22,16 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>ComedySportz</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=75075713-FCFE-4E07-859D-1DDBD776830C</link>
+    <guid isPermaLink="false">comedy-2026-12-26-0000-csz-richmond-511aceef@rva-arts-hub</guid>
+    <pubDate>Sat, 26 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy where audience suggestions drive the action. Listing shows a date range (through 2027-03-06) with no individual showtimes.</p>]]></description>
+    <category>comedy</category>
+    <category>improv</category>
+    <category>comedysportz</category>
+  </item>
+  <item>
     <title>No 4th Saturday Dance 12/26/2026</title>
     <link>https://tadamsva.org/dance/no-dance-saturday-12-26-2026/</link>
     <guid isPermaLink="false">dance-2026-12-26-0000-tadams-612ff914@rva-arts-hub</guid>
@@ -38,6 +39,36 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 12am – 11:59pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> Unknown</p><p>&lt;p&gt;There will be no 4th Saturday dance this month. Please enjoy time with your loved ones. Stay safe and warm, friends! We\&#x27;ll see you in 2027 for two January dances: 2nd Sunday afternoon dance at LGRA 4th Saturday evening dance at WEB!&lt;/p&gt;\n</p>]]></description>
     <category>contra</category>
     <category>social</category>
+  </item>
+  <item>
+    <title>Regift: Comedy Show and Yankee Swap</title>
+    <link>https://rvacomedy.com/show/regift-comedy-show-and-yankee-swap/</link>
+    <guid isPermaLink="false">comedy-2026-12-26-1900-coalition-theater-268e9f24@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 7pm – 8:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Bring a gift you hate and walk away with a different one! We’ve all had gifts we hate before. Sometimes those gifts are someone else’s gift they wanted to get rid of. Sometimes a family member puts a lot of thought into something completely perplexing you never use. We want you to bring your terrible gifts to the Coalition Theater and tell us about why you think this person gave you this gift. We’ll then improvise comedy based on your gifts. At the end of the show we’ll have a good old fashioned yankee swap and you can leave with someone else’s unwanted gift. CAST Ryan Casey Kelly Barnes Joe Mac Steph Michelle Teddi Fishman Josh Blubaugh Ticket $12 ($6 with gift!)</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>gift_swap</category>
+    <category>holidays</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
+    <category>participation</category>
+    <category>rvacomedy</category>
+    <category>yankee_swap</category>
+  </item>
+  <item>
+    <title>Humbug: An Improvised Christmas Carol</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&amp;s=777d2030-e39e-4c31-bffc-03d3228197ba</link>
+    <guid isPermaLink="false">comedy-2026-12-26-2000-csz-richmond-0a33e06d@rva-arts-hub</guid>
+    <pubDate>Sun, 27 Dec 2026 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 8pm – 9:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00 (includes $1.00 fee)</p><p>A completely made-up improvised retelling of Dickens&#x27;s A Christmas Carol, built from audience suggestions. Doors 7:30 PM. Ages 13+.</p>]]></description>
+    <category>comedy</category>
+    <category>improv</category>
+    <category>holiday</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -69,60 +100,28 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>local</category>
     <category>rvacomedy</category>
     <category>standup</category>
-    <category>stand-up</category>
-  </item>
-  <item>
-    <title>Humbug: An Improvised Christmas Carol</title>
-    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&amp;s=9ca2099f-f3b0-4959-aa0d-c56df07e7831</link>
-    <guid isPermaLink="false">comedy-2026-12-26-2130-csz-richmond-5c3142a3@rva-arts-hub</guid>
-    <pubDate>Sun, 27 Dec 2026 02:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 9:30pm – 11pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p><p>A completely made-up improvised retelling of Dickens&#x27;s A Christmas Carol, built from audience suggestions. Ages 13 and up. Doors open 9:00 PM.</p>]]></description>
     <category>improv</category>
-    <category>comedy</category>
-    <category>holiday</category>
-  </item>
-  <item>
-    <title>Sinqueerly Yours</title>
-    <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2026-12-26-2300-godfreys-rva-2b6d8671@rva-arts-hub</guid>
-    <pubDate>Sun, 27 Dec 2026 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, December 26, 2026 · 11pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, $5 after</p><p>Drag show hosted by Javon Love, featuring Lavender Menace, You&#x27;Neek Nu&#x27;York and Crystal Cryptid, with DJ Reflexxion. Doors 8PM, happy hour until 9PM. 21+.</p>]]></description>
-    <category>drag</category>
-    <category>nightlife</category>
   </item>
   <item>
     <title>Sashiko Inspired Visible Mending 12/27</title>
     <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
     <guid isPermaLink="false">makers-2026-12-27-1100-scrap-rva-64efd77b@rva-arts-hub</guid>
     <pubDate>Sun, 27 Dec 2026 16:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Breathe new life into well-loved garments with Sashiko-inspired visible mending repairs. All supplies are included. Ages 18+. Taught by Sue L.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn sashiko-inspired visible mending to repair well-loved garments. All materials provided. Ages 18+. A second session runs 1pm-3pm the same day.</p>]]></description>
     <category>workshop</category>
     <category>mending</category>
     <category>sewing</category>
     <category>upcycle</category>
-    <category>craft</category>
-  </item>
-  <item>
-    <title>Sashiko Inspired Visible Mending 12/27</title>
-    <link>https://events.humanitix.com/sashiko-inspired-visible-mending-12-27</link>
-    <guid isPermaLink="false">makers-2026-12-27-1300-scrap-rva-c2bcb051@rva-arts-hub</guid>
-    <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 1pm – 3pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25, all materials provided</p><p>Second session of the Sashiko-inspired visible mending workshop. All supplies are included. Ages 18+. Taught by Sue L.</p>]]></description>
-    <category>workshop</category>
-    <category>mending</category>
-    <category>sewing</category>
-    <category>upcycle</category>
-    <category>craft</category>
   </item>
   <item>
     <title>MCCABE &amp; MRS. MILLER (1971)</title>
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/mccabe-mrs-miller-1971-0ctgpu</link>
     <guid isPermaLink="false">film-2026-12-27-1400-byrd-theatre-2d46356c@rva-arts-hub</guid>
     <pubDate>Sun, 27 Dec 2026 19:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Robert Altman&#x27;s Western about a gambler and a prostitute who become business partners in a remote mining town. Doors open 1:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Robert Altman&#x27;s 1971 Western drama. A gambler and a prostitute become business partners in a remote mining town until a large corporation arrives. Doors 1:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Drama</category>
+    <category>Western</category>
   </item>
   <item>
     <title>Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly</title>
@@ -201,10 +200,10 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-grand-budapest-hotel-2014-0dqlpz</link>
     <guid isPermaLink="false">film-2026-12-27-1900-byrd-theatre-d26e072c@rva-arts-hub</guid>
     <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Wes Anderson&#x27;s comedy about a legendary hotel concierge and his protégé. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 27, 2026 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Comedy and drama. Doors 6:30 PM.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Comedy</category>
+    <category>Drama</category>
   </item>
   <item>
     <title>Bronze 2&amp;3 Class</title>
@@ -229,10 +228,11 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6</link>
     <guid isPermaLink="false">film-2026-12-29-1900-byrd-theatre-2d6d38ca@rva-arts-hub</guid>
     <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 29, 2026 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Joel Coen&#x27;s crime drama about a Minnesota car salesman whose schemes spiral out of control. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 29, 2026 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Crime, drama and thriller. Doors 6:30 PM.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Crime</category>
+    <category>Drama</category>
+    <category>Thriller</category>
   </item>
   <item>
     <title>Bronze 1&amp;2 Class</title>
@@ -253,16 +253,6 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
-    <title>ComedySportz - New Year's Eve Show</title>
-    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&amp;s=DD5618AD-650E-4695-A7E3-33C275901A93</link>
-    <guid isPermaLink="false">comedy-2026-12-31-1900-csz-richmond-571f080b@rva-arts-hub</guid>
-    <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026 · 7pm – 8:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 (child under 12) - $12.00</p><p>ComedySportz New Year&#x27;s Eve show. Doors open 6:30 PM. The listing runs through 2027-03-06, but only this date was visible on the event page.</p>]]></description>
-    <category>comedysportz</category>
-    <category>improv</category>
-    <category>comedy</category>
-  </item>
-  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">dance-2026-12-31-1930-rigbysjig-19e37a3d@rva-arts-hub</guid>
@@ -272,33 +262,23 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
-    <title>New Year's Eve Cabaret Drag Show</title>
-    <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2026-12-31-2315-godfreys-rva-579cf932@rva-arts-hub</guid>
-    <pubDate>Fri, 01 Jan 2027 04:15:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026 · 11:15pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, $10 after</p><p>Hosted by Alvion Arnell Davenport with Zyon Starr and DJ Diamond. Happy hour at 8PM, balloon drop at midnight. 21+.</p>]]></description>
-    <category>drag</category>
-    <category>nightlife</category>
-    <category>new-years-eve</category>
-  </item>
-  <item>
-    <title>Hung the Hell Over Drag Brunch</title>
-    <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2027-01-01-1200-godfreys-rva-8f0fa917@rva-arts-hub</guid>
-    <pubDate>Fri, 01 Jan 2027 17:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 12pm</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>New Year&#x27;s Day drag brunch hosted by Alvion Arnell Davenport with Zyon Starr, Drew Friday and Monica Darling. Reservations required.</p>]]></description>
-    <category>drag</category>
-    <category>brunch</category>
+    <title>Susan Sanford: Ringing in the New Year Cabaret!</title>
+    <link>https://calendar.richmondcultureworks.org/events/susan-sanford-ringing-in-the-new-year-cabaret/</link>
+    <guid isPermaLink="false">drag-circus-2026-12-31-2030-cultureworks-drag-ad5e61d0@rva-arts-hub</guid>
+    <pubDate>Fri, 01 Jan 2027 01:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026 · 8:30pm – 10:30pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p><strong>Cost:</strong> $15 Student Tickets; $50 Regular Tickets</p><p>Richmond performer Susan Sanford helps ring in the New Year with a cabaret at Richmond Triangle Players.</p>]]></description>
+    <category>cabaret</category>
+    <category>LGBTQIA+</category>
   </item>
   <item>
     <title>Improv Jam</title>
-    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&amp;s=6553BAB0-2744-47A6-B4EA-88436FD0319A</link>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&amp;s=29E2F594-AB30-4729-904C-510C02BC18A7</link>
     <guid isPermaLink="false">comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub</guid>
     <pubDate>Fri, 01 Jan 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 6:30pm – 7:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $12.00</p><p>Open improv jam with a featured stand-up set, then audience members can put their names in a hat to play improv games. Ages 18 and up. Doors open 6:15 PM.</p>]]></description>
-    <category>improv</category>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 6:30pm – 7:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $12.00 (includes $1.00 fee)</p><p>Unscripted comedy open jam with a featured stand-up set, then improv games with performers of all experience levels. Doors 6:15 PM. Ages 18+.</p>]]></description>
     <category>comedy</category>
-    <category>open-jam</category>
+    <category>improv</category>
+    <category>jam</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -431,10 +411,11 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges-2008-907stf</link>
     <guid isPermaLink="false">film-2027-01-03-1900-byrd-theatre-3d82b678@rva-arts-hub</guid>
     <pubDate>Mon, 04 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 3, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Martin McDonagh&#x27;s dark comedy about two hit men waiting for their next assignment in Bruges. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 3, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Comedy, drama and crime. Doors 6:30 PM.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Comedy</category>
+    <category>Drama</category>
+    <category>Crime</category>
   </item>
   <item>
     <title>Collegiate Shag</title>
@@ -476,6 +457,44 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Collage a Vision Board 1/7</title>
+    <link>https://events.humanitix.com/collage-a-vision-board-1-7</link>
+    <guid isPermaLink="false">makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub</guid>
+    <pubDate>Thu, 07 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Adults-only evening to make a personalized vision board from collage materials. Ages 21+, BYO beverage.</p>]]></description>
+    <category>workshop</category>
+    <category>collage</category>
+    <category>adults</category>
+  </item>
+  <item>
+    <title>PHANTOM THREAD (2017)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-thread-2017-43g2j9</link>
+    <guid isPermaLink="false">film-2027-01-07-1900-byrd-theatre-657c8138@rva-arts-hub</guid>
+    <pubDate>Fri, 08 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Drama and romance. Doors 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+    <category>Drama</category>
+    <category>Romance</category>
+  </item>
+  <item>
+    <title>House Special: My Gentleman Caller &amp; Beautiful Numbers</title>
+    <link>https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-numbers-4/</link>
+    <guid isPermaLink="false">comedy-2027-01-07-1930-coalition-theater-9d596e03@rva-arts-hub</guid>
+    <pubDate>Fri, 08 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 7:30pm – 8:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Long form improv from My Gentleman Caller &amp; Beautiful Numbers! The Coalition Theater presents a selection of teams performing long form improv inspired by your suggestions. This week features My Gentleman Caller &amp; Beautiful Numbers! My Gentleman Caller cast: Celeste Canady, Chris Silva, Emma Bailey, Haley Parker, McKay Fritz, Ryan Casey, Sam Rizzo, Tiffany Boyd Coach: Ryan Dondero Beautiful Numbers cast: Diana Yang, Conor Lobb, Elliott Roullard, Nabeeha Emran, Shelby Ware, Dan Lindgren, Ashley Padaon, Saji Sharma Coach: Kenneth Stephens This show is $12 ($6 at the door w/ college ID)</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>housespecial</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
+  </item>
+  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">dance-2027-01-07-1930-rigbysjig-8d312182@rva-arts-hub</guid>
@@ -495,12 +514,47 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>class</category>
   </item>
   <item>
+    <title>Action Pack</title>
+    <link>https://rvacomedy.com/show/action-pack-37/</link>
+    <guid isPermaLink="false">comedy-2027-01-07-2100-coalition-theater-b76cfd7d@rva-arts-hub</guid>
+    <pubDate>Fri, 08 Jan 2027 02:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 9pm – 10:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p>Improv comedy from Pack &amp; more! Come out every First Thursday of the month for a night of awesome improv comedy produced by Nick Leveski and Patrick Gantz, two veteran improvisers together known as Pack. Each month they’ll invite guest acts to join the show and the audience will have a chance to get in on the action as well! Be there or be told “you had to be there.” Pack is Nick Leveski and Patrick Gantz, both refugees from the esteemed Chicago improv scene who moved to Richmond for their wives but have found true partners in one another. Tickets: Pay-what-you-wish!</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
+  </item>
+  <item>
     <title>First Fridays: "No Prompt Required"</title>
     <link>https://gallery5arts.org/calendar/first-fridays-no-prompt-required</link>
     <guid isPermaLink="false">makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub</guid>
     <pubDate>Fri, 08 Jan 2027 22:00:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Friday, January 8, 2027 · 5pm – 11pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA, 23220</p><p>Gallery5 kicks off 2027 with No Prompt Required, an exhibition celebrating local designers and the human creativity behind the posters, flyers, album art, event graphics, and promotional imagery that help shape Richmond’s music and cultural landscape. This exhibition is an opportunity to have a larger conversation about artificial intelligence and the rapidly changing creative landscape. There are gray areas, questions, and plenty we’re all still learning. When we have the choice, we hope we’ll remember the real people behind the creative work in our community. Learn more #block-yui_3_17_2_1_1797985980777_97351 { --sqs-block-content-flex: 0; } #block-yui_3_17_2_1_1797985980777_97351 { --opacity: 100%; --translate-x: 0px; --translate-y: 0px; --rotation: 0deg; --scale-x: 100%; --scale-y: 100%; --skew-x: 0deg; --skew-y: 0deg; --origin-x: 50%; --origin-y: 50%; --block-transform: none; opacity: var(--opacity, 1); transform: var(--block-transform); transform-origin: var(--origin-x) var(--origin-y); } #block-yui_3_17_2_1_1797985980777_96197 { --opacity: 100%; --translate-x: 0px; --translate-y: 0px; --rotation: 0deg; --scale-x: 100%; --scale-y: 100%; --skew-x: 0deg; --skew-y: 0deg; --origin-x: 50%; --origin-y: 50%; --block-transform: none; opacity: var(--opacity, 1); transform: var(--block-transform); transform-origin: var(--origin-x) var(--origin-y); }</p>]]></description>
     <category>makers</category>
+  </item>
+  <item>
+    <title>Richmond Famous with IONNA</title>
+    <link>https://rvacomedy.com/show/richmond-famous-with-ionna/</link>
+    <guid isPermaLink="false">comedy-2027-01-08-1930-coalition-theater-abbd3c1f@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 8, 2027 · 7:30pm – 8:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Hilarious scenes inspired by amazing, true stories—improvised on the spot! Richmond Famous is a monthly comedy show, featuring an all-star cast of Coalition performers and your favorite Richmond celebrities. Each month we welcome a new Richmond-area citizen as our featured guest. The guests share true stories from their lives. The cast hear the stories for the very first time alongside the audience, and then they use the stories as inspiration to create a hilarious show right before your eyes! We are delighted to welcome Soraya Teschner of IONNA as our January guest of honor! The show will feature stories from Soraya, comedy from the Richmond Famous team, and a performance by IONNA. IONNA is a synth-pop duo from Richmond, Virginia, made up of co-writers and producers Soraya Teschner and Ross Wright. Together they create a cinematic sonic blend of 70s disco melodies, 80s synth textures, and modern indie dance. Their debut album “IONNAVERSE” (October 2025) takes listeners on a journey of reinvention with the title character—an alien cyborg—as she learns how to be human. IONNAVERSE was shortlisted for the 2026 Newlin Music Prize (given annually to the best full-length album from the Richmond-Petersburg, VA metropolitan area). For more information on IONNA, check out: @ionna.world Cast: Josh Blubaugh, Jess Brooks, Chandler Brooks, Hannah Clark, Laurel George, Purnam Jantrania, Matt Micou, David Pijor, Katie Samuelsen, Kathryn Schmidt Producer and Host: Nate Shepherd Graphic Design: Eric Gordon Questions about the show? Email nate@nateshepherd.com.</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
+    <category>richmond</category>
+    <category>richmond_famous</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -517,6 +571,16 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Build It with Paper 1/9</title>
+    <link>https://events.humanitix.com/build-it-with-paper-1-9</link>
+    <guid isPermaLink="false">makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Make paper sculptures by folding, layering, wrapping, cutting and gluing. All materials included. Ages 8+, youth with an adult.</p>]]></description>
+    <category>workshop</category>
+    <category>paper</category>
+    <category>family</category>
+  </item>
+  <item>
     <title>The Saturday Matinee</title>
     <link>https://rvacomedy.com/show/the-saturday-matinee-7/</link>
     <guid isPermaLink="false">comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub</guid>
@@ -529,6 +593,25 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>improv</category>
     <category>live</category>
     <category>matinee</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
+  </item>
+  <item>
+    <title>Can't Hardly Date</title>
+    <link>https://rvacomedy.com/show/cant-hardly-date-40/</link>
+    <guid isPermaLink="false">comedy-2027-01-09-1900-coalition-theater-5da0ce5a@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Improv comedy inspired by your dating horror stories. Can’t Hardly Date is RVA’s premier improv comedy show based on your best, worst, or most memorable dates. Between audience stories and dating app profiles, this show will turn your dating faux pas into dating guffaws. Spare your friends another seven voice memo recap on the group chat- come to Can’t Hardly Date instead. TICKETS: $12 ($6 at the door w/ valid student ID)</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>datenight</category>
+    <category>dating</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
     <category>rva</category>
     <category>rvacomedy</category>
   </item>
@@ -556,14 +639,44 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>The Movies &amp; Wolf Night</title>
+    <link>https://rvacomedy.com/show/the-movies-wolf-night-21/</link>
+    <guid isPermaLink="false">comedy-2027-01-09-2100-coalition-theater-c2e15f23@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 02:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 9pm – 10:30pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> $12.00</p><p>Long-form improv from former Coalition House Teams, The Movies &amp; Wolf Night! Long-form improv from former Coalition House Teams, The Movies &amp; Wolf Night! The Movies &amp; Wolf Night, fan-favorite long-form improv teams and former Coalition house teams, are back with their own monthly slot! These improvisors create scenes that are seamlessly interconnected, unpredictable, and cinematic. Grab some popcorn and settle in for a night of top-tier improv every second Saturday of the month. THE MOVIES CAST: Liz Davenport, Addie Stevens, Anthony Brazeau, Gretchen Glaeser, Joe Freeman, Harrison Brooks, Kathryn Schmidt THE MOVIES COACH: Josh Blubaugh WOLF NIGHT CAST: Brandon Beswick, Ryan Dondero, Casey Searles, Z. Seliquini, Josh Wright WOLF NIGHT COACH: Nick Leveski</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
+    <category>longform</category>
+    <category>richmond</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
+    <category>the_movies</category>
+    <category>wolf_night</category>
+  </item>
+  <item>
+    <title>Punch Needle Embroidery 1/10</title>
+    <link>https://events.humanitix.com/punch-needle-embroidery-1-10</link>
+    <guid isPermaLink="false">makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn punch needle embroidery and make a decorative wall hanging or rug with yarn. All materials provided. Ages 12+, youth with an adult.</p>]]></description>
+    <category>workshop</category>
+    <category>embroidery</category>
+    <category>textile</category>
+  </item>
+  <item>
     <title>Film | Van Gogh</title>
     <link>https://www.vmfa.museum/events/film-van-gogh</link>
     <guid isPermaLink="false">film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub</guid>
     <pubDate>Sun, 10 Jan 2027 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 1pm – 4pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member $5; General Admission $8</p><p>Maurice Pialat&#x27;s 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the special exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 1pm – 4pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member $5; General Admission $8</p><p>Maurice Pialat&#x27;s 1991 film (158 mins, rated R) portrays Vincent van Gogh in his final 70 days in Auvers-sur-Oise. It is presented with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.</p>]]></description>
     <category>film</category>
     <category>screening</category>
-    <category>VMFA</category>
   </item>
   <item>
     <title>Sunday Contra Dance 1/10/2027 (LGRA)</title>
@@ -647,6 +760,16 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-virginia-the-brownsburg-conversations-xsi5pn</link>
+    <guid isPermaLink="false">film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub</guid>
+    <pubDate>Tue, 12 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Monday, January 11, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Documentary screening in the Scene in Virginia series. Doors 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+    <category>Documentary</category>
+    <category>Local Filmmaker</category>
+  </item>
+  <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 1 of 8)</title>
     <link>https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667</link>
     <guid isPermaLink="false">figure-drawing-2027-01-12-1830-visarts-a8411544@rva-arts-hub</guid>
@@ -655,14 +778,22 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>instructed</category>
   </item>
   <item>
+    <title>ONLINE WRITERS WEDNESDAY | January 2027 – Programs Preview</title>
+    <link>https://jamesriverwriters.org/event/online-writers-wednesday-january-2027-programs-preview/</link>
+    <guid isPermaLink="false">lit-2027-01-13-1730-james-river-writers-32242c74@rva-arts-hub</guid>
+    <pubDate>Wed, 13 Jan 2027 22:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 5:30pm – 7:30pm</p><p><strong>Where:</strong> Online Class via Zoom, The Comfort of Your Home, VA</p>]]></description>
+    <category>lit</category>
+  </item>
+  <item>
     <title>THE DAYTRIPPERS (1996)</title>
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996-2skvo6</link>
     <guid isPermaLink="false">film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub</guid>
     <pubDate>Thu, 14 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Greg Mottola&#x27;s comedy-drama about a family road trip to confront a daughter&#x27;s husband over a mysterious love note. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Comedy and drama. Doors 6:30 PM.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Comedy</category>
+    <category>Drama</category>
   </item>
   <item>
     <title>Line Dancing</title>
@@ -674,6 +805,35 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>MAGNOLIA (1999)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-1999-kxkmhb</link>
+    <guid isPermaLink="false">film-2027-01-14-1900-byrd-theatre-a4cf0d42@rva-arts-hub</guid>
+    <pubDate>Fri, 15 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 14, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Drama. Doors 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+    <category>Drama</category>
+  </item>
+  <item>
+    <title>Community Night: Improv Mixer</title>
+    <link>https://rvacomedy.com/show/community-night-improv-mixer-21/</link>
+    <guid isPermaLink="false">comedy-2027-01-14-1930-coalition-theater-2d45b3b2@rva-arts-hub</guid>
+    <pubDate>Fri, 15 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 14, 2027 · 7:30pm – 9pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p>The open improv mixer! Sign up to play improvised scenes with performers, both new and old. Calling all improvisers, students, and living human beings! Welcome to The Mixer – where anyone is welcome to sign up to play improvised scenes with performers, both new and old! If you’re not interested in getting on stage, you can always relax in the audience with some snacks and drinks from our bar. Admission is pay-what-you-wish or free if you sign up to play! Folks wanting to perform should arrive 10 min early to sign up.</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>community_night</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>games</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>local</category>
+    <category>participation</category>
+    <category>rva</category>
+    <category>rvacomedy</category>
+  </item>
+  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">dance-2027-01-14-1930-rigbysjig-bea61ef0@rva-arts-hub</guid>
@@ -683,14 +843,42 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Fake Some Noise</title>
+    <link>https://rvacomedy.com/show/fake-some-noise-15/</link>
+    <guid isPermaLink="false">comedy-2027-01-14-2100-coalition-theater-268b13f5@rva-arts-hub</guid>
+    <pubDate>Fri, 15 Jan 2027 02:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 14, 2027 · 9pm – 10pm</p><p><strong>Where:</strong> Coalition Theater, 8 W Broad St, Richmond, VA, 23220</p><p><strong>Cost:</strong> Free</p><p>A suspiciously familiar improv game show. Fake Some Noise is the game show you know and love from short form social media clips, stolen wholesale and presented live on stage. Contestants act out ridiculous prompts in an extremely low stakes competition.</p>]]></description>
+    <category>coalition</category>
+    <category>coalitiontheater</category>
+    <category>comedy</category>
+    <category>fun</category>
+    <category>funny</category>
+    <category>game_show</category>
+    <category>games</category>
+    <category>improv</category>
+    <category>live</category>
+    <category>rvacomedy</category>
+  </item>
+  <item>
     <title>James River Short Film Showcase Finalists Awards Screening</title>
     <link>https://www.jamesriverfilm.org/</link>
     <guid isPermaLink="false">film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub</guid>
     <pubDate>Fri, 15 Jan 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm</p><p><strong>Where:</strong> Virginia Museum of Fine Arts, Leslie Cheek Theater, Richmond, VA</p><p><strong>Cost:</strong> $8; VMFA members $5 (tickets at door &amp; in advance)</p><p>Finalists Awards Screening for the James River Short Film Showcase. Awards Judge: Todd Raviotta, Filmmaker and Educator.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm</p><p><strong>Where:</strong> Virginia Museum of Fine Arts, Leslie Cheek Theater, Richmond, VA</p><p><strong>Cost:</strong> $8 / VMFA members $5 (tickets at door &amp; in advance)</p><p>Finalists Awards Screening for the James River Short Film Showcase. Awards Judge: Todd Raviotta, Filmmaker and Educator.</p>]]></description>
     <category>indie film</category>
     <category>short films</category>
     <category>awards screening</category>
+  </item>
+  <item>
+    <title>James River Short Films Showcase</title>
+    <link>https://www.vmfa.museum/events/james-river-short-films-showcase</link>
+    <guid isPermaLink="false">film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub</guid>
+    <pubDate>Fri, 15 Jan 2027 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm – 9pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Free</p><p>The James River Film Society has presented this competition since 1994. Finalist short films of 20 minutes or less will be screened. Guest judge Todd Raviotta will divide a $3,000 award among the winners, and the audience will also pick favorites.</p>]]></description>
+    <category>film</category>
+    <category>short films</category>
+    <category>screening</category>
+    <category>indie film</category>
   </item>
   <item>
     <title>RVA Dance Studio LLC</title>
@@ -718,6 +906,16 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
 • Intro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
     <category>salsa</category>
     <category>social</category>
+  </item>
+  <item>
+    <title>Novice Needlepoint 1/17</title>
+    <link>https://events.humanitix.com/novice-needlepoint</link>
+    <guid isPermaLink="false">makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 16:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 17, 2027 · 11am – 1pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>Learn the foundational needlepoint skills to start and finish a first small project. Ages 16+.</p>]]></description>
+    <category>workshop</category>
+    <category>needlepoint</category>
+    <category>textile</category>
   </item>
   <item>
     <title>Sunday Beginner Class: Beginner Waltz</title>
@@ -792,6 +990,17 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>SCRAPPY Hour Collage Night! @ The Camel - 1/19</title>
+    <link>https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19</link>
+    <guid isPermaLink="false">makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub</guid>
+    <pubDate>Tue, 19 Jan 2027 21:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, January 19, 2027 · 4pm – 6pm</p><p><strong>Where:</strong> The Camel, 1621 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> $8 in advance, $10 at the door</p><p>Offsite freeform collage happy hour in the bar area at The Camel. All materials provided. Ages 21+.</p>]]></description>
+    <category>collage</category>
+    <category>social</category>
+    <category>adults</category>
+    <category>offsite</category>
+  </item>
+  <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 2 of 8)</title>
     <link>https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667</link>
     <guid isPermaLink="false">figure-drawing-2027-01-19-1830-visarts-6e191aa9@rva-arts-hub</guid>
@@ -804,32 +1013,85 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation</link>
     <guid isPermaLink="false">film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub</guid>
     <pubDate>Thu, 21 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member Free</p><p>A documentary screening (about one hour) followed by a 30-minute conversation and Q&amp;A with director Amitabh Joshi and producer Bibhakar Shakya. The film follows Joshi&#x27;s quest to find the stolen gods of Kathmandu.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member Free</p><p>The director Amitabh Joshi and producer Bibhakar Shakya will screen their documentary about the search for the stolen gods of Kathmandu. A Q&amp;A follows. The page lists the event as in person and on Zoom. It is open to members at the Friends Circle level and above.</p>]]></description>
     <category>film</category>
-    <category>screening</category>
-    <category>talk</category>
     <category>documentary</category>
-    <category>VMFA</category>
+    <category>talk</category>
+    <category>screening</category>
   </item>
   <item>
     <title>Ryan Conner</title>
     <link>https://calendar.richmondcultureworks.org/events/ryan-conner/</link>
     <guid isPermaLink="false">comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub</guid>
     <pubDate>Fri, 22 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Ryan Conner. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
-    <title>4th Friday at Art Works</title>
-    <link>https://artworksrva.com/calendar-of-events/</link>
-    <guid isPermaLink="false">makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub</guid>
+    <title>PUNCH-DRUNK LOVE (2002)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-drunk-love-2002-37en78</link>
+    <guid isPermaLink="false">film-2027-01-21-1900-byrd-theatre-2b19ecae@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Romance, drama and comedy. Doors 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+    <category>Romance</category>
+    <category>Drama</category>
+    <category>Comedy</category>
+  </item>
+  <item>
+    <title>Life Goes On: Flowers to Seeds by Bollin Millner</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Art Works – Centre Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Photography following flowers from vibrant blossoms to fading petals and delicate seed forms, celebrating nature&#x27;s cycle of growth and renewal.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>photography</category>
+  </item>
+  <item>
+    <title>Remnants by Emmy Turner</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Art Works – Corner Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Paintings exploring the idea that nothing truly disappears, turning attention to the overlooked, unfinished and discarded.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>painting</category>
+  </item>
+  <item>
+    <title>January 22, 2027 | Sustaining Inspiration: Building &amp; Refining Your Creative Practice (In-Person Writing Show)</title>
+    <link>https://jamesriverwriters.org/event/january-22-2027-sustaining-inspiration-building-refining-your-creative-practice-in-person-writing-show/</link>
+    <guid isPermaLink="false">lit-2027-01-22-1800-james-river-writers-49dfb868@rva-arts-hub</guid>
     <pubDate>Fri, 22 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Art Works, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>4th Friday returns with new exhibitions, live music, and an evening with the artists. Featured exhibitions include 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Reception and parking are free.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Visual Arts Center, 1812 West Main Street, Richmond, VA, 23220</p>]]></description>
+    <category>JRW</category>
+    <category>the writing show</category>
+    <category>Writing Show</category>
+    <category>lit</category>
+  </item>
+  <item>
+    <title>January 2027 All Media Show</title>
+    <link>https://artworksrva.com/january-exhibits-art-works/</link>
+    <guid isPermaLink="false">makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> Art Works – Skylight Gallery, 320 Hull St, Richmond, VA 23224</p><p><strong>Cost:</strong> Free</p><p>Monthly juried open-call show with no theme and cash prizes; any topic and any medium.</p>]]></description>
+    <category>exhibition</category>
+    <category>gallery</category>
+    <category>juried show</category>
+    <category>Black History Month</category>
     <category>4th Friday</category>
     <category>opening reception</category>
-    <category>gallery exhibitions</category>
     <category>live music</category>
+  </item>
+  <item>
+    <title>Postcard Prompts 1/23</title>
+    <link>https://events.humanitix.com/postcard-prompts-1-23</link>
+    <guid isPermaLink="false">makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $15</p><p>Creative writing workshop with author Joyce Miller, drawing storytelling inspiration from postcard images. All materials included. Ages 16+.</p>]]></description>
+    <category>workshop</category>
+    <category>writing</category>
+    <category>poetry</category>
   </item>
   <item>
     <title>Saturday Contra Dance 1/23/2027 (WEB)</title>
@@ -845,8 +1107,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/dale-elliott-jr/</link>
     <guid isPermaLink="false">comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub</guid>
     <pubDate>Sun, 24 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $48.00</p><p>Stand-up from Dale Elliott Jr. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $48.00</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -864,9 +1125,9 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <pubDate>Tue, 26 Jan 2027 23:00:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Tuesday, January 26, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Gellman Room - Main Library, 101 E Franklin St, Richmond, VA 23219</p><p>A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.</p>]]></description>
     <category>storytelling</category>
-    <category>theater</category>
-    <category>book discussion</category>
     <category>lectures &amp; talks</category>
+    <category>book discussion</category>
+    <category>performances</category>
   </item>
   <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 3 of 8)</title>
@@ -881,8 +1142,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/gareth-reynolds/</link>
     <guid isPermaLink="false">comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub</guid>
     <pubDate>Thu, 28 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Gareth Reynolds. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -896,6 +1156,17 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>class</category>
   </item>
   <item>
+    <title>Decoupage &amp; Drink 1/28</title>
+    <link>https://events.humanitix.com/decoupage-and-drink-1-28</link>
+    <guid isPermaLink="false">makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub</guid>
+    <pubDate>Thu, 28 Jan 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 6pm – 8pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $25</p><p>After-hours collage and decoupage using NSFW vintage materials. All materials provided. Ages 21+, BYO beverage.</p>]]></description>
+    <category>workshop</category>
+    <category>collage</category>
+    <category>decoupage</category>
+    <category>adults</category>
+  </item>
+  <item>
     <title>Intro to Swing Dancing: Balboa</title>
     <link>https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html</link>
     <guid isPermaLink="false">dance-2027-01-28-1900-rvaswing-60cccd3b@rva-arts-hub</guid>
@@ -906,12 +1177,20 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>class</category>
   </item>
   <item>
+    <title>YOU CAN SEE EVERYTHING (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u</link>
+    <guid isPermaLink="false">film-2027-01-28-1900-byrd-theatre-10400c9d@rva-arts-hub</guid>
+    <pubDate>Fri, 29 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Documentary. Doors 6:30 PM.</p>]]></description>
+    <category>Indie Film</category>
+    <category>Documentary</category>
+  </item>
+  <item>
     <title>Red Grant</title>
     <link>https://calendar.richmondcultureworks.org/events/red-grant/</link>
     <guid isPermaLink="false">comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub</guid>
     <pubDate>Sat, 30 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Red Grant. Shows Jan 29 at 7:00pm and 9:45pm, Jan 30 at 6:30pm and 9:15pm. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm – 11:15pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -941,6 +1220,24 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>butterfly_pavilion</category>
     <category>funny</category>
     <category>stand_up</category>
+  </item>
+  <item>
+    <title>Silk Tie Dye Transfer 1/30</title>
+    <link>https://events.humanitix.com/silk-tie-dye-transfer-1-30</link>
+    <guid isPermaLink="false">makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 12pm – 2pm</p><p><strong>Where:</strong> SCRAP RVA, 322 W Brookland Park Blvd, Richmond, VA 23222</p><p><strong>Cost:</strong> $40</p><p>Limited-edition workshop transferring patterns from vintage silk ties onto white silk scarves. All materials provided. Ages 18+.</p>]]></description>
+    <category>workshop</category>
+    <category>silk</category>
+    <category>dye</category>
+    <category>fashion</category>
+  </item>
+  <item>
+    <title>Red Grant</title>
+    <link>https://calendar.richmondcultureworks.org/events/red-grant/</link>
+    <guid isPermaLink="false">comedy-2027-01-30-1830-cultureworks-comedy-2a23d2b9@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 6:30pm – 10:45pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -957,10 +1254,11 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-horse-nine-2026-f9ya27</link>
     <guid isPermaLink="false">film-2027-01-31-1900-byrd-theatre-edef588f@rva-arts-hub</guid>
     <pubDate>Mon, 01 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 31, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> from $10.43</p><p>Martin McDonagh&#x27;s comedy-thriller about two CIA agents sent to Easter Island shortly before the 1973 Chilean coup. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 31, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Comedy, crime and thriller. Doors 6:30 PM.</p>]]></description>
     <category>Indie Film</category>
-    <category>Film</category>
-    <category>Screening</category>
+    <category>Comedy</category>
+    <category>Crime</category>
+    <category>Thriller</category>
   </item>
   <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 4 of 8)</title>
@@ -972,10 +1270,10 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
   </item>
   <item>
     <title>Closing Night</title>
-    <link>https://www.bridge9theater.com/shows</link>
+    <link>https://www.bridge9theater.com/</link>
     <guid isPermaLink="false">comedy-2027-02-03-0000-bridge9-theater-82f6da32@rva-arts-hub</guid>
     <pubDate>Wed, 03 Feb 2027 05:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 3, 2027</p><p><strong>Where:</strong> Firehouse, Richmond, VA</p><p>Two-act improvised musical based entirely on audience suggestions. Listed as &#x27;Back February 3, 2027 at Firehouse&#x27;.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 3, 2027</p><p><strong>Where:</strong> Firehouse, Richmond, VA</p><p>A two-act improvised musical based entirely on audience suggestions. Each show is different from the last.</p>]]></description>
     <category>comedy</category>
     <category>improv</category>
     <category>musical</category>
@@ -985,8 +1283,23 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
     <guid isPermaLink="false">comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub</guid>
     <pubDate>Fri, 05 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $44.00</p><p>Stand-up from Craig Robinson. Shows Feb 4 at 7:00pm; Feb 5 at 7:00pm and 9:45pm; Feb 6 at 6:30pm and 9:15pm; Feb 7 at 6:00pm. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p>]]></description>
+    <category>stand-up</category>
+  </item>
+  <item>
+    <title>Craig Robinson</title>
+    <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
+    <guid isPermaLink="false">comedy-2027-02-05-1900-cultureworks-comedy-c9f2863d@rva-arts-hub</guid>
+    <pubDate>Sat, 06 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 5, 2027 · 7pm – 11:15pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
+    <category>stand-up</category>
+  </item>
+  <item>
+    <title>Craig Robinson</title>
+    <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
+    <guid isPermaLink="false">comedy-2027-02-06-1830-cultureworks-comedy-6f859728@rva-arts-hub</guid>
+    <pubDate>Sat, 06 Feb 2027 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 6, 2027 · 6:30pm – 10:45pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -999,14 +1312,23 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Craig Robinson</title>
+    <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
+    <guid isPermaLink="false">comedy-2027-02-07-1800-cultureworks-comedy-b9468345@rva-arts-hub</guid>
+    <pubDate>Sun, 07 Feb 2027 23:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 7, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p>]]></description>
+    <category>stand-up</category>
+  </item>
+  <item>
     <title>Tony Cokes Film Screening: Face Value Series</title>
     <link>https://icavcu.org/events/tony-cokes-film-screening-face-value-series/</link>
     <guid isPermaLink="false">film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub</guid>
     <pubDate>Tue, 09 Feb 2027 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, February 9, 2027 · 1pm – 5pm</p><p><strong>Where:</strong> ICA Auditorium, Institute for Contemporary Art at VCU, 601 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> Free and open to the public</p><p>The ICA Auditorium presents Tony Cokes&#x27;s Face Value series, which layers text, music, and appropriated imagery to reveal how racial identity is produced and circulated through media and popular culture. Screenings run Feb 9–14, 1–5 PM.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, February 9, 2027 · 1pm – 5pm</p><p><strong>Where:</strong> ICA Auditorium, Institute for Contemporary Art at VCU, 601 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> Free</p><p>Screenings on February 9, 10, 11, 12, 13 and 14, 1–5 PM. The ICA Auditorium presents Tony Cokes&#x27;s Face Value series, which layers text, music and appropriated imagery to show how racial identity is produced and circulated through media and popular culture.</p>]]></description>
     <category>film</category>
     <category>screening</category>
-    <category>video art</category>
+    <category>experimental</category>
+    <category>art</category>
   </item>
   <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 5 of 8)</title>
@@ -1019,19 +1341,17 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
   <item>
     <title>Messy White Gays</title>
     <link>https://calendar.richmondcultureworks.org/events/messy-white-gays/</link>
-    <guid isPermaLink="false">comedy-2027-02-10-2000-cultureworks-comedy-0d0b57a6@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-10-2000-cultureworks-comedy-588acca6@rva-arts-hub</guid>
     <pubDate>Thu, 11 Feb 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Richmond Triangle Players, Richmond, VA</p><p><strong>Cost:</strong> $15 student; $50 regular; pay-what-you-will on March 3 ($5 minimum)</p><p>Dark comedy play listed under Comedy &amp; Improv. Runs Feb 10 to Mar 6, 2027.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p><strong>Cost:</strong> $15 Student Tickets - $50 Regular Tickets</p><p>Multi-date run; the listing shows a 8:00 PM to 10:00 PM showtime.</p>]]></description>
     <category>comedy</category>
-    <category>theatre</category>
   </item>
   <item>
     <title>Rocky Dale Davis</title>
     <link>https://calendar.richmondcultureworks.org/events/rocky-dale-davis/</link>
     <guid isPermaLink="false">comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub</guid>
     <pubDate>Fri, 12 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Rocky Dale Davis. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -1056,19 +1376,8 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/shapel-lacey/</link>
     <guid isPermaLink="false">comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub</guid>
     <pubDate>Sat, 20 Feb 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 6:30pm – 8pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Shapel Lacey. Shows at 6:30pm and 9:15pm. 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 6:30pm – 10:45pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
     <category>stand-up</category>
-  </item>
-  <item>
-    <title>Cabin Fever: 1708 Gallery's Annual Art Auction</title>
-    <link>https://www.1708gallery.org/cabin-fever</link>
-    <guid isPermaLink="false">makers-2027-02-20-1900-1708-gallery-03c2dbc4@rva-arts-hub</guid>
-    <pubDate>Sun, 21 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 7pm – 10pm</p><p><strong>Where:</strong> 1708 Gallery, 319 West Broad Street, Richmond, VA 23220</p><p>1708 Gallery&#x27;s annual live and silent art auction featuring work by Richmond artists. It raises funds for the gallery&#x27;s exhibitions and programs.</p>]]></description>
-    <category>art auction</category>
-    <category>fundraiser</category>
-    <category>gallery</category>
   </item>
   <item>
     <title>Introduction to the Figure with Tommy Van Auken (Week 7 of 8)</title>
@@ -1083,8 +1392,15 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/geoffrey-asmus/</link>
     <guid isPermaLink="false">comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub</guid>
     <pubDate>Sat, 27 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Geoffrey Asmus. Feb 26 at 7:00pm and 9:45pm, Feb 27 at 6:30pm (a later Feb 27 show is probably listed but I didn&#x27;t see it). 21+.</p>]]></description>
-    <category>comedy</category>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 7pm – 11:15pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
+    <category>stand-up</category>
+  </item>
+  <item>
+    <title>Geoffrey Asmus</title>
+    <link>https://calendar.richmondcultureworks.org/events/geoffrey-asmus/</link>
+    <guid isPermaLink="false">comedy-2027-02-27-1830-cultureworks-comedy-e0c6029f@rva-arts-hub</guid>
+    <pubDate>Sat, 27 Feb 2027 23:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 27, 2027 · 6:30pm – 10:45pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p>Multiple shows this night; times span the first start to the last end.</p>]]></description>
     <category>stand-up</category>
   </item>
   <item>
@@ -1101,15 +1417,15 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/</link>
     <guid isPermaLink="false">comedy-2027-02-28-2000-cultureworks-comedy-c1a5edd2@rva-arts-hub</guid>
     <pubDate>Mon, 01 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>Comedy tour stop. Ages 16+.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p>]]></description>
     <category>comedy</category>
   </item>
   <item>
-    <title>Bianca Del Rio: It Gets Bitter – World Comedy Tour</title>
+    <title>Bianca Del Rio: It Gets Bitter - World Comedy Tour</title>
     <link>https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/</link>
     <guid isPermaLink="false">drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub</guid>
     <pubDate>Mon, 01 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>RuPaul&#x27;s Drag Race winner Bianca Del Rio&#x27;s seventh solo stand-up tour, celebrating 30 years of drag. Ages 16+.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>RuPaul&#x27;s Drag Race winner Bianca Del Rio&#x27;s seventh solo stand-up tour, marking 30 years in drag. Ages 16+.</p>]]></description>
     <category>drag</category>
     <category>comedy</category>
     <category>LGBTQIA+</category>
@@ -1150,27 +1466,27 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-c1709ddd@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub</guid>
     <pubDate>Sat, 13 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p>Drag and cabaret performance. Also listed 2027-03-13 at 20:00 and 2027-03-14 at 19:00.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-1f458393@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p>Drag and cabaret performance.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-42ed4fbd@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players (Robert B. Moss Theatre), 1300 Altamont Avenue, Richmond, VA</p><p>Drag cabaret showcase with Ginger Minj, Tymisha Harris and Annie Daynow.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p>Drag and cabaret performance.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
   </item>
@@ -1184,14 +1500,15 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>nude</category>
   </item>
   <item>
-    <title>Collectors' Night (41st Annual)</title>
+    <title>Collectors' Night</title>
     <link>https://www.visarts.org/events/collectors-night/</link>
-    <guid isPermaLink="false">makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub</guid>
+    <guid isPermaLink="false">makers-2027-05-01-0000-visarts-events-50419b47@rva-arts-hub</guid>
     <pubDate>Sat, 01 May 2027 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, May 1, 2027</p><p><strong>Where:</strong> Visual Arts Center of Richmond, 1812 W Main St, Richmond, VA 23220</p><p>VisArts&#x27; annual gala fundraiser with a cocktail reception, silent auction, and live auction of contemporary art and experiences.</p>]]></description>
-    <category>gallery</category>
-    <category>art auction</category>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 1, 2027</p><p><strong>Where:</strong> Visual Arts Center of Richmond, 1812 W Main St, Richmond, VA 23220</p><p>41st Annual Collectors&#x27; Night, VisArts&#x27; annual gala and fundraiser. It includes a cocktail reception, a silent auction and a live auction of contemporary art and experiences.</p>]]></description>
+    <category>gala</category>
+    <category>auction</category>
     <category>fundraiser</category>
+    <category>art</category>
   </item>
   <item>
     <title>Clown Weekend</title>
