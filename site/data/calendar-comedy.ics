@@ -40,69 +40,6 @@ URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=75075713-FCFE-
  4E07-859D-1DDBD776830C
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2026-12-26-1900-coalition-theater-268e9f24@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261226T190000
-DTEND;TZID=America/New_York:20261226T203000
-SUMMARY:Regift: Comedy Show and Yankee Swap
-LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
-DESCRIPTION:Bring a gift you hate and walk away with a different one! We’
- ve all had gifts we hate before. Sometimes those gifts are someone else’
- s gift they wanted to get rid of. Sometimes a family member puts a lot of 
- thought into something completely perplexing you never use. We want you to
-  bring your terrible gifts to the Coalition Theater and tell us about why 
- you think this person gave you this gift. We’ll then improvise comedy ba
- sed on your gifts. At the end of the show we’ll have a good old fashione
- d yankee swap and you can leave with someone else’s unwanted gift. CAST 
- Ryan Casey Kelly Barnes Joe Mac Steph Michelle Teddi Fishman Josh Blubaugh
-  Ticket $12 ($6 with gift!)\n\nCost: $12.00\n\nMore info: https://rvacomed
- y.com/show/regift-comedy-show-and-yankee-swap/
-URL:https://rvacomedy.com/show/regift-comedy-show-and-yankee-swap/
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2026-12-26-2000-csz-richmond-0a33e06d@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261226T200000
-DTEND;TZID=America/New_York:20261226T213000
-SUMMARY:Humbug: An Improvised Christmas Carol
-LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
-  23294
-DESCRIPTION:A completely made-up improvised retelling of Dickens's A Christ
- mas Carol\, built from audience suggestions. Doors 7:30 PM. Ages 13+.\n\nC
- ost: $11.00 (includes $1.00 fee)\n\nMore info: https://plugin.vbotickets.c
- om/v5.0/event.asp?eid=216328&s=777d2030-e39e-4c31-bffc-03d3228197ba
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216328&s=777d2030-e39e
- -4c31-bffc-03d3228197ba
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2026-12-26-2100-coalition-theater-3f01b8bf@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261226T210000
-DTEND;TZID=America/New_York:20261226T223000
-SUMMARY:Champions Comedy: Home for the Holidays!
-LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
-DESCRIPTION:Warm up your holiday night with a fantastic showcase of Virgini
- a stand-up comedy. Need a fun escape from the decorating\, the turkey\, or
-  the robust snoring coming outta Grandpa? Whether you're running away from
-  home or looking for something great to do with the family\, we've got you
-  covered. Accessible\, welcoming\, and hearty laughs guaranteed. Come grab
-  a drink\, some snacks that aren't gravy-flavored\, and enjoy a top tier n
- ight of live stand-up comedy! Host: Sarah Ahmed Full Line-up: Mia Ross Bla
- ke Carlson Erica Dee Nadine Donnachie Taylor O’Sullivan Headliner - Lucy
-  Bonino Meet the Headliner! Lucy Bonino is a Richmond-based stand-up comed
- ian\, as hilarious as she is wonderful. Lucy's comedy is sharp and opinion
- ated\; never what you expect and exactly what you want - she is a crowd fa
- ve. Lucy performs regularly at Coalition Theater and Funny Bone in Richmon
- d\, in addition to the many stages and local businesses who feature Bonino
-  on prime comedy showcases. Her comedy festival credits include San Franci
- sco Sketchfest and Roanoke Comedy Fest. You could also find Lucy hosting h
- er monthly showcase at Buskey Cider\, and follow her on Instagram at @lucy
- bonino. PG-13 content Tickets $15 ($7 at door w/ student ID)\n\nCost: $15.
- 00\n\nMore info: https://rvacomedy.com/show/champions-comedy-home-for-the-
- holidays-2/
-URL:https://rvacomedy.com/show/champions-comedy-home-for-the-holidays-2/
-END:VEVENT
-BEGIN:VEVENT
 UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
 DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20270101T183000

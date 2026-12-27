@@ -24,34 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:dance-2026-12-26-0000-tadams-612ff914@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261226T000000
-DTEND;TZID=America/New_York:20261226T235900
-SUMMARY:No 4th Saturday Dance 12/26/2026
-LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:<p>There will be no 4th Saturday dance this month. Please enjoy
-  time with your loved ones. Stay safe and warm\, friends! We\\'ll see you 
- in 2027 for two January dances: 2nd Sunday afternoon dance at LGRA 4th Sat
- urday evening dance at WEB!</p>\\n\n\nSocial • Contra\n\nCost: Unknown\n
- \nMore info: https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
-URL:https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2026-12-26-2030-rvadance-saturdays-0d7dc0ee@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261226T203000
-DTEND;TZID=America/New_York:20261227T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
- ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
- ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
- \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
- ance.net/saturdays
-URL:https://www.rvadance.net/saturdays
-END:VEVENT
-BEGIN:VEVENT
 UID:dance-2026-12-27-1800-dancespace-adf11c35@rva-arts-hub
 DTSTAMP:20261225T131505Z
 DTSTART;TZID=America/New_York:20261227T180000
