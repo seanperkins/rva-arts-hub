@@ -1,32 +1,33 @@
 {
-  "lastUpdated": "2026-12-25T08:07:54Z",
+  "lastUpdated": "2026-12-28T08:07:27Z",
   "events": [
     {
       "source": "cultureworks-drag",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "Susan Sanford: Ringing in the New Year Cabaret!",
-      "date": "2026-12-31",
-      "startTime": "20:30",
-      "endTime": "22:30",
-      "location": "Richmond Triangle Players",
-      "address": "1300 Altamont Ave, Richmond, VA 23230",
-      "cost": "$15 Student Tickets; $50 Regular Tickets",
-      "costValue": 15,
-      "url": "https://calendar.richmondcultureworks.org/events/susan-sanford-ringing-in-the-new-year-cabaret/",
-      "description": "Richmond performer Susan Sanford helps ring in the New Year with a cabaret at Richmond Triangle Players.",
+      "title": "OZ Presented by SOUL Aerial & Performing Arts Center",
+      "date": "2027-01-29",
+      "startTime": "10:30",
+      "endTime": null,
+      "location": "Dominion Energy Center's Carpenter Theatre",
+      "address": "600 East Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-center/",
+      "description": "Family-friendly aerial cirque production of OZ with aerialists, acrobats and dancers. Showtimes: Fri Jan 29 10:30 AM; Sat Jan 30 11:00 AM and 7:30 PM; Sun Jan 31 2:00 PM.",
       "tags": [
-        "cabaret",
-        "LGBTQIA+"
+        "aerial",
+        "circus",
+        "family-friendly"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
       "instructor": null,
-      "endDate": null
+      "endDate": "2027-01-31"
     },
     {
       "source": "cultureworks-drag",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "Bianca Del Rio: It Gets Bitter - World Comedy Tour",
+      "title": "Bianca Del Rio: It Gets Bitter – World Comedy Tour",
       "date": "2027-02-28",
       "startTime": "20:00",
       "endTime": null,
@@ -35,7 +36,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
-      "description": "RuPaul's Drag Race winner Bianca Del Rio's seventh solo stand-up tour, marking 30 years in drag. Ages 16+.",
+      "description": "Drag star Bianca Del Rio, the \"Clown in a Gown\", brings her seventh solo stand-up tour. Ages 16+.",
       "tags": [
         "drag",
         "comedy",
@@ -58,7 +59,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "Drag and cabaret performance. Also listed 2027-03-13 at 20:00 and 2027-03-14 at 19:00.",
+      "description": "",
       "tags": [
         "drag",
         "cabaret"
@@ -80,7 +81,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "Drag and cabaret performance.",
+      "description": "",
       "tags": [
         "drag",
         "cabaret"
@@ -102,7 +103,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://rtriangle.org/tickets/",
-      "description": "Drag and cabaret performance.",
+      "description": "",
       "tags": [
         "drag",
         "cabaret"
