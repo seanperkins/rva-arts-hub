@@ -24,40 +24,48 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comedy-2026-12-26-0000-csz-richmond-511aceef@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20270307
-SUMMARY:ComedySportz
+UID:comedy-2026-12-31-1900-csz-richmond-571f080b@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20261231T190000
+DTEND;TZID=America/New_York:20261231T203000
+SUMMARY:ComedySportz - New Year's Eve Show
 LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
   23294
-DESCRIPTION:Fast-paced\, competitive improvisational comedy where audience 
- suggestions drive the action. Listing shows a date range (through 2027-03-
- 06) with no individual showtimes.\n\nCost: $5.00 - $12.00\n\nMore info: ht
- tps://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=75075713-FCFE-4E07-
- 859D-1DDBD776830C
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=75075713-FCFE-
- 4E07-859D-1DDBD776830C
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family. Doors open 6:30 PM.\n\nCost: $5.00 child und
+ er 12\; $10.00 adult (plus $1.00 fee each)\n\nMore info: https://cszrichmo
+ nd.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270101T183000
 DTEND;TZID=America/New_York:20270101T193000
 SUMMARY:Improv Jam
 LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
   23294
-DESCRIPTION:Unscripted comedy open jam with a featured stand-up set\, then 
- improv games with performers of all experience levels. Doors 6:15 PM. Ages
-  18+.\n\nCost: $12.00 (includes $1.00 fee)\n\nMore info: https://plugin.vb
- otickets.com/v5.0/event.asp?eid=216331&s=29E2F594-AB30-4729-904C-510C02BC1
- 8A7
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=29E2F594-AB30
- -4729-904C-510C02BC18A7
+DESCRIPTION:Improv Jam. Ages 18 and up. Doors open 6:15 PM.\n\nCost: $12.00
+  (includes $1.00 fee)\n\nMore info: https://cszrichmond.vbotickets.com/eve
+ nts
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-02-1900-csz-richmond-9d544ac2@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270102T190000
+DTEND;TZID=America/New_York:20270102T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-07-1930-coalition-theater-9d596e03@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270107T193000
 DTEND;TZID=America/New_York:20270107T203000
 SUMMARY:House Special: My Gentleman Caller & Beautiful Numbers
@@ -77,7 +85,7 @@ URL:https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-07-2100-coalition-theater-b76cfd7d@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270107T210000
 DTEND;TZID=America/New_York:20270107T223000
 SUMMARY:Action Pack
@@ -95,7 +103,7 @@ URL:https://rvacomedy.com/show/action-pack-37/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-08-1930-coalition-theater-abbd3c1f@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270108T193000
 DTEND;TZID=America/New_York:20270108T203000
 SUMMARY:Richmond Famous with IONNA
@@ -126,8 +134,25 @@ DESCRIPTION:Hilarious scenes inspired by amazing\, true stories—improvise
 URL:https://rvacomedy.com/show/richmond-famous-with-ionna/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-01-08-2100-coalition-theater-a8eb9ea0@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270108T210000
+DTEND;TZID=America/New_York:20270108T223000
+SUMMARY:tomato tomato
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Long-form improv comedy inspired by an audience interview tomat
+ o tomato is improv comedy where your stories motivate our show! Inspired b
+ y an audience interview\, this long-form improv experience takes the peopl
+ e\, places\, and peculiarities of everyday life and turns them into someth
+ ing hilariously unexpected. Come share a little\, laugh a lot\, and see wh
+ ere the conversation takes us. No two shows are ever the same! Graphics by
+  Mo Nyamweya Tickets $12 ($6 at door w/ student ID)\n\nCost: $12.00\n\nMor
+ e info: https://rvacomedy.com/show/tomato-tomato/
+URL:https://rvacomedy.com/show/tomato-tomato/
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270109T173000
 DTEND;TZID=America/New_York:20270109T183000
 SUMMARY:The Saturday Matinee
@@ -176,7 +201,7 @@ URL:https://rvacomedy.com/show/the-saturday-matinee-7/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-1900-coalition-theater-5da0ce5a@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270109T190000
 DTEND;TZID=America/New_York:20270109T203000
 SUMMARY:Can't Hardly Date
@@ -192,8 +217,21 @@ DESCRIPTION:Improv comedy inspired by your dating horror stories. Can’t H
 URL:https://rvacomedy.com/show/cant-hardly-date-40/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-01-09-1900-csz-richmond-d3f517cd@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270109T190000
+DTEND;TZID=America/New_York:20270109T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-09-2100-coalition-theater-c2e15f23@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270109T210000
 DTEND;TZID=America/New_York:20270109T223000
 SUMMARY:The Movies & Wolf Night
@@ -214,7 +252,7 @@ URL:https://rvacomedy.com/show/the-movies-wolf-night-21/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-14-1930-coalition-theater-2d45b3b2@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270114T193000
 DTEND;TZID=America/New_York:20270114T210000
 SUMMARY:Community Night: Improv Mixer
@@ -232,7 +270,7 @@ URL:https://rvacomedy.com/show/community-night-improv-mixer-21/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-14-2100-coalition-theater-268b13f5@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270114T210000
 DTEND;TZID=America/New_York:20270114T220000
 SUMMARY:Fake Some Noise
@@ -245,57 +283,103 @@ DESCRIPTION:A suspiciously familiar improv game show. Fake Some Noise is th
 URL:https://rvacomedy.com/show/fake-some-noise-15/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-01-15-1930-bridge9-theater-a0db5699@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270115T193000
+DTEND;TZID=America/New_York:20270115T213000
+SUMMARY:Laugh Local
+LOCATION:Crescent Collective\, 1800 Decatur St.\, Richmond\, VA
+DESCRIPTION:Monthly showcase of Richmond improv teams presenting local impr
+ ov.\n\nMore info: https://www.bridge9theater.com/tickets
+URL:https://www.bridge9theater.com/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-16-1900-csz-richmond-c1c923f4@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270116T190000
+DTEND;TZID=America/New_York:20270116T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-21-1900-cultureworks-comedy-0b466045@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270121T190000
 DTEND;TZID=America/New_York:20270121T203000
 SUMMARY:Ryan Conner
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:More info: https://calendar.richmondcultureworks.org/events/rya
- n-conner/
+LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090
+DESCRIPTION:Stand-up from Virginia native Ryan Conner\, a Last Comic Standi
+ ng top-10 finalist.\n\nCost: $27.00\n\nMore info: https://calendar.richmon
+ dcultureworks.org/events/ryan-conner/
 URL:https://calendar.richmondcultureworks.org/events/ryan-conner/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-01-23-1900-csz-richmond-a50b9190@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270123T190000
+DTEND;TZID=America/New_York:20270123T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-24-1800-cultureworks-comedy-c8c75927@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270124T180000
 DTEND;TZID=America/New_York:20270124T193000
 SUMMARY:Dale Elliott Jr.
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Cost: $48.00\n\nMore info: https://calendar.richmondculturework
- s.org/events/dale-elliott-jr/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nCost: $48.00\n\nMore
+  info: https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 URL:https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-01-27-1900-cultureworks-comedy-0e679a01@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270127T190000
 DTEND;TZID=America/New_York:20270127T203000
 SUMMARY:Gareth Reynolds
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Cost: $27.00\n\nMore info: https://calendar.richmondculturework
- s.org/events/gareth-reynolds/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nCost: $27.00\n\nMore
+  info: https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 URL:https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-01-28-1930-bridge9-theater-24eb9450@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270128T193000
+DTEND;TZID=America/New_York:20270128T213000
+SUMMARY:Quick-Prov: Fast Paced Improv
+LOCATION:Crescent Collective\, 1800 Decatur St.\, Richmond\, VA
+DESCRIPTION:Fast-paced improv show where improvisers turn audience suggesti
+ ons into short games and scenes.\n\nMore info: https://www.bridge9theater.
+ com/tickets
+URL:https://www.bridge9theater.com/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-29-1900-cultureworks-comedy-306f1121@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270129T190000
-DTEND;TZID=America/New_York:20270129T231500
+DTEND;TZID=America/New_York:20270130T231500
 SUMMARY:Red Grant
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nCost: $32.00\n\nMore info: https://calendar.richmondculturewor
- ks.org/events/red-grant/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up from Red Grant. Runs Jan 29-30 (Jan 30 shows start 18:
+ 30).\n\nCost: $32.00\n\nMore info: https://calendar.richmondcultureworks.o
+ rg/events/red-grant/
 URL:https://calendar.richmondcultureworks.org/events/red-grant/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-2100-coalition-theater-44aaf257@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270129T210000
 DTEND;TZID=America/New_York:20270129T223000
 SUMMARY:Benny Feldman
@@ -313,159 +397,143 @@ DESCRIPTION:Benny Feldman returns to Coalition for another night of stand-u
 URL:https://rvacomedy.com/show/benny-feldman-3/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-01-30-1830-cultureworks-comedy-2a23d2b9@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20270130T183000
-DTEND;TZID=America/New_York:20270130T224500
-SUMMARY:Red Grant
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nCost: $32.00\n\nMore info: https://calendar.richmondculturewor
- ks.org/events/red-grant/
-URL:https://calendar.richmondcultureworks.org/events/red-grant/
+UID:comedy-2027-01-30-1900-csz-richmond-03f93db9@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270130T190000
+DTEND;TZID=America/New_York:20270130T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-03-0000-bridge9-theater-82f6da32@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:Closing Night
-LOCATION:Firehouse\, Richmond\, VA
-DESCRIPTION:A two-act improvised musical based entirely on audience suggest
- ions. Each show is different from the last.\n\nMore info: https://www.brid
- ge9theater.com/
-URL:https://www.bridge9theater.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-04-1900-cultureworks-comedy-a3639fa8@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270204T190000
-DTEND;TZID=America/New_York:20270204T203000
+DTEND;TZID=America/New_York:20270207T203000
 SUMMARY:Craig Robinson
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:More info: https://calendar.richmondcultureworks.org/events/cra
- ig-robinson/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up from Craig Robinson of The Office. Runs Feb 4-7 with m
+ ultiple shows.\n\nCost: $44.00\n\nMore info: https://calendar.richmondcult
+ ureworks.org/events/craig-robinson/
 URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-05-1900-cultureworks-comedy-c9f2863d@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20270205T190000
-DTEND;TZID=America/New_York:20270205T231500
-SUMMARY:Craig Robinson
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nMore info: https://calendar.richmondcultureworks.org/events/cr
- aig-robinson/
-URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
+UID:comedy-2027-02-06-1900-csz-richmond-9ae78037@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270206T190000
+DTEND;TZID=America/New_York:20270206T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-06-1830-cultureworks-comedy-6f859728@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20270206T183000
-DTEND;TZID=America/New_York:20270206T224500
-SUMMARY:Craig Robinson
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nMore info: https://calendar.richmondcultureworks.org/events/cr
- aig-robinson/
-URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2027-02-07-1800-cultureworks-comedy-b9468345@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20270207T180000
-DTEND;TZID=America/New_York:20270207T190000
-SUMMARY:Craig Robinson
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:More info: https://calendar.richmondcultureworks.org/events/cra
- ig-robinson/
-URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
-END:VEVENT
-BEGIN:VEVENT
-UID:comedy-2027-02-10-2000-cultureworks-comedy-588acca6@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-10-2000-cultureworks-comedy-0d0b57a6@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270210T200000
 DTEND;TZID=America/New_York:20270306T220000
 SUMMARY:Messy White Gays
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:Multi-date run\; the listing shows a 8:00 PM to 10:00 PM showti
- me.\n\nCost: $15 Student Tickets - $50 Regular Tickets\n\nMore info: https
- ://calendar.richmondcultureworks.org/events/messy-white-gays/
+LOCATION:Richmond Triangle Players\, Richmond\, VA
+DESCRIPTION:Listed under Comedy & Improv. Runs Feb 10 to Mar 6.\n\nMore inf
+ o: https://calendar.richmondcultureworks.org/events/messy-white-gays/
 URL:https://calendar.richmondcultureworks.org/events/messy-white-gays/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-11-1900-cultureworks-comedy-e5ee3f30@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270211T190000
 DTEND;TZID=America/New_York:20270211T203000
 SUMMARY:Rocky Dale Davis
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:More info: https://calendar.richmondcultureworks.org/events/roc
- ky-dale-davis/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone.\n\nCost: $32.00\n\nMore
+  info: https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 URL:https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-13-1900-csz-richmond-9301afc3@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270213T190000
+DTEND;TZID=America/New_York:20270213T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-20-1830-cultureworks-comedy-b174d207@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270220T183000
-DTEND;TZID=America/New_York:20270220T224500
+DTEND;TZID=America/New_York:20270220T200000
 SUMMARY:Shapel Lacey
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nMore info: https://calendar.richmondcultureworks.org/events/sh
- apel-lacey/
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone. Multiple shows that nig
+ ht.\n\nCost: $27.00\n\nMore info: https://calendar.richmondcultureworks.or
+ g/events/shapel-lacey/
 URL:https://calendar.richmondcultureworks.org/events/shapel-lacey/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-20-1900-csz-richmond-70e556bf@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270220T190000
+DTEND;TZID=America/New_York:20270220T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-26-1900-cultureworks-comedy-31ee90df@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270226T190000
-DTEND;TZID=America/New_York:20270226T231500
+DTEND;TZID=America/New_York:20270227T203000
 SUMMARY:Geoffrey Asmus
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nMore info: https://calendar.richmondcultureworks.org/events/ge
+LOCATION:Funny Bone Comedy Club\, Richmond\, VA
+DESCRIPTION:Stand-up comedy at Richmond Funny Bone. Runs Feb 26-27.\n\nCost
+ : $32.00\n\nMore info: https://calendar.richmondcultureworks.org/events/ge
  offrey-asmus/
 URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-27-1830-cultureworks-comedy-e0c6029f@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20270227T183000
-DTEND;TZID=America/New_York:20270227T224500
-SUMMARY:Geoffrey Asmus
-LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
- 233
-DESCRIPTION:Multiple shows this night\; times span the first start to the l
- ast end.\n\nMore info: https://calendar.richmondcultureworks.org/events/ge
- offrey-asmus/
-URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
+UID:comedy-2027-02-27-1900-csz-richmond-e4ae12eb@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270227T190000
+DTEND;TZID=America/New_York:20270227T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-28-2000-cultureworks-comedy-c1a5edd2@rva-arts-hub
-DTSTAMP:20261225T131505Z
+UID:comedy-2027-02-28-2000-cultureworks-comedy-18bb6127@rva-arts-hub
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
 SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
-LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
-DESCRIPTION:More info: https://calendar.richmondcultureworks.org/events/bia
- nca-del-rio-it-gets-bitter-world-comedy-tour/
+LOCATION:Dominion Energy Center\, Richmond\, VA
+DESCRIPTION:World comedy tour stop.\n\nMore info: https://calendar.richmond
+ cultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/
 URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
  -bitter-world-comedy-tour/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270306T190000
 DTEND;TZID=America/New_York:20270306T203000
 SUMMARY:Charlie Flynn Live in Richmond
@@ -485,8 +553,34 @@ DESCRIPTION:Brooklyn-based comedian\, Charlie Flynn\, visits Coalition Thea
 URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-03-06-1900-csz-richmond-310c0091@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270306T190000
+DTEND;TZID=America/New_York:20270306T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-03-13-1900-csz-richmond-ef9ee1ae@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270313T190000
+DTEND;TZID=America/New_York:20270313T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improvisational comedy for date night\
+ , groups or the whole family.\n\nCost: $5.00 - $12.00\n\nMore info: https:
+ //cszrichmond.vbotickets.com/events
+URL:https://cszrichmond.vbotickets.com/events
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270508T093000
 DTEND;TZID=America/New_York:20270509T163000
 SUMMARY:Clown Weekend

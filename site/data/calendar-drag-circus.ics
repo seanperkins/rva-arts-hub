@@ -24,68 +24,65 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:drag-circus-2026-12-31-2030-cultureworks-drag-ad5e61d0@rva-arts-hub
-DTSTAMP:20261225T131505Z
-DTSTART;TZID=America/New_York:20261231T203000
-DTEND;TZID=America/New_York:20261231T223000
-SUMMARY:Susan Sanford: Ringing in the New Year Cabaret!
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:Richmond performer Susan Sanford helps ring in the New Year wit
- h a cabaret at Richmond Triangle Players.\n\nCost: $15 Student Tickets\; $
- 50 Regular Tickets\n\nMore info: https://calendar.richmondcultureworks.org
- /events/susan-sanford-ringing-in-the-new-year-cabaret/
-URL:https://calendar.richmondcultureworks.org/events/susan-sanford-ringing-
- in-the-new-year-cabaret/
+UID:drag-circus-2027-01-29-1030-cultureworks-drag-e03f0fe6@rva-arts-hub
+DTSTAMP:20261228T080915Z
+DTSTART;TZID=America/New_York:20270129T103000
+DTEND;TZID=America/New_York:20270131T235959
+SUMMARY:OZ Presented by SOUL Aerial & Performing Arts Center
+LOCATION:Dominion Energy Center's Carpenter Theatre\, 600 East Grace St\, R
+ ichmond\, VA 23219
+DESCRIPTION:Family-friendly aerial cirque production of OZ with aerialists\
+ , acrobats and dancers. Showtimes: Fri Jan 29 10:30 AM\; Sat Jan 30 11:00 
+ AM and 7:30 PM\; Sun Jan 31 2:00 PM.\n\nMore info: https://calendar.richmo
+ ndcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-cent
+ er/
+URL:https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-a
+ erial-performing-arts-center/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
-SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
+SUMMARY:Bianca Del Rio: It Gets Bitter – World Comedy Tour
 LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
-DESCRIPTION:RuPaul's Drag Race winner Bianca Del Rio's seventh solo stand-u
- p tour\, marking 30 years in drag. Ages 16+.\n\nMore info: https://calenda
- r.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-come
- dy-tour/
+DESCRIPTION:Drag star Bianca Del Rio\, the "Clown in a Gown"\, brings her s
+ eventh solo stand-up tour. Ages 16+.\n\nMore info: https://calendar.richmo
+ ndcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/
 URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
  -bitter-world-comedy-tour/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
 LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
  0
-DESCRIPTION:Drag and cabaret performance. Also listed 2027-03-13 at 20:00 a
- nd 2027-03-14 at 19:00.\n\nMore info: https://rtriangle.org/tickets/
+DESCRIPTION:More info: https://rtriangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
 LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
  0
-DESCRIPTION:Drag and cabaret performance.\n\nMore info: https://rtriangle.o
- rg/tickets/
+DESCRIPTION:More info: https://rtriangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub
-DTSTAMP:20261225T131505Z
+DTSTAMP:20261228T080915Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
 LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
  0
-DESCRIPTION:Drag and cabaret performance.\n\nMore info: https://rtriangle.o
- rg/tickets/
+DESCRIPTION:More info: https://rtriangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 END:VCALENDAR
