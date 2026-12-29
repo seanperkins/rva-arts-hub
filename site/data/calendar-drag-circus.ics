@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:drag-circus-2027-01-29-1030-cultureworks-drag-e03f0fe6@rva-arts-hub
-DTSTAMP:20261228T080915Z
+DTSTAMP:20261229T130005Z
 DTSTART;TZID=America/New_York:20270129T103000
 DTEND;TZID=America/New_York:20270131T235959
 SUMMARY:OZ Presented by SOUL Aerial & Performing Arts Center
@@ -41,7 +41,7 @@ URL:https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-a
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
-DTSTAMP:20261228T080915Z
+DTSTAMP:20261229T130005Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
 SUMMARY:Bianca Del Rio: It Gets Bitter – World Comedy Tour
@@ -54,7 +54,7 @@ URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub
-DTSTAMP:20261228T080915Z
+DTSTAMP:20261229T130005Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -65,7 +65,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub
-DTSTAMP:20261228T080915Z
+DTSTAMP:20261229T130005Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -76,7 +76,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub
-DTSTAMP:20261228T080915Z
+DTSTAMP:20261229T130005Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"

@@ -1,36 +1,7 @@
 {
-  "lastUpdated": "2026-12-28T08:09:15Z",
+  "lastUpdated": "2026-12-29T13:00:05Z",
   "hasManual": false,
   "events": [
-    {
-      "source": "arthurmurray",
-      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
-      "title": "Bronze 2&3 Class",
-      "date": "2026-12-28",
-      "startTime": "19:45",
-      "endTime": null,
-      "location": "Arthur Murray Richmond",
-      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://arthurmurrayrichmond.com/events.php",
-      "description": "Bronze 2 & 3 group dance class.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "class",
-      "level": "intermediate",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "3983 deep rock rd richmond va 23233",
-      "id": "dance:arthurmurray:2026-12-28:1945:12d5351b"
-    },
     {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
@@ -1251,10 +1222,10 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 adv / $25 day of show; $30 VIP",
+      "cost": "$20 advance / $25 day of show / $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Firehouse Fringe metal-themed burlesque show hosted by Murphy Lawless, featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. Ages 18+. VIP includes reserved front-two-row seating and a raffle ticket.",
+      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats, hosted by Murphy Lawless. Doors at 7:30pm. VIP includes reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow. Ages 18+.",
       "tags": [
         "themed",
         "adult"
@@ -1999,6 +1970,34 @@
       "id": "comedy:bridge9-theater:2027-01-15:1930:3f01bcbb"
     },
     {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "RVA Burlesque Bingo",
+      "date": "2027-01-15",
+      "startTime": "20:00",
+      "endTime": "21:30",
+      "location": "Blue Bee Cider",
+      "address": "4811 Bethlehem Rd, Richmond, VA 23230",
+      "cost": "$25 advance / $30 day of",
+      "costValue": 25,
+      "url": "https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo-2/",
+      "description": "Bingo, but make it an intimate burlesque floor show. Doors 7:30PM. 21+. Featuring Foxy Minx, Reeva Jones, Salem Sirene, and Valentina LaVey.",
+      "tags": [
+        "bingo",
+        "adult",
+        "immersive"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "4811 bethlehem rd richmond va 23230",
+      "id": "burlesque:richmond-cultureworks:2027-01-15:2000:c9fb9e21"
+    },
+    {
       "source": "rvadance-fridays",
       "sourceUrl": "https://www.rvadance.net/fridays",
       "title": "RVA Dance Studio LLC",
@@ -2061,13 +2060,13 @@
       "title": "Welcome to Draglesque!!",
       "date": "2027-01-16",
       "startTime": "20:00",
-      "endTime": "22:00",
+      "endTime": "23:00",
       "location": "Gallery5",
       "address": "200 West Marshall Street, Richmond, VA 23220",
       "cost": "From $17.85",
       "costValue": 17.85,
       "url": "https://www.eventbrite.com/e/welcome-to-draglesque-tickets-2007771623975",
-      "description": "Draglesque presented by Vera Vandertunt and Red Herring, hosted by Vera Vandertunt & Red Herring. 18+ only. Listed in Eventbrite's 'Burlesque at Gallery5' collection.",
+      "description": "Draglesque drag and burlesque night hosted by Vera Vandertunt & Red Herring. 18+ only. Doors 8pm, show 9pm. Part of the Burlesque at Gallery5 collection on Eventbrite.",
       "tags": [
         "variety",
         "adult",
@@ -2254,6 +2253,33 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
       "id": "dance:dancespace:2027-01-17:1800:1cec278e"
+    },
+    {
+      "source": "sparkdazzle-entertainment",
+      "sourceUrl": "https://www.eventbrite.com/o/sparkdazzle-entertainment-59535017183",
+      "title": "Burlesque! at Secrets Cocktail Garden",
+      "date": "2027-01-17",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "Secret's Cocktail Garden",
+      "address": "16 East Marshall Street, Richmond, VA 23219",
+      "cost": "From $20",
+      "costValue": 20,
+      "url": "https://www.eventbrite.com/e/burlesque-at-secrets-cocktail-garden-tickets-2007961734601",
+      "description": "Burlesque show in the City Garden space at Secrets Cocktail Garden, with performances by Darshe Dazzles, Jungle Julia, Kayy Lovely, LaShawn Rose, Jo'Rie Tigerlily, and Santobella Spark. Doors at 5 PM. Ages 21+. ABC compliant.",
+      "tags": [
+        "variety",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "16 e marshall st richmond va 23219",
+      "id": "burlesque:sparkdazzle-entertainment:2027-01-17:1900:053e6dbe"
     },
     {
       "source": "dancespace",
@@ -2565,6 +2591,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "2880 mountain rd glen allen va 23060",
       "id": "dance:rigbysjig:2027-01-21:1930:c899da84"
+    },
+    {
+      "source": "brm-linktree",
+      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
+      "title": "Pours and Pasties Burlesque and Variety Show!",
+      "date": "2027-01-22",
+      "startTime": null,
+      "endTime": null,
+      "location": "Strangeways Brewing - Scott's Addition",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://buytickets.at/burlesquerightmeowllc/2602026",
+      "description": "Burlesque and variety show at Strangeways Brewing in Scott's Addition. The ticket page was blocked by a bot check, so no time or price was available.",
+      "tags": [
+        "variety",
+        "adult",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:brm-linktree:2027-01-22:0000:3dd32011"
     },
     {
       "source": "artworks-rva",
@@ -3243,6 +3297,33 @@
       "id": "comedy:cultureworks-comedy:2027-02-04:1900:542bfc72"
     },
     {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Orchard After Dark",
+      "date": "2027-02-05",
+      "startTime": "20:00",
+      "endTime": "21:30",
+      "location": "Blue Bee Cider",
+      "address": "4811 Bethlehem Rd, Richmond, VA 23230",
+      "cost": "$25 advance / $30 day of",
+      "costValue": 25,
+      "url": "https://calendar.richmondcultureworks.org/events/orchard-after-dark-5/",
+      "description": "Richmond's most intimate burlesque experience: an up-close burlesque floor show with no stage. Doors 7:30PM. 18+. Featuring Delilah Dentata, Jim Dandy, Kill Gil, and Leila Lovely.",
+      "tags": [
+        "adult",
+        "immersive"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "4811 bethlehem rd richmond va 23230",
+      "id": "burlesque:richmond-cultureworks:2027-02-05:2000:663c7136"
+    },
+    {
       "source": "csz-richmond",
       "sourceUrl": "https://cszrichmond.vbotickets.com/events",
       "title": "ComedySportz",
@@ -3790,6 +3871,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "1812 w main st richmond va 23220",
       "id": "figure-drawing:visarts:2027-03-02:1830:42a30106"
+    },
+    {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "RVA Burlesque Bingo",
+      "date": "2027-03-05",
+      "startTime": "20:00",
+      "endTime": "21:30",
+      "location": "Blue Bee Cider",
+      "address": "4811 Bethlehem Rd, Richmond, VA 23230",
+      "cost": "$25 advance / $30 day of",
+      "costValue": 25,
+      "url": "https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo/",
+      "description": "Bingo, but make it an intimate burlesque floor show. Doors 7:30PM. 21+. Featuring Cherry Pi, Isabel Astrum, London St. Juniper, and Santobella Spark.",
+      "tags": [
+        "bingo",
+        "adult",
+        "immersive"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "4811 bethlehem rd richmond va 23230",
+      "id": "burlesque:richmond-cultureworks:2027-03-05:2000:5abc780b"
     },
     {
       "date": "2027-03-06",
