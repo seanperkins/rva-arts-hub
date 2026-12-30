@@ -1,46 +1,23 @@
 {
-  "lastUpdated": "2026-12-28T08:07:27Z",
+  "lastUpdated": "2026-12-30T08:07:10Z",
   "events": [
     {
-      "source": "cultureworks-drag",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "OZ Presented by SOUL Aerial & Performing Arts Center",
-      "date": "2027-01-29",
-      "startTime": "10:30",
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Goodbye 2026… Hello, Gorgeous! (New Year's Eve at Godfreys)",
+      "date": "2026-12-31",
+      "startTime": null,
       "endTime": null,
-      "location": "Dominion Energy Center's Carpenter Theatre",
-      "address": "600 East Grace St, Richmond, VA 23219",
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
       "cost": "",
       "costValue": null,
-      "url": "https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-center/",
-      "description": "Family-friendly aerial cirque production of OZ with aerialists, acrobats and dancers. Showtimes: Fri Jan 29 10:30 AM; Sat Jan 30 11:00 AM and 7:30 PM; Sun Jan 31 2:00 PM.",
-      "tags": [
-        "aerial",
-        "circus",
-        "family-friendly"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": "2027-01-31"
-    },
-    {
-      "source": "cultureworks-drag",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "Bianca Del Rio: It Gets Bitter – World Comedy Tour",
-      "date": "2027-02-28",
-      "startTime": "20:00",
-      "endTime": null,
-      "location": "Dominion Energy Center",
-      "address": "600 East Grace St, Richmond, VA 23219",
-      "cost": "",
-      "costValue": null,
-      "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
-      "description": "Drag star Bianca Del Rio, the \"Clown in a Gown\", brings her seventh solo stand-up tour. Ages 16+.",
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Instagram post on the Nightlife page: 'Richmond, let's send 2026 out with a bang! Join us this Thursday, December 31st'. The rest of the post was truncated. The page lists nightly drag shows with DJs and dancing.",
       "tags": [
         "drag",
-        "comedy",
-        "LGBTQIA+"
+        "nightlife",
+        "new-years-eve"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

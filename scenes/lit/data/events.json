@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T08:09:15Z",
+  "lastUpdated": "2026-12-30T08:08:36Z",
   "events": [
     {
       "date": "2027-01-13",
@@ -81,10 +81,10 @@
       "url": "https://rvalibrary.libcal.com/event/17411610",
       "description": "A one-man show about the life of Luigi Del Bianco, the master carver of Mount Rushmore, that weaves multi-media, storytelling and theater.",
       "tags": [
-        "Book Discussion",
-        "Lectures & Talks",
-        "Performances",
-        "Adults"
+        "storytelling",
+        "lecture",
+        "book discussion",
+        "adults"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",

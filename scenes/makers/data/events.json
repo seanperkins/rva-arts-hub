@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T08:04:47Z",
+  "lastUpdated": "2026-12-30T08:03:59Z",
   "events": [
     {
       "source": "scrap-rva",
@@ -10,14 +10,14 @@
       "endTime": "20:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25 per ticket",
+      "cost": "$25",
       "costValue": 25,
       "url": "https://events.humanitix.com/collage-a-vision-board-1-7",
-      "description": "Adults-only (21+) evening of collage to create a personalized vision board for the new year. BYO beverage.",
+      "description": "Adults-only (21+) evening of collage to create a personalized vision board. Materials provided; BYO beverage.",
       "tags": [
         "collage",
         "workshop",
-        "21+"
+        "craft"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -54,13 +54,14 @@
       "endTime": "14:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25 per ticket",
+      "cost": "$25",
       "costValue": 25,
       "url": "https://events.humanitix.com/build-it-with-paper-1-9",
-      "description": "Make paper sculptures by folding, layering, wrapping, cutting and gluing. Ages 8+ (youth with an adult). Materials included.",
+      "description": "Make paper sculptures by folding, layering, wrapping, cutting and gluing. All materials included. Ages 8+, youth with an adult.",
       "tags": [
         "paper",
         "workshop",
+        "craft",
         "family"
       ],
       "status": "confirmed",
@@ -77,13 +78,38 @@
       "endTime": "14:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25, all materials provided",
+      "cost": "$25",
       "costValue": 25,
       "url": "https://events.humanitix.com/punch-needle-embroidery-1-10",
-      "description": "Learn to make a decorative wall hanging or rug with yarn and a punch needle. Ages 12+ (youth with an adult).",
+      "description": "Learn punch needle embroidery to make a decorative wall hanging or rug with yarn. All materials provided. Ages 12+, youth with an adult.",
       "tags": [
-        "fiber",
-        "workshop"
+        "embroidery",
+        "workshop",
+        "craft"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "scrap-rva",
+      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
+      "title": "Rhinestone & Chill - Crafterhours - 1/14",
+      "date": "2027-01-14",
+      "startTime": "17:00",
+      "endTime": "19:00",
+      "location": "SCRAP RVA",
+      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+      "cost": "$10",
+      "costValue": 10,
+      "url": "https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14",
+      "description": "Social evening of rhinestone crafting. All materials provided; bring a small object to bedazzle if you like.",
+      "tags": [
+        "rhinestone",
+        "crafterhours",
+        "workshop",
+        "adult"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -99,13 +125,15 @@
       "endTime": "13:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25 per ticket",
+      "cost": "$25",
       "costValue": 25,
       "url": "https://events.humanitix.com/novice-needlepoint",
       "description": "Learn the foundational needlepoint skills to start and finish a first small project. Ages 16+.",
       "tags": [
-        "fiber",
-        "workshop"
+        "needlepoint",
+        "embroidery",
+        "workshop",
+        "craft"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -120,15 +148,16 @@
       "startTime": "16:00",
       "endTime": "18:00",
       "location": "The Camel",
-      "address": "1621 W Broad St, Richmond, VA",
-      "cost": "$8 in advance, $10 at the door; all materials provided",
+      "address": "1621 W Broad St, Richmond, VA 23220",
+      "cost": "$8 in advance ($10 at the door)",
       "costValue": 8,
       "url": "https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19",
-      "description": "Offsite freeform collage happy hour in the bar area at The Camel. Ages 21+.",
+      "description": "Offsite freeform collage happy hour in the bar area at The Camel. Materials provided. Ages 21+.",
       "tags": [
         "collage",
         "social",
-        "21+"
+        "workshop",
+        "craft"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -147,11 +176,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions, live music and an evening with the artists. Featured: 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Reception and parking are free.",
+      "description": "New exhibitions, live music and an evening with the artists. Featured exhibitions: 8News: Honoring Black History in Richmond, photography by Bollin Millner, paintings by Emmy Turner, the monthly All Media Show, and new Community Bridge Project artist Florence Odessa Hott. Exhibits continue through February 20, 2027. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -167,13 +197,14 @@
       "endTime": "14:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$15 per ticket",
+      "cost": "$15",
       "costValue": 15,
       "url": "https://events.humanitix.com/postcard-prompts-1-23",
-      "description": "Creative writing workshop led by author Joyce Miller, drawing storytelling inspiration from postcard images. Ages 16+. Materials included.",
+      "description": "Creative writing workshop with author Joyce Miller, drawing storytelling inspiration from postcard images. Materials included. Ages 16+.",
       "tags": [
         "writing",
-        "workshop"
+        "workshop",
+        "craft"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -189,14 +220,15 @@
       "endTime": "20:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$25, all materials provided",
+      "cost": "$25",
       "costValue": 25,
       "url": "https://events.humanitix.com/decoupage-and-drink-1-28",
-      "description": "After-hours collage and decoupage with vintage NSFW materials. Ages 21+, BYO beverage.",
+      "description": "After-hours collage/decoupage using vintage NSFW materials. Materials provided; BYO beverage. Ages 21+.",
       "tags": [
-        "collage",
         "decoupage",
-        "21+"
+        "collage",
+        "workshop",
+        "adult"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -212,14 +244,39 @@
       "endTime": "14:00",
       "location": "SCRAP RVA",
       "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
-      "cost": "$40, all materials provided",
+      "cost": "$40",
       "costValue": 40,
       "url": "https://events.humanitix.com/silk-tie-dye-transfer-1-30",
-      "description": "Transfer patterns from vintage silk ties onto white silk scarves. Limited-edition workshop, ages 18+.",
+      "description": "Transfer patterns from vintage silk ties onto blank white silk scarves. Materials provided. Ages 18+.",
       "tags": [
+        "silk",
         "textile",
         "workshop",
-        "18+"
+        "craft"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "scrap-rva",
+      "sourceUrl": "https://richmond.scrapcreativereuse.org/Events",
+      "title": "Sashiko Inspired Visible Mending 1/31",
+      "date": "2027-01-31",
+      "startTime": "11:00",
+      "endTime": "13:00",
+      "location": "SCRAP RVA",
+      "address": "322 W Brookland Park Blvd, Richmond, VA 23222",
+      "cost": "$25",
+      "costValue": 25,
+      "url": "https://events.humanitix.com/sashiko-inspired-visible-mending-1-31",
+      "description": "Visible mending workshop with sashiko-inspired repairs. Materials provided. Ages 18+. A second session runs 1pm-3pm the same day.",
+      "tags": [
+        "mending",
+        "sewing",
+        "workshop",
+        "craft"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -251,7 +308,7 @@
     {
       "source": "1708-gallery",
       "sourceUrl": "https://www.1708gallery.org/",
-      "title": "Cabin Fever 2027",
+      "title": "Cabin Fever 2027: 1708 Gallery's Annual Art Auction",
       "date": "2027-02-20",
       "startTime": "19:00",
       "endTime": "22:00",
@@ -260,11 +317,12 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.1708gallery.org/cabin-fever",
-      "description": "1708 Gallery's annual art auction, with live and silent auctions featuring Richmond artists. It raises funds for 1708's exhibitions and programs. The homepage lists 6-9PM, but the event page lists 7-10 PM. I used the event page times.",
+      "description": "1708 Gallery's annual live and silent art auction featuring Richmond artists, raising funds for the gallery's exhibitions and programs. Seats are reserved through an external auction platform (event.gives/cf27), which I could not open because it is not an allowed host. The homepage lists 6-9PM, but the event page lists 7-10 PM, so I used the event page. The listing does not show the venue, so the address is the gallery's address from the page footer.",
       "tags": [
         "art auction",
+        "fundraiser",
         "gallery",
-        "fundraiser"
+        "makers"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -283,11 +341,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New lineup of exhibitions: nostalgic interiors, everyday objects transformed, imagined worlds made of paper, expressive landscapes, and a menagerie of animals, plus the February All Media Show and Community Bridge Project. Live music; reception and parking are free.",
+      "description": "New lineup of exhibitions: nostalgic interiors, everyday objects transformed with new meaning, imagined paper worlds, expressive landscapes and a playful menagerie of animals. Includes the February All Media Show and Community Bridge Project exhibits. Live music. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -306,11 +365,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Exhibitions on stories of home and place. Dream Home by Lou Haney continues, with the March All Media Show and a new Community Bridge Project artist. Live music; reception and parking are free.",
+      "description": "Exhibitions on stories of home and place, from family photographs and the natural world to Richmond landmarks and landscapes. Dream Home by Lou Haney continues, along with the March All Media Show and a new Community Bridge Project artist. Live music. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -329,11 +389,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Work from graduating Henrico Center for the Arts students, Lena Pigareva, and Historic Richmond Plein Air artists, plus the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music; reception and parking are free.",
+      "description": "Work by graduating Henrico Center for the Arts students, Lena Pigareva, and Historic Richmond Plein Air artists. Also the April All Media Show and Community Bridge Project artist Anthony Hernandez. Live music. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -343,21 +404,21 @@
     {
       "source": "visarts-events",
       "sourceUrl": "https://www.visarts.org/events/",
-      "title": "Collectors' Night",
+      "title": "Collectors' Night (41st Annual)",
       "date": "2027-05-01",
       "startTime": null,
       "endTime": null,
       "location": "Visual Arts Center of Richmond",
-      "address": "1914 W Main St, Richmond, VA 23220",
+      "address": "1812 W Main St, Richmond, VA 23220",
       "cost": "",
       "costValue": null,
       "url": "https://www.visarts.org/events/collectors-night/",
-      "description": "41st Annual Collectors' Night, VisArts' annual gala and fundraiser with a cocktail reception, silent auction and live auction of contemporary art.",
+      "description": "VisArts' annual gala with a cocktail reception, silent auction, and live auction of contemporary art. It is the organization's biggest fundraiser of the year.",
       "tags": [
-        "gallery",
         "auction",
+        "gala",
         "fundraiser",
-        "art"
+        "contemporary art"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -376,11 +437,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "New exhibitions ranging from ceramics and fiber art to layered abstractions and paintings on identity, memory and the open road, plus the May All Media Show and a Community Bridge Project exhibit. Live music; reception and parking are free.",
+      "description": "New exhibitions including ceramics, fiber art, layered abstractions and paintings on identity, memory and the open road. Also the May All Media Show and a Community Bridge Project exhibit. Live music. Reception and parking are free.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -399,11 +461,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Exhibitions including painted folding tables visitors can rearrange, portraits layered with found imagery, repurposed textiles, textured paintings, and works made with twine. Live music; reception is free and open to the public.",
+      "description": "Summer exhibitions including painted folding tables visitors can rearrange, portraits layered with found imagery, repurposed textiles, textured paintings and works made with twine. Live music. Reception is free and open to the public.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -422,11 +485,12 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Coming Together continues with Alfonso Pérez Acosta's rearrangeable painted tables. New shows by Ken Slazyk, Rachel Principe, Jovan Bethel and Mike Bily. Live music; reception is free and open to the public.",
+      "description": "Coming Together, Alfonso Pérez Acosta's installation of rearrangeable painted folding tables, continues. New shows by Ken Slazyk, Rachel Principe, Jovan Bethel and Mike Bily. Live music. Reception is free and open to the public.",
       "tags": [
         "4th Friday",
         "gallery opening",
-        "exhibition"
+        "exhibition",
+        "live music"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -445,7 +509,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "Sherry Nguyen's Urban Academy: Orientation Day (fashion, art and performance), Anne Chamblin's Navigate, Kathleen Tyree's Woodland Walk, and the August All Media Show. Reception is free and open to the public.",
+      "description": "Sherry Nguyen's Urban Academy: Orientation Day (fashion, art and performance), Anne Chamblin's Navigate paintings, Kathleen Tyree's Woodland Walk felted sculptures, and the August All Media Show. Reception is free and open to the public.",
       "tags": [
         "4th Friday",
         "gallery opening",
@@ -460,7 +524,7 @@
     {
       "source": "artworks-rva",
       "sourceUrl": "https://artworksrva.com/",
-      "title": "4th Friday at Art Works: 24th Anniversary",
+      "title": "4th Friday at Art Works – 24th Anniversary",
       "date": "2027-09-24",
       "startTime": "18:00",
       "endTime": "20:00",
@@ -469,7 +533,7 @@
       "cost": "Free",
       "costValue": 0,
       "url": "https://artworksrva.com/calendar-of-events/",
-      "description": "24th anniversary reception featuring Convergence, Erica Zoe Loustau's immersive sculptural installation, plus figurative and mixed-media work, The Space Between (with Safe Harbor), and the All Media Show. Reception is free and open to the public.",
+      "description": "24th anniversary reception. Convergence, Erica Zoe Loustau's immersive sculptural installation in the main gallery, plus new figurative and mixed-media work, The Space Between (with Safe Harbor) and the All Media Show. Reception is free and open to the public.",
       "tags": [
         "4th Friday",
         "gallery opening",
