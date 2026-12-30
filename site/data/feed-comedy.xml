@@ -6,35 +6,15 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-comedy.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 29 Dec 2026 13:00:05 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 08:08:36 +0000</lastBuildDate>
   <item>
-    <title>ComedySportz - New Year's Eve Show</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2026-12-31-1900-csz-richmond-571f080b@rva-arts-hub</guid>
-    <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026 · 7pm – 8:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 child under 12; $10.00 adult (plus $1.00 fee each)</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family. Doors open 6:30 PM.</p>]]></description>
+    <title>Whose Late Nite Is It Anyways?</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&amp;s=5eb993a5-8759-4a45-8854-76c89dce1ecb</link>
+    <guid isPermaLink="false">comedy-2027-01-02-2100-csz-richmond-4bc57956@rva-arts-hub</guid>
+    <pubDate>Sun, 03 Jan 2027 02:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027 · 9pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
     <category>comedy</category>
     <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
-    <title>Improv Jam</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub</guid>
-    <pubDate>Fri, 01 Jan 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 6:30pm – 7:30pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $12.00 (includes $1.00 fee)</p><p>Improv Jam. Ages 18 and up. Doors open 6:15 PM.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-02-1900-csz-richmond-9d544ac2@rva-arts-hub</guid>
-    <pubDate>Sun, 03 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>House Special: My Gentleman Caller &amp; Beautiful Numbers</title>
@@ -143,16 +123,6 @@
     <category>rvacomedy</category>
   </item>
   <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-09-1900-csz-richmond-d3f517cd@rva-arts-hub</guid>
-    <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
     <title>The Movies &amp; Wolf Night</title>
     <link>https://rvacomedy.com/show/the-movies-wolf-night-21/</link>
     <guid isPermaLink="false">comedy-2027-01-09-2100-coalition-theater-c2e15f23@rva-arts-hub</guid>
@@ -172,6 +142,15 @@
     <category>rvacomedy</category>
     <category>the_movies</category>
     <category>wolf_night</category>
+  </item>
+  <item>
+    <title>A Hole Court</title>
+    <link>https://plugin.vbotickets.com/v5.0/event.asp?eid=219119&amp;s=5eb993a5-8759-4a45-8854-76c89dce1ecb</link>
+    <guid isPermaLink="false">comedy-2027-01-09-2100-csz-richmond-829ece33@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 02:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 9pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $11.00</p>]]></description>
+    <category>comedy</category>
+    <category>improv</category>
   </item>
   <item>
     <title>Community Night: Improv Mixer</title>
@@ -212,7 +191,7 @@
   </item>
   <item>
     <title>Laugh Local</title>
-    <link>https://www.bridge9theater.com/tickets</link>
+    <link>https://www.bridge9theater.com/shows</link>
     <guid isPermaLink="false">comedy-2027-01-15-1930-bridge9-theater-a0db5699@rva-arts-hub</guid>
     <pubDate>Sat, 16 Jan 2027 00:30:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 7:30pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St., Richmond, VA</p><p>Monthly showcase of Richmond improv teams presenting local improv.</p>]]></description>
@@ -220,67 +199,47 @@
     <category>improv</category>
   </item>
   <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-16-1900-csz-richmond-c1c923f4@rva-arts-hub</guid>
-    <pubDate>Sun, 17 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 16, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
     <title>Ryan Conner</title>
     <link>https://calendar.richmondcultureworks.org/events/ryan-conner/</link>
-    <guid isPermaLink="false">comedy-2027-01-21-1900-cultureworks-comedy-0b466045@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub</guid>
     <pubDate>Fri, 22 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Virginia native Ryan Conner, a Last Comic Standing top-10 finalist.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up from Ryan Conner, Last Comic Standing top-10 finalist. 21+.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
   </item>
   <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-23-1900-csz-richmond-a50b9190@rva-arts-hub</guid>
-    <pubDate>Sun, 24 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
     <title>Dale Elliott Jr.</title>
     <link>https://calendar.richmondcultureworks.org/events/dale-elliott-jr/</link>
-    <guid isPermaLink="false">comedy-2027-01-24-1800-cultureworks-comedy-c8c75927@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub</guid>
     <pubDate>Sun, 24 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $48.00</p><p>Stand-up comedy at Richmond Funny Bone.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 6pm – 7:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $48.00</p><p>Stand-up comedy at Funny Bone. 21+.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
   </item>
   <item>
     <title>Gareth Reynolds</title>
     <link>https://calendar.richmondcultureworks.org/events/gareth-reynolds/</link>
-    <guid isPermaLink="false">comedy-2027-01-27-1900-cultureworks-comedy-0e679a01@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub</guid>
     <pubDate>Thu, 28 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up comedy at Richmond Funny Bone.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up comedy at Funny Bone. 21+.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
   </item>
   <item>
     <title>Quick-Prov: Fast Paced Improv</title>
-    <link>https://www.bridge9theater.com/tickets</link>
+    <link>https://www.bridge9theater.com/shows</link>
     <guid isPermaLink="false">comedy-2027-01-28-1930-bridge9-theater-24eb9450@rva-arts-hub</guid>
     <pubDate>Fri, 29 Jan 2027 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7:30pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St., Richmond, VA</p><p>Fast-paced improv show where improvisers turn audience suggestions into short games and scenes.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7:30pm</p><p><strong>Where:</strong> Crescent Collective, 1800 Decatur St., Richmond, VA</p><p>Fast-paced improv show where an all-star cast turns audience suggestions into short games and scenes.</p>]]></description>
     <category>comedy</category>
     <category>improv</category>
   </item>
   <item>
     <title>Red Grant</title>
     <link>https://calendar.richmondcultureworks.org/events/red-grant/</link>
-    <guid isPermaLink="false">comedy-2027-01-29-1900-cultureworks-comedy-306f1121@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub</guid>
     <pubDate>Sat, 30 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm – 11:15pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up from Red Grant. Runs Jan 29-30 (Jan 30 shows start 18:30).</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up comedy at Funny Bone. Shows Jan 29 at 7:00pm and 9:45pm, Jan 30 at 6:30pm and 9:15pm. 21+.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
   </item>
@@ -302,108 +261,59 @@
     <category>butterfly_pavilion</category>
     <category>funny</category>
     <category>stand_up</category>
-    <category>stand-up</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-01-30-1900-csz-richmond-03f93db9@rva-arts-hub</guid>
-    <pubDate>Sun, 31 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>Craig Robinson</title>
     <link>https://calendar.richmondcultureworks.org/events/craig-robinson/</link>
-    <guid isPermaLink="false">comedy-2027-02-04-1900-cultureworks-comedy-a3639fa8@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub</guid>
     <pubDate>Fri, 05 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $44.00</p><p>Stand-up from Craig Robinson of The Office. Runs Feb 4-7 with multiple shows.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $44.00</p><p>Stand-up comedy at Funny Bone. Multiple showtimes Feb 4-7.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-02-06-1900-csz-richmond-9ae78037@rva-arts-hub</guid>
-    <pubDate>Sun, 07 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 6, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>Messy White Gays</title>
     <link>https://calendar.richmondcultureworks.org/events/messy-white-gays/</link>
-    <guid isPermaLink="false">comedy-2027-02-10-2000-cultureworks-comedy-0d0b57a6@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-10-2000-cultureworks-comedy-588acca6@rva-arts-hub</guid>
     <pubDate>Thu, 11 Feb 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Richmond Triangle Players, Richmond, VA</p><p>Listed under Comedy &amp; Improv. Runs Feb 10 to Mar 6.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p><strong>Cost:</strong> $15 Student Tickets; $50 Regular Tickets; Pay What You Will Show on March 3 ($5 Minimum)</p><p>Dark comedy play at Richmond Triangle Players, listed under Comedy &amp; Improv.</p>]]></description>
     <category>comedy</category>
+    <category>theatre</category>
+    <category>LGBTQIA+</category>
   </item>
   <item>
     <title>Rocky Dale Davis</title>
     <link>https://calendar.richmondcultureworks.org/events/rocky-dale-davis/</link>
-    <guid isPermaLink="false">comedy-2027-02-11-1900-cultureworks-comedy-e5ee3f30@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub</guid>
     <pubDate>Fri, 12 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up comedy at Richmond Funny Bone.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up comedy at Funny Bone.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-02-13-1900-csz-richmond-9301afc3@rva-arts-hub</guid>
-    <pubDate>Sun, 14 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 13, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>Shapel Lacey</title>
     <link>https://calendar.richmondcultureworks.org/events/shapel-lacey/</link>
-    <guid isPermaLink="false">comedy-2027-02-20-1830-cultureworks-comedy-b174d207@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub</guid>
     <pubDate>Sat, 20 Feb 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 6:30pm – 8pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up comedy at Richmond Funny Bone. Multiple shows that night.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 6:30pm – 8pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $27.00</p><p>Stand-up comedy at Funny Bone. Shows at 6:30pm and 9:15pm.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-02-20-1900-csz-richmond-70e556bf@rva-arts-hub</guid>
-    <pubDate>Sun, 21 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>Geoffrey Asmus</title>
     <link>https://calendar.richmondcultureworks.org/events/geoffrey-asmus/</link>
-    <guid isPermaLink="false">comedy-2027-02-26-1900-cultureworks-comedy-31ee90df@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub</guid>
     <pubDate>Sat, 27 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, Richmond, VA</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up comedy at Richmond Funny Bone. Runs Feb 26-27.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 7pm – 8:30pm</p><p><strong>Where:</strong> Funny Bone Comedy Club, 11800 W Broad St #1090, Richmond, VA 23233</p><p><strong>Cost:</strong> $32.00</p><p>Stand-up comedy at Funny Bone. Multiple showtimes Feb 26-27.</p>]]></description>
     <category>comedy</category>
     <category>stand-up</category>
   </item>
   <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-02-27-1900-csz-richmond-e4ae12eb@rva-arts-hub</guid>
-    <pubDate>Sun, 28 Feb 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, February 27, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
     <title>Bianca Del Rio: It Gets Bitter - World Comedy Tour</title>
     <link>https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/</link>
-    <guid isPermaLink="false">comedy-2027-02-28-2000-cultureworks-comedy-18bb6127@rva-arts-hub</guid>
+    <guid isPermaLink="false">comedy-2027-02-28-2000-cultureworks-comedy-c1a5edd2@rva-arts-hub</guid>
     <pubDate>Mon, 01 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, Richmond, VA</p><p>World comedy tour stop.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>Comedy tour stop at Dominion Energy Center.</p>]]></description>
     <category>comedy</category>
   </item>
   <item>
@@ -421,26 +331,6 @@
     <category>live</category>
     <category>richmond</category>
     <category>standup</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-03-06-1900-csz-richmond-310c0091@rva-arts-hub</guid>
-    <pubDate>Sun, 07 Mar 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, March 6, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
-  </item>
-  <item>
-    <title>ComedySportz</title>
-    <link>https://cszrichmond.vbotickets.com/events</link>
-    <guid isPermaLink="false">comedy-2027-03-13-1900-csz-richmond-ef9ee1ae@rva-arts-hub</guid>
-    <pubDate>Sun, 14 Mar 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 7pm</p><p><strong>Where:</strong> CSz Richmond Theater, 8906 W Broad Street, Ste H, Richmond, VA 23294</p><p><strong>Cost:</strong> $5.00 - $12.00</p><p>Fast-paced, competitive improvisational comedy for date night, groups or the whole family.</p>]]></description>
-    <category>comedy</category>
-    <category>improv</category>
-    <category>ComedySportz</category>
   </item>
   <item>
     <title>Clown Weekend</title>

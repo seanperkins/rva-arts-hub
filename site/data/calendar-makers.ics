@@ -25,19 +25,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
 SUMMARY:Collage a Vision Board 1/7
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
 DESCRIPTION:Adults-only (21+) evening of collage to create a personalized v
- ision board for the new year. BYO beverage.\n\nCost: $25 per ticket\n\nMor
- e info: https://events.humanitix.com/collage-a-vision-board-1-7
+ ision board. Materials provided\; BYO beverage.\n\nCost: $25\n\nMore info:
+  https://events.humanitix.com/collage-a-vision-board-1-7
 URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -67,110 +67,134 @@ URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
 SUMMARY:Build It with Paper 1/9
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
 DESCRIPTION:Make paper sculptures by folding\, layering\, wrapping\, cuttin
- g and gluing. Ages 8+ (youth with an adult). Materials included.\n\nCost: 
- $25 per ticket\n\nMore info: https://events.humanitix.com/build-it-with-pa
- per-1-9
+ g and gluing. All materials included. Ages 8+\, youth with an adult.\n\nCo
+ st: $25\n\nMore info: https://events.humanitix.com/build-it-with-paper-1-9
 URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
 SUMMARY:Punch Needle Embroidery 1/10
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Learn to make a decorative wall hanging or rug with yarn and a 
- punch needle. Ages 12+ (youth with an adult).\n\nCost: $25\, all materials
-  provided\n\nMore info: https://events.humanitix.com/punch-needle-embroide
- ry-1-10
+DESCRIPTION:Learn punch needle embroidery to make a decorative wall hanging
+  or rug with yarn. All materials provided. Ages 12+\, youth with an adult.
+ \n\nCost: $25\n\nMore info: https://events.humanitix.com/punch-needle-embr
+ oidery-1-10
 URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-01-14-1700-scrap-rva-8d255029@rva-arts-hub
+DTSTAMP:20261230T080836Z
+DTSTART;TZID=America/New_York:20270114T170000
+DTEND;TZID=America/New_York:20270114T190000
+SUMMARY:Rhinestone & Chill - Crafterhours - 1/14
+LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
+DESCRIPTION:Social evening of rhinestone crafting. All materials provided\;
+  bring a small object to bedazzle if you like.\n\nCost: $10\n\nMore info: 
+ https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
+URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
+END:VEVENT
+BEGIN:VEVENT
 UID:makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
 SUMMARY:Novice Needlepoint 1/17
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
 DESCRIPTION:Learn the foundational needlepoint skills to start and finish a
-  first small project. Ages 16+.\n\nCost: $25 per ticket\n\nMore info: http
- s://events.humanitix.com/novice-needlepoint
+  first small project. Ages 16+.\n\nCost: $25\n\nMore info: https://events.
+ humanitix.com/novice-needlepoint
 URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-19-1600-scrap-rva-8473f4e4@rva-arts-hub
-DTSTAMP:20261229T130005Z
+UID:makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
 SUMMARY:SCRAPPY Hour Collage Night! @ The Camel - 1/19
-LOCATION:The Camel\, 1621 W Broad St\, Richmond\, VA
+LOCATION:The Camel\, 1621 W Broad St\, Richmond\, VA 23220
 DESCRIPTION:Offsite freeform collage happy hour in the bar area at The Came
- l. Ages 21+.\n\nCost: $8 in advance\, $10 at the door\; all materials prov
- ided\n\nMore info: https://events.humanitix.com/scrappy-hour-collage-night
- -the-camel-1-19
+ l. Materials provided. Ages 21+.\n\nCost: $8 in advance ($10 at the door)\
+ n\nMore info: https://events.humanitix.com/scrappy-hour-collage-night-the-
+ camel-1-19
 URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270122T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
 DESCRIPTION:New exhibitions\, live music and an evening with the artists. F
- eatured: 8News: Honoring Black History in Richmond\, photography by Bollin
-  Millner\, paintings by Emmy Turner\, the monthly All Media Show\, and new
-  Community Bridge Project artist Florence Odessa Hott. Exhibits continue t
- hrough February 20\, 2027. Reception and parking are free.\n\nCost: Free\n
- \nMore info: https://artworksrva.com/calendar-of-events/
+ eatured exhibitions: 8News: Honoring Black History in Richmond\, photograp
+ hy by Bollin Millner\, paintings by Emmy Turner\, the monthly All Media Sh
+ ow\, and new Community Bridge Project artist Florence Odessa Hott. Exhibit
+ s continue through February 20\, 2027. Reception and parking are free.\n\n
+ Cost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
 SUMMARY:Postcard Prompts 1/23
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Creative writing workshop led by author Joyce Miller\, drawing 
- storytelling inspiration from postcard images. Ages 16+. Materials include
- d.\n\nCost: $15 per ticket\n\nMore info: https://events.humanitix.com/post
- card-prompts-1-23
+DESCRIPTION:Creative writing workshop with author Joyce Miller\, drawing st
+ orytelling inspiration from postcard images. Materials included. Ages 16+.
+ \n\nCost: $15\n\nMore info: https://events.humanitix.com/postcard-prompts-
+ 1-23
 URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
 SUMMARY:Decoupage & Drink 1/28
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:After-hours collage and decoupage with vintage NSFW materials. 
- Ages 21+\, BYO beverage.\n\nCost: $25\, all materials provided\n\nMore inf
- o: https://events.humanitix.com/decoupage-and-drink-1-28
+DESCRIPTION:After-hours collage/decoupage using vintage NSFW materials. Mat
+ erials provided\; BYO beverage. Ages 21+.\n\nCost: $25\n\nMore info: https
+ ://events.humanitix.com/decoupage-and-drink-1-28
 URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
 SUMMARY:Silk Tie Dye Transfer 1/30
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Transfer patterns from vintage silk ties onto white silk scarve
- s. Limited-edition workshop\, ages 18+.\n\nCost: $40\, all materials provi
- ded\n\nMore info: https://events.humanitix.com/silk-tie-dye-transfer-1-30
+DESCRIPTION:Transfer patterns from vintage silk ties onto blank white silk 
+ scarves. Materials provided. Ages 18+.\n\nCost: $40\n\nMore info: https://
+ events.humanitix.com/silk-tie-dye-transfer-1-30
 URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-01-31-1100-scrap-rva-cafaf184@rva-arts-hub
+DTSTAMP:20261230T080836Z
+DTSTART;TZID=America/New_York:20270131T110000
+DTEND;TZID=America/New_York:20270131T130000
+SUMMARY:Sashiko Inspired Visible Mending 1/31
+LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
+DESCRIPTION:Visible mending workshop with sashiko-inspired repairs. Materia
+ ls provided. Ages 18+. A second session runs 1pm-3pm the same day.\n\nCost
+ : $25\n\nMore info: https://events.humanitix.com/sashiko-inspired-visible-
+ mending-1-31
+URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
+END:VEVENT
+BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -208,139 +232,147 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
  rden-with-sara-rae-registration-2007716902301
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-02-20-1900-1708-gallery-92bef855@rva-arts-hub
-DTSTAMP:20261229T130005Z
+UID:makers-2027-02-20-1900-1708-gallery-2821d46e@rva-arts-hub
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
-SUMMARY:Cabin Fever 2027
+SUMMARY:Cabin Fever 2027: 1708 Gallery's Annual Art Auction
 LOCATION:1708 Gallery\, 319 West Broad Street\, Richmond\, VA 23220
-DESCRIPTION:1708 Gallery's annual art auction\, with live and silent auctio
- ns featuring Richmond artists. It raises funds for 1708's exhibitions and 
- programs. The homepage lists 6-9PM\, but the event page lists 7-10 PM. I u
- sed the event page times.\n\nMore info: https://www.1708gallery.org/cabin-
- fever
+DESCRIPTION:1708 Gallery's annual live and silent art auction featuring Ric
+ hmond artists\, raising funds for the gallery's exhibitions and programs. 
+ Seats are reserved through an external auction platform (event.gives/cf27)
+ \, which I could not open because it is not an allowed host. The homepage 
+ lists 6-9PM\, but the event page lists 7-10 PM\, so I used the event page.
+  The listing does not show the venue\, so the address is the gallery's add
+ ress from the page footer.\n\nMore info: https://www.1708gallery.org/cabin
+ -fever
 URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-1800-artworks-rva-643d5079@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270226T180000
 DTEND;TZID=America/New_York:20270226T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
 DESCRIPTION:New lineup of exhibitions: nostalgic interiors\, everyday objec
- ts transformed\, imagined worlds made of paper\, expressive landscapes\, a
- nd a menagerie of animals\, plus the February All Media Show and Community
-  Bridge Project. Live music\; reception and parking are free.\n\nCost: Fre
- e\n\nMore info: https://artworksrva.com/calendar-of-events/
+ ts transformed with new meaning\, imagined paper worlds\, expressive lands
+ capes and a playful menagerie of animals. Includes the February All Media 
+ Show and Community Bridge Project exhibits. Live music. Reception and park
+ ing are free.\n\nCost: Free\n\nMore info: https://artworksrva.com/calendar
+ -of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-1800-artworks-rva-290f69eb@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270326T180000
 DTEND;TZID=America/New_York:20270326T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Exhibitions on stories of home and place. Dream Home by Lou Han
- ey continues\, with the March All Media Show and a new Community Bridge Pr
- oject artist. Live music\; reception and parking are free.\n\nCost: Free\n
- \nMore info: https://artworksrva.com/calendar-of-events/
+DESCRIPTION:Exhibitions on stories of home and place\, from family photogra
+ phs and the natural world to Richmond landmarks and landscapes. Dream Home
+  by Lou Haney continues\, along with the March All Media Show and a new Co
+ mmunity Bridge Project artist. Live music. Reception and parking are free.
+ \n\nCost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-1800-artworks-rva-ff3b04d5@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270423T180000
 DTEND;TZID=America/New_York:20270423T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Work from graduating Henrico Center for the Arts students\, Len
- a Pigareva\, and Historic Richmond Plein Air artists\, plus the April All 
- Media Show and Community Bridge Project artist Anthony Hernandez. Live mus
- ic\; reception and parking are free.\n\nCost: Free\n\nMore info: https://a
- rtworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
-END:VEVENT
-BEGIN:VEVENT
-UID:makers-2027-05-01-0000-visarts-events-4be2c42c@rva-arts-hub
-DTSTAMP:20261229T130005Z
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
-SUMMARY:Collectors' Night
-LOCATION:Visual Arts Center of Richmond\, 1914 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:41st Annual Collectors' Night\, VisArts' annual gala and fundra
- iser with a cocktail reception\, silent auction and live auction of contem
- porary art.\n\nMore info: https://www.visarts.org/events/collectors-night/
-URL:https://www.visarts.org/events/collectors-night/
-END:VEVENT
-BEGIN:VEVENT
-UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
-DTSTAMP:20261229T130005Z
-DTSTART;TZID=America/New_York:20270528T180000
-DTEND;TZID=America/New_York:20270528T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New exhibitions ranging from ceramics and fiber art to layered 
- abstractions and paintings on identity\, memory and the open road\, plus t
- he May All Media Show and a Community Bridge Project exhibit. Live music\;
-  reception and parking are free.\n\nCost: Free\n\nMore info: https://artwo
+DESCRIPTION:Work by graduating Henrico Center for the Arts students\, Lena 
+ Pigareva\, and Historic Richmond Plein Air artists. Also the April All Med
+ ia Show and Community Bridge Project artist Anthony Hernandez. Live music.
+  Reception and parking are free.\n\nCost: Free\n\nMore info: https://artwo
  rksrva.com/calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub
+DTSTAMP:20261230T080836Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Collectors' Night (41st Annual)
+LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
+ 220
+DESCRIPTION:VisArts' annual gala with a cocktail reception\, silent auction
+ \, and live auction of contemporary art. It is the organization's biggest 
+ fundraiser of the year.\n\nMore info: https://www.visarts.org/events/colle
+ ctors-night/
+URL:https://www.visarts.org/events/collectors-night/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
+DTSTAMP:20261230T080836Z
+DTSTART;TZID=America/New_York:20270528T180000
+DTEND;TZID=America/New_York:20270528T200000
+SUMMARY:4th Friday at Art Works
+LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:New exhibitions including ceramics\, fiber art\, layered abstra
+ ctions and paintings on identity\, memory and the open road. Also the May 
+ All Media Show and a Community Bridge Project exhibit. Live music. Recepti
+ on and parking are free.\n\nCost: Free\n\nMore info: https://artworksrva.c
+ om/calendar-of-events/
+URL:https://artworksrva.com/calendar-of-events/
+END:VEVENT
+BEGIN:VEVENT
 UID:makers-2027-06-25-1800-artworks-rva-c3e5f8ab@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Exhibitions including painted folding tables visitors can rearr
- ange\, portraits layered with found imagery\, repurposed textiles\, textur
- ed paintings\, and works made with twine. Live music\; reception is free a
+DESCRIPTION:Summer exhibitions including painted folding tables visitors ca
+ n rearrange\, portraits layered with found imagery\, repurposed textiles\,
+  textured paintings and works made with twine. Live music. Reception is fr
+ ee and open to the public.\n\nCost: Free\n\nMore info: https://artworksrva
+ .com/calendar-of-events/
+URL:https://artworksrva.com/calendar-of-events/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
+DTSTAMP:20261230T080836Z
+DTSTART;TZID=America/New_York:20270723T180000
+DTEND;TZID=America/New_York:20270723T200000
+SUMMARY:4th Friday at Art Works
+LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Coming Together\, Alfonso Pérez Acosta's installation of rearr
+ angeable painted folding tables\, continues. New shows by Ken Slazyk\, Rac
+ hel Principe\, Jovan Bethel and Mike Bily. Live music. Reception is free a
  nd open to the public.\n\nCost: Free\n\nMore info: https://artworksrva.com
  /calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
-DTSTAMP:20261229T130005Z
-DTSTART;TZID=America/New_York:20270723T180000
-DTEND;TZID=America/New_York:20270723T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Coming Together continues with Alfonso Pérez Acosta's rearrang
- eable painted tables. New shows by Ken Slazyk\, Rachel Principe\, Jovan Be
- thel and Mike Bily. Live music\; reception is free and open to the public.
- \n\nCost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:makers-2027-08-27-1800-artworks-rva-bd54dbff@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
 SUMMARY:4th Friday at Art Works
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
 DESCRIPTION:Sherry Nguyen's Urban Academy: Orientation Day (fashion\, art a
- nd performance)\, Anne Chamblin's Navigate\, Kathleen Tyree's Woodland Wal
- k\, and the August All Media Show. Reception is free and open to the publi
- c.\n\nCost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
+ nd performance)\, Anne Chamblin's Navigate paintings\, Kathleen Tyree's Wo
+ odland Walk felted sculptures\, and the August All Media Show. Reception i
+ s free and open to the public.\n\nCost: Free\n\nMore info: https://artwork
+ srva.com/calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-1800-artworks-rva-8c07087f@rva-arts-hub
-DTSTAMP:20261229T130005Z
+DTSTAMP:20261230T080836Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
-SUMMARY:4th Friday at Art Works: 24th Anniversary
+SUMMARY:4th Friday at Art Works – 24th Anniversary
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:24th anniversary reception featuring Convergence\, Erica Zoe Lo
- ustau's immersive sculptural installation\, plus figurative and mixed-medi
- a work\, The Space Between (with Safe Harbor)\, and the All Media Show. Re
- ception is free and open to the public.\n\nCost: Free\n\nMore info: https:
- //artworksrva.com/calendar-of-events/
+DESCRIPTION:24th anniversary reception. Convergence\, Erica Zoe Loustau's i
+ mmersive sculptural installation in the main gallery\, plus new figurative
+  and mixed-media work\, The Space Between (with Safe Harbor) and the All M
+ edia Show. Reception is free and open to the public.\n\nCost: Free\n\nMore
+  info: https://artworksrva.com/calendar-of-events/
 URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 END:VCALENDAR

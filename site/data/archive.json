@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T13:00:05Z",
+  "lastUpdated": "2026-12-30T08:08:36Z",
   "events": [
     {
       "source": "gallery5",
@@ -2953,6 +2953,65 @@
       "id": "dance:arthurmurray:2026-12-28:1945:12d5351b",
       "neighborhood": "greater-rva",
       "uid": "dance-2026-12-28-1945-arthurmurray-672613ef@rva-arts-hub"
+    },
+    {
+      "source": "byrd-theatre",
+      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
+      "title": "FARGO (1996)",
+      "date": "2026-12-29",
+      "startTime": null,
+      "endTime": null,
+      "location": "The Byrd Theatre",
+      "address": "2908 W Cary Street, Richmond, VA 23221",
+      "cost": "$10.43",
+      "costValue": 10.43,
+      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/fargo-1996-uqjgp6",
+      "description": "Joel Coen's crime drama. Doors open 6:30 PM, with a Mighty WurliTzer performance before the film. Rated R, 1h 38m.",
+      "tags": [
+        "Indie Film"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "film",
+      "sceneLabel": "Indie Film",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "2908 w cary st richmond va 23221",
+      "id": "film:byrd-theatre:2026-12-29:0000:d2d4ceea",
+      "neighborhood": "carytown",
+      "uid": "film-2026-12-29-0000-byrd-theatre-a54edd2d@rva-arts-hub"
+    },
+    {
+      "source": "arthurmurray",
+      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
+      "title": "Beginners Level Group Class",
+      "date": "2026-12-29",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "Arthur Murray Richmond",
+      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://arthurmurrayrichmond.com/events.php",
+      "description": "Beginners level group class.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3983 deep rock rd richmond va 23233",
+      "id": "dance:arthurmurray:2026-12-29:1900:1d5f6b33",
+      "neighborhood": "greater-rva",
+      "uid": "dance-2026-12-29-1900-arthurmurray-beba5a17@rva-arts-hub"
     }
   ]
 }
