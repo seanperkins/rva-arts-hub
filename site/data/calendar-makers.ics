@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
 SUMMARY:Collage a Vision Board 1/7
@@ -37,7 +37,7 @@ URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -67,7 +67,7 @@ URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
 SUMMARY:Build It with Paper 1/9
@@ -79,7 +79,7 @@ URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
 SUMMARY:Punch Needle Embroidery 1/10
@@ -92,7 +92,7 @@ URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-14-1700-scrap-rva-8d255029@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270114T170000
 DTEND;TZID=America/New_York:20270114T190000
 SUMMARY:Rhinestone & Chill - Crafterhours - 1/14
@@ -104,7 +104,7 @@ URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
 SUMMARY:Novice Needlepoint 1/17
@@ -116,7 +116,7 @@ URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
 SUMMARY:SCRAPPY Hour Collage Night! @ The Camel - 1/19
@@ -129,7 +129,7 @@ URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270122T200000
 SUMMARY:4th Friday at Art Works
@@ -144,7 +144,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
 SUMMARY:Postcard Prompts 1/23
@@ -157,7 +157,7 @@ URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
 SUMMARY:Decoupage & Drink 1/28
@@ -169,7 +169,7 @@ URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
 SUMMARY:Silk Tie Dye Transfer 1/30
@@ -181,7 +181,7 @@ URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1100-scrap-rva-cafaf184@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270131T110000
 DTEND;TZID=America/New_York:20270131T130000
 SUMMARY:Sashiko Inspired Visible Mending 1/31
@@ -194,7 +194,7 @@ URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -233,7 +233,7 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-20-1900-1708-gallery-2821d46e@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Cabin Fever 2027: 1708 Gallery's Annual Art Auction
@@ -250,7 +250,7 @@ URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-1800-artworks-rva-643d5079@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270226T180000
 DTEND;TZID=America/New_York:20270226T200000
 SUMMARY:4th Friday at Art Works
@@ -265,7 +265,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-1800-artworks-rva-290f69eb@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270326T180000
 DTEND;TZID=America/New_York:20270326T200000
 SUMMARY:4th Friday at Art Works
@@ -279,7 +279,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-1800-artworks-rva-ff3b04d5@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270423T180000
 DTEND;TZID=America/New_York:20270423T200000
 SUMMARY:4th Friday at Art Works
@@ -293,7 +293,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Collectors' Night (41st Annual)
@@ -307,7 +307,7 @@ URL:https://www.visarts.org/events/collectors-night/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270528T180000
 DTEND;TZID=America/New_York:20270528T200000
 SUMMARY:4th Friday at Art Works
@@ -321,7 +321,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-1800-artworks-rva-c3e5f8ab@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
 SUMMARY:4th Friday at Art Works
@@ -335,7 +335,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270723T180000
 DTEND;TZID=America/New_York:20270723T200000
 SUMMARY:4th Friday at Art Works
@@ -349,7 +349,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-1800-artworks-rva-bd54dbff@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
 SUMMARY:4th Friday at Art Works
@@ -363,7 +363,7 @@ URL:https://artworksrva.com/calendar-of-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-1800-artworks-rva-8c07087f@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
 SUMMARY:4th Friday at Art Works – 24th Anniversary

@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270110T130000
 DTEND;TZID=America/New_York:20270110T160000
 SUMMARY:Film | Van Gogh
@@ -39,7 +39,7 @@ URL:https://www.vmfa.museum/events/film-van-gogh
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270111T190000
 DTEND;TZID=America/New_York:20270111T210000
 SUMMARY:SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS
@@ -55,7 +55,7 @@ URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270113T190000
 DTEND;TZID=America/New_York:20270113T210000
 SUMMARY:THE DAYTRIPPERS (1996)
@@ -71,7 +71,7 @@ URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytr
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T210000
 SUMMARY:James River Short Films Showcase
@@ -86,7 +86,7 @@ URL:https://www.vmfa.museum/events/james-river-short-films-showcase
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T203000
 SUMMARY:James River Short Film Showcase Finalists Awards Screening
@@ -100,7 +100,7 @@ URL:https://www.jamesriverfilm.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270121T180000
 DTEND;TZID=America/New_York:20270121T190000
 SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
@@ -117,7 +117,7 @@ URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub
-DTSTAMP:20261230T080836Z
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270209T130000
 DTEND;TZID=America/New_York:20270214T170000
 SUMMARY:Tony Cokes Film Screening: Face Value Series

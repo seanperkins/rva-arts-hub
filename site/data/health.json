@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T08:08:36Z",
+  "lastUpdated": "2026-12-31T13:00:04Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
@@ -290,7 +290,7 @@
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "lastUpdated": "2026-12-25T13:15:05Z",
-      "eventCount": 55,
+      "eventCount": 54,
       "status": "ok",
       "lastSuccessAt": "2026-12-25T13:15:05Z",
       "quarantined": 0,
@@ -391,10 +391,10 @@
     "figure-drawing": {
       "label": "Figure Drawing",
       "siteUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "lastUpdated": "2026-12-17T13:00:06Z",
-      "eventCount": 9,
+      "lastUpdated": "2026-12-31T13:00:04Z",
+      "eventCount": 21,
       "status": "ok",
-      "lastSuccessAt": "2026-12-17T13:00:06Z",
+      "lastSuccessAt": "2026-12-31T13:00:04Z",
       "quarantined": 0,
       "sources": [
         {
@@ -403,15 +403,16 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:01:41Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "artworks",
           "source": "artworks",
           "scene": "figure-drawing",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:02:26Z"
+          "lastSuccessAt": "2026-12-13T13:02:26Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "drink-draw-rva",
@@ -419,7 +420,7 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-17T13:00:06Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "eventbrite",
@@ -427,7 +428,7 @@
           "scene": "figure-drawing",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-13T13:03:21Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "gold-lion-rva",
@@ -435,7 +436,7 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:05:49Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "hanover-arts",
@@ -443,7 +444,7 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:03:52Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "manchester-studios-rva",
@@ -451,15 +452,16 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:05:25Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "studiotwothree",
           "source": "studiotwothree",
           "scene": "figure-drawing",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:01:27Z"
+          "lastSuccessAt": "2026-12-13T13:01:27Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "unkindness-art",
@@ -467,24 +469,24 @@
           "scene": "figure-drawing",
           "status": "empty",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:03:36Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "vcu-open-figure-drawing",
           "source": "vcu-open-figure-drawing",
           "scene": "figure-drawing",
-          "status": "empty",
+          "status": "failed",
           "eventCount": 0,
-          "lastSuccessAt": "2026-12-13T13:06:14Z"
+          "lastSuccessAt": "2026-12-13T13:06:14Z",
+          "error": "scrape failed (ScrapeError)"
         },
         {
           "id": "visarts",
           "source": "visarts",
           "scene": "figure-drawing",
-          "status": "cached-fallback",
-          "eventCount": 8,
-          "lastSuccessAt": "2026-12-03T13:01:08Z",
-          "error": "scrape failed (ScrapeError)"
+          "status": "ok",
+          "eventCount": 19,
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         },
         {
           "id": "vmfa",
@@ -492,7 +494,7 @@
           "scene": "figure-drawing",
           "status": "ok",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-13T13:01:12Z"
+          "lastSuccessAt": "2026-12-31T13:00:04Z"
         }
       ]
     },

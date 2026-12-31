@@ -1,36 +1,7 @@
 {
-  "lastUpdated": "2026-12-30T08:08:36Z",
+  "lastUpdated": "2026-12-31T13:00:04Z",
   "hasManual": false,
   "events": [
-    {
-      "source": "arthurmurray",
-      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
-      "title": "Bronze 1&2 Class",
-      "date": "2026-12-30",
-      "startTime": "20:30",
-      "endTime": null,
-      "location": "Arthur Murray Richmond",
-      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://arthurmurrayrichmond.com/events.php",
-      "description": "Bronze 1 & 2 level group dance class.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "class",
-      "level": "all-levels",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "3983 deep rock rd richmond va 23233",
-      "id": "dance:arthurmurray:2026-12-30:2030:140321ad"
-    },
     {
       "source": "parkrva-line",
       "sourceUrl": "https://www.thepark.com/line-dancing/",
@@ -288,6 +259,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "8906 w broad st ste h richmond va 23294",
       "id": "comedy:csz-richmond:2027-01-02:2100:0c4a64cb"
+    },
+    {
+      "source": "eventbrite",
+      "sourceUrl": "https://www.eventbrite.com/d/va--richmond/figure-drawing/",
+      "title": "Figure Drawing Open Session - January 3, 2027",
+      "date": "2027-01-03",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "location": "Art Works Inc",
+      "address": "320 Hull Street, Richmond, VA 23224",
+      "cost": "Donation (pays the model's fee)",
+      "costValue": null,
+      "url": "https://www.eventbrite.com/e/figure-drawing-open-session-january-3-2027-tickets-2006303970183",
+      "description": "Open figure drawing session hosted by RVA Thriving Artists at Art Works. Bring your own materials and easel. Park on the street or in the lot across the street. Minors may attend unless otherwise noted, with ID and a parent/guardian permission form.",
+      "tags": [
+        "figure drawing",
+        "art",
+        "open session"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "320 hull st richmond va 23224",
+      "id": "figure-drawing:eventbrite:2027-01-03:1300:f82bfe8c"
     },
     {
       "source": "dancespace",
@@ -1492,32 +1491,6 @@
       "id": "film:byrd-theatre:2027-01-11:1900:49a4f758"
     },
     {
-      "source": "visarts",
-      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 1 of 8)",
-      "date": "2027-01-12",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
-      "tags": [
-        "instructed"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "figure-drawing",
-      "sceneLabel": "Figure Drawing",
-      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-01-12:1830:12e60e57"
-    },
-    {
       "date": "2027-01-13",
       "startTime": "17:30",
       "endTime": "19:30",
@@ -1599,6 +1572,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "1407 cummings dr richmond va 23220",
       "id": "dance:parkrva-line:2027-01-13:2300:e267bdd0"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (TH-A)",
+      "date": "2027-01-14",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/7343197",
+      "description": "Drawing from a live nude model with a studio monitor and no instruction. Ages 18+, preregistration required. Listed with Mary Beth Beasley.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-14:1300:39de9a17"
     },
     {
       "source": "scrap-rva",
@@ -1759,6 +1760,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "200 n arthur ashe blvd richmond va 23220",
       "id": "film:vmfa-film:2027-01-15:1830:6e1a32fd"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-A)",
+      "date": "2027-01-15",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/7343200",
+      "description": "Drawing from a live nude model with a studio monitor and no instruction. Ages 18+, preregistration required. Listed with Mary Beth Beasley.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-15:1830:e7b16654"
     },
     {
       "source": "james-river-film",
@@ -1928,6 +1957,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "3939 duckling dr glen allen va 23060",
       "id": "dance:rvadance-saturdays:2027-01-16:2030:7df54388"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (S-A)",
+      "date": "2027-01-17",
+      "startTime": "10:00",
+      "endTime": "12:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Sunday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the S-B details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-17:1000:36442c97"
     },
     {
       "source": "scrap-rva",
@@ -2247,32 +2304,6 @@
       "id": "makers:scrap-rva:2027-01-19:1600:135611f3"
     },
     {
-      "source": "visarts",
-      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 2 of 8)",
-      "date": "2027-01-19",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
-      "tags": [
-        "instructed"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "figure-drawing",
-      "sceneLabel": "Figure Drawing",
-      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-01-19:1830:17049e6a"
-    },
-    {
       "source": "parkrva-line",
       "sourceUrl": "https://www.thepark.com/line-dancing/",
       "title": "Line Dancing",
@@ -2300,6 +2331,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "1407 cummings dr richmond va 23220",
       "id": "dance:parkrva-line:2027-01-20:2300:2f259725"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (TH-B)",
+      "date": "2027-01-21",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-21:1300:f30de821"
     },
     {
       "source": "vmfa-film",
@@ -2473,6 +2532,34 @@
       "id": "lit:james-river-writers:2027-01-22:1800:eaf71a58"
     },
     {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-B)",
+      "date": "2027-01-22",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-22:1830:c21c3920"
+    },
+    {
       "source": "rvadance-fridays",
       "sourceUrl": "https://www.rvadance.net/fridays",
       "title": "RVA Dance Studio LLC",
@@ -2641,32 +2728,6 @@
       "id": "lit:rva-public-library-lit:2027-01-26:1800:fcae45da"
     },
     {
-      "source": "visarts",
-      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 3 of 8)",
-      "date": "2027-01-26",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
-      "tags": [
-        "instructed"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "figure-drawing",
-      "sceneLabel": "Figure Drawing",
-      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-01-26:1830:41b2c7a1"
-    },
-    {
       "source": "cultureworks-comedy",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Gareth Reynolds",
@@ -2722,6 +2783,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6114 lakeside ave ste c henrico va 23228",
       "id": "dance:rvaswing:2027-01-27:2015:897d74ab"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (TH-C)",
+      "date": "2027-01-28",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-01-28:1300:decb9896"
     },
     {
       "source": "scrap-rva",
@@ -2988,28 +3077,30 @@
     {
       "source": "visarts",
       "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 4 of 8)",
-      "date": "2027-02-02",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
+      "title": "Figure Drawing (TH-D)",
+      "date": "2027-02-04",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
       "tags": [
-        "instructed"
+        "figure drawing",
+        "life drawing",
+        "18+"
       ],
       "status": "confirmed",
-      "registrationStatus": "available",
+      "registrationStatus": "waitlist",
       "instructor": null,
       "endDate": null,
       "scene": "figure-drawing",
       "sceneLabel": "Figure Drawing",
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-02-02:1830:d1a98feb"
+      "id": "figure-drawing:visarts:2027-02-04:1300:4ffefd1f"
     },
     {
       "source": "cultureworks-comedy",
@@ -3037,6 +3128,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "11800 w broad st 1090 richmond va 23233",
       "id": "comedy:cultureworks-comedy:2027-02-04:1900:63393d55"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-D)",
+      "date": "2027-02-05",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-05:1830:0c5564a8"
     },
     {
       "source": "richmond-cultureworks",
@@ -3095,6 +3214,34 @@
       "id": "dance:tadams:2027-02-06:1930:d84ae0e3"
     },
     {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (S-B)",
+      "date": "2027-02-07",
+      "startTime": "10:00",
+      "endTime": "12:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-07:1000:db309edd"
+    },
+    {
       "source": "ica-film",
       "sourceUrl": "https://icavcu.org/events/",
       "title": "Tony Cokes Film Screening: Face Value Series",
@@ -3122,32 +3269,6 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "601 w broad st richmond va 23220",
       "id": "film:ica-film:2027-02-09:1300:e9f12b13"
-    },
-    {
-      "source": "visarts",
-      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 5 of 8)",
-      "date": "2027-02-09",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
-      "tags": [
-        "instructed"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "figure-drawing",
-      "sceneLabel": "Figure Drawing",
-      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
-      "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-02-09:1830:b7040688"
     },
     {
       "source": "cultureworks-comedy",
@@ -3178,6 +3299,34 @@
       "id": "comedy:cultureworks-comedy:2027-02-10:2000:f6512999"
     },
     {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (TH-E)",
+      "date": "2027-02-11",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-11:1300:f5abc03f"
+    },
+    {
       "source": "cultureworks-comedy",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Rocky Dale Davis",
@@ -3203,6 +3352,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "11800 w broad st 1090 richmond va 23233",
       "id": "comedy:cultureworks-comedy:2027-02-11:1900:798bc9fa"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-E)",
+      "date": "2027-02-12",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-12:1830:54b79b99"
     },
     {
       "source": "tadams",
@@ -3236,18 +3413,48 @@
     {
       "source": "visarts",
       "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 6 of 8)",
-      "date": "2027-02-16",
+      "title": "Figure Drawing (TH-F)",
+      "date": "2027-02-18",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-18:1300:28d30c36"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-F)",
+      "date": "2027-02-19",
       "startTime": "18:30",
       "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
       "tags": [
-        "instructed"
+        "figure drawing",
+        "life drawing",
+        "18+"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -3257,7 +3464,7 @@
       "sceneLabel": "Figure Drawing",
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-02-16:1830:2a1def7e"
+      "id": "figure-drawing:visarts:2027-02-19:1830:5108d855"
     },
     {
       "source": "cultureworks-comedy",
@@ -3318,18 +3525,20 @@
     {
       "source": "visarts",
       "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 7 of 8)",
-      "date": "2027-02-23",
-      "startTime": "18:30",
-      "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
+      "title": "Figure Drawing (S-C)",
+      "date": "2027-02-21",
+      "startTime": "10:00",
+      "endTime": "12:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Sunday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the S-B details page; this session's page was not opened.",
       "tags": [
-        "instructed"
+        "figure drawing",
+        "life drawing",
+        "18+"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -3339,7 +3548,35 @@
       "sceneLabel": "Figure Drawing",
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-02-23:1830:15ad4458"
+      "id": "figure-drawing:visarts:2027-02-21:1000:9652c86f"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (TH-G)",
+      "date": "2027-02-25",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-25:1300:07b2489e"
     },
     {
       "source": "artworks-rva",
@@ -3369,6 +3606,34 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "320 hull st richmond va 23224",
       "id": "makers:artworks-rva:2027-02-26:1800:87b4b134"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-G)",
+      "date": "2027-02-26",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-02-26:1830:5a672efc"
     },
     {
       "source": "cultureworks-comedy",
@@ -3455,18 +3720,48 @@
     {
       "source": "visarts",
       "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
-      "title": "Introduction to the Figure with Tommy Van Auken (Week 8 of 8)",
-      "date": "2027-03-02",
+      "title": "Figure Drawing (TH-H)",
+      "date": "2027-03-04",
+      "startTime": "13:00",
+      "endTime": "15:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Thursday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the TH-A details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "waitlist",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-03-04:1300:468d8ceb"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (F-H)",
+      "date": "2027-03-05",
       "startTime": "18:30",
       "endTime": "21:00",
-      "location": "Visual Arts Center of Richmond",
-      "address": "1812 W Main St, Richmond, VA 23220",
-      "cost": "$300 (8-week series)",
-      "costValue": 300.0,
-      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/138667",
-      "description": "Winter 2027 adult class, intermediate to advanced, taught by Tommy Van Auken. 8 Tuesdays, Jan 12 – Mar 2.",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Friday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the F-A details page; this session's page was not opened.",
       "tags": [
-        "instructed"
+        "figure drawing",
+        "life drawing",
+        "18+"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -3476,7 +3771,7 @@
       "sceneLabel": "Figure Drawing",
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "1812 w main st richmond va 23220",
-      "id": "figure-drawing:visarts:2027-03-02:1830:42a30106"
+      "id": "figure-drawing:visarts:2027-03-05:1830:d1f95d47"
     },
     {
       "source": "richmond-cultureworks",
@@ -3568,6 +3863,34 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "7479 richmond rd williamsburg va 23188",
       "id": "dance:tadams:2027-03-06:1930:2f6cf821"
+    },
+    {
+      "source": "visarts",
+      "sourceUrl": "https://www.visarts.org/classes/?fwp_classes_duration=open-figure-draw-paint",
+      "title": "Figure Drawing (S-D)",
+      "date": "2027-03-07",
+      "startTime": "10:00",
+      "endTime": "12:30",
+      "location": "Drawing East, Visual Arts Center of Richmond",
+      "address": "1812 West Main Street, Richmond, VA 23220",
+      "cost": "$4 session price + $14 required model fee ($18 total; fee seen on another Sunday session)",
+      "costValue": 18,
+      "url": "https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/128459",
+      "description": "Open figure drawing session. Room and fee are taken from the S-B details page; this session's page was not opened.",
+      "tags": [
+        "figure drawing",
+        "life drawing",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null,
+      "scene": "figure-drawing",
+      "sceneLabel": "Figure Drawing",
+      "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
+      "venueKey": "1812 w main st richmond va 23220",
+      "id": "figure-drawing:visarts:2027-03-07:1000:41bef765"
     },
     {
       "source": "rtriangle-drag",
@@ -3686,12 +4009,12 @@
       "date": "2027-04-03",
       "startTime": "10:00",
       "endTime": "16:00",
-      "location": "VMFA Studio School",
+      "location": "Studio School",
       "address": "200 N Arthur Ashe Boulevard, Richmond, VA 23220",
-      "cost": "$95 (Member $80)",
-      "costValue": 95.0,
+      "cost": "Member $80, Adult $95",
+      "costValue": 95,
       "url": "https://www.vmfa.museum/classes/31-figure-drawing-workshop",
-      "description": "Explore drawings of the human form by other artists, then work from a live model to create expressive portraits in charcoal and pencil. Prerequisite: basic drawing skills. Instructor: Amy Smith.",
+      "description": "Explore drawings of the human form by other artists, then work from a live model with instructor guidance to create expressive portraits in charcoal and pencil. Prerequisites: basic drawing skills. Instructor: Amy Smith. One session.",
       "tags": [
         "instructed",
         "nude"
@@ -3704,7 +4027,7 @@
       "sceneLabel": "Figure Drawing",
       "verticalUrl": "https://seanperkins.github.io/rva-figure-drawing/",
       "venueKey": "200 n arthur ashe blvd richmond va 23220",
-      "id": "figure-drawing:vmfa:2027-04-03:1000:e2663347"
+      "id": "figure-drawing:vmfa:2027-04-03:1000:668a4ad5"
     },
     {
       "source": "artworks-rva",

@@ -24,138 +24,335 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:figure-drawing-2027-01-12-1830-visarts-a8411544@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270112T183000
-DTEND;TZID=America/New_York:20270112T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 1 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-03-1300-eventbrite-659c08de@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270103T130000
+DTEND;TZID=America/New_York:20270103T160000
+SUMMARY:Figure Drawing Open Session - January 3\, 2027
+LOCATION:Art Works Inc\, 320 Hull Street\, Richmond\, VA 23224
+DESCRIPTION:Open figure drawing session hosted by RVA Thriving Artists at A
+ rt Works. Bring your own materials and easel. Park on the street or in the
+  lot across the street. Minors may attend unless otherwise noted\, with ID
+  and a parent/guardian permission form.\n\nCost: Donation (pays the model'
+ s fee)\n\nMore info: https://www.eventbrite.com/e/figure-drawing-open-sess
+ ion-january-3-2027-tickets-2006303970183
+URL:https://www.eventbrite.com/e/figure-drawing-open-session-january-3-2027
+ -tickets-2006303970183
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-01-19-1830-visarts-6e191aa9@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270119T183000
-DTEND;TZID=America/New_York:20270119T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 2 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-14-1300-visarts-3b451e35@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270114T130000
+DTEND;TZID=America/New_York:20270114T153000
+SUMMARY:Figure Drawing (TH-A)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Drawing from a live nude model with a studio monitor and no ins
+ truction. Ages 18+\, preregistration required. Listed with Mary Beth Beasl
+ ey.\n\nCost: $4 session price + $14 required model fee ($18 total)\n\nMore
+  info: https://app.amilia.com/store/en/visual-arts-richmond/shop/activitie
+ s/7343197
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
+ 43197
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-01-26-1830-visarts-105415c1@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270126T183000
-DTEND;TZID=America/New_York:20270126T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 3 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-15-1830-visarts-b7582b51@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270115T183000
+DTEND;TZID=America/New_York:20270115T210000
+SUMMARY:Figure Drawing (F-A)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Drawing from a live nude model with a studio monitor and no ins
+ truction. Ages 18+\, preregistration required. Listed with Mary Beth Beasl
+ ey.\n\nCost: $4 session price + $14 required model fee ($18 total)\n\nMore
+  info: https://app.amilia.com/store/en/visual-arts-richmond/shop/activitie
+ s/7343200
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
+ 43200
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-02-02-1830-visarts-f68b924f@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270202T183000
-DTEND;TZID=America/New_York:20270202T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 4 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-17-1000-visarts-bf1b59ae@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270117T100000
+DTEND;TZID=America/New_York:20270117T123000
+SUMMARY:Figure Drawing (S-A)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the S-
+ B details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Sunday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-02-09-1830-visarts-6c722d38@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270209T183000
-DTEND;TZID=America/New_York:20270209T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 5 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-21-1300-visarts-85f24f18@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270121T130000
+DTEND;TZID=America/New_York:20270121T153000
+SUMMARY:Figure Drawing (TH-B)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-02-16-1830-visarts-d27ecca8@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270216T183000
-DTEND;TZID=America/New_York:20270216T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 6 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-22-1830-visarts-147e4384@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270122T183000
+DTEND;TZID=America/New_York:20270122T210000
+SUMMARY:Figure Drawing (F-B)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-02-23-1830-visarts-01c5b0ad@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270223T183000
-DTEND;TZID=America/New_York:20270223T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 7 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-01-28-1300-visarts-6f3da2ff@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270128T130000
+DTEND;TZID=America/New_York:20270128T153000
+SUMMARY:Figure Drawing (TH-C)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-03-02-1830-visarts-cf48f3a8@rva-arts-hub
-DTSTAMP:20261230T080836Z
-DTSTART;TZID=America/New_York:20270302T183000
-DTEND;TZID=America/New_York:20270302T210000
-SUMMARY:Introduction to the Figure with Tommy Van Auken (Week 8 of 8)
-LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
- 220
-DESCRIPTION:Winter 2027 adult class\, intermediate to advanced\, taught by 
- Tommy Van Auken. 8 Tuesdays\, Jan 12 – Mar 2.\n\nCost: $300 (8-week seri
- es)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sho
- p/programs/138667
-URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1386
- 67
+UID:figure-drawing-2027-02-04-1300-visarts-d5397e15@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270204T130000
+DTEND;TZID=America/New_York:20270204T153000
+SUMMARY:Figure Drawing (TH-D)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
 END:VEVENT
 BEGIN:VEVENT
-UID:figure-drawing-2027-04-03-1000-vmfa-be791fb6@rva-arts-hub
-DTSTAMP:20261230T080836Z
+UID:figure-drawing-2027-02-05-1830-visarts-cbaaf9e3@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270205T183000
+DTEND;TZID=America/New_York:20270205T210000
+SUMMARY:Figure Drawing (F-D)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-07-1000-visarts-5e7a713d@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270207T100000
+DTEND;TZID=America/New_York:20270207T123000
+SUMMARY:Figure Drawing (S-B)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session.\n\nCost: $4 session price + $14 re
+ quired model fee ($18 total)\n\nMore info: https://app.amilia.com/store/en
+ /visual-arts-richmond/shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-11-1300-visarts-e1021246@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270211T130000
+DTEND;TZID=America/New_York:20270211T153000
+SUMMARY:Figure Drawing (TH-E)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-12-1830-visarts-171d0920@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270212T183000
+DTEND;TZID=America/New_York:20270212T210000
+SUMMARY:Figure Drawing (F-E)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-18-1300-visarts-c902fa72@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270218T130000
+DTEND;TZID=America/New_York:20270218T153000
+SUMMARY:Figure Drawing (TH-F)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-19-1830-visarts-0ac0090b@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270219T183000
+DTEND;TZID=America/New_York:20270219T210000
+SUMMARY:Figure Drawing (F-F)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-21-1000-visarts-e13ee711@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270221T100000
+DTEND;TZID=America/New_York:20270221T123000
+SUMMARY:Figure Drawing (S-C)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the S-
+ B details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Sunday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-25-1300-visarts-3b819df6@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270225T130000
+DTEND;TZID=America/New_York:20270225T153000
+SUMMARY:Figure Drawing (TH-G)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-02-26-1830-visarts-34ee20d3@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270226T183000
+DTEND;TZID=America/New_York:20270226T210000
+SUMMARY:Figure Drawing (F-G)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-03-04-1300-visarts-27bacaa4@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270304T130000
+DTEND;TZID=America/New_York:20270304T153000
+SUMMARY:Figure Drawing (TH-H)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the TH
+ -A details page\; this session's page was not opened.\n\nCost: $4 session 
+ price + $14 required model fee ($18 total\; fee seen on another Thursday s
+ ession)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond
+ /shop/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-03-05-1830-visarts-aa4ee0d8@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270305T183000
+DTEND;TZID=America/New_York:20270305T210000
+SUMMARY:Figure Drawing (F-H)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the F-
+ A details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Friday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-03-07-1000-visarts-e7a19cb5@rva-arts-hub
+DTSTAMP:20261231T130004Z
+DTSTART;TZID=America/New_York:20270307T100000
+DTEND;TZID=America/New_York:20270307T123000
+SUMMARY:Figure Drawing (S-D)
+LOCATION:Drawing East\, Visual Arts Center of Richmond\, 1812 West Main Str
+ eet\, Richmond\, VA 23220
+DESCRIPTION:Open figure drawing session. Room and fee are taken from the S-
+ B details page\; this session's page was not opened.\n\nCost: $4 session p
+ rice + $14 required model fee ($18 total\; fee seen on another Sunday sess
+ ion)\n\nMore info: https://app.amilia.com/store/en/visual-arts-richmond/sh
+ op/programs/128459
+URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
+ 59
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-drawing-2027-04-03-1000-vmfa-95f0a106@rva-arts-hub
+DTSTAMP:20261231T130004Z
 DTSTART;TZID=America/New_York:20270403T100000
 DTEND;TZID=America/New_York:20270403T160000
 SUMMARY:[31] Figure Drawing Workshop
-LOCATION:VMFA Studio School\, 200 N Arthur Ashe Boulevard\, Richmond\, VA 2
- 3220
+LOCATION:Studio School\, 200 N Arthur Ashe Boulevard\, Richmond\, VA 23220
 DESCRIPTION:Explore drawings of the human form by other artists\, then work
-  from a live model to create expressive portraits in charcoal and pencil. 
- Prerequisite: basic drawing skills. Instructor: Amy Smith.\n\nCost: $95 (M
- ember $80)\n\nMore info: https://www.vmfa.museum/classes/31-figure-drawing
- -workshop
+  from a live model with instructor guidance to create expressive portraits
+  in charcoal and pencil. Prerequisites: basic drawing skills. Instructor: 
+ Amy Smith. One session.\n\nCost: Member $80\, Adult $95\n\nMore info: http
+ s://www.vmfa.museum/classes/31-figure-drawing-workshop
 URL:https://www.vmfa.museum/classes/31-figure-drawing-workshop
 END:VEVENT
 END:VCALENDAR
