@@ -1,53 +1,54 @@
 {
-  "lastUpdated": "2026-12-30T08:07:10Z",
+  "lastUpdated": "2027-01-01T08:12:47Z",
   "sources": [
     {
       "id": "cultureworks-drag",
-      "status": "empty",
-      "eventCount": 0,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     },
     {
       "id": "fallout-rva",
-      "status": "empty",
+      "status": "failed",
       "eventCount": 0,
       "lastSuccessAt": "2026-12-30T08:07:10Z",
-      "quarantined": 0
+      "quarantined": 1,
+      "error": "validation failed"
     },
     {
       "id": "firehouse-drag",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     },
     {
       "id": "gallery5-drag",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     },
     {
       "id": "godfreys-rva",
       "status": "ok",
-      "eventCount": 1,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "eventCount": 2,
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     },
     {
       "id": "host-of-sparrows",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     },
     {
       "id": "rtriangle-drag",
       "status": "ok",
-      "eventCount": 3,
-      "lastSuccessAt": "2026-12-30T08:07:10Z",
+      "eventCount": 39,
+      "lastSuccessAt": "2027-01-01T08:12:47Z",
       "quarantined": 0
     }
   ]

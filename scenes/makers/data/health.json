@@ -1,53 +1,54 @@
 {
-  "lastUpdated": "2026-12-30T08:03:59Z",
+  "lastUpdated": "2027-01-01T08:08:30Z",
   "sources": [
     {
       "id": "1708-gallery",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     },
     {
       "id": "artworks-rva",
       "status": "ok",
-      "eventCount": 9,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "eventCount": 49,
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     },
     {
       "id": "gallery5-galleries",
       "status": "ok",
       "eventCount": 2,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     },
     {
       "id": "poe-museum-events",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     },
     {
       "id": "scrap-rva",
       "status": "ok",
-      "eventCount": 10,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "eventCount": 11,
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     },
     {
       "id": "studio-two-three",
-      "status": "empty",
+      "status": "failed",
       "eventCount": 0,
       "lastSuccessAt": "2026-12-30T08:03:59Z",
-      "quarantined": 0
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
     },
     {
       "id": "visarts-events",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-30T08:03:59Z",
+      "lastSuccessAt": "2027-01-01T08:08:30Z",
       "quarantined": 0
     }
   ]

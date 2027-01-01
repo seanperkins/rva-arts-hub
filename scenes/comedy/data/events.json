@@ -1,22 +1,69 @@
 {
-  "lastUpdated": "2026-12-30T08:01:30Z",
+  "lastUpdated": "2027-01-01T08:05:08Z",
   "events": [
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "Improv Jam",
+      "date": "2027-01-01",
+      "startTime": "18:30",
+      "endTime": "19:30",
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$12 (includes $1 fee)",
+      "costValue": 12,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Featured stand-up set followed by an open improv jam for performers of all experience levels. Ages 18+.",
+      "tags": [
+        "improv",
+        "comedy",
+        "18+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-01-02",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 (child under 12) - $12 (adult), includes fees",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
     {
       "source": "csz-richmond",
       "sourceUrl": "https://cszrichmond.vbotickets.com/events",
       "title": "Whose Late Nite Is It Anyways?",
       "date": "2027-01-02",
       "startTime": "21:00",
-      "endTime": null,
+      "endTime": "22:00",
       "location": "CSz Richmond Theater",
       "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$11.00",
+      "cost": "$11 (includes $1 fee)",
       "costValue": 11,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&s=5eb993a5-8759-4a45-8854-76c89dce1ecb",
-      "description": "",
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Improv parody of a well-known TV improv show, with fast-paced games and a local cast. Ages 18+.",
       "tags": [
+        "improv",
         "comedy",
-        "improv"
+        "18+"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -208,6 +255,29 @@
       "endDate": null
     },
     {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-01-09",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
       "date": "2027-01-09",
       "startTime": "21:00",
       "endTime": "22:30",
@@ -247,16 +317,17 @@
       "title": "A Hole Court",
       "date": "2027-01-09",
       "startTime": "21:00",
-      "endTime": null,
+      "endTime": "22:30",
       "location": "CSz Richmond Theater",
       "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$11.00",
+      "cost": "$11 (includes $1 fee)",
       "costValue": 11,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=219119&s=5eb993a5-8759-4a45-8854-76c89dce1ecb",
-      "description": "",
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=219119&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fully improvised courtroom comedy inspired by the 'Am I the A-Hole?' trend, with the audience as jury. Ages 18+.",
       "tags": [
+        "improv",
         "comedy",
-        "improv"
+        "18+"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -338,10 +409,33 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.bridge9theater.com/shows",
-      "description": "Monthly showcase of Richmond improv teams presenting local improv.",
+      "description": "Monthly night bringing Richmond improv teams together to present locally sourced improv. The listing shows Jan 15 with no year; 2027 is inferred.",
       "tags": [
         "comedy",
         "improv"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-01-16",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -360,10 +454,34 @@
       "cost": "$27.00",
       "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/ryan-conner/",
-      "description": "Stand-up from Ryan Conner, Last Comic Standing top-10 finalist. 21+.",
+      "description": "Stand-up from Virginia-born comedian Ryan Conner. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-01-23",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -382,10 +500,11 @@
       "cost": "$48.00",
       "costValue": 48,
       "url": "https://calendar.richmondcultureworks.org/events/dale-elliott-jr/",
-      "description": "Stand-up comedy at Funny Bone. 21+.",
+      "description": "Stand-up from Jamaican-American comedian and actor Dale Elliott Jr. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -404,10 +523,11 @@
       "cost": "$27.00",
       "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/gareth-reynolds/",
-      "description": "Stand-up comedy at Funny Bone. 21+.",
+      "description": "Stand-up from touring comedian Gareth Reynolds of the podcast The Dollop. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -426,7 +546,7 @@
       "cost": "",
       "costValue": null,
       "url": "https://www.bridge9theater.com/shows",
-      "description": "Fast-paced improv show where an all-star cast turns audience suggestions into short games and scenes.",
+      "description": "Fast-paced improv show with short games and scenes built from audience suggestions. The listing shows Jan 28 with no year; 2027 is inferred.",
       "tags": [
         "comedy",
         "improv"
@@ -448,10 +568,11 @@
       "cost": "$32.00",
       "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/red-grant/",
-      "description": "Stand-up comedy at Funny Bone. Shows Jan 29 at 7:00pm and 9:45pm, Jan 30 at 6:30pm and 9:15pm. 21+.",
+      "description": "Stand-up from comedian and actor Red Grant. Shows Jan 29 at 7:00 and 9:45 PM, and Jan 30 at 6:30 and 9:15 PM. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -483,7 +604,55 @@
         "standup",
         "butterfly_pavilion",
         "funny",
-        "stand_up"
+        "stand_up",
+        "stand-up",
+        "21+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-01-30",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "bridge9-theater",
+      "sourceUrl": "https://www.bridge9theater.com/",
+      "title": "Closing Night",
+      "date": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "location": "Firehouse",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.bridge9theater.com/shows",
+      "description": "A two-act improvised musical based entirely on audience suggestions.",
+      "tags": [
+        "comedy",
+        "improv",
+        "musical"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -502,15 +671,39 @@
       "cost": "$44.00",
       "costValue": 44,
       "url": "https://calendar.richmondcultureworks.org/events/craig-robinson/",
-      "description": "Stand-up comedy at Funny Bone. Multiple showtimes Feb 4-7.",
+      "description": "Stand-up from Craig Robinson of The Office. Shows Feb 4 at 7:00 PM, Feb 5 at 7:00 and 9:45 PM, Feb 6 at 6:30 and 9:15 PM, and Feb 7 at 6:00 PM. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
       "instructor": null,
       "endDate": "2027-02-07"
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-02-06",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "cultureworks-comedy",
@@ -521,14 +714,15 @@
       "endTime": "22:00",
       "location": "Richmond Triangle Players",
       "address": "1300 Altamont Ave, Richmond, VA 23230",
-      "cost": "$15 Student Tickets; $50 Regular Tickets; Pay What You Will Show on March 3 ($5 Minimum)",
-      "costValue": 15,
+      "cost": "$50 regular; $15 student; pay what you will ($5 minimum) on March 3; group discounts available",
+      "costValue": 50,
       "url": "https://calendar.richmondcultureworks.org/events/messy-white-gays/",
-      "description": "Dark comedy play at Richmond Triangle Players, listed under Comedy & Improv.",
+      "description": "Drew Droege's comedic play about a Sunday brunch in Hell's Kitchen hosted by two people who have just murdered their boyfriend. Times shown are for opening night.",
       "tags": [
         "comedy",
         "theatre",
-        "LGBTQIA+"
+        "LGBTQIA+",
+        "pay-what-you-will"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -547,10 +741,64 @@
       "cost": "$32.00",
       "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/rocky-dale-davis/",
-      "description": "Stand-up comedy at Funny Bone.",
+      "description": "Stand-up from Rocky Dale Davis, known for viral videos on TikTok and Instagram. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "date": "2027-02-13",
+      "startTime": "17:30",
+      "endTime": "18:30",
+      "location": "Coalition Theater",
+      "address": "8 W Broad St, Richmond, VA, 23220",
+      "url": "https://rvacomedy.com/show/the-saturday-matinee-8/",
+      "cost": "Free",
+      "source": "coalition-theater",
+      "sourceUrl": "https://rvacomedy.com/upcoming/",
+      "title": "The Saturday Matinee",
+      "costValue": 0.0,
+      "description": "Featuring: Teams from a Hat! The Saturday Matinee is a monthly improv comedy show featuring your favorite local performers and comedy at a reasonable hour. Come catch a show before dinner and be home in your comfiest PJs by bedtime! Each Matinee features long form improv comedy from two ensembles: one preexisting Richmond improv team and one Team from a Hat, made up of a selection of improvisers chosen at random at the previous month’s show. What is long form improv, you ask? Good question! It is theater that is entirely made up on the spot. To your eyes, it will feel like a short play or sketch show. You may even wonder, at times, if the performers are using ideas they came up with beforehand and practiced together. But trust us, none of it is pre-planned. Come witness the magic. Show Time: 5:30 p.m. Entry Fee: Pay What You Wish February Team from a Hat Cast: TBD at the January 9 Saturday Matinee! February Team from a Hat Coach: Michelle Murgia February Featured Team: TBD! (This will be announced along with the February TFAH). Team from a Hat – Rules for Entry Are you an improviser who would like to be on next month’s Team from a Hat? Signing up is easy! All you have to do is come to the Saturday Matinee and throw your name in the Hat. At the end of the show, we will draw eight names to join forces and become next month’s Team from a Hat. To sign up for a Team from a Hat, you must have completed the basic improv curriculum at any comedy theater. If you trained at Coalition, you must have completed the classes through level 301. No other experience is required. Each Team from a Hat is provided a dedicated coach for the month and will have three rehearsals together leading up to that month’s show. Rehearsals will be on Mondays at 7:00 to 9:00 p.m. Members of the current month’s Team from a Hat must wait one month (i.e., to the next show) to put their name back in the Hat. MARCH SHOW INFO: The next Saturday Matinee after this one will take place Saturday, March 13 at 5:30 p.m. Team from a Hat rehearsals for that show will be on February 22, March 1, and March 8. The coach for the March Team from a Hat will be Grace Manno! Producer: Nate Shepherd Graphic Design: Eric Gordon Art: Sterling Frost Questions about the show? Email nate@nateshepherd.com.",
+      "tags": [
+        "coalition",
+        "coalitiontheater",
+        "comedy",
+        "funny",
+        "improv",
+        "live",
+        "local",
+        "matinee",
+        "rva",
+        "rvacomedy"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-02-13",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -569,10 +817,34 @@
       "cost": "$27.00",
       "costValue": 27,
       "url": "https://calendar.richmondcultureworks.org/events/shapel-lacey/",
-      "description": "Stand-up comedy at Funny Bone. Shows at 6:30pm and 9:15pm.",
+      "description": "Stand-up from Los Angeles comedian Shapel Lacey. Shows at 6:30 and 9:15 PM. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-02-20",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -591,10 +863,11 @@
       "cost": "$32.00",
       "costValue": 32,
       "url": "https://calendar.richmondcultureworks.org/events/geoffrey-asmus/",
-      "description": "Stand-up comedy at Funny Bone. Multiple showtimes Feb 26-27.",
+      "description": "Stand-up from Geoffrey Asmus. Shows Feb 26 at 7:00 and 9:45 PM, and Feb 27 at 6:30 and 9:15 PM. 21+.",
       "tags": [
         "comedy",
-        "stand-up"
+        "stand-up",
+        "21+"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -602,23 +875,49 @@
       "endDate": "2027-02-27"
     },
     {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-02-27",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
       "source": "cultureworks-comedy",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "Bianca Del Rio: It Gets Bitter - World Comedy Tour",
+      "title": "Bianca Del Rio: It Gets Bitter – World Comedy Tour",
       "date": "2027-02-28",
       "startTime": "20:00",
       "endTime": null,
-      "location": "Dominion Energy Center",
+      "location": "Dominion Energy Center (Carpenter Theatre)",
       "address": "600 East Grace St, Richmond, VA 23219",
       "cost": "",
       "costValue": null,
       "url": "https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/",
-      "description": "Comedy tour stop at Dominion Energy Center.",
+      "description": "Bianca Del Rio's seventh solo stand-up tour. Ages 16+.",
       "tags": [
-        "comedy"
+        "comedy",
+        "stand-up",
+        "drag",
+        "LGBTQIA+"
       ],
       "status": "confirmed",
-      "registrationStatus": "unknown",
+      "registrationStatus": "available",
       "instructor": null,
       "endDate": null
     },
@@ -645,6 +944,52 @@
         "live",
         "richmond",
         "standup"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-03-06",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "csz-richmond",
+      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
+      "title": "ComedySportz",
+      "date": "2027-03-13",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "CSz Richmond Theater",
+      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
+      "cost": "$7 - $12",
+      "costValue": 7,
+      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
+      "description": "Fast-paced, competitive improv comedy driven by audience suggestions.",
+      "tags": [
+        "improv",
+        "comedy",
+        "ComedySportz"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
