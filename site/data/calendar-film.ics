@@ -24,111 +24,844 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270101T190000
+DTEND;TZID=America/New_York:20270101T210000
+SUMMARY:GODZILLA (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 3m. Doors 6:30 PM\; Mighty Wurlitzer performance bef
+ ore the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-found
+ ation-3179.vivenushop.com/event/godzilla-2014-j5t7wf
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-
+ 2014-j5t7wf
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-02-1000-byrd-theatre-075268d8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T100000
+DTEND;TZID=America/New_York:20270102T120000
+SUMMARY:FROZEN (2013) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-2013-sensory-f
+ riendly-ci4v9f
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-20
+ 13-sensory-friendly-ci4v9f
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-02-1900-byrd-theatre-d5043bd5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T190000
+DTEND;TZID=America/New_York:20270102T210000
+SUMMARY:THE HOBBIT: AN UNEXPECTED JOURNEY (2012)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 49m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-an-unexpected-journey-2012-phvf59
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-an-unexpected-journey-2012-phvf59
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-03-1400-byrd-theatre-5ab24fca@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270103T140000
+DTEND;TZID=America/New_York:20270103T160000
+SUMMARY:WEST SIDE STORY (1961)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Musical romance\, 2h 33m. Doors 1:30 PM\; Wurlitzer performance
+  before the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/west-side-story-1961-36opmc
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/west-side
+ -story-1961-36opmc
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-03-1900-byrd-theatre-3d82b678@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:IN BRUGES (2008)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 48m. Martin McDonagh's hit-man comedy drama. Doors 6:30 
+ PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179
+ .vivenushop.com/event/in-bruges-2008-907stf
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges
+ -2008-907stf
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-06-1900-byrd-theatre-453f7510@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270106T190000
+DTEND;TZID=America/New_York:20270106T210000
+SUMMARY:CRASH (1996)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:NC-17\, 1h 40m. David Cronenberg thriller. Doors 6:30 PM.\n\nCo
+ st: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenush
+ op.com/event/crash-1996-s51lfe
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crash-199
+ 6-s51lfe
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-07-1900-byrd-theatre-657c8138@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270107T190000
+DTEND;TZID=America/New_York:20270107T210000
+SUMMARY:PHANTOM THREAD (2017)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 10m. Paul Thomas Anderson drama. Doors 6:30 PM.\n\nCost:
+  $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.
+ com/event/phantom-thread-2017-43g2j9
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-t
+ hread-2017-43g2j9
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-08-1900-byrd-theatre-8afec027@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T190000
+DTEND;TZID=America/New_York:20270108T210000
+SUMMARY:PACIFIC RIM (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 11m. Guillermo del Toro's robots-versus-monsters fil
+ m. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/pacific-rim-2013-xlarks
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pacific-r
+ im-2013-xlarks
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-09-1000-byrd-theatre-3c3f589b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T100000
+DTEND;TZID=America/New_York:20270109T120000
+SUMMARY:HAPPY FEET (2006)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 48m. Animated family film. Doors 9:30 AM.\n\nCost: $6.3
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/happy-feet-2006-mad7ej
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-fee
+ t-2006-mad7ej
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-09-1900-byrd-theatre-30ebab9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T190000
+DTEND;TZID=America/New_York:20270109T210000
+SUMMARY:THE HOBBIT: THE DESOLATION OF SMAUG (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 41m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-the-desolation-of-smaug-2013-dwt5hr
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-the-desolation-of-smaug-2013-dwt5hr
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T130000
 DTEND;TZID=America/New_York:20270110T160000
 SUMMARY:Film | Van Gogh
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:Maurice Pialat's 1991 portrait of Vincent van Gogh in his final
-  70 days in Auvers-sur-Oise (158 mins\; rated R). Presented with the exhib
- ition The Impressionist Revolution.\n\nCost: Member $5\; General Admission
-  $8\n\nMore info: https://www.vmfa.museum/events/film-van-gogh
-URL:https://www.vmfa.museum/events/film-van-gogh
+DESCRIPTION:Screening of Maurice Pialat's portrait of Vincent van Gogh's fi
+ nal 70 days in Auvers-sur-Oise (1991\, 158 mins\, rated R). Presented in c
+ onjunction with the exhibition The Impressionist Revolution: Monet to Mati
+ sse from the Dallas Museum of Art.\n\nCost: Member $5\, General Admission 
+ $8\n\nMore info: https://reservations.vmfa.museum/state/Info.aspx?Activity
+ ID=8264
+URL:https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8264
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-10-1400-byrd-theatre-ee954463@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270110T140000
+DTEND;TZID=America/New_York:20270110T160000
+SUMMARY:THE MUPPET MOVIE (1979)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 37m. Family comedy. Doors 1:30 PM.\n\nCost: $10.43\n\nMo
+ re info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the
+ -muppet-movie-1979-gt9bgz
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-muppe
+ t-movie-1979-gt9bgz
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-10-1900-byrd-theatre-7404dd36@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:SNATCH (2000)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 43m. Guy Ritchie crime comedy. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/snatch-2000-ikqh0f
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/snatch-20
+ 00-ikqh0f
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270111T190000
 DTEND;TZID=America/New_York:20270111T210000
 SUMMARY:SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Documentary (NR\, 1h 19m) about the Brownsburg\, Virginia commu
- nity and its residents' reflections on race\, slavery\, faith and regenera
- tion. Doors open 6:30 PM\, with a Mighty Wurlitzer performance before the 
- film.\n\nCost: Tickets start at $10.43\n\nMore info: https://the-byrd-thea
- tre-foundation-3179.vivenushop.com/event/scene-in-virginia-the-brownsburg-
- conversations-xsi5pn
+DESCRIPTION:Documentary\, 1h 19m\, on residents of Brownsburg\, Virginia re
+ flecting on race\, faith and community. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/s
+ cene-in-virginia-the-brownsburg-conversations-xsi5pn
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-
  virginia-the-brownsburg-conversations-xsi5pn
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270113T190000
 DTEND;TZID=America/New_York:20270113T210000
 SUMMARY:THE DAYTRIPPERS (1996)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Comedy-drama (R\, 1h 27m) directed by Greg Mottola. A family pi
- les into a station wagon to confront Eliza's husband after she finds a mys
- terious love note. Doors open 6:30 PM\, with a Mighty Wurlitzer performanc
- e before the film.\n\nCost: Tickets start at $10.43\n\nMore info: https://
- the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996
- -2skvo6
+DESCRIPTION:R\, 1h 27m. Greg Mottola comedy drama. Doors 6:30 PM.\n\nCost: 
+ $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.c
+ om/event/the-daytrippers-1996-2skvo6
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytr
  ippers-1996-2skvo6
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-14-1900-byrd-theatre-a4cf0d42@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270114T190000
+DTEND;TZID=America/New_York:20270114T210000
+SUMMARY:MAGNOLIA (1999)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 3h 9m. Paul Thomas Anderson drama. Doors 6:30 PM.\n\nCost: 
+ $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.c
+ om/event/magnolia-1999-kxkmhb
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-
+ 1999-kxkmhb
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T210000
 SUMMARY:James River Short Films Showcase
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:James River Film Society's short film competition\, presented s
- ince 1994. Finalist films of 20 minutes or less are screened\, guest judge
-  Todd Raviotta divides a $3\,000 award\, and the audience picks its favori
- tes.\n\nCost: Free\n\nMore info: https://www.vmfa.museum/events/james-rive
- r-short-films-showcase
+DESCRIPTION:Competition presented by the James River Film Society\, screeni
+ ng finalist films of 20 minutes or less. Guest judge Todd Raviotta divides
+  a $3\,000 award among the winners\, and the audience chooses its favorite
+ s. The listing points to jamesriverfilm.org for schedule and tickets.\n\nC
+ ost: Free\n\nMore info: https://www.vmfa.museum/events/james-river-short-f
+ ilms-showcase
 URL:https://www.vmfa.museum/events/james-river-short-films-showcase
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:film-2027-01-15-1830-james-river-film-46dd9508@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T203000
 SUMMARY:James River Short Film Showcase Finalists Awards Screening
-LOCATION:Virginia Museum of Fine Arts\, Leslie Cheek Theater\, Richmond\, V
- A
-DESCRIPTION:Finalists Awards Screening for the James River Film Society's s
- hort film competition. Awards Judge: Todd Raviotta\, Filmmaker and Educato
- r.\n\nCost: Admission $8 / VMFA members $5 (tickets at door & in advance)\
- n\nMore info: https://www.jamesriverfilm.org/
-URL:https://www.jamesriverfilm.org/
+LOCATION:Leslie Cheek Theater\, Virginia Museum of Fine Arts (VMFA)\, Richm
+ ond\, VA
+DESCRIPTION:Finalists awards screening presented by the James River Film So
+ ciety. Awards judge: Todd Raviotta\, filmmaker and educator.\n\nCost: $8 /
+  VMFA members $5 (tickets at door & in advance)\n\nMore info: https://www.
+ jamesriverfilm.org/blog/join-us
+URL:https://www.jamesriverfilm.org/blog/join-us
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-15-1900-byrd-theatre-6c005eda@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270115T190000
+DTEND;TZID=America/New_York:20270115T210000
+SUMMARY:JURASSIC PARK (1993)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 7m. Steven Spielberg adventure. Doors 6:30 PM.\n\nCo
+ st: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenush
+ op.com/event/jurassic-park-1993-vv7kvh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/jurassic-
+ park-1993-vv7kvh
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-16-1000-byrd-theatre-d4d4e7f5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270116T100000
+DTEND;TZID=America/New_York:20270116T120000
+SUMMARY:HAPPY FEET (2006) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/happy-feet-2006-senso
+ ry-friendly-5m336d
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-fee
+ t-2006-sensory-friendly-5m336d
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-16-1900-byrd-theatre-df381a1d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270116T190000
+DTEND;TZID=America/New_York:20270116T210000
+SUMMARY:THE HOBBIT: THE BATTLE OF THE FIVE ARMIES (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 24m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-the-battle-of-the-five-armies-2014-am
+ 8mm5
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-the-battle-of-the-five-armies-2014-am8mm5
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-17-1400-byrd-theatre-47dcc6d4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270117T140000
+DTEND;TZID=America/New_York:20270117T160000
+SUMMARY:MOULIN ROUGE! (2001)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 8m. Baz Luhrmann musical romance. Doors 1:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/moulin-rouge-2001-eai4ni
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/moulin-ro
+ uge-2001-eai4ni
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-17-1900-byrd-theatre-3c48d100@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270117T190000
+DTEND;TZID=America/New_York:20270117T210000
+SUMMARY:BURN AFTER READING (2008)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 36m. Coen brothers comedy. Doors 6:30 PM.\n\nCost: $10.4
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/burn-after-reading-2008-bdaw1h
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/burn-afte
+ r-reading-2008-bdaw1h
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-20-1900-byrd-theatre-4ce68023@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270120T190000
+DTEND;TZID=America/New_York:20270120T210000
+SUMMARY:SPY KIDS (2001)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 28m. Robert Rodriguez family adventure. Doors 6:30 PM.\
+ n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viv
+ enushop.com/event/spy-kids-2001-7od3nz
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/spy-kids-
+ 2001-7od3nz
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270121T180000
 DTEND;TZID=America/New_York:20270121T190000
 SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:Screening of the documentary Have You Seen My Gods? about the s
- earch for stolen gods of Kathmandu\, followed by a Q&A with director Amita
- bh Joshi and producer Bibhakar Shakya. Open to Friends Circle level member
- s and above\, in person and via Zoom.\n\nCost: Member Free\n\nMore info: h
- ttps://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screeni
- ng-conversation
-URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
- eening-conversation
+DESCRIPTION:Members-only screening of a documentary about the search for st
+ olen sacred statues of Kathmandu\, followed by a conversation and Q&A with
+  director Amitabh Joshi and producer Bibhakar Shakya. Open to members at t
+ he Friends Circle level and above\, in person or via Zoom. The page lists 
+ 6–7 pm\, although it describes a roughly one-hour film plus a 30-minute 
+ Q&A.\n\nCost: Member Free (members at Friends Circle level and above)\n\nM
+ ore info: https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238
+URL:https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-21-1900-byrd-theatre-2b19ecae@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270121T190000
+DTEND;TZID=America/New_York:20270121T210000
+SUMMARY:PUNCH-DRUNK LOVE (2002)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 36m. Paul Thomas Anderson romantic comedy drama. Doors 6
+ :30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/punch-drunk-love-2002-37en78
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-dru
+ nk-love-2002-37en78
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-22-1900-byrd-theatre-ba08480f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270122T190000
+DTEND;TZID=America/New_York:20270122T210000
+SUMMARY:TREMORS (1990)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 36m. Creature horror comedy. Doors 6:30 PM.\n\nCost:
+  $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.
+ com/event/tremors-1990-072tzh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/tremors-1
+ 990-072tzh
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-23-1000-byrd-theatre-fee6724e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T100000
+DTEND;TZID=America/New_York:20270123T120000
+SUMMARY:FROZEN II (2019)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 43m. Animated family film. Doors 9:30 AM.\n\nCost: $6.3
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/frozen-ii-2019-fi4ger
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii
+ -2019-fi4ger
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-23-1840-byrd-theatre-ee445956@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T184000
+DTEND;TZID=America/New_York:20270123T204000
+SUMMARY:DOUBLE FEATURE: THE ROOM + BEST OF FRIENDS HOSTED BY GREG SESTERO
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Hosted by Greg Sestero. Doors 6:00 PM\, live script reading 6:4
+ 0 PM\, The Room 7:00 PM\, world premiere of Best of Friends 10:00 PM.\n\nC
+ ost: $26.83\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenus
+ hop.com/event/the-room-best-of-friends-hosted-by-greg-sestero-u3hp85
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-room-
+ best-of-friends-hosted-by-greg-sestero-u3hp85
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-23-2200-byrd-theatre-cfa9aa3b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T220000
+DTEND;TZID=America/New_York:20270124T000000
+SUMMARY:BEST OF FRIENDS (2017) HOSTED BY GREG SESTERO
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:World premiere of a 10th anniversary cut\, hosted by Greg Seste
+ ro. Doors 9:15 PM.\n\nCost: $16.58\n\nMore info: https://the-byrd-theatre-
+ foundation-3179.vivenushop.com/event/best-of-friends-hosted-by-greg-sester
+ o-5wpyvd
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/best-of-f
+ riends-hosted-by-greg-sestero-5wpyvd
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-24-1400-byrd-theatre-94bdac9e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270124T140000
+DTEND;TZID=America/New_York:20270124T160000
+SUMMARY:CABARET (1972)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 4m. Bob Fosse musical. Doors 1:30 PM.\n\nCost: $10.43\n
+ \nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event
+ /cabaret-1972-m1wmkd
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/cabaret-1
+ 972-m1wmkd
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-24-1900-byrd-theatre-827ae2b4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270124T190000
+DTEND;TZID=America/New_York:20270124T210000
+SUMMARY:GAME NIGHT (2018)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 40m. Mystery comedy. Doors 6:30 PM.\n\nCost: $10.43\n\nM
+ ore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/ga
+ me-night-2018-tbt1fk
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/game-nigh
+ t-2018-tbt1fk
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-27-1900-byrd-theatre-53c514ed@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270127T190000
+DTEND;TZID=America/New_York:20270127T210000
+SUMMARY:CLAYFACE (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 49m. Horror thriller. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/c
+ layface-2026-t57qli
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/clayface-
+ 2026-t57qli
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-28-1900-byrd-theatre-10400c9d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270128T190000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:YOU CAN SEE EVERYTHING (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 55m. Documentary following Elizabeth Holmes before priso
+ n. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-s
+ ee-everything-2026-wlax5u
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-29-1900-byrd-theatre-13315209@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270129T190000
+DTEND;TZID=America/New_York:20270129T210000
+SUMMARY:THE HUNGER GAMES: SUNRISE ON THE REAPING (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 39m. Hunger Games prequel. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-hunger-games-sunrise-on-the-reaping-2026-n6637g
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hunge
+ r-games-sunrise-on-the-reaping-2026-n6637g
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-30-1000-byrd-theatre-564d3673@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270130T100000
+DTEND;TZID=America/New_York:20270130T120000
+SUMMARY:FROZEN II (2019) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii-2019-sensor
+ y-friendly-5pdlhw
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii
+ -2019-sensory-friendly-5pdlhw
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-30-1900-byrd-theatre-1baf0653@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270130T190000
+DTEND;TZID=America/New_York:20270130T210000
+SUMMARY:COYOTE VS. ACME (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 43m. Comedy in which Wile E. Coyote sues Acme. Doors 6:
+ 30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3
+ 179.vivenushop.com/event/coyote-vs-acme-2026-vay3k1
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/coyote-vs
+ -acme-2026-vay3k1
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-31-1400-byrd-theatre-0f943aa8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T140000
+DTEND;TZID=America/New_York:20270131T160000
+SUMMARY:CHICAGO (2002)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 53m. Musical crime comedy. Doors 1:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/chicago-2002-n3sib2
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/chicago-2
+ 002-n3sib2
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-31-1900-byrd-theatre-edef588f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T190000
+DTEND;TZID=America/New_York:20270131T210000
+SUMMARY:WILD HORSE NINE (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 57m. Martin McDonagh comedy thriller. Doors 6:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/wild-horse-nine-2026-f9ya27
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-hors
+ e-nine-2026-f9ya27
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-03-1900-byrd-theatre-1c67a496@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270203T190000
+DTEND;TZID=America/New_York:20270203T210000
+SUMMARY:AMERICAN GIGILO (1980)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 57m. Paul Schrader's American Gigolo. Doors 6:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/american-gigilo-1980-k7xxsq
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/american-
+ gigilo-1980-k7xxsq
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-04-1900-byrd-theatre-ec897731@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270204T190000
+DTEND;TZID=America/New_York:20270204T210000
+SUMMARY:THE SILENCE OF THE LAMBS (1991)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 59m. Jonathan Demme thriller. Doors 6:30 PM.\n\nCost: $1
+ 0.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com
+ /event/the-silence-of-the-lambs-1991-rzbbtj
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-silen
+ ce-of-the-lambs-1991-rzbbtj
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-05-1900-byrd-theatre-bc5a1dc0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270205T190000
+DTEND;TZID=America/New_York:20270205T210000
+SUMMARY:12 YEARS A SLAVE (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 14m. Steve McQueen historical drama. Doors 6:30 PM.\n\nC
+ ost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenus
+ hop.com/event/12-years-a-slave-2013-7ksa2n
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/12-years-
+ a-slave-2013-7ksa2n
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-06-1000-byrd-theatre-60c9ee28@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270206T100000
+DTEND;TZID=America/New_York:20270206T120000
+SUMMARY:ALADDIN (1992)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 31m. Animated family film. Doors 9:30 AM.\n\nCost: $6.33
+ \n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/eve
+ nt/aladdin-1992-y7dmm0
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1
+ 992-y7dmm0
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-06-1900-byrd-theatre-c656e5d0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270206T190000
+DTEND;TZID=America/New_York:20270206T210000
+SUMMARY:THE WIZARD OF OZ (1939)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 42m. Classic fantasy. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/t
+ he-wizard-of-oz-1939-m95cd7
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-wizar
+ d-of-oz-1939-m95cd7
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-07-1400-byrd-theatre-be23da9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270207T140000
+DTEND;TZID=America/New_York:20270207T160000
+SUMMARY:JULIUS CEASAR (1953)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:MGM's Julius Caesar\, 2h 1m. Doors 1:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/j
+ ulius-ceasar-1953-isase2
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/julius-ce
+ asar-1953-isase2
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-07-1900-byrd-theatre-da1d4974@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270207T190000
+DTEND;TZID=America/New_York:20270207T210000
+SUMMARY:PRETTY WOMAN (1990)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h. Romantic comedy. Doors 6:30 PM.\n\nCost: $10.43\n\nMore
+  info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/prett
+ y-woman-1990-f6u9c8
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pretty-wo
+ man-1990-f6u9c8
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270209T130000
 DTEND;TZID=America/New_York:20270214T170000
 SUMMARY:Tony Cokes Film Screening: Face Value Series
 LOCATION:ICA Auditorium\, Institute for Contemporary Art at VCU\, 601 W Bro
  ad St\, Richmond\, VA 23220
-DESCRIPTION:The ICA Auditorium presents Tony Cokes's Face Value series\, wh
- ich layers text\, music\, and appropriated imagery to reveal how racial id
- entity is produced and circulated through media and popular culture. Scree
- nings run Feb 9–14\, 1–5 PM daily.\n\nCost: Free and open to the publi
- c\n\nMore info: https://icavcu.org/events/tony-cokes-film-screening-face-v
- alue-series/
+DESCRIPTION:Screenings February 9–14\, 1–5 PM. Tony Cokes's Face Value 
+ series layers text\, music\, and appropriated imagery to examine how racia
+ l identity is produced and circulated through media and popular culture.\n
+ \nCost: Free and open to the public\n\nMore info: https://icavcu.org/event
+ s/tony-cokes-film-screening-face-value-series/
 URL:https://icavcu.org/events/tony-cokes-film-screening-face-value-series/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-10-1900-byrd-theatre-df8eea58@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270210T190000
+DTEND;TZID=America/New_York:20270210T210000
+SUMMARY:THELMA & LOUISE (1991)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 10m. Ridley Scott drama. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/thelma-louise-1991-ecy5lk
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/thelma-lo
+ uise-1991-ecy5lk
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-11-1900-byrd-theatre-cc5fff41@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270211T190000
+DTEND;TZID=America/New_York:20270211T210000
+SUMMARY:THE RITE (2011)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 54m. Exorcism thriller. Doors 6:30 PM.\n\nCost: $10.
+ 43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/e
+ vent/the-rite-2011-xlmg4q
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-rite-
+ 2011-xlmg4q
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-12-1900-byrd-theatre-bfd4380e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270212T190000
+DTEND;TZID=America/New_York:20270212T210000
+SUMMARY:SELMA (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 8m. Ava DuVernay historical drama. Doors 6:30 PM.\n\
+ nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viven
+ ushop.com/event/selma-2014-29deyh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/selma-201
+ 4-29deyh
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-13-1000-byrd-theatre-49f9199c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T100000
+DTEND;TZID=America/New_York:20270213T120000
+SUMMARY:ALADDIN (1992) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G. Sensory friendly screening with lights on and sound turned d
+ own\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://th
+ e-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1992-sensory-f
+ riendly-7ql5gi
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1
+ 992-sensory-friendly-7ql5gi
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-13-1900-byrd-theatre-1a5ae7b7@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T190000
+DTEND;TZID=America/New_York:20270213T210000
+SUMMARY:WICKED (2024)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 42m. Musical fantasy. Doors 6:30 PM.\n\nCost: $10.43\n\
+ nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/
+ wicked-2024-hrxnh1
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-20
+ 24-hrxnh1
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-14-1400-byrd-theatre-37b9316c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270214T140000
+DTEND;TZID=America/New_York:20270214T160000
+SUMMARY:THE TAMING OF THE SHREW (1967)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Franco Zeffirelli comedy\, 1h 57m. Doors 1:30 PM.\n\nCost: $10.
+ 43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/e
+ vent/the-taming-of-the-shrew-1967-fswlin
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-tamin
+ g-of-the-shrew-1967-fswlin
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-14-1900-byrd-theatre-fa7509cc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270214T190000
+DTEND;TZID=America/New_York:20270214T210000
+SUMMARY:THE PRINCESS BRIDE (1987)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 39m. Fantasy romantic comedy. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-princess-bride-1987-almj6t
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-bride-1987-almj6t
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-17-1900-byrd-theatre-ee9020b8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270217T190000
+DTEND;TZID=America/New_York:20270217T210000
+SUMMARY:I LOVE BOOSTERS (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 53m. Boots Riley comedy. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/i-love-boosters-2026-90w0ro
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/i-love-bo
+ osters-2026-90w0ro
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-18-1900-byrd-theatre-93bb627c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270218T190000
+DTEND;TZID=America/New_York:20270218T210000
+SUMMARY:THE FATHER (2020)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 37m. Florian Zeller drama. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-father-2020-18oaeb
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-fathe
+ r-2020-18oaeb
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-19-1900-byrd-theatre-d4361c77@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270219T190000
+DTEND;TZID=America/New_York:20270219T210000
+SUMMARY:JUDAS AND THE BLACK MESSIAH (2021)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 5m. Historical drama about Fred Hampton. Doors 6:30 PM.\
+ n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viv
+ enushop.com/event/judas-and-the-black-messiah-2021-qbgyts
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/judas-and
+ -the-black-messiah-2021-qbgyts
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-20-1000-byrd-theatre-970c2dfe@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T100000
+DTEND;TZID=America/New_York:20270220T120000
+SUMMARY:THE PRINCESS AND THE FROG (2009)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 38m. Animated family film. Doors 9:30 AM.\n\nCost: $6.33
+ \n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/eve
+ nt/the-princess-and-the-frog-2009-uq74bs
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-and-the-frog-2009-uq74bs
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-20-1900-byrd-theatre-c3d4399f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T190000
+DTEND;TZID=America/New_York:20270220T210000
+SUMMARY:WICKED: FOR GOOD (2025)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 17m. Musical fantasy sequel. Doors 6:30 PM.\n\nCost: $1
+ 0.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com
+ /event/wicked-for-good-2025-es342o
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-fo
+ r-good-2025-es342o
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-21-1400-byrd-theatre-76e831ca@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T140000
+DTEND;TZID=America/New_York:20270221T160000
+SUMMARY:HAMLET (1948)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Laurence Olivier's Hamlet\, 2h 33m. Doors 1:30 PM.\n\nCost: $10
+ .43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/
+ event/hamlet-1948-zjtoyx
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/hamlet-19
+ 48-zjtoyx
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-21-1900-byrd-theatre-cf6235df@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T190000
+DTEND;TZID=America/New_York:20270221T210000
+SUMMARY:CRAZY RICH ASIANS (2018)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 1m. Romantic comedy. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/crazy-rich-asians-2018-d1xw2p
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crazy-ric
+ h-asians-2018-d1xw2p
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-27-1000-byrd-theatre-15d977e4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270227T100000
+DTEND;TZID=America/New_York:20270227T120000
+SUMMARY:THE PRINCESS AND THE FROG (2009) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G. Sensory friendly screening with lights on and sound turned d
+ own\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://th
+ e-byrd-theatre-foundation-3179.vivenushop.com/event/the-princess-and-the-f
+ rog-2009-sensory-friendly-8c6o5t
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-and-the-frog-2009-sensory-friendly-8c6o5t
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-28-1400-byrd-theatre-832216ed@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T140000
+DTEND;TZID=America/New_York:20270228T160000
+SUMMARY:MACBETH (1971)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 21m. Roman Polanski's Macbeth. Doors 1:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/macbeth-1971-ffqw1d
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/macbeth-1
+ 971-ffqw1d
 END:VEVENT
 END:VCALENDAR

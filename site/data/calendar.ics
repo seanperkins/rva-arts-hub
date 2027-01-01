@@ -24,34 +24,36 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:drag-circus-2026-12-31-0000-godfreys-rva-e67b29e7@rva-arts-hub
-DTSTAMP:20261231T130004Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Goodbye 2026… Hello\, Gorgeous! (New Year's Eve at Godfreys)
-LOCATION:Godfreys\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Instagram post on the Nightlife page: 'Richmond\, let's send 20
- 26 out with a bang! Join us this Thursday\, December 31st'. The rest of th
- e post was truncated. The page lists nightly drag shows with DJs and danci
- ng.\n\nMore info: https://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
+UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270101T183000
+DTEND;TZID=America/New_York:20270101T193000
+SUMMARY:Improv Jam
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Featured stand-up set followed by an open improv jam for perfor
+ mers of all experience levels. Ages 18+.\n\nCost: $12 (includes $1 fee)\n\
+ nMore info: https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=7391
+ 47b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=739147b2-8d9f
+ -4b88-9790-eb5d29ca2307
 END:VEVENT
 BEGIN:VEVENT
-UID:dance-2026-12-31-1930-rigbysjig-19e37a3d@rva-arts-hub
-DTSTAMP:20261231T130004Z
-DTSTART;TZID=America/New_York:20261231T193000
-DTEND;TZID=America/New_York:20261231T210000
-SUMMARY:$5 Dance Party
-LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
- nia 23060
-DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
- Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com
- /pages/calendar.php
-URL:https://rigbysjig.com/pages/calendar.php
+UID:film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270101T190000
+DTEND;TZID=America/New_York:20270101T210000
+SUMMARY:GODZILLA (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 3m. Doors 6:30 PM\; Mighty Wurlitzer performance bef
+ ore the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-found
+ ation-3179.vivenushop.com/event/godzilla-2014-j5t7wf
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-
+ 2014-j5t7wf
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-01-2030-rvadance-fridays-b55ef226@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270101T203000
 DTEND;TZID=America/New_York:20270102T000000
 SUMMARY:RVA Dance Studio LLC
@@ -64,8 +66,79 @@ DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
 URL:https://www.rvadance.net/fridays
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270101T231500
+DTEND;TZID=America/New_York:20270102T011500
+SUMMARY:Freaky Friday Drag Show at Godfrey's
+LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
+DESCRIPTION:Alvion Arnell Davenport hosts a drag show featuring Mr. Godfrey
+ 's Zyon Starr and Monica Ova King\, with DJ Ricky Rick. Happy hour at 8PM\
+ , drag show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, $7 after\n\nMore 
+ info: https://godfreysva.com/nightlife/
+URL:https://godfreysva.com/nightlife/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270104
+SUMMARY:The Green Light: A Gatsby Holiday Speakeasy
+LOCATION:5th Wall Theatre\, 300 E Broad St\, Richmond\, VA 23220
+DESCRIPTION:Jazz Age speakeasy with a live holiday cabaret by a rotating co
+ mpany of Richmond singers with piano. The run began December 3\, 2026 and 
+ plays Tuesday through Sunday evenings.\n\nCost: Reserved seating and cabar
+ et tables from $10 (price range $10 - $25)\n\nMore info: https://calendar.
+ richmondcultureworks.org/events/the-green-light-a-gatsby-holiday-speakeasy
+ /
+URL:https://calendar.richmondcultureworks.org/events/the-green-light-a-gats
+ by-holiday-speakeasy/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-02-1000-byrd-theatre-075268d8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T100000
+DTEND;TZID=America/New_York:20270102T120000
+SUMMARY:FROZEN (2013) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-2013-sensory-f
+ riendly-ci4v9f
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-20
+ 13-sensory-friendly-ci4v9f
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-02-1900-csz-richmond-9d544ac2@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T190000
+DTEND;TZID=America/New_York:20270102T203000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 (child under 12) - $12 (adult)\, includes fees\n\nMore
+  info: https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8
+ d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-02-1900-byrd-theatre-d5043bd5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T190000
+DTEND;TZID=America/New_York:20270102T210000
+SUMMARY:THE HOBBIT: AN UNEXPECTED JOURNEY (2012)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 49m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-an-unexpected-journey-2012-phvf59
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-an-unexpected-journey-2012-phvf59
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-02-1930-tadams-db5b4da2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 1/2/2027
@@ -82,7 +155,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-1-2
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-1930-tadams-d72a51a4@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -100,7 +173,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-1930-tadams-d4a0556c@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 3/6/2027
@@ -118,7 +191,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-02-2030-rvadance-saturdays-ce8bc8c1@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270102T203000
 DTEND;TZID=America/New_York:20270103T000000
 SUMMARY:RVA Dance Studio LLC
@@ -133,20 +206,35 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-02-2100-csz-richmond-4bc57956@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270102T210000
-DTEND;TZID=America/New_York:20270102T230000
+DTEND;TZID=America/New_York:20270102T220000
 SUMMARY:Whose Late Nite Is It Anyways?
 LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
   23294
-DESCRIPTION:Cost: $11.00\n\nMore info: https://plugin.vbotickets.com/v5.0/e
- vent.asp?eid=219111&s=5eb993a5-8759-4a45-8854-76c89dce1ecb
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&s=5eb993a5-8759
- -4a45-8854-76c89dce1ecb
+DESCRIPTION:Improv parody of a well-known TV improv show\, with fast-paced 
+ games and a local cast. Ages 18+.\n\nCost: $11 (includes $1 fee)\n\nMore i
+ nfo: https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&s=739147b2-8d
+ 9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=219111&s=739147b2-8d9f
+ -4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-02-2315-godfreys-rva-3a6dc5c0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T231500
+DTEND;TZID=America/New_York:20270103T011500
+SUMMARY:First Saturday of 2027 Cabaret Show at Godfrey's
+LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
+DESCRIPTION:Cabaret show hosted by Alvion Arnell Davenport\, featuring Moni
+ ca Ova King and Mr. Godfrey's Zyon Starr\, followed by dancing with DJ EXO
+ O. Happy hour at 8PM\, show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, o
+ nly $5 after\n\nMore info: https://godfreysva.com/nightlife/
+URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-03-1300-eventbrite-659c08de@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T130000
 DTEND;TZID=America/New_York:20270103T160000
 SUMMARY:Figure Drawing Open Session - January 3\, 2027
@@ -161,8 +249,21 @@ URL:https://www.eventbrite.com/e/figure-drawing-open-session-january-3-2027
  -tickets-2006303970183
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-03-1400-byrd-theatre-5ab24fca@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270103T140000
+DTEND;TZID=America/New_York:20270103T160000
+SUMMARY:WEST SIDE STORY (1961)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Musical romance\, 2h 33m. Doors 1:30 PM\; Wurlitzer performance
+  before the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/west-side-story-1961-36opmc
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/west-side
+ -story-1961-36opmc
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-62e15eaa@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -176,7 +277,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-dd4cd501@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -190,7 +291,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-919d9ead@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -203,7 +304,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1800-dancespace-61b8b020@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -216,8 +317,21 @@ URL:https://sites.google.com/view/thedancespace/home
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-03-1900-byrd-theatre-3d82b678@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:IN BRUGES (2008)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 48m. Martin McDonagh's hit-man comedy drama. Doors 6:30 
+ PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179
+ .vivenushop.com/event/in-bruges-2008-907stf
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges
+ -2008-907stf
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-00e2404a@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -231,7 +345,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-7854011d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -245,7 +359,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-6be0ff84@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -259,7 +373,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-03-1900-dancespace-75f7ea5a@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -273,7 +387,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-04-2015-rvaswing-78d507fc@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270104T201500
 DTEND;TZID=America/New_York:20270104T221500
 SUMMARY:Collegiate Shag
@@ -287,7 +401,7 @@ URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-05-1800-rvaswing-abb84082@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270105T180000
 DTEND;TZID=America/New_York:20270105T200000
 SUMMARY:Intro to Jazz Dance
@@ -301,7 +415,7 @@ URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-05-1900-rvaswing-c6d8f0b1@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270105T190000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
@@ -316,8 +430,21 @@ DESCRIPTION:Lindy 3: Improver Topics 4 week intermediate series Tuesdays at
 URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-06-1900-byrd-theatre-453f7510@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270106T190000
+DTEND;TZID=America/New_York:20270106T210000
+SUMMARY:CRASH (1996)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:NC-17\, 1h 40m. David Cronenberg thriller. Doors 6:30 PM.\n\nCo
+ st: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenush
+ op.com/event/crash-1996-s51lfe
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crash-199
+ 6-s51lfe
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-06-2300-parkrva-line-7e7a552b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270106T230000
 DTEND;TZID=America/New_York:20270107T010000
 SUMMARY:Line Dancing
@@ -330,20 +457,33 @@ URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-07-1800-scrap-rva-98b7c579@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
-SUMMARY:Collage a Vision Board 1/7
+SUMMARY:Collage a Vision Board
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Adults-only (21+) evening of collage to create a personalized v
- ision board. Materials provided\; BYO beverage.\n\nCost: $25\n\nMore info:
-  https://events.humanitix.com/collage-a-vision-board-1-7
+DESCRIPTION:Adults-only evening making a personalized vision board from col
+ lage materials. Ages 21+\, BYO beverage.\n\nCost: $25 per ticket\n\nMore i
+ nfo: https://events.humanitix.com/collage-a-vision-board-1-7
 URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-07-1900-byrd-theatre-657c8138@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270107T190000
+DTEND;TZID=America/New_York:20270107T210000
+SUMMARY:PHANTOM THREAD (2017)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 10m. Paul Thomas Anderson drama. Doors 6:30 PM.\n\nCost:
+  $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.
+ com/event/phantom-thread-2017-43g2j9
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-t
+ hread-2017-43g2j9
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-07-1930-coalition-theater-9d596e03@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T193000
 DTEND;TZID=America/New_York:20270107T203000
 SUMMARY:House Special: My Gentleman Caller & Beautiful Numbers
@@ -363,7 +503,7 @@ URL:https://rvacomedy.com/show/house-special-my-gentleman-caller-beautiful-
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-07-1930-rigbysjig-8d312182@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T193000
 DTEND;TZID=America/New_York:20270107T210000
 SUMMARY:$5 Dance Party
@@ -376,7 +516,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-07-2015-rvaswing-5f8a62c1@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T201500
 DTEND;TZID=America/New_York:20270107T221500
 SUMMARY:Balboa 2A: Turns & Transitions
@@ -391,7 +531,7 @@ URL:https://rvaswing.blogspot.com/p/balboa-2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-07-2100-coalition-theater-b76cfd7d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T210000
 DTEND;TZID=America/New_York:20270107T223000
 SUMMARY:Action Pack
@@ -409,7 +549,7 @@ URL:https://rvacomedy.com/show/action-pack-37/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -438,8 +578,21 @@ DESCRIPTION:Gallery5 kicks off 2027 with No Prompt Required\, an exhibition
 URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-08-1900-byrd-theatre-8afec027@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T190000
+DTEND;TZID=America/New_York:20270108T210000
+SUMMARY:PACIFIC RIM (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 11m. Guillermo del Toro's robots-versus-monsters fil
+ m. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/pacific-rim-2013-xlarks
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pacific-r
+ im-2013-xlarks
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-08-1930-coalition-theater-abbd3c1f@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270108T193000
 DTEND;TZID=America/New_York:20270108T203000
 SUMMARY:Richmond Famous with IONNA
@@ -470,8 +623,36 @@ DESCRIPTION:Hilarious scenes inspired by amazing\, true stories—improvise
 URL:https://rvacomedy.com/show/richmond-famous-with-ionna/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-01-08-2000-cultureworks-drag-7a0d3eb6@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T200000
+DTEND;TZID=America/New_York:20270109T220000
+SUMMARY:Scott Wichmann in Mr. Showtime: Man of the Hour
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Crooner-style show with Musical Director Ryan Corbitt\, drawing
+  on the Great American Songbook\, modern classics and novelty tunes\, with
+  cabaret table seating.\n\nCost: $15 Student Tickets\; $50 Regular Tickets
+ \; Group Discounts Available\n\nMore info: https://www.onthestage.tickets/
+ show/richmond-triangle-players/6a1c9b2b67d38677bc87c605
+URL:https://www.onthestage.tickets/show/richmond-triangle-players/6a1c9b2b6
+ 7d38677bc87c605
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-08-2000-rtriangle-drag-31daabbb@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T200000
+DTEND;TZID=America/New_York:20270108T220000
+SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Singer Scott Wichmann and arranger Ryan Corbitt blend comedy\, 
+ original songs\, American Songbook standards and jazzy reimagined Gen-X po
+ p.\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-08-2030-rvadance-fridays-67233eb5@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270108T203000
 DTEND;TZID=America/New_York:20270109T000000
 SUMMARY:RVA Dance Studio LLC
@@ -486,7 +667,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-08-2100-coalition-theater-a8eb9ea0@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270108T210000
 DTEND;TZID=America/New_York:20270108T223000
 SUMMARY:tomato tomato
@@ -502,20 +683,34 @@ DESCRIPTION:Long-form improv comedy inspired by an audience interview tomat
 URL:https://rvacomedy.com/show/tomato-tomato/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:film-2027-01-09-1000-byrd-theatre-3c3f589b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T100000
+DTEND;TZID=America/New_York:20270109T120000
+SUMMARY:HAPPY FEET (2006)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 48m. Animated family film. Doors 9:30 AM.\n\nCost: $6.3
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/happy-feet-2006-mad7ej
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-fee
+ t-2006-mad7ej
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-09-1200-scrap-rva-46e8f365@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
-SUMMARY:Build It with Paper 1/9
+SUMMARY:Build It with Paper
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Make paper sculptures by folding\, layering\, wrapping\, cuttin
- g and gluing. All materials included. Ages 8+\, youth with an adult.\n\nCo
- st: $25\n\nMore info: https://events.humanitix.com/build-it-with-paper-1-9
+DESCRIPTION:Make paper sculptures by folding\, layering\, cutting\, gluing 
+ and coloring. All materials included. Ages 8+\, youth must be accompanied 
+ by an adult.\n\nCost: $25 per ticket\n\nMore info: https://events.humaniti
+ x.com/build-it-with-paper-1-9
 URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-1730-coalition-theater-5ec49c2c@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T173000
 DTEND;TZID=America/New_York:20270109T183000
 SUMMARY:The Saturday Matinee
@@ -564,7 +759,7 @@ URL:https://rvacomedy.com/show/the-saturday-matinee-7/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-1900-coalition-theater-5da0ce5a@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T190000
 DTEND;TZID=America/New_York:20270109T203000
 SUMMARY:Can't Hardly Date
@@ -580,8 +775,35 @@ DESCRIPTION:Improv comedy inspired by your dating horror stories. Can’t H
 URL:https://rvacomedy.com/show/cant-hardly-date-40/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-01-09-1900-csz-richmond-d3f517cd@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T190000
+DTEND;TZID=America/New_York:20270109T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-09-1900-byrd-theatre-30ebab9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T190000
+DTEND;TZID=America/New_York:20270109T210000
+SUMMARY:THE HOBBIT: THE DESOLATION OF SMAUG (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 41m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-the-desolation-of-smaug-2013-dwt5hr
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-the-desolation-of-smaug-2013-dwt5hr
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -594,8 +816,20 @@ DESCRIPTION:Metal-themed burlesque show with thrashing guitars and dark\, h
 URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-01-09-2000-rtriangle-drag-c55f52f6@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T200000
+DTEND;TZID=America/New_York:20270109T220000
+SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Singer Scott Wichmann and arranger Ryan Corbitt blend comedy\, 
+ original songs\, American Songbook standards and jazzy reimagined Gen-X po
+ p.\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-09-2030-rvadance-saturdays-b66a47c3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T203000
 DTEND;TZID=America/New_York:20270110T000000
 SUMMARY:RVA Dance Studio LLC
@@ -610,7 +844,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-2100-coalition-theater-c2e15f23@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T210000
 DTEND;TZID=America/New_York:20270109T223000
 SUMMARY:The Movies & Wolf Night
@@ -631,47 +865,64 @@ URL:https://rvacomedy.com/show/the-movies-wolf-night-21/
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-09-2100-csz-richmond-829ece33@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T210000
-DTEND;TZID=America/New_York:20270109T230000
+DTEND;TZID=America/New_York:20270109T223000
 SUMMARY:A Hole Court
 LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
   23294
-DESCRIPTION:Cost: $11.00\n\nMore info: https://plugin.vbotickets.com/v5.0/e
- vent.asp?eid=219119&s=5eb993a5-8759-4a45-8854-76c89dce1ecb
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=219119&s=5eb993a5-8759
- -4a45-8854-76c89dce1ecb
+DESCRIPTION:Fully improvised courtroom comedy inspired by the 'Am I the A-H
+ ole?' trend\, with the audience as jury. Ages 18+.\n\nCost: $11 (includes 
+ $1 fee)\n\nMore info: https://plugin.vbotickets.com/v5.0/event.asp?eid=219
+ 119&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=219119&s=739147b2-8d9f
+ -4b88-9790-eb5d29ca2307
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-10-1200-scrap-rva-16942a51@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
-SUMMARY:Punch Needle Embroidery 1/10
+SUMMARY:Punch Needle Embroidery
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Learn punch needle embroidery to make a decorative wall hanging
-  or rug with yarn. All materials provided. Ages 12+\, youth with an adult.
- \n\nCost: $25\n\nMore info: https://events.humanitix.com/punch-needle-embr
- oidery-1-10
+DESCRIPTION:Learn to make a decorative wall hanging or rug with yarn and a 
+ punch needle. Ages 12+\, youth must be accompanied by an adult.\n\nCost: $
+ 25\, all materials provided\n\nMore info: https://events.humanitix.com/pun
+ ch-needle-embroidery-1-10
 URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T130000
 DTEND;TZID=America/New_York:20270110T160000
 SUMMARY:Film | Van Gogh
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:Maurice Pialat's 1991 portrait of Vincent van Gogh in his final
-  70 days in Auvers-sur-Oise (158 mins\; rated R). Presented with the exhib
- ition The Impressionist Revolution.\n\nCost: Member $5\; General Admission
-  $8\n\nMore info: https://www.vmfa.museum/events/film-van-gogh
-URL:https://www.vmfa.museum/events/film-van-gogh
+DESCRIPTION:Screening of Maurice Pialat's portrait of Vincent van Gogh's fi
+ nal 70 days in Auvers-sur-Oise (1991\, 158 mins\, rated R). Presented in c
+ onjunction with the exhibition The Impressionist Revolution: Monet to Mati
+ sse from the Dallas Museum of Art.\n\nCost: Member $5\, General Admission 
+ $8\n\nMore info: https://reservations.vmfa.museum/state/Info.aspx?Activity
+ ID=8264
+URL:https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8264
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-10-1400-byrd-theatre-ee954463@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270110T140000
+DTEND;TZID=America/New_York:20270110T160000
+SUMMARY:THE MUPPET MOVIE (1979)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 37m. Family comedy. Doors 1:30 PM.\n\nCost: $10.43\n\nMo
+ re info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the
+ -muppet-movie-1979-gt9bgz
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-muppe
+ t-movie-1979-gt9bgz
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1430-tadams-070e82d9@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T143000
 DTEND;TZID=America/New_York:20270110T173000
 SUMMARY:Sunday Contra Dance 1/10/2027 (LGRA)
@@ -687,7 +938,7 @@ URL:https://tadamsva.org/dance/sunday-contra-dance-1-10-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-4d6cb358@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -701,7 +952,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-0f432e11@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -715,7 +966,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-1b895e55@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -728,7 +979,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1800-dancespace-ce250d4c@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -741,8 +992,21 @@ URL:https://sites.google.com/view/thedancespace/home
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-10-1900-byrd-theatre-7404dd36@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:SNATCH (2000)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 43m. Guy Ritchie crime comedy. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/snatch-2000-ikqh0f
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/snatch-20
+ 00-ikqh0f
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-f31e2151@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -756,7 +1020,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-41b8e2c2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -770,7 +1034,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-bae806c4@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -784,7 +1048,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-10-1900-dancespace-5a0ee16d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -798,23 +1062,21 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270111T190000
 DTEND;TZID=America/New_York:20270111T210000
 SUMMARY:SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Documentary (NR\, 1h 19m) about the Brownsburg\, Virginia commu
- nity and its residents' reflections on race\, slavery\, faith and regenera
- tion. Doors open 6:30 PM\, with a Mighty Wurlitzer performance before the 
- film.\n\nCost: Tickets start at $10.43\n\nMore info: https://the-byrd-thea
- tre-foundation-3179.vivenushop.com/event/scene-in-virginia-the-brownsburg-
- conversations-xsi5pn
+DESCRIPTION:Documentary\, 1h 19m\, on residents of Brownsburg\, Virginia re
+ flecting on race\, faith and community. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/s
+ cene-in-virginia-the-brownsburg-conversations-xsi5pn
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-
  virginia-the-brownsburg-conversations-xsi5pn
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-13-1730-james-river-writers-32242c74@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270113T173000
 DTEND;TZID=America/New_York:20270113T193000
 SUMMARY:ONLINE WRITERS WEDNESDAY | January 2027 – Programs Preview
@@ -826,23 +1088,20 @@ URL:https://jamesriverwriters.org/event/online-writers-wednesday-january-20
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270113T190000
 DTEND;TZID=America/New_York:20270113T210000
 SUMMARY:THE DAYTRIPPERS (1996)
 LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:Comedy-drama (R\, 1h 27m) directed by Greg Mottola. A family pi
- les into a station wagon to confront Eliza's husband after she finds a mys
- terious love note. Doors open 6:30 PM\, with a Mighty Wurlitzer performanc
- e before the film.\n\nCost: Tickets start at $10.43\n\nMore info: https://
- the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996
- -2skvo6
+DESCRIPTION:R\, 1h 27m. Greg Mottola comedy drama. Doors 6:30 PM.\n\nCost: 
+ $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.c
+ om/event/the-daytrippers-1996-2skvo6
 URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytr
  ippers-1996-2skvo6
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-13-2300-parkrva-line-f08d6674@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270113T230000
 DTEND;TZID=America/New_York:20270114T010000
 SUMMARY:Line Dancing
@@ -856,7 +1115,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-14-1300-visarts-3b451e35@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T130000
 DTEND;TZID=America/New_York:20270114T153000
 SUMMARY:Figure Drawing (TH-A)
@@ -871,20 +1130,33 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
  43197
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-14-1700-scrap-rva-8d255029@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-14-1700-scrap-rva-f4c0a270@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T170000
 DTEND;TZID=America/New_York:20270114T190000
-SUMMARY:Rhinestone & Chill - Crafterhours - 1/14
+SUMMARY:Rhinestone & Chill - Crafterhours
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Social evening of rhinestone crafting. All materials provided\;
-  bring a small object to bedazzle if you like.\n\nCost: $10\n\nMore info: 
- https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
+DESCRIPTION:Social rhinestone crafting evening. Bring your own small object
+  to decorate if you like.\n\nCost: $10\, all materials provided\n\nMore in
+ fo: https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-14-1900-byrd-theatre-a4cf0d42@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270114T190000
+DTEND;TZID=America/New_York:20270114T210000
+SUMMARY:MAGNOLIA (1999)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 3h 9m. Paul Thomas Anderson drama. Doors 6:30 PM.\n\nCost: 
+ $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.c
+ om/event/magnolia-1999-kxkmhb
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-
+ 1999-kxkmhb
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-14-1930-coalition-theater-2d45b3b2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T193000
 DTEND;TZID=America/New_York:20270114T210000
 SUMMARY:Community Night: Improv Mixer
@@ -902,7 +1174,7 @@ URL:https://rvacomedy.com/show/community-night-improv-mixer-21/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-14-1930-rigbysjig-bea61ef0@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T193000
 DTEND;TZID=America/New_York:20270114T210000
 SUMMARY:$5 Dance Party
@@ -915,7 +1187,7 @@ URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-14-2100-coalition-theater-268b13f5@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T210000
 DTEND;TZID=America/New_York:20270114T220000
 SUMMARY:Fake Some Noise
@@ -929,22 +1201,23 @@ URL:https://rvacomedy.com/show/fake-some-noise-15/
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T210000
 SUMMARY:James River Short Films Showcase
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:James River Film Society's short film competition\, presented s
- ince 1994. Finalist films of 20 minutes or less are screened\, guest judge
-  Todd Raviotta divides a $3\,000 award\, and the audience picks its favori
- tes.\n\nCost: Free\n\nMore info: https://www.vmfa.museum/events/james-rive
- r-short-films-showcase
+DESCRIPTION:Competition presented by the James River Film Society\, screeni
+ ng finalist films of 20 minutes or less. Guest judge Todd Raviotta divides
+  a $3\,000 award among the winners\, and the audience chooses its favorite
+ s. The listing points to jamesriverfilm.org for schedule and tickets.\n\nC
+ ost: Free\n\nMore info: https://www.vmfa.museum/events/james-river-short-f
+ ilms-showcase
 URL:https://www.vmfa.museum/events/james-river-short-films-showcase
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-15-1830-visarts-b7582b51@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T210000
 SUMMARY:Figure Drawing (F-A)
@@ -959,33 +1232,47 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
  43200
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:film-2027-01-15-1830-james-river-film-46dd9508@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T203000
 SUMMARY:James River Short Film Showcase Finalists Awards Screening
-LOCATION:Virginia Museum of Fine Arts\, Leslie Cheek Theater\, Richmond\, V
- A
-DESCRIPTION:Finalists Awards Screening for the James River Film Society's s
- hort film competition. Awards Judge: Todd Raviotta\, Filmmaker and Educato
- r.\n\nCost: Admission $8 / VMFA members $5 (tickets at door & in advance)\
- n\nMore info: https://www.jamesriverfilm.org/
-URL:https://www.jamesriverfilm.org/
+LOCATION:Leslie Cheek Theater\, Virginia Museum of Fine Arts (VMFA)\, Richm
+ ond\, VA
+DESCRIPTION:Finalists awards screening presented by the James River Film So
+ ciety. Awards judge: Todd Raviotta\, filmmaker and educator.\n\nCost: $8 /
+  VMFA members $5 (tickets at door & in advance)\n\nMore info: https://www.
+ jamesriverfilm.org/blog/join-us
+URL:https://www.jamesriverfilm.org/blog/join-us
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-15-1900-byrd-theatre-6c005eda@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270115T190000
+DTEND;TZID=America/New_York:20270115T210000
+SUMMARY:JURASSIC PARK (1993)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 7m. Steven Spielberg adventure. Doors 6:30 PM.\n\nCo
+ st: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenush
+ op.com/event/jurassic-park-1993-vv7kvh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/jurassic-
+ park-1993-vv7kvh
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-15-1930-bridge9-theater-a0db5699@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T193000
 DTEND;TZID=America/New_York:20270115T213000
 SUMMARY:Laugh Local
 LOCATION:Crescent Collective\, 1800 Decatur St.\, Richmond\, VA
-DESCRIPTION:Monthly showcase of Richmond improv teams presenting local impr
- ov.\n\nMore info: https://www.bridge9theater.com/shows
+DESCRIPTION:Monthly night bringing Richmond improv teams together to presen
+ t locally sourced improv. The listing shows Jan 15 with no year\; 2027 is 
+ inferred.\n\nMore info: https://www.bridge9theater.com/shows
 URL:https://www.bridge9theater.com/shows
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-15-2000-richmond-cultureworks-6819f448@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T200000
 DTEND;TZID=America/New_York:20270115T213000
 SUMMARY:RVA Burlesque Bingo
@@ -998,7 +1285,7 @@ URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-15-2030-rvadance-fridays-e1a0ff1b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270115T203000
 DTEND;TZID=America/New_York:20270116T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1012,8 +1299,50 @@ URL:https://www.rvadance.net/fridays
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-16-1000-byrd-theatre-d4d4e7f5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270116T100000
+DTEND;TZID=America/New_York:20270116T120000
+SUMMARY:HAPPY FEET (2006) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/happy-feet-2006-senso
+ ry-friendly-5m336d
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-fee
+ t-2006-sensory-friendly-5m336d
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-16-1900-csz-richmond-c1c923f4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270116T190000
+DTEND;TZID=America/New_York:20270116T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-16-1900-byrd-theatre-df381a1d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270116T190000
+DTEND;TZID=America/New_York:20270116T210000
+SUMMARY:THE HOBBIT: THE BATTLE OF THE FIVE ARMIES (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 24m. Doors 6:30 PM\; Wurlitzer performance before th
+ e film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/the-hobbit-the-battle-of-the-five-armies-2014-am
+ 8mm5
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbi
+ t-the-battle-of-the-five-armies-2014-am8mm5
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-16-2000-gallery5-ad80db70@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270116T200000
 DTEND;TZID=America/New_York:20270116T230000
 SUMMARY:Welcome to Draglesque!!
@@ -1027,7 +1356,7 @@ URL:https://www.eventbrite.com/e/welcome-to-draglesque-tickets-200777162397
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-16-2030-rvadance-saturdays-a2702e01@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270116T203000
 DTEND;TZID=America/New_York:20270117T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1042,7 +1371,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-17-1000-visarts-bf1b59ae@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T100000
 DTEND;TZID=America/New_York:20270117T123000
 SUMMARY:Figure Drawing (S-A)
@@ -1057,20 +1386,33 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-17-1100-scrap-rva-bc55ee54@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
-SUMMARY:Novice Needlepoint 1/17
+SUMMARY:Novice Needlepoint
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
 DESCRIPTION:Learn the foundational needlepoint skills to start and finish a
-  first small project. Ages 16+.\n\nCost: $25\n\nMore info: https://events.
- humanitix.com/novice-needlepoint
+  first small project. Ages 16+.\n\nCost: $25 per ticket\n\nMore info: http
+ s://events.humanitix.com/novice-needlepoint
 URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-17-1400-byrd-theatre-47dcc6d4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270117T140000
+DTEND;TZID=America/New_York:20270117T160000
+SUMMARY:MOULIN ROUGE! (2001)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 8m. Baz Luhrmann musical romance. Doors 1:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/moulin-rouge-2001-eai4ni
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/moulin-ro
+ uge-2001-eai4ni
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-17-1800-dancespace-b448bc17@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T180000
 DTEND;TZID=America/New_York:20270117T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -1084,7 +1426,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1800-dancespace-f4b839ec@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T180000
 DTEND;TZID=America/New_York:20270117T190000
 SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
@@ -1098,7 +1440,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1800-dancespace-2ae43f76@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T180000
 DTEND;TZID=America/New_York:20270117T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -1111,7 +1453,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1800-dancespace-e989ef54@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T180000
 DTEND;TZID=America/New_York:20270117T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -1126,7 +1468,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-17-1900-sparkdazzle-entertainment-8cf6b553@rva-arts-h
  ub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Burlesque! at Secrets Cocktail Garden
@@ -1141,8 +1483,21 @@ URL:https://www.eventbrite.com/e/burlesque-at-secrets-cocktail-garden-ticke
  ts-2007961734601
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-17-1900-byrd-theatre-3c48d100@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270117T190000
+DTEND;TZID=America/New_York:20270117T210000
+SUMMARY:BURN AFTER READING (2008)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 36m. Coen brothers comedy. Doors 6:30 PM.\n\nCost: $10.4
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/burn-after-reading-2008-bdaw1h
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/burn-afte
+ r-reading-2008-bdaw1h
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-17-1900-dancespace-0bb8fbcb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -1156,7 +1511,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1900-dancespace-13e94d14@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -1170,7 +1525,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1900-dancespace-2516b30e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -1184,7 +1539,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-17-1900-dancespace-43a9ae44@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -1197,21 +1552,34 @@ URL:https://sites.google.com/view/thedancespace/home
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-19-1600-scrap-rva-39f71ee9@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
-SUMMARY:SCRAPPY Hour Collage Night! @ The Camel - 1/19
+SUMMARY:SCRAPPY Hour Collage Night! @ The Camel
 LOCATION:The Camel\, 1621 W Broad St\, Richmond\, VA 23220
-DESCRIPTION:Offsite freeform collage happy hour in the bar area at The Came
- l. Materials provided. Ages 21+.\n\nCost: $8 in advance ($10 at the door)\
- n\nMore info: https://events.humanitix.com/scrappy-hour-collage-night-the-
- camel-1-19
+DESCRIPTION:Offsite happy hour of freeform collage in the bar area at The C
+ amel. Ages 21+.\n\nCost: $8\, all materials provided ($10 at the door)\n\n
+ More info: https://events.humanitix.com/scrappy-hour-collage-night-the-cam
+ el-1-19
 URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-20-1900-byrd-theatre-4ce68023@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270120T190000
+DTEND;TZID=America/New_York:20270120T210000
+SUMMARY:SPY KIDS (2001)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 28m. Robert Rodriguez family adventure. Doors 6:30 PM.\
+ n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viv
+ enushop.com/event/spy-kids-2001-7od3nz
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/spy-kids-
+ 2001-7od3nz
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-20-2300-parkrva-line-e2813b8b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270120T230000
 DTEND;TZID=America/New_York:20270121T010000
 SUMMARY:Line Dancing
@@ -1225,7 +1593,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-21-1300-visarts-85f24f18@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270121T130000
 DTEND;TZID=America/New_York:20270121T153000
 SUMMARY:Figure Drawing (TH-B)
@@ -1241,37 +1609,50 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270121T180000
 DTEND;TZID=America/New_York:20270121T190000
 SUMMARY:Circle Lecture | Have You Seen My Gods? Screening & Conversation
 LOCATION:Cheek Theater\, Virginia Museum of Fine Arts\, 200 N Arthur Ashe B
  oulevard\, Richmond\, VA 23220
-DESCRIPTION:Screening of the documentary Have You Seen My Gods? about the s
- earch for stolen gods of Kathmandu\, followed by a Q&A with director Amita
- bh Joshi and producer Bibhakar Shakya. Open to Friends Circle level member
- s and above\, in person and via Zoom.\n\nCost: Member Free\n\nMore info: h
- ttps://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screeni
- ng-conversation
-URL:https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-scr
- eening-conversation
+DESCRIPTION:Members-only screening of a documentary about the search for st
+ olen sacred statues of Kathmandu\, followed by a conversation and Q&A with
+  director Amitabh Joshi and producer Bibhakar Shakya. Open to members at t
+ he Friends Circle level and above\, in person or via Zoom. The page lists 
+ 6–7 pm\, although it describes a roughly one-hour film plus a 30-minute 
+ Q&A.\n\nCost: Member Free (members at Friends Circle level and above)\n\nM
+ ore info: https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238
+URL:https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-21-1900-cultureworks-comedy-b97f6c1c@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270121T190000
 DTEND;TZID=America/New_York:20270121T203000
 SUMMARY:Ryan Conner
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up from Ryan Conner\, Last Comic Standing top-10 finalist
- . 21+.\n\nCost: $27.00\n\nMore info: https://calendar.richmondcultureworks
- .org/events/ryan-conner/
+DESCRIPTION:Stand-up from Virginia-born comedian Ryan Conner. 21+.\n\nCost:
+  $27.00\n\nMore info: https://calendar.richmondcultureworks.org/events/rya
+ n-conner/
 URL:https://calendar.richmondcultureworks.org/events/ryan-conner/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-21-1900-byrd-theatre-2b19ecae@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270121T190000
+DTEND;TZID=America/New_York:20270121T210000
+SUMMARY:PUNCH-DRUNK LOVE (2002)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 36m. Paul Thomas Anderson romantic comedy drama. Doors 6
+ :30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-
+ 3179.vivenushop.com/event/punch-drunk-love-2002-37en78
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-dru
+ nk-love-2002-37en78
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-21-1930-rigbysjig-0a115da8@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270121T193000
 DTEND;TZID=America/New_York:20270121T210000
 SUMMARY:$5 Dance Party
@@ -1283,8 +1664,31 @@ DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance
 URL:https://rigbysjig.com/pages/calendar.php
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270221
+SUMMARY:Life Goes On: Flowers to Seeds by Bollin Millner
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Photography following flowers from blossom to seed.\n\nCost: Fr
+ ee\n\nMore info: https://artworksrva.com/january-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270221
+SUMMARY:Remnants by Emmy Turner
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings exploring memory\, imagination and overlooked or disc
+ arded fragments.\n\nCost: Free\n\nMore info: https://artworksrva.com/janua
+ ry-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-22-0000-brm-linktree-ba4f1b91@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Pours and Pasties Burlesque and Variety Show!
@@ -1296,23 +1700,19 @@ DESCRIPTION:Burlesque and variety show at Strangeways Brewing in Scott's Ad
 URL:https://buytickets.at/burlesquerightmeowllc/2602026
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270122T180000
-DTEND;TZID=America/New_York:20270122T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New exhibitions\, live music and an evening with the artists. F
- eatured exhibitions: 8News: Honoring Black History in Richmond\, photograp
- hy by Bollin Millner\, paintings by Emmy Turner\, the monthly All Media Sh
- ow\, and new Community Bridge Project artist Florence Odessa Hott. Exhibit
- s continue through February 20\, 2027. Reception and parking are free.\n\n
- Cost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270218T200000
+SUMMARY:January 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/january-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-22-1800-james-river-writers-49dfb868@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270122T200000
 SUMMARY:January 22\, 2027 | Sustaining Inspiration: Building & Refining You
@@ -1326,7 +1726,7 @@ URL:https://jamesriverwriters.org/event/january-22-2027-sustaining-inspirat
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-22-1830-visarts-147e4384@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270122T183000
 DTEND;TZID=America/New_York:20270122T210000
 SUMMARY:Figure Drawing (F-B)
@@ -1341,8 +1741,21 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-22-1900-byrd-theatre-ba08480f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270122T190000
+DTEND;TZID=America/New_York:20270122T210000
+SUMMARY:TREMORS (1990)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 36m. Creature horror comedy. Doors 6:30 PM.\n\nCost:
+  $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.
+ com/event/tremors-1990-072tzh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/tremors-1
+ 990-072tzh
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-22-2030-rvadance-fridays-1ad0eba2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270122T203000
 DTEND;TZID=America/New_York:20270123T000000
 SUMMARY:RVA Dance Studio LLC
@@ -1356,21 +1769,62 @@ URL:https://www.rvadance.net/fridays
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:film-2027-01-23-1000-byrd-theatre-fee6724e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T100000
+DTEND;TZID=America/New_York:20270123T120000
+SUMMARY:FROZEN II (2019)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 43m. Animated family film. Doors 9:30 AM.\n\nCost: $6.3
+ 3\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/ev
+ ent/frozen-ii-2019-fi4ger
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii
+ -2019-fi4ger
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-23-1200-scrap-rva-d21f2d94@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
-SUMMARY:Postcard Prompts 1/23
+SUMMARY:Postcard Prompts
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Creative writing workshop with author Joyce Miller\, drawing st
- orytelling inspiration from postcard images. Materials included. Ages 16+.
- \n\nCost: $15\n\nMore info: https://events.humanitix.com/postcard-prompts-
- 1-23
+DESCRIPTION:Creative writing workshop with author Joyce Miller\, using post
+ card images as storytelling prompts. Ages 16+\, materials included.\n\nCos
+ t: $15 per ticket\n\nMore info: https://events.humanitix.com/postcard-prom
+ pts-1-23
 URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-23-1840-byrd-theatre-ee445956@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T184000
+DTEND;TZID=America/New_York:20270123T204000
+SUMMARY:DOUBLE FEATURE: THE ROOM + BEST OF FRIENDS HOSTED BY GREG SESTERO
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Hosted by Greg Sestero. Doors 6:00 PM\, live script reading 6:4
+ 0 PM\, The Room 7:00 PM\, world premiere of Best of Friends 10:00 PM.\n\nC
+ ost: $26.83\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenus
+ hop.com/event/the-room-best-of-friends-hosted-by-greg-sestero-u3hp85
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-room-
+ best-of-friends-hosted-by-greg-sestero-u3hp85
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-01-23-1900-csz-richmond-a50b9190@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T190000
+DTEND;TZID=America/New_York:20270123T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-23-1930-tadams-a9b311b2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270123T193000
 DTEND;TZID=America/New_York:20270123T223000
 SUMMARY:Saturday Contra Dance 1/23/2027 (WEB)
@@ -1384,20 +1838,48 @@ DESCRIPTION:<p>Lesson: 7pm\, newcomers are always welcome! Location: West E
 URL:https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-23-2200-byrd-theatre-cfa9aa3b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270123T220000
+DTEND;TZID=America/New_York:20270124T000000
+SUMMARY:BEST OF FRIENDS (2017) HOSTED BY GREG SESTERO
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:World premiere of a 10th anniversary cut\, hosted by Greg Seste
+ ro. Doors 9:15 PM.\n\nCost: $16.58\n\nMore info: https://the-byrd-theatre-
+ foundation-3179.vivenushop.com/event/best-of-friends-hosted-by-greg-sester
+ o-5wpyvd
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/best-of-f
+ riends-hosted-by-greg-sestero-5wpyvd
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-24-1400-byrd-theatre-94bdac9e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270124T140000
+DTEND;TZID=America/New_York:20270124T160000
+SUMMARY:CABARET (1972)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 4m. Bob Fosse musical. Doors 1:30 PM.\n\nCost: $10.43\n
+ \nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event
+ /cabaret-1972-m1wmkd
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/cabaret-1
+ 972-m1wmkd
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-24-1800-cultureworks-comedy-5890ada3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270124T180000
 DTEND;TZID=America/New_York:20270124T193000
 SUMMARY:Dale Elliott Jr.
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. 21+.\n\nCost: $48.00\n\nMore inf
- o: https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
+DESCRIPTION:Stand-up from Jamaican-American comedian and actor Dale Elliott
+  Jr. 21+.\n\nCost: $48.00\n\nMore info: https://calendar.richmondculturewo
+ rks.org/events/dale-elliott-jr/
 URL:https://calendar.richmondcultureworks.org/events/dale-elliott-jr/
 END:VEVENT
 BEGIN:VEVENT
 UID:lit-2027-01-24-1900-gallery5-lit-25bd444e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270124T190000
 DTEND;TZID=America/New_York:20270124T230000
 SUMMARY:Night Hawk\, Sneaky Miles and Johanna Wacker
@@ -1421,8 +1903,21 @@ URL:https://www.eventbrite.com/e/night-hawk-sneaky-miles-and-johanna-wacker
  -tickets-2005244031879
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-24-1900-byrd-theatre-827ae2b4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270124T190000
+DTEND;TZID=America/New_York:20270124T210000
+SUMMARY:GAME NIGHT (2018)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 40m. Mystery comedy. Doors 6:30 PM.\n\nCost: $10.43\n\nM
+ ore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/ga
+ me-night-2018-tbt1fk
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/game-nigh
+ t-2018-tbt1fk
+END:VEVENT
+BEGIN:VEVENT
 UID:lit-2027-01-26-1800-rva-public-library-lit-346ba3ac@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270126T180000
 DTEND;TZID=America/New_York:20270126T193000
 SUMMARY:Out of Rushmore's Shadow
@@ -1430,24 +1925,39 @@ LOCATION:Gellman Room - Main Library\, 101 E Franklin St\, Richmond\, VA 23
  219
 DESCRIPTION:A one-man show about the life of Luigi Del Bianco\, the master 
  carver of Mount Rushmore\, that weaves multi-media\, storytelling and thea
- ter.\n\nMore info: https://rvalibrary.libcal.com/event/17411610
+ ter.\n\nCost: Free\n\nMore info: https://rvalibrary.libcal.com/event/17411
+ 610
 URL:https://rvalibrary.libcal.com/event/17411610
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-27-1900-cultureworks-comedy-4fc4c50d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270127T190000
 DTEND;TZID=America/New_York:20270127T203000
 SUMMARY:Gareth Reynolds
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. 21+.\n\nCost: $27.00\n\nMore inf
- o: https://calendar.richmondcultureworks.org/events/gareth-reynolds/
+DESCRIPTION:Stand-up from touring comedian Gareth Reynolds of the podcast T
+ he Dollop. 21+.\n\nCost: $27.00\n\nMore info: https://calendar.richmondcul
+ tureworks.org/events/gareth-reynolds/
 URL:https://calendar.richmondcultureworks.org/events/gareth-reynolds/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-27-1900-byrd-theatre-53c514ed@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270127T190000
+DTEND;TZID=America/New_York:20270127T210000
+SUMMARY:CLAYFACE (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 49m. Horror thriller. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/c
+ layface-2026-t57qli
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/clayface-
+ 2026-t57qli
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-01-27-2015-rvaswing-49eb3c74@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270127T201500
 DTEND;TZID=America/New_York:20270127T221500
 SUMMARY:Intro to Swing Dancing: Lindy Hop
@@ -1461,7 +1971,7 @@ URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-28-1300-visarts-6f3da2ff@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270128T130000
 DTEND;TZID=America/New_York:20270128T153000
 SUMMARY:Figure Drawing (TH-C)
@@ -1476,20 +1986,20 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-28-1800-scrap-rva-5f0c4a29@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
-SUMMARY:Decoupage & Drink 1/28
+SUMMARY:Decoupage & Drink
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:After-hours collage/decoupage using vintage NSFW materials. Mat
- erials provided\; BYO beverage. Ages 21+.\n\nCost: $25\n\nMore info: https
- ://events.humanitix.com/decoupage-and-drink-1-28
+DESCRIPTION:After-hours collage and decoupage using NSFW vintage materials.
+  Ages 21+\, BYO beverage.\n\nCost: $25\, all materials provided\n\nMore in
+ fo: https://events.humanitix.com/decoupage-and-drink-1-28
 URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
 UID:dance-2027-01-28-1900-rvaswing-60cccd3b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270128T190000
 DTEND;TZID=America/New_York:20270128T210000
 SUMMARY:Intro to Swing Dancing: Balboa
@@ -1504,33 +2014,74 @@ DESCRIPTION:🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level p
 URL:https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-28-1900-byrd-theatre-10400c9d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270128T190000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:YOU CAN SEE EVERYTHING (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 55m. Documentary following Elizabeth Holmes before priso
+ n. Doors 6:30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-f
+ oundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-s
+ ee-everything-2026-wlax5u
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-28-1930-bridge9-theater-24eb9450@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270128T193000
 DTEND;TZID=America/New_York:20270128T213000
 SUMMARY:Quick-Prov: Fast Paced Improv
 LOCATION:Crescent Collective\, 1800 Decatur St.\, Richmond\, VA
-DESCRIPTION:Fast-paced improv show where an all-star cast turns audience su
- ggestions into short games and scenes.\n\nMore info: https://www.bridge9th
- eater.com/shows
+DESCRIPTION:Fast-paced improv show with short games and scenes built from a
+ udience suggestions. The listing shows Jan 28 with no year\; 2027 is infer
+ red.\n\nMore info: https://www.bridge9theater.com/shows
 URL:https://www.bridge9theater.com/shows
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-01-29-1030-cultureworks-drag-20e4d1dc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270129T103000
+DTEND;TZID=America/New_York:20270131T235959
+SUMMARY:OZ Presented by SOUL Aerial & Performing Arts Center
+LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
+DESCRIPTION:Family-friendly aerial cirque production of OZ with aerialists\
+ , acrobats and dancers. Showtimes: January 29 at 10:30\; January 30 at 11:
+ 00 and 19:30\; January 31 at 14:00.\n\nMore info: https://calendar.richmon
+ dcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-cente
+ r/
+URL:https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-a
+ erial-performing-arts-center/
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-01-29-1900-cultureworks-comedy-89e19b0f@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270129T190000
 DTEND;TZID=America/New_York:20270130T203000
 SUMMARY:Red Grant
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. Shows Jan 29 at 7:00pm and 9:45p
- m\, Jan 30 at 6:30pm and 9:15pm. 21+.\n\nCost: $32.00\n\nMore info: https:
- //calendar.richmondcultureworks.org/events/red-grant/
+DESCRIPTION:Stand-up from comedian and actor Red Grant. Shows Jan 29 at 7:0
+ 0 and 9:45 PM\, and Jan 30 at 6:30 and 9:15 PM. 21+.\n\nCost: $32.00\n\nMo
+ re info: https://calendar.richmondcultureworks.org/events/red-grant/
 URL:https://calendar.richmondcultureworks.org/events/red-grant/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-01-29-1900-byrd-theatre-13315209@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270129T190000
+DTEND;TZID=America/New_York:20270129T210000
+SUMMARY:THE HUNGER GAMES: SUNRISE ON THE REAPING (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 39m. Hunger Games prequel. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-hunger-games-sunrise-on-the-reaping-2026-n6637g
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hunge
+ r-games-sunrise-on-the-reaping-2026-n6637g
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow
@@ -1541,7 +2092,7 @@ URL:https://basiccityrva.com/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-01-29-2100-coalition-theater-44aaf257@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270129T210000
 DTEND;TZID=America/New_York:20270129T223000
 SUMMARY:Benny Feldman
@@ -1559,33 +2110,73 @@ DESCRIPTION:Benny Feldman returns to Coalition for another night of stand-u
 URL:https://rvacomedy.com/show/benny-feldman-3/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:film-2027-01-30-1000-byrd-theatre-564d3673@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270130T100000
+DTEND;TZID=America/New_York:20270130T120000
+SUMMARY:FROZEN II (2019) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG. Sensory friendly screening with lights on and sound turned 
+ down\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://t
+ he-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii-2019-sensor
+ y-friendly-5pdlhw
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii
+ -2019-sensory-friendly-5pdlhw
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-30-1200-scrap-rva-1858716b@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
-SUMMARY:Silk Tie Dye Transfer 1/30
+SUMMARY:Silk Tie Dye Transfer
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Transfer patterns from vintage silk ties onto blank white silk 
- scarves. Materials provided. Ages 18+.\n\nCost: $40\n\nMore info: https://
- events.humanitix.com/silk-tie-dye-transfer-1-30
+DESCRIPTION:Transfer patterns from vintage silk ties onto white silk scarve
+ s. Ages 18+.\n\nCost: $40\, all materials provided\n\nMore info: https://e
+ vents.humanitix.com/silk-tie-dye-transfer-1-30
 URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-31-1100-scrap-rva-cafaf184@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:comedy-2027-01-30-1900-csz-richmond-03f93db9@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270130T190000
+DTEND;TZID=America/New_York:20270130T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-30-1900-byrd-theatre-1baf0653@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270130T190000
+DTEND;TZID=America/New_York:20270130T210000
+SUMMARY:COYOTE VS. ACME (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 43m. Comedy in which Wile E. Coyote sues Acme. Doors 6:
+ 30 PM.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3
+ 179.vivenushop.com/event/coyote-vs-acme-2026-vay3k1
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/coyote-vs
+ -acme-2026-vay3k1
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-31-1100-scrap-rva-652987c6@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270131T110000
 DTEND;TZID=America/New_York:20270131T130000
-SUMMARY:Sashiko Inspired Visible Mending 1/31
+SUMMARY:Sashiko Inspired Visible Mending (11am session)
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Visible mending workshop with sashiko-inspired repairs. Materia
- ls provided. Ages 18+. A second session runs 1pm-3pm the same day.\n\nCost
- : $25\n\nMore info: https://events.humanitix.com/sashiko-inspired-visible-
- mending-1-31
+DESCRIPTION:Repair and personalize garments with sashiko-inspired visible m
+ ending. Ages 18+.\n\nCost: $25\, all materials provided\n\nMore info: http
+ s://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -1623,8 +2214,70 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
  rden-with-sara-rae-registration-2007716902301
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-01-31-1300-scrap-rva-2bd6ec0a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T130000
+DTEND;TZID=America/New_York:20270131T150000
+SUMMARY:Sashiko Inspired Visible Mending (1pm session)
+LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
+DESCRIPTION:Second session of the sashiko-inspired visible mending workshop
+ . Ages 18+.\n\nCost: $25\, all materials provided\n\nMore info: https://ev
+ ents.humanitix.com/sashiko-inspired-visible-mending-1-31
+URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-31-1400-byrd-theatre-0f943aa8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T140000
+DTEND;TZID=America/New_York:20270131T160000
+SUMMARY:CHICAGO (2002)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 53m. Musical crime comedy. Doors 1:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/chicago-2002-n3sib2
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/chicago-2
+ 002-n3sib2
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-31-1900-byrd-theatre-edef588f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T190000
+DTEND;TZID=America/New_York:20270131T210000
+SUMMARY:WILD HORSE NINE (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 57m. Martin McDonagh comedy thriller. Doors 6:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/wild-horse-nine-2026-f9ya27
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-hors
+ e-nine-2026-f9ya27
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-03-0000-bridge9-theater-82f6da32@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Closing Night
+LOCATION:Firehouse\, Richmond\, VA
+DESCRIPTION:A two-act improvised musical based entirely on audience suggest
+ ions.\n\nMore info: https://www.bridge9theater.com/shows
+URL:https://www.bridge9theater.com/shows
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-03-1900-byrd-theatre-1c67a496@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270203T190000
+DTEND;TZID=America/New_York:20270203T210000
+SUMMARY:AMERICAN GIGILO (1980)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 57m. Paul Schrader's American Gigolo. Doors 6:30 PM.\n\n
+ Cost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenu
+ shop.com/event/american-gigilo-1980-k7xxsq
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/american-
+ gigilo-1980-k7xxsq
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-04-1300-visarts-d5397e15@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270204T130000
 DTEND;TZID=America/New_York:20270204T153000
 SUMMARY:Figure Drawing (TH-D)
@@ -1640,20 +2293,34 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-04-1900-cultureworks-comedy-96af8d70@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270204T190000
 DTEND;TZID=America/New_York:20270207T203000
 SUMMARY:Craig Robinson
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. Multiple showtimes Feb 4-7.\n\nC
- ost: $44.00\n\nMore info: https://calendar.richmondcultureworks.org/events
- /craig-robinson/
+DESCRIPTION:Stand-up from Craig Robinson of The Office. Shows Feb 4 at 7:00
+  PM\, Feb 5 at 7:00 and 9:45 PM\, Feb 6 at 6:30 and 9:15 PM\, and Feb 7 at
+  6:00 PM. 21+.\n\nCost: $44.00\n\nMore info: https://calendar.richmondcult
+ ureworks.org/events/craig-robinson/
 URL:https://calendar.richmondcultureworks.org/events/craig-robinson/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-04-1900-byrd-theatre-ec897731@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270204T190000
+DTEND;TZID=America/New_York:20270204T210000
+SUMMARY:THE SILENCE OF THE LAMBS (1991)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 59m. Jonathan Demme thriller. Doors 6:30 PM.\n\nCost: $1
+ 0.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com
+ /event/the-silence-of-the-lambs-1991-rzbbtj
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-silen
+ ce-of-the-lambs-1991-rzbbtj
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-05-1830-visarts-cbaaf9e3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270205T183000
 DTEND;TZID=America/New_York:20270205T210000
 SUMMARY:Figure Drawing (F-D)
@@ -1668,8 +2335,21 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-05-1900-byrd-theatre-bc5a1dc0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270205T190000
+DTEND;TZID=America/New_York:20270205T210000
+SUMMARY:12 YEARS A SLAVE (2013)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 14m. Steve McQueen historical drama. Doors 6:30 PM.\n\nC
+ ost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenus
+ hop.com/event/12-years-a-slave-2013-7ksa2n
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/12-years-
+ a-slave-2013-7ksa2n
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-02-05-2000-richmond-cultureworks-96559199@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270205T200000
 DTEND;TZID=America/New_York:20270205T213000
 SUMMARY:Orchard After Dark
@@ -1682,8 +2362,48 @@ DESCRIPTION:Richmond's most intimate burlesque experience: an up-close burl
 URL:https://calendar.richmondcultureworks.org/events/orchard-after-dark-5/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-06-1000-byrd-theatre-60c9ee28@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270206T100000
+DTEND;TZID=America/New_York:20270206T120000
+SUMMARY:ALADDIN (1992)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 31m. Animated family film. Doors 9:30 AM.\n\nCost: $6.33
+ \n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/eve
+ nt/aladdin-1992-y7dmm0
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1
+ 992-y7dmm0
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-06-1900-csz-richmond-9ae78037@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270206T190000
+DTEND;TZID=America/New_York:20270206T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-06-1900-byrd-theatre-c656e5d0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270206T190000
+DTEND;TZID=America/New_York:20270206T210000
+SUMMARY:THE WIZARD OF OZ (1939)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 42m. Classic fantasy. Doors 6:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/t
+ he-wizard-of-oz-1939-m95cd7
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-wizar
+ d-of-oz-1939-m95cd7
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-02-06-1930-tadams-1f76cd03@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270206T193000
 DTEND;TZID=America/New_York:20270206T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -1700,7 +2420,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-07-1000-visarts-5e7a713d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270207T100000
 DTEND;TZID=America/New_York:20270207T123000
 SUMMARY:Figure Drawing (S-B)
@@ -1713,38 +2433,89 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-07-1400-byrd-theatre-be23da9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270207T140000
+DTEND;TZID=America/New_York:20270207T160000
+SUMMARY:JULIUS CEASAR (1953)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:MGM's Julius Caesar\, 2h 1m. Doors 1:30 PM.\n\nCost: $10.43\n\n
+ More info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/j
+ ulius-ceasar-1953-isase2
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/julius-ce
+ asar-1953-isase2
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-07-1900-byrd-theatre-da1d4974@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270207T190000
+DTEND;TZID=America/New_York:20270207T210000
+SUMMARY:PRETTY WOMAN (1990)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h. Romantic comedy. Doors 6:30 PM.\n\nCost: $10.43\n\nMore
+  info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/prett
+ y-woman-1990-f6u9c8
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pretty-wo
+ man-1990-f6u9c8
+END:VEVENT
+BEGIN:VEVENT
 UID:film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270209T130000
 DTEND;TZID=America/New_York:20270214T170000
 SUMMARY:Tony Cokes Film Screening: Face Value Series
 LOCATION:ICA Auditorium\, Institute for Contemporary Art at VCU\, 601 W Bro
  ad St\, Richmond\, VA 23220
-DESCRIPTION:The ICA Auditorium presents Tony Cokes's Face Value series\, wh
- ich layers text\, music\, and appropriated imagery to reveal how racial id
- entity is produced and circulated through media and popular culture. Scree
- nings run Feb 9–14\, 1–5 PM daily.\n\nCost: Free and open to the publi
- c\n\nMore info: https://icavcu.org/events/tony-cokes-film-screening-face-v
- alue-series/
+DESCRIPTION:Screenings February 9–14\, 1–5 PM. Tony Cokes's Face Value 
+ series layers text\, music\, and appropriated imagery to examine how racia
+ l identity is produced and circulated through media and popular culture.\n
+ \nCost: Free and open to the public\n\nMore info: https://icavcu.org/event
+ s/tony-cokes-film-screening-face-value-series/
 URL:https://icavcu.org/events/tony-cokes-film-screening-face-value-series/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-10-1900-byrd-theatre-df8eea58@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270210T190000
+DTEND;TZID=America/New_York:20270210T210000
+SUMMARY:THELMA & LOUISE (1991)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 10m. Ridley Scott drama. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/thelma-louise-1991-ecy5lk
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/thelma-lo
+ uise-1991-ecy5lk
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-02-10-2000-cultureworks-comedy-588acca6@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270210T200000
 DTEND;TZID=America/New_York:20270306T220000
 SUMMARY:Messy White Gays
 LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
  0
-DESCRIPTION:Dark comedy play at Richmond Triangle Players\, listed under Co
- medy & Improv.\n\nCost: $15 Student Tickets\; $50 Regular Tickets\; Pay Wh
- at You Will Show on March 3 ($5 Minimum)\n\nMore info: https://calendar.ri
- chmondcultureworks.org/events/messy-white-gays/
+DESCRIPTION:Drew Droege's comedic play about a Sunday brunch in Hell's Kitc
+ hen hosted by two people who have just murdered their boyfriend. Times sho
+ wn are for opening night.\n\nCost: $50 regular\; $15 student\; pay what yo
+ u will ($5 minimum) on March 3\; group discounts available\n\nMore info: h
+ ttps://calendar.richmondcultureworks.org/events/messy-white-gays/
 URL:https://calendar.richmondcultureworks.org/events/messy-white-gays/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-02-10-2000-rtriangle-drag-1c916854@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270210T200000
+DTEND;TZID=America/New_York:20270210T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-11-1300-visarts-e1021246@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270211T130000
 DTEND;TZID=America/New_York:20270211T153000
 SUMMARY:Figure Drawing (TH-E)
@@ -1760,19 +2531,45 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-11-1900-cultureworks-comedy-6001e668@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270211T190000
 DTEND;TZID=America/New_York:20270211T203000
 SUMMARY:Rocky Dale Davis
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone.\n\nCost: $32.00\n\nMore info: ht
- tps://calendar.richmondcultureworks.org/events/rocky-dale-davis/
+DESCRIPTION:Stand-up from Rocky Dale Davis\, known for viral videos on TikT
+ ok and Instagram. 21+.\n\nCost: $32.00\n\nMore info: https://calendar.rich
+ mondcultureworks.org/events/rocky-dale-davis/
 URL:https://calendar.richmondcultureworks.org/events/rocky-dale-davis/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-11-1900-byrd-theatre-cc5fff41@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270211T190000
+DTEND;TZID=America/New_York:20270211T210000
+SUMMARY:THE RITE (2011)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 54m. Exorcism thriller. Doors 6:30 PM.\n\nCost: $10.
+ 43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/e
+ vent/the-rite-2011-xlmg4q
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-rite-
+ 2011-xlmg4q
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-11-2000-rtriangle-drag-d9f93b9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270211T200000
+DTEND;TZID=America/New_York:20270211T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-12-1830-visarts-171d0920@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270212T183000
 DTEND;TZID=America/New_York:20270212T210000
 SUMMARY:Figure Drawing (F-E)
@@ -1787,8 +2584,141 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-12-1900-byrd-theatre-bfd4380e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270212T190000
+DTEND;TZID=America/New_York:20270212T210000
+SUMMARY:SELMA (2014)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 8m. Ava DuVernay historical drama. Doors 6:30 PM.\n\
+ nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viven
+ ushop.com/event/selma-2014-29deyh
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/selma-201
+ 4-29deyh
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-12-2000-rtriangle-drag-8aae1e1f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270212T200000
+DTEND;TZID=America/New_York:20270212T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-13-1000-byrd-theatre-49f9199c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T100000
+DTEND;TZID=America/New_York:20270213T120000
+SUMMARY:ALADDIN (1992) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G. Sensory friendly screening with lights on and sound turned d
+ own\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://th
+ e-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1992-sensory-f
+ riendly-7ql5gi
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1
+ 992-sensory-friendly-7ql5gi
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-13-1730-coalition-theater-da80ac7c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T173000
+DTEND;TZID=America/New_York:20270213T183000
+SUMMARY:The Saturday Matinee
+LOCATION:Coalition Theater\, 8 W Broad St\, Richmond\, VA\, 23220
+DESCRIPTION:Featuring: Teams from a Hat! The Saturday Matinee is a monthly 
+ improv comedy show featuring your favorite local performers and comedy at 
+ a reasonable hour. Come catch a show before dinner and be home in your com
+ fiest PJs by bedtime! Each Matinee features long form improv comedy from t
+ wo ensembles: one preexisting Richmond improv team and one Team from a Hat
+ \, made up of a selection of improvisers chosen at random at the previous 
+ month’s show. What is long form improv\, you ask? Good question! It is t
+ heater that is entirely made up on the spot. To your eyes\, it will feel l
+ ike a short play or sketch show. You may even wonder\, at times\, if the p
+ erformers are using ideas they came up with beforehand and practiced toget
+ her. But trust us\, none of it is pre-planned. Come witness the magic. Sho
+ w Time: 5:30 p.m. Entry Fee: Pay What You Wish February Team from a Hat Ca
+ st: TBD at the January 9 Saturday Matinee! February Team from a Hat Coach:
+  Michelle Murgia February Featured Team: TBD! (This will be announced alon
+ g with the February TFAH). Team from a Hat – Rules for Entry Are you an 
+ improviser who would like to be on next month’s Team from a Hat? Signing
+  up is easy! All you have to do is come to the Saturday Matinee and throw 
+ your name in the Hat. At the end of the show\, we will draw eight names to
+  join forces and become next month’s Team from a Hat. To sign up for a T
+ eam from a Hat\, you must have completed the basic improv curriculum at an
+ y comedy theater. If you trained at Coalition\, you must have completed th
+ e classes through level 301. No other experience is required. Each Team fr
+ om a Hat is provided a dedicated coach for the month and will have three r
+ ehearsals together leading up to that month’s show. Rehearsals will be o
+ n Mondays at 7:00 to 9:00 p.m. Members of the current month’s Team from 
+ a Hat must wait one month (i.e.\, to the next show) to put their name back
+  in the Hat. MARCH SHOW INFO: The next Saturday Matinee after this one wil
+ l take place Saturday\, March 13 at 5:30 p.m. Team from a Hat rehearsals f
+ or that show will be on February 22\, March 1\, and March 8. The coach for
+  the March Team from a Hat will be Grace Manno! Producer: Nate Shepherd Gr
+ aphic Design: Eric Gordon Art: Sterling Frost Questions about the show? Em
+ ail nate@nateshepherd.com.\n\nCost: Free\n\nMore info: https://rvacomedy.c
+ om/show/the-saturday-matinee-8/
+URL:https://rvacomedy.com/show/the-saturday-matinee-8/
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-13-1900-csz-richmond-9301afc3@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T190000
+DTEND;TZID=America/New_York:20270213T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-13-1900-byrd-theatre-1a5ae7b7@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T190000
+DTEND;TZID=America/New_York:20270213T210000
+SUMMARY:WICKED (2024)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 42m. Musical fantasy. Doors 6:30 PM.\n\nCost: $10.43\n\
+ nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/event/
+ wicked-2024-hrxnh1
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-20
+ 24-hrxnh1
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-13-2000-rtriangle-drag-27fbdf07@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T200000
+DTEND;TZID=America/New_York:20270213T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-14-1400-byrd-theatre-37b9316c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270214T140000
+DTEND;TZID=America/New_York:20270214T160000
+SUMMARY:THE TAMING OF THE SHREW (1967)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Franco Zeffirelli comedy\, 1h 57m. Doors 1:30 PM.\n\nCost: $10.
+ 43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/e
+ vent/the-taming-of-the-shrew-1967-fswlin
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-tamin
+ g-of-the-shrew-1967-fswlin
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-02-14-1430-tadams-a04ce4c9@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270214T143000
 DTEND;TZID=America/New_York:20270214T173000
 SUMMARY:Sunday Contra Dance 2/14/2027 (LGRA)
@@ -1803,8 +2733,34 @@ DESCRIPTION:<p>Lesson: 2pm\, newcomers are always welcome! Location: Lewis
 URL:https://tadamsva.org/dance/sunday-contra-dance-2-14-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-14-1900-byrd-theatre-fa7509cc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270214T190000
+DTEND;TZID=America/New_York:20270214T210000
+SUMMARY:THE PRINCESS BRIDE (1987)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 1h 39m. Fantasy romantic comedy. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-princess-bride-1987-almj6t
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-bride-1987-almj6t
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-17-1900-byrd-theatre-ee9020b8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270217T190000
+DTEND;TZID=America/New_York:20270217T210000
+SUMMARY:I LOVE BOOSTERS (2026)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 1h 53m. Boots Riley comedy. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/i-love-boosters-2026-90w0ro
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/i-love-bo
+ osters-2026-90w0ro
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-18-1300-visarts-c902fa72@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270218T130000
 DTEND;TZID=America/New_York:20270218T153000
 SUMMARY:Figure Drawing (TH-F)
@@ -1819,8 +2775,33 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-18-1900-byrd-theatre-93bb627c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270218T190000
+DTEND;TZID=America/New_York:20270218T210000
+SUMMARY:THE FATHER (2020)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 1h 37m. Florian Zeller drama. Doors 6:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/the-father-2020-18oaeb
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-fathe
+ r-2020-18oaeb
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-18-2000-rtriangle-drag-d065f659@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270218T200000
+DTEND;TZID=America/New_York:20270218T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-19-1830-visarts-0ac0090b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270219T183000
 DTEND;TZID=America/New_York:20270219T210000
 SUMMARY:Figure Drawing (F-F)
@@ -1835,38 +2816,113 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-19-1900-byrd-theatre-d4361c77@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270219T190000
+DTEND;TZID=America/New_York:20270219T210000
+SUMMARY:JUDAS AND THE BLACK MESSIAH (2021)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 5m. Historical drama about Fred Hampton. Doors 6:30 PM.\
+ n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.viv
+ enushop.com/event/judas-and-the-black-messiah-2021-qbgyts
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/judas-and
+ -the-black-messiah-2021-qbgyts
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-19-2000-rtriangle-drag-a07b1e1b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270219T200000
+DTEND;TZID=America/New_York:20270219T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-20-1000-byrd-theatre-970c2dfe@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T100000
+DTEND;TZID=America/New_York:20270220T120000
+SUMMARY:THE PRINCESS AND THE FROG (2009)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G\, 1h 38m. Animated family film. Doors 9:30 AM.\n\nCost: $6.33
+ \n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/eve
+ nt/the-princess-and-the-frog-2009-uq74bs
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-and-the-frog-2009-uq74bs
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-02-20-1830-cultureworks-comedy-27ad7c87@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270220T183000
 DTEND;TZID=America/New_York:20270220T200000
 SUMMARY:Shapel Lacey
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. Shows at 6:30pm and 9:15pm.\n\nC
- ost: $27.00\n\nMore info: https://calendar.richmondcultureworks.org/events
- /shapel-lacey/
+DESCRIPTION:Stand-up from Los Angeles comedian Shapel Lacey. Shows at 6:30 
+ and 9:15 PM. 21+.\n\nCost: $27.00\n\nMore info: https://calendar.richmondc
+ ultureworks.org/events/shapel-lacey/
 URL:https://calendar.richmondcultureworks.org/events/shapel-lacey/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-20-1900-1708-gallery-2821d46e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Cabin Fever 2027: 1708 Gallery's Annual Art Auction
-LOCATION:1708 Gallery\, 319 West Broad Street\, Richmond\, VA 23220
-DESCRIPTION:1708 Gallery's annual live and silent art auction featuring Ric
- hmond artists\, raising funds for the gallery's exhibitions and programs. 
- Seats are reserved through an external auction platform (event.gives/cf27)
- \, which I could not open because it is not an allowed host. The homepage 
- lists 6-9PM\, but the event page lists 7-10 PM\, so I used the event page.
-  The listing does not show the venue\, so the address is the gallery's add
- ress from the page footer.\n\nMore info: https://www.1708gallery.org/cabin
- -fever
+LOCATION:1708 Gallery\, 319 W Broad St\, Richmond\, VA 23220
+DESCRIPTION:1708 Gallery's annual art auction fundraiser\, with live and si
+ lent auctions featuring Richmond artists. Time conflict on the site: the e
+ vent page says 7-10 PM (used here)\, but the homepage says 6-9 PM. No venu
+ e or price was shown\; the ticket link (event.gives/cf27) could not be ope
+ ned because that domain is not on the allowed list.\n\nMore info: https://
+ www.1708gallery.org/cabin-fever
 URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-02-20-1900-csz-richmond-70e556bf@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T190000
+DTEND;TZID=America/New_York:20270220T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-20-1900-byrd-theatre-c3d4399f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T190000
+DTEND;TZID=America/New_York:20270220T210000
+SUMMARY:WICKED: FOR GOOD (2025)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG\, 2h 17m. Musical fantasy sequel. Doors 6:30 PM.\n\nCost: $1
+ 0.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com
+ /event/wicked-for-good-2025-es342o
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-fo
+ r-good-2025-es342o
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-20-2000-rtriangle-drag-d57e9407@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T200000
+DTEND;TZID=America/New_York:20270220T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-21-1000-visarts-e13ee711@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270221T100000
 DTEND;TZID=America/New_York:20270221T123000
 SUMMARY:Figure Drawing (S-C)
@@ -1881,8 +2937,46 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:film-2027-02-21-1400-byrd-theatre-76e831ca@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T140000
+DTEND;TZID=America/New_York:20270221T160000
+SUMMARY:HAMLET (1948)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:Laurence Olivier's Hamlet\, 2h 33m. Doors 1:30 PM.\n\nCost: $10
+ .43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/
+ event/hamlet-1948-zjtoyx
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/hamlet-19
+ 48-zjtoyx
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-21-1600-rtriangle-drag-62330980@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T160000
+DTEND;TZID=America/New_York:20270221T180000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-21-1900-byrd-theatre-cf6235df@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T190000
+DTEND;TZID=America/New_York:20270221T210000
+SUMMARY:CRAZY RICH ASIANS (2018)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:PG-13\, 2h 1m. Romantic comedy. Doors 6:30 PM.\n\nCost: $10.43\
+ n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.com/even
+ t/crazy-rich-asians-2018-d1xw2p
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crazy-ric
+ h-asians-2018-d1xw2p
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-02-25-1300-visarts-3b819df6@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270225T130000
 DTEND;TZID=America/New_York:20270225T153000
 SUMMARY:Figure Drawing (TH-G)
@@ -1897,23 +2991,93 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-02-26-1800-artworks-rva-643d5079@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-02-25-2000-rtriangle-drag-0fa760aa@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270225T200000
+DTEND;TZID=America/New_York:20270225T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-6f3943e2@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Miniature Menagerie by June Erica Vess
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful\, playful paintings of wild and domestic animals.\n\nC
+ ost: Free\n\nMore info: https://artworksrva.com/february-solo-exhibitions-
+ and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-d33202fa@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270418
+SUMMARY:Dream Home by Lou Haney
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Paintings of domestic spaces exploring nostalgia\, memory and f
+ emininity.\n\nCost: Free\n\nMore info: https://artworksrva.com/february-so
+ lo-exhibitions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-1019e2c5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Rooted in Relief by Kameron Lee
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Everyday materials telling stories connected to the African dia
+ spora.\n\nCost: Free\n\nMore info: https://artworksrva.com/february-solo-e
+ xhibitions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-9524107e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Homage to The Lady and the Unicorn by Caroline Garrett Hardy
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paper kimonos and wall hangings inspired by medieval tapestries
+ .\n\nCost: Free\n\nMore info: https://artworksrva.com/february-solo-exhibi
+ tions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-f5be82e8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270319
+SUMMARY:February All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/february-solo-exhibitions-and-group-s
+ hows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-1800-artworks-rva-a695233f@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270226T180000
-DTEND;TZID=America/New_York:20270226T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New lineup of exhibitions: nostalgic interiors\, everyday objec
- ts transformed with new meaning\, imagined paper worlds\, expressive lands
- capes and a playful menagerie of animals. Includes the February All Media 
- Show and Community Bridge Project exhibits. Live music. Reception and park
- ing are free.\n\nCost: Free\n\nMore info: https://artworksrva.com/calendar
- -of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270320T200000
+SUMMARY:Recent Works by J. Camejo
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Landscape paintings made en plein air and in the studio.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/february-solo-exhibitions-an
+ d-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-26-1830-visarts-34ee20d3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270226T183000
 DTEND;TZID=America/New_York:20270226T210000
 SUMMARY:Figure Drawing (F-G)
@@ -1929,20 +3093,60 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:comedy-2027-02-26-1900-cultureworks-comedy-f6927c26@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270226T190000
 DTEND;TZID=America/New_York:20270227T203000
 SUMMARY:Geoffrey Asmus
 LOCATION:Funny Bone Comedy Club\, 11800 W Broad St #1090\, Richmond\, VA 23
  233
-DESCRIPTION:Stand-up comedy at Funny Bone. Multiple showtimes Feb 26-27.\n\
- nCost: $32.00\n\nMore info: https://calendar.richmondcultureworks.org/even
- ts/geoffrey-asmus/
+DESCRIPTION:Stand-up from Geoffrey Asmus. Shows Feb 26 at 7:00 and 9:45 PM\
+ , and Feb 27 at 6:30 and 9:15 PM. 21+.\n\nCost: $32.00\n\nMore info: https
+ ://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 URL:https://calendar.richmondcultureworks.org/events/geoffrey-asmus/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-02-26-2000-rtriangle-drag-7db9fe07@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270226T200000
+DTEND;TZID=America/New_York:20270226T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-27-1000-byrd-theatre-15d977e4@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270227T100000
+DTEND;TZID=America/New_York:20270227T120000
+SUMMARY:THE PRINCESS AND THE FROG (2009) (SENSORY FRIENDLY)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:G. Sensory friendly screening with lights on and sound turned d
+ own\; no Wurlitzer. Doors 9:30 AM.\n\nCost: $6.33\n\nMore info: https://th
+ e-byrd-theatre-foundation-3179.vivenushop.com/event/the-princess-and-the-f
+ rog-2009-sensory-friendly-8c6o5t
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princ
+ ess-and-the-frog-2009-sensory-friendly-8c6o5t
+END:VEVENT
+BEGIN:VEVENT
+UID:comedy-2027-02-27-1900-csz-richmond-e4ae12eb@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270227T190000
+DTEND;TZID=America/New_York:20270227T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-02-27-1930-tadams-77e1703e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270227T193000
 DTEND;TZID=America/New_York:20270227T223000
 SUMMARY:Saturday Contra Dance 2/27/2027 (WEB)\, with Hollertones and TBA
@@ -1957,21 +3161,85 @@ URL:https://tadamsva.org/dance/saturday-contra-dance-2-27-2027-web-with-hol
  lertones-and-tba/
 END:VEVENT
 BEGIN:VEVENT
-UID:comedy-2027-02-28-2000-cultureworks-comedy-c1a5edd2@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-02-27-2000-rtriangle-drag-10bcf5e8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270227T200000
+DTEND;TZID=America/New_York:20270227T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-02-28-1400-byrd-theatre-832216ed@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T140000
+DTEND;TZID=America/New_York:20270228T160000
+SUMMARY:MACBETH (1971)
+LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
+DESCRIPTION:R\, 2h 21m. Roman Polanski's Macbeth. Doors 1:30 PM.\n\nCost: $
+ 10.43\n\nMore info: https://the-byrd-theatre-foundation-3179.vivenushop.co
+ m/event/macbeth-1971-ffqw1d
+URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/macbeth-1
+ 971-ffqw1d
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-28-1600-rtriangle-drag-7d5d1cbc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T160000
+DTEND;TZID=America/New_York:20270228T180000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
 SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
 LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
-DESCRIPTION:Comedy tour stop at Dominion Energy Center.\n\nMore info: https
- ://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-
- world-comedy-tour/
+DESCRIPTION:Stand-up comedy tour from drag performer and RuPaul's Drag Race
+  winner Bianca Del Rio. Intended for ages 16 and up.\n\nMore info: https:/
+ /calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-wo
+ rld-comedy-tour/
 URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
  -bitter-world-comedy-tour/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-02-28-2000-cultureworks-comedy-78640a59@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T200000
+DTEND;TZID=America/New_York:20270228T220000
+SUMMARY:Bianca Del Rio: It Gets Bitter – World Comedy Tour
+LOCATION:Dominion Energy Center (Carpenter Theatre)\, 600 East Grace St\, R
+ ichmond\, VA 23219
+DESCRIPTION:Bianca Del Rio's seventh solo stand-up tour. Ages 16+.\n\nMore 
+ info: https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-g
+ ets-bitter-world-comedy-tour/
+URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
+ -bitter-world-comedy-tour/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-03-2000-rtriangle-drag-9c318fbb@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270303T200000
+DTEND;TZID=America/New_York:20270303T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-03-04-1300-visarts-27bacaa4@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270304T130000
 DTEND;TZID=America/New_York:20270304T153000
 SUMMARY:Figure Drawing (TH-H)
@@ -1986,8 +3254,20 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-03-04-2000-rtriangle-drag-0a017598@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270304T200000
+DTEND;TZID=America/New_York:20270304T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-03-05-1830-visarts-aa4ee0d8@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270305T183000
 DTEND;TZID=America/New_York:20270305T210000
 SUMMARY:Figure Drawing (F-H)
@@ -2003,7 +3283,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-03-05-2000-richmond-cultureworks-ca10b7f7@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270305T200000
 DTEND;TZID=America/New_York:20270305T213000
 SUMMARY:RVA Burlesque Bingo
@@ -2015,8 +3295,20 @@ DESCRIPTION:Bingo\, but make it an intimate burlesque floor show. Doors 7:3
 URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-03-05-2000-rtriangle-drag-c454f7bd@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270305T200000
+DTEND;TZID=America/New_York:20270305T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-03-06-1900-coalition-theater-664e48a5@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270306T190000
 DTEND;TZID=America/New_York:20270306T203000
 SUMMARY:Charlie Flynn Live in Richmond
@@ -2036,8 +3328,22 @@ DESCRIPTION:Brooklyn-based comedian\, Charlie Flynn\, visits Coalition Thea
 URL:https://rvacomedy.com/show/charlie-flynn-live-in-richmond/
 END:VEVENT
 BEGIN:VEVENT
+UID:comedy-2027-03-06-1900-csz-richmond-310c0091@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270306T190000
+DTEND;TZID=America/New_York:20270306T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
 UID:dance-2027-03-06-1930-tadams-44787c9d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270306T193000
 DTEND;TZID=America/New_York:20270306T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 3/6/2027
@@ -2053,8 +3359,20 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-3-6
  -2027-2/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-03-06-2000-rtriangle-drag-38846210@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270306T200000
+DTEND;TZID=America/New_York:20270306T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:figure-drawing-2027-03-07-1000-visarts-e7a19cb5@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270307T100000
 DTEND;TZID=America/New_York:20270307T123000
 SUMMARY:Figure Drawing (S-D)
@@ -2069,55 +3387,118 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
  59
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-03-12-2000-rtriangle-drag-d834ee4f@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:comedy-2027-03-13-1900-csz-richmond-ef9ee1ae@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270313T190000
+DTEND;TZID=America/New_York:20270313T210000
+SUMMARY:ComedySportz
+LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
+  23294
+DESCRIPTION:Fast-paced\, competitive improv comedy driven by audience sugge
+ stions.\n\nCost: $7 - $12\n\nMore info: https://plugin.vbotickets.com/v5.0
+ /event.asp?eid=55759&s=739147b2-8d9f-4b88-9790-eb5d29ca2307
+URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=55759&s=739147b2-8d9f-
+ 4b88-9790-eb5d29ca2307
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-13-2000-rtriangle-drag-2287b474@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-03-14-1900-rtriangle-drag-8344b041@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-03-26-1800-artworks-rva-290f69eb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-03-26-0000-artworks-rva-1f43f408@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Richmond Structures and Landscapes by Jeff Morris
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Realistic paintings of Richmond landmarks\, architecture and th
+ e James River.\n\nCost: Free\n\nMore info: https://artworksrva.com/current
+ -year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-166d03db@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Circular Ideas by Glenda Creamer
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Acrylic works exploring the circle through color\, movement and
+  perception.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-y
+ ear-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-047f106e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Casseroles and Punch Bowls: Life on Courthouse Road by Sarah France
+ s Santamaria
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Acrylic paintings telling family stories inspired by old photo 
+ albums.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-year-m
+ arch-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-8aad0a14@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:The Reconnected Landscape by Sharon Denmark
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings of Southern Virginia and Blue Ridge textures\, betwee
+ n realism and abstraction.\n\nCost: Free\n\nMore info: https://artworksrva
+ .com/current-year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-1800-artworks-rva-60fc734d@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270326T180000
-DTEND;TZID=America/New_York:20270326T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Exhibitions on stories of home and place\, from family photogra
- phs and the natural world to Richmond landmarks and landscapes. Dream Home
-  by Lou Haney continues\, along with the March All Media Show and a new Co
- mmunity Bridge Project artist. Live music. Reception and parking are free.
- \n\nCost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270415T200000
+SUMMARY:March All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/current-year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-04-03-1000-vmfa-95f0a106@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270403T100000
 DTEND;TZID=America/New_York:20270403T160000
 SUMMARY:[31] Figure Drawing Workshop
@@ -2130,36 +3511,203 @@ DESCRIPTION:Explore drawings of the human form by other artists\, then work
 URL:https://www.vmfa.museum/classes/31-figure-drawing-workshop
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-04-23-1800-artworks-rva-ff3b04d5@rva-arts-hub
-DTSTAMP:20261231T130004Z
-DTSTART;TZID=America/New_York:20270423T180000
-DTEND;TZID=America/New_York:20270423T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Work by graduating Henrico Center for the Arts students\, Lena 
- Pigareva\, and Historic Richmond Plein Air artists. Also the April All Med
- ia Show and Community Bridge Project artist Anthony Hernandez. Live music.
-  Reception and parking are free.\n\nCost: Free\n\nMore info: https://artwo
- rksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+UID:drag-circus-2027-04-21-2000-rtriangle-drag-8e71ba22@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270421T200000
+DTEND;TZID=America/New_York:20270421T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-04-22-2000-rtriangle-drag-fd45e6cc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270422T200000
+DTEND;TZID=America/New_York:20270422T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-0000-artworks-rva-e727dea9@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270523
+SUMMARY:Framed Reflections by Lena Pigareva
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Theatrical paintings exploring human nature through symbolism a
+ nd satire.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-yea
+ r-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-0000-artworks-rva-dd5a619b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270523
+SUMMARY:Historic Richmond Plein Air
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Plein air works of Richmond's historic architecture and gardens
+ \, with Historic Richmond Council.\n\nCost: Free\n\nMore info: https://art
+ worksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-0000-artworks-rva-a951f25c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270502
+SUMMARY:Henrico Center for the Arts Senior Exhibit
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Work by graduating Henrico Center for the Arts students.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-1800-artworks-rva-ba664cf1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270423T180000
+DTEND;TZID=America/New_York:20270520T200000
+SUMMARY:April 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-23-2000-rtriangle-drag-5bb03eac@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270423T200000
+DTEND;TZID=America/New_York:20270423T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-24-2000-rtriangle-drag-2e10f3ab@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270424T200000
+DTEND;TZID=America/New_York:20270424T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-29-2000-rtriangle-drag-2c45a6d8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270429T200000
+DTEND;TZID=America/New_York:20270429T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-30-2000-rtriangle-drag-528c990d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270430T200000
+DTEND;TZID=America/New_York:20270430T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-01-0000-visarts-events-858cf0ea@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
-SUMMARY:Collectors' Night (41st Annual)
+SUMMARY:Collectors' Night (41st Annual Art Auction)
 LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
  220
-DESCRIPTION:VisArts' annual gala with a cocktail reception\, silent auction
- \, and live auction of contemporary art. It is the organization's biggest 
- fundraiser of the year.\n\nMore info: https://www.visarts.org/events/colle
- ctors-night/
+DESCRIPTION:The Visual Arts Center of Richmond's annual fundraising gala\, 
+ with a cocktail reception\, silent auction and live auction of contemporar
+ y art and unique experiences.\n\nMore info: https://www.visarts.org/events
+ /collectors-night/
 URL:https://www.visarts.org/events/collectors-night/
 END:VEVENT
 BEGIN:VEVENT
+UID:drag-circus-2027-05-01-2000-rtriangle-drag-38f5aa3a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270501T200000
+DTEND;TZID=America/New_York:20270501T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-02-1600-rtriangle-drag-dd1a7124@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270502T160000
+DTEND;TZID=America/New_York:20270502T180000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-06-2000-rtriangle-drag-c9adb769@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270506T200000
+DTEND;TZID=America/New_York:20270506T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-07-1800-artworks-rva-d1eab701@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270507T180000
+DTEND;TZID=America/New_York:20270515T200000
+SUMMARY:Maggie Walker Governor's School Senior Art Exhibit: Opening Recepti
+ on
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Reception for graduating visual arts students. The exhibit runs
+  through May 15.\n\nCost: Free\n\nMore info: https://artworksrva.com/may-j
+ une-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-07-2000-rtriangle-drag-3e88def1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270507T200000
+DTEND;TZID=America/New_York:20270507T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:comedy-2027-05-08-0930-coalition-theater-dfe92b31@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270508T093000
 DTEND;TZID=America/New_York:20270509T163000
 SUMMARY:Clown Weekend
@@ -2197,64 +3745,381 @@ DESCRIPTION:Two-day fundamentals workshop designed for those starting to di
 URL:https://rvacomedy.com/show/clown-weekend/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-05-08-2000-rtriangle-drag-fc523f92@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270508T200000
+DTEND;TZID=America/New_York:20270508T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-09-1600-rtriangle-drag-1fd0621d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270509T160000
+DTEND;TZID=America/New_York:20270509T180000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-12-2000-rtriangle-drag-614a089a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270512T200000
+DTEND;TZID=America/New_York:20270512T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-13-2000-rtriangle-drag-f94e1b5d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270513T200000
+DTEND;TZID=America/New_York:20270513T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-14-2000-rtriangle-drag-efdea455@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270514T200000
+DTEND;TZID=America/New_York:20270514T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-15-2000-rtriangle-drag-11127772@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270515T200000
+DTEND;TZID=America/New_York:20270515T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-612b44b5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:On the Road by Devan Lassiter
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings of vehicles exploring masculinity\, memory and identi
+ ty.\n\nCost: Free\n\nMore info: https://artworksrva.com/may-june-art-exhib
+ its-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-ca7ccdf0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:Look Deep Inside by Dan Thompson
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Layered abstract works with color\, texture and found imagery.\
+ n\nCost: Free\n\nMore info: https://artworksrva.com/may-june-art-exhibits-
+ art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-9c3d6fb2@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:RVA Clay Tour Preview Exhibition
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Functional and sculptural ceramics by RVA Clay members.\n\nCost
+ : Free\n\nMore info: https://artworksrva.com/may-june-art-exhibits-art-wor
+ ks-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-083f9b3d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:What Holds Us Together\, curated by Felicia L. Reed
+LOCATION:Art Works - Port I and Port II Galleries\, 320 Hull St\, Richmond\
+ , VA 23224
+DESCRIPTION:Fiber\, collage\, found-object and mixed-media works about conn
+ ection and belonging.\n\nCost: Free\n\nMore info: https://artworksrva.com/
+ may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-b0bfdf05@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270618
+SUMMARY:May 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-1800-artworks-rva-6b9ab350@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270528T180000
 DTEND;TZID=America/New_York:20270528T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: May Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New exhibitions including ceramics\, fiber art\, layered abstra
- ctions and paintings on identity\, memory and the open road. Also the May 
- All Media Show and a Community Bridge Project exhibit. Live music. Recepti
- on and parking are free.\n\nCost: Free\n\nMore info: https://artworksrva.c
- om/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New exhibitions of ceramics\, fiber art and painting\, with liv
+ e music. Reception and parking are free.\n\nCost: Free\n\nMore info: https
+ ://artworksrva.com/may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-06-25-1800-artworks-rva-c3e5f8ab@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-06-04-2000-rtriangle-drag-c3f8344e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270604T200000
+DTEND;TZID=America/New_York:20270604T220000
+SUMMARY:Julie Fulcher-Davis: Songs for the Journey
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:A Song Cycle for an Ordinary Lesbian Mormon Girl.\n\nMore info:
+  https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-06-05-2000-rtriangle-drag-5ac26309@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270605T200000
+DTEND;TZID=America/New_York:20270605T220000
+SUMMARY:Julie Fulcher-Davis: Songs for the Journey
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:A Song Cycle for an Ordinary Lesbian Mormon Girl.\n\nMore info:
+  https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-5ecc9ba3@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Fragments: A Journey Through Perception and Memory by Kerstin Still
+ er
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Textured acrylic paintings on identity\, freedom and inclusion.
+ \n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibits-at
+ -art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-5e7c6da1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Abstract in Line and Twine by Richard Harding
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Abstract compositions of hand-sewn twine.\n\nCost: Free\n\nMore
+  info: https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-6ab575da@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270819
+SUMMARY:Coming Together by Alfonso Pérez Acosta
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Paintings and an installation of rearrangeable painted folding 
+ tables.\n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhi
+ bits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-5fcd6238@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Myth to Reality by Kate Brogdon
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Mixed-media portraits layered with nature imagery and ephemera.
+ \n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibits-at
+ -art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-f5ef1fb9@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Gather by Elizabeth Wislar
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Large-scale textile works from repurposed materials.\n\nCost: F
+ ree\n\nMore info: https://artworksrva.com/june-july-exhibits-at-art-works-
+ rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-31fa5063@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:June 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes\, on view into J
+ uly.\n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibit
+ s-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-1800-artworks-rva-85f2e852@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: June Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Summer exhibitions including painted folding tables visitors ca
- n rearrange\, portraits layered with found imagery\, repurposed textiles\,
-  textured paintings and works made with twine. Live music. Reception is fr
- ee and open to the public.\n\nCost: Free\n\nMore info: https://artworksrva
- .com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New exhibitions\, including interactive painted tables\, with a
+ rtists and live music. Free reception.\n\nCost: Free\n\nMore info: https:/
+ /artworksrva.com/june-july-exhibits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-07-23-0000-artworks-rva-79d2de3d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Held/Unheld by Rachel Principe
+LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings exploring the complex realities of motherhood.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/july-2027-opening-reception-
+ new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-263f0c1b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270822
+SUMMARY:To Be Contin(h)ued… by Jovan Bethel
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Layered mixed-media work with symbolism\, texture and pattern.\
+ n\nCost: Free\n\nMore info: https://artworksrva.com/july-2027-opening-rece
+ ption-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-c224103a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270822
+SUMMARY:Top to Bottom by Mike Bily
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Impressionistic paintings of Earth's physical geography.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/july-2027-opening-reception-
+ new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-c6e8e067@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270819
+SUMMARY:Obscuraverse by Ken Slazyk
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:A new body of imaginative paintings.\n\nCost: Free\n\nMore info
+ : https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-df52e95e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270820
+SUMMARY:July 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/july-2027-opening-reception-new-exhib
+ its/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-1800-artworks-rva-8649d7cf@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270723T180000
 DTEND;TZID=America/New_York:20270723T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: July Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Coming Together\, Alfonso Pérez Acosta's installation of rearr
- angeable painted folding tables\, continues. New shows by Ken Slazyk\, Rac
- hel Principe\, Jovan Bethel and Mike Bily. Live music. Reception is free a
- nd open to the public.\n\nCost: Free\n\nMore info: https://artworksrva.com
- /calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New paintings and interactive art\, with artists and live music
+ . Free reception.\n\nCost: Free\n\nMore info: https://artworksrva.com/july
+ -2027-opening-reception-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-08-27-1800-artworks-rva-bd54dbff@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-08-27-0000-artworks-rva-a24b62fc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Navigate by Anne Chamblin
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful layered paintings of places\, figures and memories.\n\
+ nCost: Free\n\nMore info: https://artworksrva.com/august-september-art-exh
+ ibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-0000-artworks-rva-d30c0bc1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Woodland Walk by Kathleen Tyree
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Wet-felted sculptural forms and wall hangings inspired by natur
+ e.\n\nCost: Free\n\nMore info: https://artworksrva.com/august-september-ar
+ t-exhibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-0000-artworks-rva-36c8800f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Urban Academy Exhibition: Orientation Day by Sherry Nguyen
+LOCATION:Art Works - Jane Sandelin and Port Galleries\, 320 Hull St\, Richm
+ ond\, VA 23224
+DESCRIPTION:Immersive collaboration blending a fashion show\, pop-up shop a
+ nd art.\n\nCost: Free\n\nMore info: https://artworksrva.com/august-septemb
+ er-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-1800-artworks-rva-5e332ec9@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Sherry Nguyen's Urban Academy: Orientation Day (fashion\, art a
- nd performance)\, Anne Chamblin's Navigate paintings\, Kathleen Tyree's Wo
- odland Walk felted sculptures\, and the August All Media Show. Reception i
- s free and open to the public.\n\nCost: Free\n\nMore info: https://artwork
- srva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+SUMMARY:August 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes. The listed end 
+ date (August 26) precedes the opening\, so it is omitted.\n\nCost: Free\n\
+ nMore info: https://artworksrva.com/august-september-art-exhibits-art-work
+ s-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-09-23-0000-rva-burlesque-festival-bcb8d4af@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270924
 SUMMARY:RVA Burlesque Festival 2027 (Thursday\, September 23 – Saturday\,
@@ -2268,17 +4133,88 @@ DESCRIPTION:The homepage says the 2027 RVA Burlesque Festival will take pla
 URL:https://rvaburlesquefestival.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-09-24-1800-artworks-rva-8c07087f@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-09-24-0000-artworks-rva-ed6dcbd0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Grey Area by Michael Young
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monochrome figure paintings with layered texture.\n\nCost: Free
+ \n\nMore info: https://artworksrva.com/september-october-exhibits-and-rece
+ ption/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-21700147@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Myths and Reality by Olga Rokhmanyuk
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful acrylic paintings of real and mythical creatures.\n\nC
+ ost: Free\n\nMore info: https://artworksrva.com/september-october-exhibits
+ -and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-45331575@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271114
+SUMMARY:Convergence by Erica Zoe Loustau
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Immersive mixed-media sculptural installation.\n\nCost: Free\n\
+ nMore info: https://artworksrva.com/september-october-exhibits-and-recepti
+ on/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-92bec4df@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Into the Deep by Crystal James
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Figurative work blending classical technique and surreal symbol
+ ism.\n\nCost: Free\n\nMore info: https://artworksrva.com/september-october
+ -exhibits-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-9d826134@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:The Space Between by Safe Harbor
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Community exhibition honoring survivors of domestic violence.\n
+ \nCost: Free\n\nMore info: https://artworksrva.com/september-october-exhib
+ its-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-30574d8e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271015
+SUMMARY:September 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/september-october-exhibits-and-recept
+ ion/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-1800-artworks-rva-2e755929@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
-SUMMARY:4th Friday at Art Works – 24th Anniversary
+SUMMARY:4th Friday at Art Works: 24th Anniversary Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:24th anniversary reception. Convergence\, Erica Zoe Loustau's i
- mmersive sculptural installation in the main gallery\, plus new figurative
-  and mixed-media work\, The Space Between (with Safe Harbor) and the All M
- edia Show. Reception is free and open to the public.\n\nCost: Free\n\nMore
-  info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:Anniversary reception with new exhibitions. Free and open to th
+ e public.\n\nCost: Free\n\nMore info: https://artworksrva.com/september-oc
+ tober-exhibits-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 END:VCALENDAR

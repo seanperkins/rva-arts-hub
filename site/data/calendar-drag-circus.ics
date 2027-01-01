@@ -24,49 +24,556 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:drag-circus-2026-12-31-0000-godfreys-rva-e67b29e7@rva-arts-hub
-DTSTAMP:20261231T130004Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Goodbye 2026… Hello\, Gorgeous! (New Year's Eve at Godfreys)
-LOCATION:Godfreys\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Instagram post on the Nightlife page: 'Richmond\, let's send 20
- 26 out with a bang! Join us this Thursday\, December 31st'. The rest of th
- e post was truncated. The page lists nightly drag shows with DJs and danci
- ng.\n\nMore info: https://godfreysva.com/nightlife/
+UID:drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270101T231500
+DTEND;TZID=America/New_York:20270102T011500
+SUMMARY:Freaky Friday Drag Show at Godfrey's
+LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
+DESCRIPTION:Alvion Arnell Davenport hosts a drag show featuring Mr. Godfrey
+ 's Zyon Starr and Monica Ova King\, with DJ Ricky Rick. Happy hour at 8PM\
+ , drag show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, $7 after\n\nMore 
+ info: https://godfreysva.com/nightlife/
 URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270104
+SUMMARY:The Green Light: A Gatsby Holiday Speakeasy
+LOCATION:5th Wall Theatre\, 300 E Broad St\, Richmond\, VA 23220
+DESCRIPTION:Jazz Age speakeasy with a live holiday cabaret by a rotating co
+ mpany of Richmond singers with piano. The run began December 3\, 2026 and 
+ plays Tuesday through Sunday evenings.\n\nCost: Reserved seating and cabar
+ et tables from $10 (price range $10 - $25)\n\nMore info: https://calendar.
+ richmondcultureworks.org/events/the-green-light-a-gatsby-holiday-speakeasy
+ /
+URL:https://calendar.richmondcultureworks.org/events/the-green-light-a-gats
+ by-holiday-speakeasy/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-02-2315-godfreys-rva-3a6dc5c0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270102T231500
+DTEND;TZID=America/New_York:20270103T011500
+SUMMARY:First Saturday of 2027 Cabaret Show at Godfrey's
+LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
+DESCRIPTION:Cabaret show hosted by Alvion Arnell Davenport\, featuring Moni
+ ca Ova King and Mr. Godfrey's Zyon Starr\, followed by dancing with DJ EXO
+ O. Happy hour at 8PM\, show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, o
+ nly $5 after\n\nMore info: https://godfreysva.com/nightlife/
+URL:https://godfreysva.com/nightlife/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-08-2000-cultureworks-drag-7a0d3eb6@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T200000
+DTEND;TZID=America/New_York:20270109T220000
+SUMMARY:Scott Wichmann in Mr. Showtime: Man of the Hour
+LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
+ 0
+DESCRIPTION:Crooner-style show with Musical Director Ryan Corbitt\, drawing
+  on the Great American Songbook\, modern classics and novelty tunes\, with
+  cabaret table seating.\n\nCost: $15 Student Tickets\; $50 Regular Tickets
+ \; Group Discounts Available\n\nMore info: https://www.onthestage.tickets/
+ show/richmond-triangle-players/6a1c9b2b67d38677bc87c605
+URL:https://www.onthestage.tickets/show/richmond-triangle-players/6a1c9b2b6
+ 7d38677bc87c605
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-08-2000-rtriangle-drag-31daabbb@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270108T200000
+DTEND;TZID=America/New_York:20270108T220000
+SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Singer Scott Wichmann and arranger Ryan Corbitt blend comedy\, 
+ original songs\, American Songbook standards and jazzy reimagined Gen-X po
+ p.\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-09-2000-rtriangle-drag-c55f52f6@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270109T200000
+DTEND;TZID=America/New_York:20270109T220000
+SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Singer Scott Wichmann and arranger Ryan Corbitt blend comedy\, 
+ original songs\, American Songbook standards and jazzy reimagined Gen-X po
+ p.\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-01-29-1030-cultureworks-drag-20e4d1dc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270129T103000
+DTEND;TZID=America/New_York:20270131T235959
+SUMMARY:OZ Presented by SOUL Aerial & Performing Arts Center
+LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
+DESCRIPTION:Family-friendly aerial cirque production of OZ with aerialists\
+ , acrobats and dancers. Showtimes: January 29 at 10:30\; January 30 at 11:
+ 00 and 19:30\; January 31 at 14:00.\n\nMore info: https://calendar.richmon
+ dcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-cente
+ r/
+URL:https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-a
+ erial-performing-arts-center/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-10-2000-rtriangle-drag-1c916854@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270210T200000
+DTEND;TZID=America/New_York:20270210T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-11-2000-rtriangle-drag-d9f93b9b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270211T200000
+DTEND;TZID=America/New_York:20270211T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-12-2000-rtriangle-drag-8aae1e1f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270212T200000
+DTEND;TZID=America/New_York:20270212T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-13-2000-rtriangle-drag-27fbdf07@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270213T200000
+DTEND;TZID=America/New_York:20270213T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-18-2000-rtriangle-drag-d065f659@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270218T200000
+DTEND;TZID=America/New_York:20270218T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-19-2000-rtriangle-drag-a07b1e1b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270219T200000
+DTEND;TZID=America/New_York:20270219T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-20-2000-rtriangle-drag-d57e9407@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270220T200000
+DTEND;TZID=America/New_York:20270220T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-21-1600-rtriangle-drag-62330980@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270221T160000
+DTEND;TZID=America/New_York:20270221T180000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-25-2000-rtriangle-drag-0fa760aa@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270225T200000
+DTEND;TZID=America/New_York:20270225T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-26-2000-rtriangle-drag-7db9fe07@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270226T200000
+DTEND;TZID=America/New_York:20270226T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-27-2000-rtriangle-drag-10bcf5e8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270227T200000
+DTEND;TZID=America/New_York:20270227T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-28-1600-rtriangle-drag-7d5d1cbc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T160000
+DTEND;TZID=America/New_York:20270228T180000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270228T200000
+DTEND;TZID=America/New_York:20270228T220000
+SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
+LOCATION:Dominion Energy Center\, 600 East Grace St\, Richmond\, VA 23219
+DESCRIPTION:Stand-up comedy tour from drag performer and RuPaul's Drag Race
+  winner Bianca Del Rio. Intended for ages 16 and up.\n\nMore info: https:/
+ /calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-wo
+ rld-comedy-tour/
+URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
+ -bitter-world-comedy-tour/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-03-2000-rtriangle-drag-9c318fbb@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270303T200000
+DTEND;TZID=America/New_York:20270303T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-04-2000-rtriangle-drag-0a017598@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270304T200000
+DTEND;TZID=America/New_York:20270304T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-05-2000-rtriangle-drag-c454f7bd@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270305T200000
+DTEND;TZID=America/New_York:20270305T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-06-2000-rtriangle-drag-38846210@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270306T200000
+DTEND;TZID=America/New_York:20270306T220000
+SUMMARY:Messy White Gays
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Drew Droege's comedy about a Hell's Kitchen brunch hosted by a 
+ couple who have just murdered their boyfriend.\n\nMore info: https://rtria
+ ngle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-03-12-2000-rtriangle-drag-d834ee4f@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-03-13-2000-rtriangle-drag-2287b474@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
-UID:drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:drag-circus-2027-03-14-1900-rtriangle-drag-8344b041@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
-LOCATION:Richmond Triangle Players\, 1300 Altamont Ave\, Richmond\, VA 2323
- 0
-DESCRIPTION:More info: https://rtriangle.org/tickets/
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Campy drag and cabaret parody of Wicked with live vocals and ad
+ ult humor. A VIP meet and greet package is listed.\n\nMore info: https://r
+ triangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-21-2000-rtriangle-drag-8e71ba22@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270421T200000
+DTEND;TZID=America/New_York:20270421T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-22-2000-rtriangle-drag-fd45e6cc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270422T200000
+DTEND;TZID=America/New_York:20270422T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-23-2000-rtriangle-drag-5bb03eac@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270423T200000
+DTEND;TZID=America/New_York:20270423T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-24-2000-rtriangle-drag-2e10f3ab@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270424T200000
+DTEND;TZID=America/New_York:20270424T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-29-2000-rtriangle-drag-2c45a6d8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270429T200000
+DTEND;TZID=America/New_York:20270429T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-04-30-2000-rtriangle-drag-528c990d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270430T200000
+DTEND;TZID=America/New_York:20270430T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-01-2000-rtriangle-drag-38f5aa3a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270501T200000
+DTEND;TZID=America/New_York:20270501T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-02-1600-rtriangle-drag-dd1a7124@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270502T160000
+DTEND;TZID=America/New_York:20270502T180000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-06-2000-rtriangle-drag-c9adb769@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270506T200000
+DTEND;TZID=America/New_York:20270506T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-07-2000-rtriangle-drag-3e88def1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270507T200000
+DTEND;TZID=America/New_York:20270507T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-08-2000-rtriangle-drag-fc523f92@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270508T200000
+DTEND;TZID=America/New_York:20270508T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-09-1600-rtriangle-drag-1fd0621d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270509T160000
+DTEND;TZID=America/New_York:20270509T180000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-12-2000-rtriangle-drag-614a089a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270512T200000
+DTEND;TZID=America/New_York:20270512T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-13-2000-rtriangle-drag-f94e1b5d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270513T200000
+DTEND;TZID=America/New_York:20270513T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-14-2000-rtriangle-drag-efdea455@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270514T200000
+DTEND;TZID=America/New_York:20270514T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-05-15-2000-rtriangle-drag-11127772@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270515T200000
+DTEND;TZID=America/New_York:20270515T220000
+SUMMARY:Indecent
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:Paula Vogel's play about the controversial 1923 Broadway debut 
+ of God of Vengeance and the artists who risked their careers to perform it
+ .\n\nMore info: https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-06-04-2000-rtriangle-drag-c3f8344e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270604T200000
+DTEND;TZID=America/New_York:20270604T220000
+SUMMARY:Julie Fulcher-Davis: Songs for the Journey
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:A Song Cycle for an Ordinary Lesbian Mormon Girl.\n\nMore info:
+  https://rtriangle.org/tickets/
+URL:https://rtriangle.org/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:drag-circus-2027-06-05-2000-rtriangle-drag-5ac26309@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270605T200000
+DTEND;TZID=America/New_York:20270605T220000
+SUMMARY:Julie Fulcher-Davis: Songs for the Journey
+LOCATION:Robert B. Moss Theatre\, 1300 Altamont Avenue\, Richmond\, VA
+DESCRIPTION:A Song Cycle for an Ordinary Lesbian Mormon Girl.\n\nMore info:
+  https://rtriangle.org/tickets/
 URL:https://rtriangle.org/tickets/
 END:VEVENT
 END:VCALENDAR

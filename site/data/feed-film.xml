@@ -6,78 +6,640 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-film.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Thu, 31 Dec 2026 13:00:04 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 08:18:26 +0000</lastBuildDate>
+  <item>
+    <title>GODZILLA (2014)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-2014-j5t7wf</link>
+    <guid isPermaLink="false">film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 3m. Doors 6:30 PM; Mighty Wurlitzer performance before the film.</p>]]></description>
+    <category>film</category>
+    <category>action</category>
+    <category>sci-fi</category>
+  </item>
+  <item>
+    <title>FROZEN (2013) (SENSORY FRIENDLY)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-2013-sensory-friendly-ci4v9f</link>
+    <guid isPermaLink="false">film-2027-01-02-1000-byrd-theatre-075268d8@rva-arts-hub</guid>
+    <pubDate>Sat, 02 Jan 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>PG. Sensory friendly screening with lights on and sound turned down; no Wurlitzer. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+    <category>sensory-friendly</category>
+  </item>
+  <item>
+    <title>THE HOBBIT: AN UNEXPECTED JOURNEY (2012)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbit-an-unexpected-journey-2012-phvf59</link>
+    <guid isPermaLink="false">film-2027-01-02-1900-byrd-theatre-d5043bd5@rva-arts-hub</guid>
+    <pubDate>Sun, 03 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 49m. Doors 6:30 PM; Wurlitzer performance before the film.</p>]]></description>
+    <category>film</category>
+    <category>fantasy</category>
+    <category>adventure</category>
+  </item>
+  <item>
+    <title>WEST SIDE STORY (1961)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/west-side-story-1961-36opmc</link>
+    <guid isPermaLink="false">film-2027-01-03-1400-byrd-theatre-5ab24fca@rva-arts-hub</guid>
+    <pubDate>Sun, 03 Jan 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 3, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Musical romance, 2h 33m. Doors 1:30 PM; Wurlitzer performance before the film.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>musical</category>
+  </item>
+  <item>
+    <title>IN BRUGES (2008)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/in-bruges-2008-907stf</link>
+    <guid isPermaLink="false">film-2027-01-03-1900-byrd-theatre-3d82b678@rva-arts-hub</guid>
+    <pubDate>Mon, 04 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 3, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 48m. Martin McDonagh&#x27;s hit-man comedy drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+    <category>crime</category>
+  </item>
+  <item>
+    <title>CRASH (1996)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crash-1996-s51lfe</link>
+    <guid isPermaLink="false">film-2027-01-06-1900-byrd-theatre-453f7510@rva-arts-hub</guid>
+    <pubDate>Thu, 07 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 6, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>NC-17, 1h 40m. David Cronenberg thriller. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>thriller</category>
+  </item>
+  <item>
+    <title>PHANTOM THREAD (2017)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/phantom-thread-2017-43g2j9</link>
+    <guid isPermaLink="false">film-2027-01-07-1900-byrd-theatre-657c8138@rva-arts-hub</guid>
+    <pubDate>Fri, 08 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 7, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 10m. Paul Thomas Anderson drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+    <category>romance</category>
+  </item>
+  <item>
+    <title>PACIFIC RIM (2013)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pacific-rim-2013-xlarks</link>
+    <guid isPermaLink="false">film-2027-01-08-1900-byrd-theatre-8afec027@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 8, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 11m. Guillermo del Toro&#x27;s robots-versus-monsters film. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>action</category>
+    <category>sci-fi</category>
+  </item>
+  <item>
+    <title>HAPPY FEET (2006)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-feet-2006-mad7ej</link>
+    <guid isPermaLink="false">film-2027-01-09-1000-byrd-theatre-3c3f589b@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>PG, 1h 48m. Animated family film. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+  </item>
+  <item>
+    <title>THE HOBBIT: THE DESOLATION OF SMAUG (2013)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbit-the-desolation-of-smaug-2013-dwt5hr</link>
+    <guid isPermaLink="false">film-2027-01-09-1900-byrd-theatre-30ebab9b@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 41m. Doors 6:30 PM; Wurlitzer performance before the film.</p>]]></description>
+    <category>film</category>
+    <category>fantasy</category>
+    <category>adventure</category>
+  </item>
   <item>
     <title>Film | Van Gogh</title>
-    <link>https://www.vmfa.museum/events/film-van-gogh</link>
+    <link>https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8264</link>
     <guid isPermaLink="false">film-2027-01-10-1300-vmfa-film-12744289@rva-arts-hub</guid>
     <pubDate>Sun, 10 Jan 2027 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 1pm – 4pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member $5; General Admission $8</p><p>Maurice Pialat&#x27;s 1991 portrait of Vincent van Gogh in his final 70 days in Auvers-sur-Oise (158 mins; rated R). Presented with the exhibition The Impressionist Revolution.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 1pm – 4pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member $5, General Admission $8</p><p>Screening of Maurice Pialat&#x27;s portrait of Vincent van Gogh&#x27;s final 70 days in Auvers-sur-Oise (1991, 158 mins, rated R). Presented in conjunction with the exhibition The Impressionist Revolution: Monet to Matisse from the Dallas Museum of Art.</p>]]></description>
     <category>film</category>
     <category>screening</category>
-    <category>indie film</category>
+  </item>
+  <item>
+    <title>THE MUPPET MOVIE (1979)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-muppet-movie-1979-gt9bgz</link>
+    <guid isPermaLink="false">film-2027-01-10-1400-byrd-theatre-ee954463@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>G, 1h 37m. Family comedy. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>SNATCH (2000)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/snatch-2000-ikqh0f</link>
+    <guid isPermaLink="false">film-2027-01-10-1900-byrd-theatre-7404dd36@rva-arts-hub</guid>
+    <pubDate>Mon, 11 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 10, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 43m. Guy Ritchie crime comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>crime</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>SCENE IN VIRGINIA: THE BROWNSBURG CONVERSATIONS</title>
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/scene-in-virginia-the-brownsburg-conversations-xsi5pn</link>
     <guid isPermaLink="false">film-2027-01-11-1900-byrd-theatre-4c0a68af@rva-arts-hub</guid>
     <pubDate>Tue, 12 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Monday, January 11, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> Tickets start at $10.43</p><p>Documentary (NR, 1h 19m) about the Brownsburg, Virginia community and its residents&#x27; reflections on race, slavery, faith and regeneration. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
-    <category>Indie Film</category>
-    <category>Documentary</category>
+    <description><![CDATA[<p><strong>When:</strong> Monday, January 11, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Documentary, 1h 19m, on residents of Brownsburg, Virginia reflecting on race, faith and community. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>documentary</category>
+    <category>virginia</category>
   </item>
   <item>
     <title>THE DAYTRIPPERS (1996)</title>
     <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-daytrippers-1996-2skvo6</link>
     <guid isPermaLink="false">film-2027-01-13-1900-byrd-theatre-2ccb7420@rva-arts-hub</guid>
     <pubDate>Thu, 14 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> Tickets start at $10.43</p><p>Comedy-drama (R, 1h 27m) directed by Greg Mottola. A family piles into a station wagon to confront Eliza&#x27;s husband after she finds a mysterious love note. Doors open 6:30 PM, with a Mighty Wurlitzer performance before the film.</p>]]></description>
-    <category>Indie Film</category>
-    <category>Comedy</category>
-    <category>Drama</category>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 13, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 27m. Greg Mottola comedy drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>indie</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>MAGNOLIA (1999)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/magnolia-1999-kxkmhb</link>
+    <guid isPermaLink="false">film-2027-01-14-1900-byrd-theatre-a4cf0d42@rva-arts-hub</guid>
+    <pubDate>Fri, 15 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 14, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 3h 9m. Paul Thomas Anderson drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
   </item>
   <item>
     <title>James River Short Film Showcase Finalists Awards Screening</title>
-    <link>https://www.jamesriverfilm.org/</link>
-    <guid isPermaLink="false">film-2027-01-15-1830-james-river-film-3f974cbb@rva-arts-hub</guid>
+    <link>https://www.jamesriverfilm.org/blog/join-us</link>
+    <guid isPermaLink="false">film-2027-01-15-1830-james-river-film-46dd9508@rva-arts-hub</guid>
     <pubDate>Fri, 15 Jan 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm</p><p><strong>Where:</strong> Virginia Museum of Fine Arts, Leslie Cheek Theater, Richmond, VA</p><p><strong>Cost:</strong> Admission $8 / VMFA members $5 (tickets at door &amp; in advance)</p><p>Finalists Awards Screening for the James River Film Society&#x27;s short film competition. Awards Judge: Todd Raviotta, Filmmaker and Educator.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm</p><p><strong>Where:</strong> Leslie Cheek Theater, Virginia Museum of Fine Arts (VMFA), Richmond, VA</p><p><strong>Cost:</strong> $8 / VMFA members $5 (tickets at door &amp; in advance)</p><p>Finalists awards screening presented by the James River Film Society. Awards judge: Todd Raviotta, filmmaker and educator.</p>]]></description>
+    <category>film</category>
     <category>indie film</category>
     <category>short films</category>
-    <category>awards screening</category>
+    <category>screening</category>
+    <category>awards</category>
   </item>
   <item>
     <title>James River Short Films Showcase</title>
     <link>https://www.vmfa.museum/events/james-river-short-films-showcase</link>
     <guid isPermaLink="false">film-2027-01-15-1830-vmfa-film-501fd728@rva-arts-hub</guid>
     <pubDate>Fri, 15 Jan 2027 23:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm – 9pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Free</p><p>James River Film Society&#x27;s short film competition, presented since 1994. Finalist films of 20 minutes or less are screened, guest judge Todd Raviotta divides a $3,000 award, and the audience picks its favorites.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 6:30pm – 9pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Free</p><p>Competition presented by the James River Film Society, screening finalist films of 20 minutes or less. Guest judge Todd Raviotta divides a $3,000 award among the winners, and the audience chooses its favorites. The listing points to jamesriverfilm.org for schedule and tickets.</p>]]></description>
     <category>film</category>
+    <category>screening</category>
     <category>short films</category>
-    <category>indie film</category>
     <category>competition</category>
   </item>
   <item>
+    <title>JURASSIC PARK (1993)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/jurassic-park-1993-vv7kvh</link>
+    <guid isPermaLink="false">film-2027-01-15-1900-byrd-theatre-6c005eda@rva-arts-hub</guid>
+    <pubDate>Sat, 16 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 15, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 7m. Steven Spielberg adventure. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>adventure</category>
+    <category>sci-fi</category>
+  </item>
+  <item>
+    <title>HAPPY FEET (2006) (SENSORY FRIENDLY)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/happy-feet-2006-sensory-friendly-5m336d</link>
+    <guid isPermaLink="false">film-2027-01-16-1000-byrd-theatre-d4d4e7f5@rva-arts-hub</guid>
+    <pubDate>Sat, 16 Jan 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 16, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>PG. Sensory friendly screening with lights on and sound turned down; no Wurlitzer. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+    <category>sensory-friendly</category>
+  </item>
+  <item>
+    <title>THE HOBBIT: THE BATTLE OF THE FIVE ARMIES (2014)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hobbit-the-battle-of-the-five-armies-2014-am8mm5</link>
+    <guid isPermaLink="false">film-2027-01-16-1900-byrd-theatre-df381a1d@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 16, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 24m. Doors 6:30 PM; Wurlitzer performance before the film.</p>]]></description>
+    <category>film</category>
+    <category>fantasy</category>
+    <category>adventure</category>
+  </item>
+  <item>
+    <title>MOULIN ROUGE! (2001)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/moulin-rouge-2001-eai4ni</link>
+    <guid isPermaLink="false">film-2027-01-17-1400-byrd-theatre-47dcc6d4@rva-arts-hub</guid>
+    <pubDate>Sun, 17 Jan 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 17, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 8m. Baz Luhrmann musical romance. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>musical</category>
+    <category>romance</category>
+  </item>
+  <item>
+    <title>BURN AFTER READING (2008)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/burn-after-reading-2008-bdaw1h</link>
+    <guid isPermaLink="false">film-2027-01-17-1900-byrd-theatre-3c48d100@rva-arts-hub</guid>
+    <pubDate>Mon, 18 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 17, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 36m. Coen brothers comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>SPY KIDS (2001)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/spy-kids-2001-7od3nz</link>
+    <guid isPermaLink="false">film-2027-01-20-1900-byrd-theatre-4ce68023@rva-arts-hub</guid>
+    <pubDate>Thu, 21 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 20, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 1h 28m. Robert Rodriguez family adventure. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>adventure</category>
+  </item>
+  <item>
     <title>Circle Lecture | Have You Seen My Gods? Screening &amp; Conversation</title>
-    <link>https://www.vmfa.museum/events/circle-lecture-have-you-seen-my-gods-screening-conversation</link>
+    <link>https://reservations.vmfa.museum/state/Info.aspx?ActivityID=8238</link>
     <guid isPermaLink="false">film-2027-01-21-1800-vmfa-film-62130657@rva-arts-hub</guid>
     <pubDate>Thu, 21 Jan 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member Free</p><p>Screening of the documentary Have You Seen My Gods? about the search for stolen gods of Kathmandu, followed by a Q&amp;A with director Amitabh Joshi and producer Bibhakar Shakya. Open to Friends Circle level members and above, in person and via Zoom.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 6pm – 7pm</p><p><strong>Where:</strong> Cheek Theater, Virginia Museum of Fine Arts, 200 N Arthur Ashe Boulevard, Richmond, VA 23220</p><p><strong>Cost:</strong> Member Free (members at Friends Circle level and above)</p><p>Members-only screening of a documentary about the search for stolen sacred statues of Kathmandu, followed by a conversation and Q&amp;A with director Amitabh Joshi and producer Bibhakar Shakya. Open to members at the Friends Circle level and above, in person or via Zoom. The page lists 6–7 pm, although it describes a roughly one-hour film plus a 30-minute Q&amp;A.</p>]]></description>
     <category>film</category>
+    <category>screening</category>
     <category>documentary</category>
     <category>cinema talk</category>
-    <category>screening</category>
+    <category>members only</category>
+  </item>
+  <item>
+    <title>PUNCH-DRUNK LOVE (2002)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/punch-drunk-love-2002-37en78</link>
+    <guid isPermaLink="false">film-2027-01-21-1900-byrd-theatre-2b19ecae@rva-arts-hub</guid>
+    <pubDate>Fri, 22 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 21, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 36m. Paul Thomas Anderson romantic comedy drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>romance</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>TREMORS (1990)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/tremors-1990-072tzh</link>
+    <guid isPermaLink="false">film-2027-01-22-1900-byrd-theatre-ba08480f@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 1h 36m. Creature horror comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>horror</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>FROZEN II (2019)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii-2019-fi4ger</link>
+    <guid isPermaLink="false">film-2027-01-23-1000-byrd-theatre-fee6724e@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>PG, 1h 43m. Animated family film. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+  </item>
+  <item>
+    <title>DOUBLE FEATURE: THE ROOM + BEST OF FRIENDS HOSTED BY GREG SESTERO</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-room-best-of-friends-hosted-by-greg-sestero-u3hp85</link>
+    <guid isPermaLink="false">film-2027-01-23-1840-byrd-theatre-ee445956@rva-arts-hub</guid>
+    <pubDate>Sat, 23 Jan 2027 23:40:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 6:40pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $26.83</p><p>Hosted by Greg Sestero. Doors 6:00 PM, live script reading 6:40 PM, The Room 7:00 PM, world premiere of Best of Friends 10:00 PM.</p>]]></description>
+    <category>film</category>
+    <category>cult</category>
+    <category>double-feature</category>
+    <category>special-guest</category>
+  </item>
+  <item>
+    <title>BEST OF FRIENDS (2017) HOSTED BY GREG SESTERO</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/best-of-friends-hosted-by-greg-sestero-5wpyvd</link>
+    <guid isPermaLink="false">film-2027-01-23-2200-byrd-theatre-cfa9aa3b@rva-arts-hub</guid>
+    <pubDate>Sun, 24 Jan 2027 03:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 23, 2027 · 10pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $16.58</p><p>World premiere of a 10th anniversary cut, hosted by Greg Sestero. Doors 9:15 PM.</p>]]></description>
+    <category>film</category>
+    <category>premiere</category>
+    <category>special-guest</category>
+  </item>
+  <item>
+    <title>CABARET (1972)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/cabaret-1972-m1wmkd</link>
+    <guid isPermaLink="false">film-2027-01-24-1400-byrd-theatre-94bdac9e@rva-arts-hub</guid>
+    <pubDate>Sun, 24 Jan 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 2h 4m. Bob Fosse musical. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>musical</category>
+  </item>
+  <item>
+    <title>GAME NIGHT (2018)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/game-night-2018-tbt1fk</link>
+    <guid isPermaLink="false">film-2027-01-24-1900-byrd-theatre-827ae2b4@rva-arts-hub</guid>
+    <pubDate>Mon, 25 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 24, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 40m. Mystery comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+    <category>mystery</category>
+  </item>
+  <item>
+    <title>CLAYFACE (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/clayface-2026-t57qli</link>
+    <guid isPermaLink="false">film-2027-01-27-1900-byrd-theatre-53c514ed@rva-arts-hub</guid>
+    <pubDate>Thu, 28 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, January 27, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 49m. Horror thriller. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>horror</category>
+    <category>thriller</category>
+  </item>
+  <item>
+    <title>YOU CAN SEE EVERYTHING (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/you-can-see-everything-2026-wlax5u</link>
+    <guid isPermaLink="false">film-2027-01-28-1900-byrd-theatre-10400c9d@rva-arts-hub</guid>
+    <pubDate>Fri, 29 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 55m. Documentary following Elizabeth Holmes before prison. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>documentary</category>
+  </item>
+  <item>
+    <title>THE HUNGER GAMES: SUNRISE ON THE REAPING (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-hunger-games-sunrise-on-the-reaping-2026-n6637g</link>
+    <guid isPermaLink="false">film-2027-01-29-1900-byrd-theatre-13315209@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 39m. Hunger Games prequel. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>sci-fi</category>
+    <category>adventure</category>
+  </item>
+  <item>
+    <title>FROZEN II (2019) (SENSORY FRIENDLY)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/frozen-ii-2019-sensory-friendly-5pdlhw</link>
+    <guid isPermaLink="false">film-2027-01-30-1000-byrd-theatre-564d3673@rva-arts-hub</guid>
+    <pubDate>Sat, 30 Jan 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>PG. Sensory friendly screening with lights on and sound turned down; no Wurlitzer. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+    <category>sensory-friendly</category>
+  </item>
+  <item>
+    <title>COYOTE VS. ACME (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/coyote-vs-acme-2026-vay3k1</link>
+    <guid isPermaLink="false">film-2027-01-30-1900-byrd-theatre-1baf0653@rva-arts-hub</guid>
+    <pubDate>Sun, 31 Jan 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 30, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 1h 43m. Comedy in which Wile E. Coyote sues Acme. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+    <category>family</category>
+  </item>
+  <item>
+    <title>CHICAGO (2002)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/chicago-2002-n3sib2</link>
+    <guid isPermaLink="false">film-2027-01-31-1400-byrd-theatre-0f943aa8@rva-arts-hub</guid>
+    <pubDate>Sun, 31 Jan 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 31, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 1h 53m. Musical crime comedy. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>musical</category>
+  </item>
+  <item>
+    <title>WILD HORSE NINE (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wild-horse-nine-2026-f9ya27</link>
+    <guid isPermaLink="false">film-2027-01-31-1900-byrd-theatre-edef588f@rva-arts-hub</guid>
+    <pubDate>Mon, 01 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, January 31, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 57m. Martin McDonagh comedy thriller. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+    <category>thriller</category>
+  </item>
+  <item>
+    <title>AMERICAN GIGILO (1980)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/american-gigilo-1980-k7xxsq</link>
+    <guid isPermaLink="false">film-2027-02-03-1900-byrd-theatre-1c67a496@rva-arts-hub</guid>
+    <pubDate>Thu, 04 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 3, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 57m. Paul Schrader&#x27;s American Gigolo. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>crime</category>
+    <category>drama</category>
+  </item>
+  <item>
+    <title>THE SILENCE OF THE LAMBS (1991)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-silence-of-the-lambs-1991-rzbbtj</link>
+    <guid isPermaLink="false">film-2027-02-04-1900-byrd-theatre-ec897731@rva-arts-hub</guid>
+    <pubDate>Fri, 05 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 4, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 59m. Jonathan Demme thriller. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>thriller</category>
+    <category>crime</category>
+  </item>
+  <item>
+    <title>12 YEARS A SLAVE (2013)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/12-years-a-slave-2013-7ksa2n</link>
+    <guid isPermaLink="false">film-2027-02-05-1900-byrd-theatre-bc5a1dc0@rva-arts-hub</guid>
+    <pubDate>Sat, 06 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 5, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 14m. Steve McQueen historical drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+    <category>history</category>
+  </item>
+  <item>
+    <title>ALADDIN (1992)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1992-y7dmm0</link>
+    <guid isPermaLink="false">film-2027-02-06-1000-byrd-theatre-60c9ee28@rva-arts-hub</guid>
+    <pubDate>Sat, 06 Feb 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 6, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>G, 1h 31m. Animated family film. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+  </item>
+  <item>
+    <title>THE WIZARD OF OZ (1939)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-wizard-of-oz-1939-m95cd7</link>
+    <guid isPermaLink="false">film-2027-02-06-1900-byrd-theatre-c656e5d0@rva-arts-hub</guid>
+    <pubDate>Sun, 07 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 6, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>G, 1h 42m. Classic fantasy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>family</category>
+  </item>
+  <item>
+    <title>JULIUS CEASAR (1953)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/julius-ceasar-1953-isase2</link>
+    <guid isPermaLink="false">film-2027-02-07-1400-byrd-theatre-be23da9b@rva-arts-hub</guid>
+    <pubDate>Sun, 07 Feb 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 7, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>MGM&#x27;s Julius Caesar, 2h 1m. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>shakespeare</category>
+  </item>
+  <item>
+    <title>PRETTY WOMAN (1990)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/pretty-woman-1990-f6u9c8</link>
+    <guid isPermaLink="false">film-2027-02-07-1900-byrd-theatre-da1d4974@rva-arts-hub</guid>
+    <pubDate>Mon, 08 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 7, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h. Romantic comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>romance</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>Tony Cokes Film Screening: Face Value Series</title>
     <link>https://icavcu.org/events/tony-cokes-film-screening-face-value-series/</link>
     <guid isPermaLink="false">film-2027-02-09-1300-ica-film-2454ef69@rva-arts-hub</guid>
     <pubDate>Tue, 09 Feb 2027 18:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, February 9, 2027 · 1pm – 5pm</p><p><strong>Where:</strong> ICA Auditorium, Institute for Contemporary Art at VCU, 601 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> Free and open to the public</p><p>The ICA Auditorium presents Tony Cokes&#x27;s Face Value series, which layers text, music, and appropriated imagery to reveal how racial identity is produced and circulated through media and popular culture. Screenings run Feb 9–14, 1–5 PM daily.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, February 9, 2027 · 1pm – 5pm</p><p><strong>Where:</strong> ICA Auditorium, Institute for Contemporary Art at VCU, 601 W Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> Free and open to the public</p><p>Screenings February 9–14, 1–5 PM. Tony Cokes&#x27;s Face Value series layers text, music, and appropriated imagery to examine how racial identity is produced and circulated through media and popular culture.</p>]]></description>
     <category>film</category>
     <category>screening</category>
-    <category>experimental</category>
     <category>art</category>
+  </item>
+  <item>
+    <title>THELMA &amp; LOUISE (1991)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/thelma-louise-1991-ecy5lk</link>
+    <guid isPermaLink="false">film-2027-02-10-1900-byrd-theatre-df8eea58@rva-arts-hub</guid>
+    <pubDate>Thu, 11 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 10m. Ridley Scott drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+    <category>crime</category>
+  </item>
+  <item>
+    <title>THE RITE (2011)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-rite-2011-xlmg4q</link>
+    <guid isPermaLink="false">film-2027-02-11-1900-byrd-theatre-cc5fff41@rva-arts-hub</guid>
+    <pubDate>Fri, 12 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 1h 54m. Exorcism thriller. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>horror</category>
+    <category>thriller</category>
+  </item>
+  <item>
+    <title>SELMA (2014)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/selma-2014-29deyh</link>
+    <guid isPermaLink="false">film-2027-02-12-1900-byrd-theatre-bfd4380e@rva-arts-hub</guid>
+    <pubDate>Sat, 13 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 12, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 8m. Ava DuVernay historical drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+    <category>history</category>
+  </item>
+  <item>
+    <title>ALADDIN (1992) (SENSORY FRIENDLY)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/aladdin-1992-sensory-friendly-7ql5gi</link>
+    <guid isPermaLink="false">film-2027-02-13-1000-byrd-theatre-49f9199c@rva-arts-hub</guid>
+    <pubDate>Sat, 13 Feb 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 13, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>G. Sensory friendly screening with lights on and sound turned down; no Wurlitzer. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+    <category>sensory-friendly</category>
+  </item>
+  <item>
+    <title>WICKED (2024)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-2024-hrxnh1</link>
+    <guid isPermaLink="false">film-2027-02-13-1900-byrd-theatre-1a5ae7b7@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 13, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 2h 42m. Musical fantasy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>musical</category>
+    <category>fantasy</category>
+  </item>
+  <item>
+    <title>THE TAMING OF THE SHREW (1967)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-taming-of-the-shrew-1967-fswlin</link>
+    <guid isPermaLink="false">film-2027-02-14-1400-byrd-theatre-37b9316c@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Feb 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 14, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Franco Zeffirelli comedy, 1h 57m. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>shakespeare</category>
+  </item>
+  <item>
+    <title>THE PRINCESS BRIDE (1987)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princess-bride-1987-almj6t</link>
+    <guid isPermaLink="false">film-2027-02-14-1900-byrd-theatre-fa7509cc@rva-arts-hub</guid>
+    <pubDate>Mon, 15 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 14, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 1h 39m. Fantasy romantic comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>fantasy</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>I LOVE BOOSTERS (2026)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/i-love-boosters-2026-90w0ro</link>
+    <guid isPermaLink="false">film-2027-02-17-1900-byrd-theatre-ee9020b8@rva-arts-hub</guid>
+    <pubDate>Thu, 18 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 17, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 1h 53m. Boots Riley comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>comedy</category>
+    <category>sci-fi</category>
+  </item>
+  <item>
+    <title>THE FATHER (2020)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-father-2020-18oaeb</link>
+    <guid isPermaLink="false">film-2027-02-18-1900-byrd-theatre-93bb627c@rva-arts-hub</guid>
+    <pubDate>Fri, 19 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 18, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 1h 37m. Florian Zeller drama. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+  </item>
+  <item>
+    <title>JUDAS AND THE BLACK MESSIAH (2021)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/judas-and-the-black-messiah-2021-qbgyts</link>
+    <guid isPermaLink="false">film-2027-02-19-1900-byrd-theatre-d4361c77@rva-arts-hub</guid>
+    <pubDate>Sat, 20 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 19, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 5m. Historical drama about Fred Hampton. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>drama</category>
+    <category>history</category>
+  </item>
+  <item>
+    <title>THE PRINCESS AND THE FROG (2009)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princess-and-the-frog-2009-uq74bs</link>
+    <guid isPermaLink="false">film-2027-02-20-1000-byrd-theatre-970c2dfe@rva-arts-hub</guid>
+    <pubDate>Sat, 20 Feb 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>G, 1h 38m. Animated family film. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+  </item>
+  <item>
+    <title>WICKED: FOR GOOD (2025)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/wicked-for-good-2025-es342o</link>
+    <guid isPermaLink="false">film-2027-02-20-1900-byrd-theatre-c3d4399f@rva-arts-hub</guid>
+    <pubDate>Sun, 21 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG, 2h 17m. Musical fantasy sequel. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>musical</category>
+    <category>fantasy</category>
+  </item>
+  <item>
+    <title>HAMLET (1948)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/hamlet-1948-zjtoyx</link>
+    <guid isPermaLink="false">film-2027-02-21-1400-byrd-theatre-76e831ca@rva-arts-hub</guid>
+    <pubDate>Sun, 21 Feb 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 21, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>Laurence Olivier&#x27;s Hamlet, 2h 33m. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>shakespeare</category>
+  </item>
+  <item>
+    <title>CRAZY RICH ASIANS (2018)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/crazy-rich-asians-2018-d1xw2p</link>
+    <guid isPermaLink="false">film-2027-02-21-1900-byrd-theatre-cf6235df@rva-arts-hub</guid>
+    <pubDate>Mon, 22 Feb 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 21, 2027 · 7pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>PG-13, 2h 1m. Romantic comedy. Doors 6:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>romance</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>THE PRINCESS AND THE FROG (2009) (SENSORY FRIENDLY)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/the-princess-and-the-frog-2009-sensory-friendly-8c6o5t</link>
+    <guid isPermaLink="false">film-2027-02-27-1000-byrd-theatre-15d977e4@rva-arts-hub</guid>
+    <pubDate>Sat, 27 Feb 2027 15:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 27, 2027 · 10am</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $6.33</p><p>G. Sensory friendly screening with lights on and sound turned down; no Wurlitzer. Doors 9:30 AM.</p>]]></description>
+    <category>film</category>
+    <category>family</category>
+    <category>animation</category>
+    <category>sensory-friendly</category>
+  </item>
+  <item>
+    <title>MACBETH (1971)</title>
+    <link>https://the-byrd-theatre-foundation-3179.vivenushop.com/event/macbeth-1971-ffqw1d</link>
+    <guid isPermaLink="false">film-2027-02-28-1400-byrd-theatre-832216ed@rva-arts-hub</guid>
+    <pubDate>Sun, 28 Feb 2027 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 2pm</p><p><strong>Where:</strong> The Byrd Theatre, 2908 W Cary Street, Richmond, VA 23221</p><p><strong>Cost:</strong> $10.43</p><p>R, 2h 21m. Roman Polanski&#x27;s Macbeth. Doors 1:30 PM.</p>]]></description>
+    <category>film</category>
+    <category>classic</category>
+    <category>shakespeare</category>
   </item>
 </channel>
 </rss>

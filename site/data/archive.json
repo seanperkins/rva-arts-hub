@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T13:00:04Z",
+  "lastUpdated": "2027-01-01T08:18:26Z",
   "events": [
     {
       "source": "gallery5",
@@ -3043,6 +3043,98 @@
       "id": "dance:arthurmurray:2026-12-30:2030:140321ad",
       "neighborhood": "greater-rva",
       "uid": "dance-2026-12-30-2030-arthurmurray-8d9559aa@rva-arts-hub"
+    },
+    {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-wednesday",
+      "date": "2026-12-30",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2026-12-30:2300:9e57a370",
+      "neighborhood": "northside",
+      "uid": "dance-2026-12-30-2300-parkrva-line-4a258eba@rva-arts-hub"
+    },
+    {
+      "source": "godfreys-rva",
+      "sourceUrl": "https://godfreysva.com/drag-brunch/",
+      "title": "Goodbye 2026… Hello, Gorgeous! (New Year's Eve at Godfreys)",
+      "date": "2026-12-31",
+      "startTime": null,
+      "endTime": null,
+      "location": "Godfreys",
+      "address": "308 E Grace St, Richmond, VA 23219",
+      "cost": "",
+      "costValue": null,
+      "url": "https://godfreysva.com/nightlife/",
+      "description": "Instagram post on the Nightlife page: 'Richmond, let's send 2026 out with a bang! Join us this Thursday, December 31st'. The rest of the post was truncated. The page lists nightly drag shows with DJs and dancing.",
+      "tags": [
+        "drag",
+        "nightlife",
+        "new-years-eve"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "drag-circus",
+      "sceneLabel": "Drag & Circus",
+      "verticalUrl": "https://rva-arts-hub.netlify.app/",
+      "venueKey": "308 e grace st richmond va 23219",
+      "id": "drag-circus:godfreys-rva:2026-12-31:0000:211b7ef1",
+      "neighborhood": "arts-district",
+      "uid": "drag-circus-2026-12-31-0000-godfreys-rva-e67b29e7@rva-arts-hub"
+    },
+    {
+      "source": "rigbysjig",
+      "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
+      "title": "$5 Dance Party",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "endTime": "21:00",
+      "location": "Rigby's Jig Dance Studio",
+      "address": "2880 Mountain Road, Glen Allen, Virginia 23060",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://rigbysjig.com/pages/calendar.php",
+      "description": "$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance Studio",
+      "danceStyles": [
+        "other"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-thursday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "2880 mountain rd glen allen va 23060",
+      "id": "dance:rigbysjig:2026-12-31:1930:f1fe1ff1",
+      "neighborhood": "greater-rva",
+      "uid": "dance-2026-12-31-1930-rigbysjig-19e37a3d@rva-arts-hub"
     }
   ]
 }

@@ -6,43 +6,399 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-drag-circus.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Thu, 31 Dec 2026 13:00:04 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 08:18:26 +0000</lastBuildDate>
   <item>
-    <title>Goodbye 2026… Hello, Gorgeous! (New Year's Eve at Godfreys)</title>
+    <title>Freaky Friday Drag Show at Godfrey's</title>
     <link>https://godfreysva.com/nightlife/</link>
-    <guid isPermaLink="false">drag-circus-2026-12-31-0000-godfreys-rva-e67b29e7@rva-arts-hub</guid>
-    <pubDate>Thu, 31 Dec 2026 05:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 31, 2026</p><p><strong>Where:</strong> Godfreys, 308 E Grace St, Richmond, VA 23219</p><p>Instagram post on the Nightlife page: &#x27;Richmond, let&#x27;s send 2026 out with a bang! Join us this Thursday, December 31st&#x27;. The rest of the post was truncated. The page lists nightly drag shows with DJs and dancing.</p>]]></description>
+    <guid isPermaLink="false">drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub</guid>
+    <pubDate>Sat, 02 Jan 2027 04:15:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 1, 2027 · 11:15pm</p><p><strong>Where:</strong> Godfrey&#x27;s, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, $7 after</p><p>Alvion Arnell Davenport hosts a drag show featuring Mr. Godfrey&#x27;s Zyon Starr and Monica Ova King, with DJ Ricky Rick. Happy hour at 8PM, drag show at 11:15PM. 21+.</p>]]></description>
     <category>drag</category>
     <category>nightlife</category>
-    <category>new-years-eve</category>
+    <category>21+</category>
+  </item>
+  <item>
+    <title>The Green Light: A Gatsby Holiday Speakeasy</title>
+    <link>https://calendar.richmondcultureworks.org/events/the-green-light-a-gatsby-holiday-speakeasy/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub</guid>
+    <pubDate>Sat, 02 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027</p><p><strong>Where:</strong> 5th Wall Theatre, 300 E Broad St, Richmond, VA 23220</p><p><strong>Cost:</strong> Reserved seating and cabaret tables from $10 (price range $10 - $25)</p><p>Jazz Age speakeasy with a live holiday cabaret by a rotating company of Richmond singers with piano. The run began December 3, 2026 and plays Tuesday through Sunday evenings.</p>]]></description>
+    <category>cabaret</category>
+  </item>
+  <item>
+    <title>First Saturday of 2027 Cabaret Show at Godfrey's</title>
+    <link>https://godfreysva.com/nightlife/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-02-2315-godfreys-rva-3a6dc5c0@rva-arts-hub</guid>
+    <pubDate>Sun, 03 Jan 2027 04:15:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 2, 2027 · 11:15pm</p><p><strong>Where:</strong> Godfrey&#x27;s, 308 E Grace St, Richmond, VA 23219</p><p><strong>Cost:</strong> FREE before 10PM, only $5 after</p><p>Cabaret show hosted by Alvion Arnell Davenport, featuring Monica Ova King and Mr. Godfrey&#x27;s Zyon Starr, followed by dancing with DJ EXOO. Happy hour at 8PM, show at 11:15PM. 21+.</p>]]></description>
+    <category>drag</category>
+    <category>cabaret</category>
+    <category>nightlife</category>
+    <category>21+</category>
+  </item>
+  <item>
+    <title>Scott Wichmann in Mr. Showtime: Man of the Hour</title>
+    <link>https://www.onthestage.tickets/show/richmond-triangle-players/6a1c9b2b67d38677bc87c605</link>
+    <guid isPermaLink="false">drag-circus-2027-01-08-2000-cultureworks-drag-7a0d3eb6@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 8, 2027 · 8pm – 10pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p><p><strong>Cost:</strong> $15 Student Tickets; $50 Regular Tickets; Group Discounts Available</p><p>Crooner-style show with Musical Director Ryan Corbitt, drawing on the Great American Songbook, modern classics and novelty tunes, with cabaret table seating.</p>]]></description>
+    <category>cabaret</category>
+  </item>
+  <item>
+    <title>Scott Wichmann: Mr. Showtime - Man of the Hour!</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-08-2000-rtriangle-drag-31daabbb@rva-arts-hub</guid>
+    <pubDate>Sat, 09 Jan 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 8, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Singer Scott Wichmann and arranger Ryan Corbitt blend comedy, original songs, American Songbook standards and jazzy reimagined Gen-X pop.</p>]]></description>
+    <category>cabaret</category>
+  </item>
+  <item>
+    <title>Scott Wichmann: Mr. Showtime - Man of the Hour!</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-09-2000-rtriangle-drag-c55f52f6@rva-arts-hub</guid>
+    <pubDate>Sun, 10 Jan 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, January 9, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Singer Scott Wichmann and arranger Ryan Corbitt blend comedy, original songs, American Songbook standards and jazzy reimagined Gen-X pop.</p>]]></description>
+    <category>cabaret</category>
+  </item>
+  <item>
+    <title>OZ Presented by SOUL Aerial &amp; Performing Arts Center</title>
+    <link>https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-aerial-performing-arts-center/</link>
+    <guid isPermaLink="false">drag-circus-2027-01-29-1030-cultureworks-drag-20e4d1dc@rva-arts-hub</guid>
+    <pubDate>Fri, 29 Jan 2027 15:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 10:30am</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>Family-friendly aerial cirque production of OZ with aerialists, acrobats and dancers. Showtimes: January 29 at 10:30; January 30 at 11:00 and 19:30; January 31 at 14:00.</p>]]></description>
+    <category>aerial</category>
+    <category>circus</category>
+    <category>family-friendly</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-10-2000-rtriangle-drag-1c916854@rva-arts-hub</guid>
+    <pubDate>Thu, 11 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, February 10, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-11-2000-rtriangle-drag-d9f93b9b@rva-arts-hub</guid>
+    <pubDate>Fri, 12 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 11, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-12-2000-rtriangle-drag-8aae1e1f@rva-arts-hub</guid>
+    <pubDate>Sat, 13 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 12, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-13-2000-rtriangle-drag-27fbdf07@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 13, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-18-2000-rtriangle-drag-d065f659@rva-arts-hub</guid>
+    <pubDate>Fri, 19 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 18, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-19-2000-rtriangle-drag-a07b1e1b@rva-arts-hub</guid>
+    <pubDate>Sat, 20 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 19, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-20-2000-rtriangle-drag-d57e9407@rva-arts-hub</guid>
+    <pubDate>Sun, 21 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 20, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-21-1600-rtriangle-drag-62330980@rva-arts-hub</guid>
+    <pubDate>Sun, 21 Feb 2027 21:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 21, 2027 · 4pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-25-2000-rtriangle-drag-0fa760aa@rva-arts-hub</guid>
+    <pubDate>Fri, 26 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, February 25, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-26-2000-rtriangle-drag-7db9fe07@rva-arts-hub</guid>
+    <pubDate>Sat, 27 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 26, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-27-2000-rtriangle-drag-10bcf5e8@rva-arts-hub</guid>
+    <pubDate>Sun, 28 Feb 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, February 27, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-28-1600-rtriangle-drag-7d5d1cbc@rva-arts-hub</guid>
+    <pubDate>Sun, 28 Feb 2027 21:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 4pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Bianca Del Rio: It Gets Bitter - World Comedy Tour</title>
+    <link>https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets-bitter-world-comedy-tour/</link>
+    <guid isPermaLink="false">drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub</guid>
+    <pubDate>Mon, 01 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 28, 2027 · 8pm</p><p><strong>Where:</strong> Dominion Energy Center, 600 East Grace St, Richmond, VA 23219</p><p>Stand-up comedy tour from drag performer and RuPaul&#x27;s Drag Race winner Bianca Del Rio. Intended for ages 16 and up.</p>]]></description>
+    <category>drag</category>
+    <category>comedy</category>
+    <category>LGBTQIA+</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-03-2000-rtriangle-drag-9c318fbb@rva-arts-hub</guid>
+    <pubDate>Thu, 04 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, March 3, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-04-2000-rtriangle-drag-0a017598@rva-arts-hub</guid>
+    <pubDate>Fri, 05 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, March 4, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-05-2000-rtriangle-drag-c454f7bd@rva-arts-hub</guid>
+    <pubDate>Sat, 06 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, March 5, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
+  </item>
+  <item>
+    <title>Messy White Gays</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-03-06-2000-rtriangle-drag-38846210@rva-arts-hub</guid>
+    <pubDate>Sun, 07 Mar 2027 01:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 6, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Drew Droege&#x27;s comedy about a Hell&#x27;s Kitchen brunch hosted by a couple who have just murdered their boyfriend.</p>]]></description>
+    <category>queer theatre</category>
+    <category>comedy</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-7d3ce07d@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-12-2000-rtriangle-drag-d834ee4f@rva-arts-hub</guid>
     <pubDate>Sat, 13 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, March 12, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Campy drag and cabaret parody of Wicked with live vocals and adult humor. A VIP meet and greet package is listed.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
+    <category>parody</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-13c4dc63@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-13-2000-rtriangle-drag-2287b474@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 01:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 13, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Campy drag and cabaret parody of Wicked with live vocals and adult humor. A VIP meet and greet package is listed.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
+    <category>parody</category>
   </item>
   <item>
     <title>Ginger Minj, Tymisha Harris and Annie Daynow: "Licked: For Gay"</title>
     <link>https://rtriangle.org/tickets/</link>
-    <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-3517dac1@rva-arts-hub</guid>
+    <guid isPermaLink="false">drag-circus-2027-03-14-1900-rtriangle-drag-8344b041@rva-arts-hub</guid>
     <pubDate>Sun, 14 Mar 2027 23:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Richmond Triangle Players, 1300 Altamont Ave, Richmond, VA 23230</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, March 14, 2027 · 7pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Campy drag and cabaret parody of Wicked with live vocals and adult humor. A VIP meet and greet package is listed.</p>]]></description>
     <category>drag</category>
     <category>cabaret</category>
+    <category>parody</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-21-2000-rtriangle-drag-8e71ba22@rva-arts-hub</guid>
+    <pubDate>Thu, 22 Apr 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, April 21, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-22-2000-rtriangle-drag-fd45e6cc@rva-arts-hub</guid>
+    <pubDate>Fri, 23 Apr 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, April 22, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-23-2000-rtriangle-drag-5bb03eac@rva-arts-hub</guid>
+    <pubDate>Sat, 24 Apr 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, April 23, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-24-2000-rtriangle-drag-2e10f3ab@rva-arts-hub</guid>
+    <pubDate>Sun, 25 Apr 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, April 24, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-29-2000-rtriangle-drag-2c45a6d8@rva-arts-hub</guid>
+    <pubDate>Fri, 30 Apr 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, April 29, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-04-30-2000-rtriangle-drag-528c990d@rva-arts-hub</guid>
+    <pubDate>Sat, 01 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, April 30, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-01-2000-rtriangle-drag-38f5aa3a@rva-arts-hub</guid>
+    <pubDate>Sun, 02 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 1, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-02-1600-rtriangle-drag-dd1a7124@rva-arts-hub</guid>
+    <pubDate>Sun, 02 May 2027 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, May 2, 2027 · 4pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-06-2000-rtriangle-drag-c9adb769@rva-arts-hub</guid>
+    <pubDate>Fri, 07 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, May 6, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-07-2000-rtriangle-drag-3e88def1@rva-arts-hub</guid>
+    <pubDate>Sat, 08 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, May 7, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-08-2000-rtriangle-drag-fc523f92@rva-arts-hub</guid>
+    <pubDate>Sun, 09 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 8, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-09-1600-rtriangle-drag-1fd0621d@rva-arts-hub</guid>
+    <pubDate>Sun, 09 May 2027 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, May 9, 2027 · 4pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-12-2000-rtriangle-drag-614a089a@rva-arts-hub</guid>
+    <pubDate>Thu, 13 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, May 12, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-13-2000-rtriangle-drag-f94e1b5d@rva-arts-hub</guid>
+    <pubDate>Fri, 14 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, May 13, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-14-2000-rtriangle-drag-efdea455@rva-arts-hub</guid>
+    <pubDate>Sat, 15 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, May 14, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Indecent</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-05-15-2000-rtriangle-drag-11127772@rva-arts-hub</guid>
+    <pubDate>Sun, 16 May 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 15, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>Paula Vogel&#x27;s play about the controversial 1923 Broadway debut of God of Vengeance and the artists who risked their careers to perform it.</p>]]></description>
+    <category>queer theatre</category>
+  </item>
+  <item>
+    <title>Julie Fulcher-Davis: Songs for the Journey</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-06-04-2000-rtriangle-drag-c3f8344e@rva-arts-hub</guid>
+    <pubDate>Sat, 05 Jun 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, June 4, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>A Song Cycle for an Ordinary Lesbian Mormon Girl.</p>]]></description>
+    <category>cabaret</category>
+    <category>queer</category>
+  </item>
+  <item>
+    <title>Julie Fulcher-Davis: Songs for the Journey</title>
+    <link>https://rtriangle.org/tickets/</link>
+    <guid isPermaLink="false">drag-circus-2027-06-05-2000-rtriangle-drag-5ac26309@rva-arts-hub</guid>
+    <pubDate>Sun, 06 Jun 2027 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, June 5, 2027 · 8pm</p><p><strong>Where:</strong> Robert B. Moss Theatre, 1300 Altamont Avenue, Richmond, VA</p><p>A Song Cycle for an Ordinary Lesbian Mormon Girl.</p>]]></description>
+    <category>cabaret</category>
+    <category>queer</category>
   </item>
 </channel>
 </rss>

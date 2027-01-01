@@ -24,20 +24,20 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:makers-2027-01-07-1800-scrap-rva-e0fa01fb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-07-1800-scrap-rva-98b7c579@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
-SUMMARY:Collage a Vision Board 1/7
+SUMMARY:Collage a Vision Board
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Adults-only (21+) evening of collage to create a personalized v
- ision board. Materials provided\; BYO beverage.\n\nCost: $25\n\nMore info:
-  https://events.humanitix.com/collage-a-vision-board-1-7
+DESCRIPTION:Adults-only evening making a personalized vision board from col
+ lage materials. Ages 21+\, BYO beverage.\n\nCost: $25 per ticket\n\nMore i
+ nfo: https://events.humanitix.com/collage-a-vision-board-1-7
 URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -66,135 +66,154 @@ DESCRIPTION:Gallery5 kicks off 2027 with No Prompt Required\, an exhibition
 URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-09-1200-scrap-rva-165c4528@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-09-1200-scrap-rva-46e8f365@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
-SUMMARY:Build It with Paper 1/9
+SUMMARY:Build It with Paper
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Make paper sculptures by folding\, layering\, wrapping\, cuttin
- g and gluing. All materials included. Ages 8+\, youth with an adult.\n\nCo
- st: $25\n\nMore info: https://events.humanitix.com/build-it-with-paper-1-9
+DESCRIPTION:Make paper sculptures by folding\, layering\, cutting\, gluing 
+ and coloring. All materials included. Ages 8+\, youth must be accompanied 
+ by an adult.\n\nCost: $25 per ticket\n\nMore info: https://events.humaniti
+ x.com/build-it-with-paper-1-9
 URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-10-1200-scrap-rva-6046e14b@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-10-1200-scrap-rva-16942a51@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
-SUMMARY:Punch Needle Embroidery 1/10
+SUMMARY:Punch Needle Embroidery
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Learn punch needle embroidery to make a decorative wall hanging
-  or rug with yarn. All materials provided. Ages 12+\, youth with an adult.
- \n\nCost: $25\n\nMore info: https://events.humanitix.com/punch-needle-embr
- oidery-1-10
+DESCRIPTION:Learn to make a decorative wall hanging or rug with yarn and a 
+ punch needle. Ages 12+\, youth must be accompanied by an adult.\n\nCost: $
+ 25\, all materials provided\n\nMore info: https://events.humanitix.com/pun
+ ch-needle-embroidery-1-10
 URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-14-1700-scrap-rva-8d255029@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-14-1700-scrap-rva-f4c0a270@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270114T170000
 DTEND;TZID=America/New_York:20270114T190000
-SUMMARY:Rhinestone & Chill - Crafterhours - 1/14
+SUMMARY:Rhinestone & Chill - Crafterhours
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Social evening of rhinestone crafting. All materials provided\;
-  bring a small object to bedazzle if you like.\n\nCost: $10\n\nMore info: 
- https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
+DESCRIPTION:Social rhinestone crafting evening. Bring your own small object
+  to decorate if you like.\n\nCost: $10\, all materials provided\n\nMore in
+ fo: https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-17-1100-scrap-rva-34bcae6a@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-17-1100-scrap-rva-bc55ee54@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
-SUMMARY:Novice Needlepoint 1/17
+SUMMARY:Novice Needlepoint
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
 DESCRIPTION:Learn the foundational needlepoint skills to start and finish a
-  first small project. Ages 16+.\n\nCost: $25\n\nMore info: https://events.
- humanitix.com/novice-needlepoint
+  first small project. Ages 16+.\n\nCost: $25 per ticket\n\nMore info: http
+ s://events.humanitix.com/novice-needlepoint
 URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-19-1600-scrap-rva-eb1161ff@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-19-1600-scrap-rva-39f71ee9@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
-SUMMARY:SCRAPPY Hour Collage Night! @ The Camel - 1/19
+SUMMARY:SCRAPPY Hour Collage Night! @ The Camel
 LOCATION:The Camel\, 1621 W Broad St\, Richmond\, VA 23220
-DESCRIPTION:Offsite freeform collage happy hour in the bar area at The Came
- l. Materials provided. Ages 21+.\n\nCost: $8 in advance ($10 at the door)\
- n\nMore info: https://events.humanitix.com/scrappy-hour-collage-night-the-
- camel-1-19
+DESCRIPTION:Offsite happy hour of freeform collage in the bar area at The C
+ amel. Ages 21+.\n\nCost: $8\, all materials provided ($10 at the door)\n\n
+ More info: https://events.humanitix.com/scrappy-hour-collage-night-the-cam
+ el-1-19
 URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-22-1800-artworks-rva-d3c0d278@rva-arts-hub
-DTSTAMP:20261231T130004Z
-DTSTART;TZID=America/New_York:20270122T180000
-DTEND;TZID=America/New_York:20270122T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New exhibitions\, live music and an evening with the artists. F
- eatured exhibitions: 8News: Honoring Black History in Richmond\, photograp
- hy by Bollin Millner\, paintings by Emmy Turner\, the monthly All Media Sh
- ow\, and new Community Bridge Project artist Florence Odessa Hott. Exhibit
- s continue through February 20\, 2027. Reception and parking are free.\n\n
- Cost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+UID:makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270221
+SUMMARY:Life Goes On: Flowers to Seeds by Bollin Millner
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Photography following flowers from blossom to seed.\n\nCost: Fr
+ ee\n\nMore info: https://artworksrva.com/january-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-23-1200-scrap-rva-4b9caa53@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270221
+SUMMARY:Remnants by Emmy Turner
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings exploring memory\, imagination and overlooked or disc
+ arded fragments.\n\nCost: Free\n\nMore info: https://artworksrva.com/janua
+ ry-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270122T180000
+DTEND;TZID=America/New_York:20270218T200000
+SUMMARY:January 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/january-exhibits-art-works/
+URL:https://artworksrva.com/january-exhibits-art-works/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-01-23-1200-scrap-rva-d21f2d94@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
-SUMMARY:Postcard Prompts 1/23
+SUMMARY:Postcard Prompts
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Creative writing workshop with author Joyce Miller\, drawing st
- orytelling inspiration from postcard images. Materials included. Ages 16+.
- \n\nCost: $15\n\nMore info: https://events.humanitix.com/postcard-prompts-
- 1-23
+DESCRIPTION:Creative writing workshop with author Joyce Miller\, using post
+ card images as storytelling prompts. Ages 16+\, materials included.\n\nCos
+ t: $15 per ticket\n\nMore info: https://events.humanitix.com/postcard-prom
+ pts-1-23
 URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-28-1800-scrap-rva-b96fe357@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-28-1800-scrap-rva-5f0c4a29@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
-SUMMARY:Decoupage & Drink 1/28
+SUMMARY:Decoupage & Drink
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:After-hours collage/decoupage using vintage NSFW materials. Mat
- erials provided\; BYO beverage. Ages 21+.\n\nCost: $25\n\nMore info: https
- ://events.humanitix.com/decoupage-and-drink-1-28
+DESCRIPTION:After-hours collage and decoupage using NSFW vintage materials.
+  Ages 21+\, BYO beverage.\n\nCost: $25\, all materials provided\n\nMore in
+ fo: https://events.humanitix.com/decoupage-and-drink-1-28
 URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-30-1200-scrap-rva-26694187@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-30-1200-scrap-rva-1858716b@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
-SUMMARY:Silk Tie Dye Transfer 1/30
+SUMMARY:Silk Tie Dye Transfer
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Transfer patterns from vintage silk ties onto blank white silk 
- scarves. Materials provided. Ages 18+.\n\nCost: $40\n\nMore info: https://
- events.humanitix.com/silk-tie-dye-transfer-1-30
+DESCRIPTION:Transfer patterns from vintage silk ties onto white silk scarve
+ s. Ages 18+.\n\nCost: $40\, all materials provided\n\nMore info: https://e
+ vents.humanitix.com/silk-tie-dye-transfer-1-30
 URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-01-31-1100-scrap-rva-cafaf184@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-01-31-1100-scrap-rva-652987c6@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270131T110000
 DTEND;TZID=America/New_York:20270131T130000
-SUMMARY:Sashiko Inspired Visible Mending 1/31
+SUMMARY:Sashiko Inspired Visible Mending (11am session)
 LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
-DESCRIPTION:Visible mending workshop with sashiko-inspired repairs. Materia
- ls provided. Ages 18+. A second session runs 1pm-3pm the same day.\n\nCost
- : $25\n\nMore info: https://events.humanitix.com/sashiko-inspired-visible-
- mending-1-31
+DESCRIPTION:Repair and personalize garments with sashiko-inspired visible m
+ ending. Ages 18+.\n\nCost: $25\, all materials provided\n\nMore info: http
+ s://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -232,147 +251,602 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
  rden-with-sara-rae-registration-2007716902301
 END:VEVENT
 BEGIN:VEVENT
+UID:makers-2027-01-31-1300-scrap-rva-2bd6ec0a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270131T130000
+DTEND;TZID=America/New_York:20270131T150000
+SUMMARY:Sashiko Inspired Visible Mending (1pm session)
+LOCATION:SCRAP RVA\, 322 W Brookland Park Blvd\, Richmond\, VA 23222
+DESCRIPTION:Second session of the sashiko-inspired visible mending workshop
+ . Ages 18+.\n\nCost: $25\, all materials provided\n\nMore info: https://ev
+ ents.humanitix.com/sashiko-inspired-visible-mending-1-31
+URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
+END:VEVENT
+BEGIN:VEVENT
 UID:makers-2027-02-20-1900-1708-gallery-2821d46e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Cabin Fever 2027: 1708 Gallery's Annual Art Auction
-LOCATION:1708 Gallery\, 319 West Broad Street\, Richmond\, VA 23220
-DESCRIPTION:1708 Gallery's annual live and silent art auction featuring Ric
- hmond artists\, raising funds for the gallery's exhibitions and programs. 
- Seats are reserved through an external auction platform (event.gives/cf27)
- \, which I could not open because it is not an allowed host. The homepage 
- lists 6-9PM\, but the event page lists 7-10 PM\, so I used the event page.
-  The listing does not show the venue\, so the address is the gallery's add
- ress from the page footer.\n\nMore info: https://www.1708gallery.org/cabin
- -fever
+LOCATION:1708 Gallery\, 319 W Broad St\, Richmond\, VA 23220
+DESCRIPTION:1708 Gallery's annual art auction fundraiser\, with live and si
+ lent auctions featuring Richmond artists. Time conflict on the site: the e
+ vent page says 7-10 PM (used here)\, but the homepage says 6-9 PM. No venu
+ e or price was shown\; the ticket link (event.gives/cf27) could not be ope
+ ned because that domain is not on the allowed list.\n\nMore info: https://
+ www.1708gallery.org/cabin-fever
 URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-02-26-1800-artworks-rva-643d5079@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-02-26-0000-artworks-rva-6f3943e2@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Miniature Menagerie by June Erica Vess
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful\, playful paintings of wild and domestic animals.\n\nC
+ ost: Free\n\nMore info: https://artworksrva.com/february-solo-exhibitions-
+ and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-d33202fa@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270418
+SUMMARY:Dream Home by Lou Haney
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Paintings of domestic spaces exploring nostalgia\, memory and f
+ emininity.\n\nCost: Free\n\nMore info: https://artworksrva.com/february-so
+ lo-exhibitions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-1019e2c5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Rooted in Relief by Kameron Lee
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Everyday materials telling stories connected to the African dia
+ spora.\n\nCost: Free\n\nMore info: https://artworksrva.com/february-solo-e
+ xhibitions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-9524107e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270321
+SUMMARY:Homage to The Lady and the Unicorn by Caroline Garrett Hardy
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paper kimonos and wall hangings inspired by medieval tapestries
+ .\n\nCost: Free\n\nMore info: https://artworksrva.com/february-solo-exhibi
+ tions-and-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-0000-artworks-rva-f5be82e8@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270319
+SUMMARY:February All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/february-solo-exhibitions-and-group-s
+ hows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-02-26-1800-artworks-rva-a695233f@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270226T180000
-DTEND;TZID=America/New_York:20270226T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New lineup of exhibitions: nostalgic interiors\, everyday objec
- ts transformed with new meaning\, imagined paper worlds\, expressive lands
- capes and a playful menagerie of animals. Includes the February All Media 
- Show and Community Bridge Project exhibits. Live music. Reception and park
- ing are free.\n\nCost: Free\n\nMore info: https://artworksrva.com/calendar
- -of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270320T200000
+SUMMARY:Recent Works by J. Camejo
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Landscape paintings made en plein air and in the studio.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/february-solo-exhibitions-an
+ d-group-shows/
+URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-03-26-1800-artworks-rva-290f69eb@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-03-26-0000-artworks-rva-1f43f408@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Richmond Structures and Landscapes by Jeff Morris
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Realistic paintings of Richmond landmarks\, architecture and th
+ e James River.\n\nCost: Free\n\nMore info: https://artworksrva.com/current
+ -year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-166d03db@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Circular Ideas by Glenda Creamer
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Acrylic works exploring the circle through color\, movement and
+  perception.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-y
+ ear-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-047f106e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:Casseroles and Punch Bowls: Life on Courthouse Road by Sarah France
+ s Santamaria
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Acrylic paintings telling family stories inspired by old photo 
+ albums.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-year-m
+ arch-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-0000-artworks-rva-8aad0a14@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270418
+SUMMARY:The Reconnected Landscape by Sharon Denmark
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings of Southern Virginia and Blue Ridge textures\, betwee
+ n realism and abstraction.\n\nCost: Free\n\nMore info: https://artworksrva
+ .com/current-year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-03-26-1800-artworks-rva-60fc734d@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270326T180000
-DTEND;TZID=America/New_York:20270326T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Exhibitions on stories of home and place\, from family photogra
- phs and the natural world to Richmond landmarks and landscapes. Dream Home
-  by Lou Haney continues\, along with the March All Media Show and a new Co
- mmunity Bridge Project artist. Live music. Reception and parking are free.
- \n\nCost: Free\n\nMore info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270415T200000
+SUMMARY:March All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/current-year-march-exhibits/
+URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-04-23-1800-artworks-rva-ff3b04d5@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-04-23-0000-artworks-rva-e727dea9@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270523
+SUMMARY:Framed Reflections by Lena Pigareva
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Theatrical paintings exploring human nature through symbolism a
+ nd satire.\n\nCost: Free\n\nMore info: https://artworksrva.com/current-yea
+ r-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-0000-artworks-rva-dd5a619b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270523
+SUMMARY:Historic Richmond Plein Air
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Plein air works of Richmond's historic architecture and gardens
+ \, with Historic Richmond Council.\n\nCost: Free\n\nMore info: https://art
+ worksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-0000-artworks-rva-a951f25c@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270502
+SUMMARY:Henrico Center for the Arts Senior Exhibit
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Work by graduating Henrico Center for the Arts students.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-04-23-1800-artworks-rva-ba664cf1@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270423T180000
-DTEND;TZID=America/New_York:20270423T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Work by graduating Henrico Center for the Arts students\, Lena 
- Pigareva\, and Historic Richmond Plein Air artists. Also the April All Med
- ia Show and Community Bridge Project artist Anthony Hernandez. Live music.
-  Reception and parking are free.\n\nCost: Free\n\nMore info: https://artwo
- rksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DTEND;TZID=America/New_York:20270520T200000
+SUMMARY:April 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/current-year-april-exhibits/
+URL:https://artworksrva.com/current-year-april-exhibits/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-05-01-0000-visarts-events-81e2c1b8@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-05-01-0000-visarts-events-858cf0ea@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
-SUMMARY:Collectors' Night (41st Annual)
+SUMMARY:Collectors' Night (41st Annual Art Auction)
 LOCATION:Visual Arts Center of Richmond\, 1812 W Main St\, Richmond\, VA 23
  220
-DESCRIPTION:VisArts' annual gala with a cocktail reception\, silent auction
- \, and live auction of contemporary art. It is the organization's biggest 
- fundraiser of the year.\n\nMore info: https://www.visarts.org/events/colle
- ctors-night/
+DESCRIPTION:The Visual Arts Center of Richmond's annual fundraising gala\, 
+ with a cocktail reception\, silent auction and live auction of contemporar
+ y art and unique experiences.\n\nMore info: https://www.visarts.org/events
+ /collectors-night/
 URL:https://www.visarts.org/events/collectors-night/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-05-28-1800-artworks-rva-90006c0e@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-05-07-1800-artworks-rva-d1eab701@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;TZID=America/New_York:20270507T180000
+DTEND;TZID=America/New_York:20270515T200000
+SUMMARY:Maggie Walker Governor's School Senior Art Exhibit: Opening Recepti
+ on
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Reception for graduating visual arts students. The exhibit runs
+  through May 15.\n\nCost: Free\n\nMore info: https://artworksrva.com/may-j
+ une-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-612b44b5@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:On the Road by Devan Lassiter
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings of vehicles exploring masculinity\, memory and identi
+ ty.\n\nCost: Free\n\nMore info: https://artworksrva.com/may-june-art-exhib
+ its-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-ca7ccdf0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:Look Deep Inside by Dan Thompson
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Layered abstract works with color\, texture and found imagery.\
+ n\nCost: Free\n\nMore info: https://artworksrva.com/may-june-art-exhibits-
+ art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-9c3d6fb2@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:RVA Clay Tour Preview Exhibition
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Functional and sculptural ceramics by RVA Clay members.\n\nCost
+ : Free\n\nMore info: https://artworksrva.com/may-june-art-exhibits-art-wor
+ ks-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-083f9b3d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270620
+SUMMARY:What Holds Us Together\, curated by Felicia L. Reed
+LOCATION:Art Works - Port I and Port II Galleries\, 320 Hull St\, Richmond\
+ , VA 23224
+DESCRIPTION:Fiber\, collage\, found-object and mixed-media works about conn
+ ection and belonging.\n\nCost: Free\n\nMore info: https://artworksrva.com/
+ may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-0000-artworks-rva-b0bfdf05@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270618
+SUMMARY:May 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-05-28-1800-artworks-rva-6b9ab350@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270528T180000
 DTEND;TZID=America/New_York:20270528T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: May Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:New exhibitions including ceramics\, fiber art\, layered abstra
- ctions and paintings on identity\, memory and the open road. Also the May 
- All Media Show and a Community Bridge Project exhibit. Live music. Recepti
- on and parking are free.\n\nCost: Free\n\nMore info: https://artworksrva.c
- om/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New exhibitions of ceramics\, fiber art and painting\, with liv
+ e music. Reception and parking are free.\n\nCost: Free\n\nMore info: https
+ ://artworksrva.com/may-june-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-06-25-1800-artworks-rva-c3e5f8ab@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-06-25-0000-artworks-rva-5ecc9ba3@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Fragments: A Journey Through Perception and Memory by Kerstin Still
+ er
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Textured acrylic paintings on identity\, freedom and inclusion.
+ \n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibits-at
+ -art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-5e7c6da1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Abstract in Line and Twine by Richard Harding
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Abstract compositions of hand-sewn twine.\n\nCost: Free\n\nMore
+  info: https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-6ab575da@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270819
+SUMMARY:Coming Together by Alfonso Pérez Acosta
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Paintings and an installation of rearrangeable painted folding 
+ tables.\n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhi
+ bits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-5fcd6238@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Myth to Reality by Kate Brogdon
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Mixed-media portraits layered with nature imagery and ephemera.
+ \n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibits-at
+ -art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-f5ef1fb9@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270718
+SUMMARY:Gather by Elizabeth Wislar
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Large-scale textile works from repurposed materials.\n\nCost: F
+ ree\n\nMore info: https://artworksrva.com/june-july-exhibits-at-art-works-
+ rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-0000-artworks-rva-31fa5063@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:June 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes\, on view into J
+ uly.\n\nCost: Free\n\nMore info: https://artworksrva.com/june-july-exhibit
+ s-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-06-25-1800-artworks-rva-85f2e852@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: June Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Summer exhibitions including painted folding tables visitors ca
- n rearrange\, portraits layered with found imagery\, repurposed textiles\,
-  textured paintings and works made with twine. Live music. Reception is fr
- ee and open to the public.\n\nCost: Free\n\nMore info: https://artworksrva
- .com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New exhibitions\, including interactive painted tables\, with a
+ rtists and live music. Free reception.\n\nCost: Free\n\nMore info: https:/
+ /artworksrva.com/june-july-exhibits-at-art-works-rva/
+URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-07-23-1800-artworks-rva-346a2773@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-07-23-0000-artworks-rva-79d2de3d@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Held/Unheld by Rachel Principe
+LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Paintings exploring the complex realities of motherhood.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/july-2027-opening-reception-
+ new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-263f0c1b@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270822
+SUMMARY:To Be Contin(h)ued… by Jovan Bethel
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Layered mixed-media work with symbolism\, texture and pattern.\
+ n\nCost: Free\n\nMore info: https://artworksrva.com/july-2027-opening-rece
+ ption-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-c224103a@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270822
+SUMMARY:Top to Bottom by Mike Bily
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Impressionistic paintings of Earth's physical geography.\n\nCos
+ t: Free\n\nMore info: https://artworksrva.com/july-2027-opening-reception-
+ new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-c6e8e067@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270819
+SUMMARY:Obscuraverse by Ken Slazyk
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:A new body of imaginative paintings.\n\nCost: Free\n\nMore info
+ : https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-0000-artworks-rva-df52e95e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270820
+SUMMARY:July 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/july-2027-opening-reception-new-exhib
+ its/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-07-23-1800-artworks-rva-8649d7cf@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270723T180000
 DTEND;TZID=America/New_York:20270723T200000
-SUMMARY:4th Friday at Art Works
+SUMMARY:4th Friday at Art Works: July Opening Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Coming Together\, Alfonso Pérez Acosta's installation of rearr
- angeable painted folding tables\, continues. New shows by Ken Slazyk\, Rac
- hel Principe\, Jovan Bethel and Mike Bily. Live music. Reception is free a
- nd open to the public.\n\nCost: Free\n\nMore info: https://artworksrva.com
- /calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:New paintings and interactive art\, with artists and live music
+ . Free reception.\n\nCost: Free\n\nMore info: https://artworksrva.com/july
+ -2027-opening-reception-new-exhibits/
+URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-08-27-1800-artworks-rva-bd54dbff@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-08-27-0000-artworks-rva-a24b62fc@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Navigate by Anne Chamblin
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful layered paintings of places\, figures and memories.\n\
+ nCost: Free\n\nMore info: https://artworksrva.com/august-september-art-exh
+ ibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-0000-artworks-rva-d30c0bc1@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Woodland Walk by Kathleen Tyree
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Wet-felted sculptural forms and wall hangings inspired by natur
+ e.\n\nCost: Free\n\nMore info: https://artworksrva.com/august-september-ar
+ t-exhibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-0000-artworks-rva-36c8800f@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270919
+SUMMARY:Urban Academy Exhibition: Orientation Day by Sherry Nguyen
+LOCATION:Art Works - Jane Sandelin and Port Galleries\, 320 Hull St\, Richm
+ ond\, VA 23224
+DESCRIPTION:Immersive collaboration blending a fashion show\, pop-up shop a
+ nd art.\n\nCost: Free\n\nMore info: https://artworksrva.com/august-septemb
+ er-art-exhibits-art-works-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-08-27-1800-artworks-rva-5e332ec9@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
-SUMMARY:4th Friday at Art Works
-LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:Sherry Nguyen's Urban Academy: Orientation Day (fashion\, art a
- nd performance)\, Anne Chamblin's Navigate paintings\, Kathleen Tyree's Wo
- odland Walk felted sculptures\, and the August All Media Show. Reception i
- s free and open to the public.\n\nCost: Free\n\nMore info: https://artwork
- srva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+SUMMARY:August 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes. The listed end 
+ date (August 26) precedes the opening\, so it is omitted.\n\nCost: Free\n\
+ nMore info: https://artworksrva.com/august-september-art-exhibits-art-work
+ s-rva/
+URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
-UID:makers-2027-09-24-1800-artworks-rva-8c07087f@rva-arts-hub
-DTSTAMP:20261231T130004Z
+UID:makers-2027-09-24-0000-artworks-rva-ed6dcbd0@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Grey Area by Michael Young
+LOCATION:Art Works - Centre Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monochrome figure paintings with layered texture.\n\nCost: Free
+ \n\nMore info: https://artworksrva.com/september-october-exhibits-and-rece
+ ption/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-21700147@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Myths and Reality by Olga Rokhmanyuk
+LOCATION:Art Works - Corner Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Colorful acrylic paintings of real and mythical creatures.\n\nC
+ ost: Free\n\nMore info: https://artworksrva.com/september-october-exhibits
+ -and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-45331575@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271114
+SUMMARY:Convergence by Erica Zoe Loustau
+LOCATION:Art Works - Jane Sandelin Gallery\, 320 Hull St\, Richmond\, VA 23
+ 224
+DESCRIPTION:Immersive mixed-media sculptural installation.\n\nCost: Free\n\
+ nMore info: https://artworksrva.com/september-october-exhibits-and-recepti
+ on/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-92bec4df@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:Into the Deep by Crystal James
+LOCATION:Art Works - Port I Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Figurative work blending classical technique and surreal symbol
+ ism.\n\nCost: Free\n\nMore info: https://artworksrva.com/september-october
+ -exhibits-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-9d826134@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271017
+SUMMARY:The Space Between by Safe Harbor
+LOCATION:Art Works - Port II Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Community exhibition honoring survivors of domestic violence.\n
+ \nCost: Free\n\nMore info: https://artworksrva.com/september-october-exhib
+ its-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-0000-artworks-rva-30574d8e@rva-arts-hub
+DTSTAMP:20270101T081826Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271015
+SUMMARY:September 2027 All Media Show
+LOCATION:Art Works - Skylight Gallery\, 320 Hull St\, Richmond\, VA 23224
+DESCRIPTION:Monthly juried open-call show with cash prizes.\n\nCost: Free\n
+ \nMore info: https://artworksrva.com/september-october-exhibits-and-recept
+ ion/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
+END:VEVENT
+BEGIN:VEVENT
+UID:makers-2027-09-24-1800-artworks-rva-2e755929@rva-arts-hub
+DTSTAMP:20270101T081826Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
-SUMMARY:4th Friday at Art Works – 24th Anniversary
+SUMMARY:4th Friday at Art Works: 24th Anniversary Reception
 LOCATION:Art Works\, 320 Hull St\, Richmond\, VA 23224
-DESCRIPTION:24th anniversary reception. Convergence\, Erica Zoe Loustau's i
- mmersive sculptural installation in the main gallery\, plus new figurative
-  and mixed-media work\, The Space Between (with Safe Harbor) and the All M
- edia Show. Reception is free and open to the public.\n\nCost: Free\n\nMore
-  info: https://artworksrva.com/calendar-of-events/
-URL:https://artworksrva.com/calendar-of-events/
+DESCRIPTION:Anniversary reception with new exhibitions. Free and open to th
+ e public.\n\nCost: Free\n\nMore info: https://artworksrva.com/september-oc
+ tober-exhibits-and-reception/
+URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 END:VCALENDAR
