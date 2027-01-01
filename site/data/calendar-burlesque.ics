@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:burlesque-2027-01-09-2000-firehouse-ef4aa124@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -39,7 +39,7 @@ URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-15-2000-richmond-cultureworks-6819f448@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270115T200000
 DTEND;TZID=America/New_York:20270115T213000
 SUMMARY:RVA Burlesque Bingo
@@ -52,7 +52,7 @@ URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-16-2000-gallery5-ad80db70@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270116T200000
 DTEND;TZID=America/New_York:20270116T230000
 SUMMARY:Welcome to Draglesque!!
@@ -67,7 +67,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-01-17-1900-sparkdazzle-entertainment-8cf6b553@rva-arts-h
  ub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270117T190000
 DTEND;TZID=America/New_York:20270117T210000
 SUMMARY:Burlesque! at Secrets Cocktail Garden
@@ -82,21 +82,30 @@ URL:https://www.eventbrite.com/e/burlesque-at-secrets-cocktail-garden-ticke
  ts-2007961734601
 END:VEVENT
 BEGIN:VEVENT
-UID:burlesque-2027-01-22-0000-brm-linktree-ba4f1b91@rva-arts-hub
-DTSTAMP:20270101T081826Z
+UID:burlesque-2027-01-22-0000-burlesque-right-meow-a687bcc4@rva-arts-hub
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
-SUMMARY:Pours and Pasties Burlesque and Variety Show!
-LOCATION:Strangeways Brewing - Scott's Addition\, Richmond\, VA
+SUMMARY:Pours and Pasties Burlesque and Variety Show
+LOCATION:Strangeways Brewing (Scott's Addition)\, Richmond\, VA
 DESCRIPTION:Burlesque and variety show at Strangeways Brewing in Scott's Ad
- dition. The ticket page was blocked by a bot check\, so no time or price w
- as available.\n\nMore info: https://buytickets.at/burlesquerightmeowllc/26
- 02026
+ dition.\n\nMore info: https://buytickets.at/burlesquerightmeowllc/2602026
 URL:https://buytickets.at/burlesquerightmeowllc/2602026
 END:VEVENT
 BEGIN:VEVENT
+UID:burlesque-2027-01-29-0000-burlesque-right-meow-d9a6df23@rva-arts-hub
+DTSTAMP:20270101T131504Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:The Reveal Revue: A Night Of Budding Burlesque Performances
+LOCATION:Basic City Beer\, Richmond\, VA
+DESCRIPTION:A night of budding burlesque performances at Basic City Beer in
+  Richmond.\n\nMore info: https://www.scarletstarletrva.com/
+URL:https://www.scarletstarletrva.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-01-29-1930-basic-city-c21f79a6@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow
@@ -107,7 +116,7 @@ URL:https://basiccityrva.com/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:burlesque-2027-02-05-2000-richmond-cultureworks-96559199@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270205T200000
 DTEND;TZID=America/New_York:20270205T213000
 SUMMARY:Orchard After Dark
@@ -120,8 +129,30 @@ DESCRIPTION:Richmond's most intimate burlesque experience: an up-close burl
 URL:https://calendar.richmondcultureworks.org/events/orchard-after-dark-5/
 END:VEVENT
 BEGIN:VEVENT
+UID:burlesque-2027-02-14-0000-burlesque-right-meow-ee32fad1@rva-arts-hub
+DTSTAMP:20270101T131504Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Pours and Pasties RVA: Valentine's Edition
+LOCATION:Basic City Beer\, Richmond\, VA
+DESCRIPTION:Valentine's edition of Pours and Pasties at Basic City Beer in 
+ Richmond.\n\nMore info: https://www.scarletstarletrva.com/
+URL:https://www.scarletstarletrva.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:burlesque-2027-02-19-0000-burlesque-right-meow-6dc6fa05@rva-arts-hub
+DTSTAMP:20270101T131504Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Fiercely Feminine: A Burlesque Celebration of Badass Femininity
+LOCATION:Firehouse Theatre\, Richmond\, VA
+DESCRIPTION:Burlesque celebration of femininity at Firehouse Theatre in Ric
+ hmond.\n\nMore info: https://www.scarletstarletrva.com/
+URL:https://www.scarletstarletrva.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-03-05-2000-richmond-cultureworks-ca10b7f7@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270305T200000
 DTEND;TZID=America/New_York:20270305T213000
 SUMMARY:RVA Burlesque Bingo
@@ -133,8 +164,19 @@ DESCRIPTION:Bingo\, but make it an intimate burlesque floor show. Doors 7:3
 URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo/
 END:VEVENT
 BEGIN:VEVENT
+UID:burlesque-2027-03-27-0000-burlesque-right-meow-648f74b3@rva-arts-hub
+DTSTAMP:20270101T131504Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Dazzling Debuts: A Burlesque Student Showcase
+LOCATION:Basic City Beer Co\, Richmond\, VA
+DESCRIPTION:Burlesque student showcase at Basic City Beer Co in Richmond.\n
+ \nMore info: https://www.scarletstarletrva.com/
+URL:https://www.scarletstarletrva.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:burlesque-2027-09-23-0000-rva-burlesque-festival-bcb8d4af@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270924
 SUMMARY:RVA Burlesque Festival 2027 (Thursday\, September 23 – Saturday\,

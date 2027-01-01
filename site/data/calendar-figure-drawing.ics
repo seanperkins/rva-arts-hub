@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-03-1300-eventbrite-659c08de@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270103T130000
 DTEND;TZID=America/New_York:20270103T160000
 SUMMARY:Figure Drawing Open Session - January 3\, 2027
@@ -41,7 +41,7 @@ URL:https://www.eventbrite.com/e/figure-drawing-open-session-january-3-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-14-1300-visarts-3b451e35@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270114T130000
 DTEND;TZID=America/New_York:20270114T153000
 SUMMARY:Figure Drawing (TH-A)
@@ -57,7 +57,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-15-1830-visarts-b7582b51@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270115T183000
 DTEND;TZID=America/New_York:20270115T210000
 SUMMARY:Figure Drawing (F-A)
@@ -73,7 +73,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/activities/73
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-17-1000-visarts-bf1b59ae@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270117T100000
 DTEND;TZID=America/New_York:20270117T123000
 SUMMARY:Figure Drawing (S-A)
@@ -89,7 +89,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-21-1300-visarts-85f24f18@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270121T130000
 DTEND;TZID=America/New_York:20270121T153000
 SUMMARY:Figure Drawing (TH-B)
@@ -105,7 +105,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-22-1830-visarts-147e4384@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270122T183000
 DTEND;TZID=America/New_York:20270122T210000
 SUMMARY:Figure Drawing (F-B)
@@ -121,7 +121,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-01-28-1300-visarts-6f3da2ff@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270128T130000
 DTEND;TZID=America/New_York:20270128T153000
 SUMMARY:Figure Drawing (TH-C)
@@ -137,7 +137,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-04-1300-visarts-d5397e15@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270204T130000
 DTEND;TZID=America/New_York:20270204T153000
 SUMMARY:Figure Drawing (TH-D)
@@ -153,7 +153,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-05-1830-visarts-cbaaf9e3@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270205T183000
 DTEND;TZID=America/New_York:20270205T210000
 SUMMARY:Figure Drawing (F-D)
@@ -169,7 +169,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-07-1000-visarts-5e7a713d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270207T100000
 DTEND;TZID=America/New_York:20270207T123000
 SUMMARY:Figure Drawing (S-B)
@@ -183,7 +183,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-11-1300-visarts-e1021246@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270211T130000
 DTEND;TZID=America/New_York:20270211T153000
 SUMMARY:Figure Drawing (TH-E)
@@ -199,7 +199,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-12-1830-visarts-171d0920@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270212T183000
 DTEND;TZID=America/New_York:20270212T210000
 SUMMARY:Figure Drawing (F-E)
@@ -215,7 +215,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-18-1300-visarts-c902fa72@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270218T130000
 DTEND;TZID=America/New_York:20270218T153000
 SUMMARY:Figure Drawing (TH-F)
@@ -231,7 +231,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-19-1830-visarts-0ac0090b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270219T183000
 DTEND;TZID=America/New_York:20270219T210000
 SUMMARY:Figure Drawing (F-F)
@@ -247,7 +247,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-21-1000-visarts-e13ee711@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270221T100000
 DTEND;TZID=America/New_York:20270221T123000
 SUMMARY:Figure Drawing (S-C)
@@ -263,7 +263,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-25-1300-visarts-3b819df6@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270225T130000
 DTEND;TZID=America/New_York:20270225T153000
 SUMMARY:Figure Drawing (TH-G)
@@ -279,7 +279,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-02-26-1830-visarts-34ee20d3@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270226T183000
 DTEND;TZID=America/New_York:20270226T210000
 SUMMARY:Figure Drawing (F-G)
@@ -295,7 +295,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-03-04-1300-visarts-27bacaa4@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270304T130000
 DTEND;TZID=America/New_York:20270304T153000
 SUMMARY:Figure Drawing (TH-H)
@@ -311,7 +311,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-03-05-1830-visarts-aa4ee0d8@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270305T183000
 DTEND;TZID=America/New_York:20270305T210000
 SUMMARY:Figure Drawing (F-H)
@@ -327,7 +327,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-03-07-1000-visarts-e7a19cb5@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270307T100000
 DTEND;TZID=America/New_York:20270307T123000
 SUMMARY:Figure Drawing (S-D)
@@ -343,7 +343,7 @@ URL:https://app.amilia.com/store/en/visual-arts-richmond/shop/programs/1284
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-drawing-2027-04-03-1000-vmfa-95f0a106@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270403T100000
 DTEND;TZID=America/New_York:20270403T160000
 SUMMARY:[31] Figure Drawing Workshop

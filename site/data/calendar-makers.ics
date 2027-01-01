@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:makers-2027-01-07-1800-scrap-rva-98b7c579@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
 SUMMARY:Collage a Vision Board
@@ -37,7 +37,7 @@ URL:https://events.humanitix.com/collage-a-vision-board-1-7
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-08-1700-gallery5-galleries-f88e5e30@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270108T170000
 DTEND;TZID=America/New_York:20270108T230000
 SUMMARY:First Fridays: "No Prompt Required"
@@ -67,7 +67,7 @@ URL:https://gallery5arts.org/calendar/first-fridays-no-prompt-required
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-09-1200-scrap-rva-46e8f365@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270109T120000
 DTEND;TZID=America/New_York:20270109T140000
 SUMMARY:Build It with Paper
@@ -80,7 +80,7 @@ URL:https://events.humanitix.com/build-it-with-paper-1-9
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-10-1200-scrap-rva-16942a51@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
 SUMMARY:Punch Needle Embroidery
@@ -93,7 +93,7 @@ URL:https://events.humanitix.com/punch-needle-embroidery-1-10
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-14-1700-scrap-rva-f4c0a270@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270114T170000
 DTEND;TZID=America/New_York:20270114T190000
 SUMMARY:Rhinestone & Chill - Crafterhours
@@ -105,7 +105,7 @@ URL:https://events.humanitix.com/rhinestone-and-chill-crafterhours-1-14
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-17-1100-scrap-rva-bc55ee54@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270117T110000
 DTEND;TZID=America/New_York:20270117T130000
 SUMMARY:Novice Needlepoint
@@ -117,7 +117,7 @@ URL:https://events.humanitix.com/novice-needlepoint
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-19-1600-scrap-rva-39f71ee9@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270119T160000
 DTEND;TZID=America/New_York:20270119T180000
 SUMMARY:SCRAPPY Hour Collage Night! @ The Camel
@@ -130,7 +130,7 @@ URL:https://events.humanitix.com/scrappy-hour-collage-night-the-camel-1-19
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-0000-artworks-rva-2c3559a7@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270221
 SUMMARY:Life Goes On: Flowers to Seeds by Bollin Millner
@@ -141,7 +141,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-0000-artworks-rva-9b32f245@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270221
 SUMMARY:Remnants by Emmy Turner
@@ -153,7 +153,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-22-1800-artworks-rva-389ec602@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270122T180000
 DTEND;TZID=America/New_York:20270218T200000
 SUMMARY:January 2027 All Media Show
@@ -164,7 +164,7 @@ URL:https://artworksrva.com/january-exhibits-art-works/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-23-1200-scrap-rva-d21f2d94@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T140000
 SUMMARY:Postcard Prompts
@@ -177,7 +177,7 @@ URL:https://events.humanitix.com/postcard-prompts-1-23
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-28-1800-scrap-rva-5f0c4a29@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270128T180000
 DTEND;TZID=America/New_York:20270128T200000
 SUMMARY:Decoupage & Drink
@@ -189,7 +189,7 @@ URL:https://events.humanitix.com/decoupage-and-drink-1-28
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-30-1200-scrap-rva-1858716b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270130T120000
 DTEND;TZID=America/New_York:20270130T140000
 SUMMARY:Silk Tie Dye Transfer
@@ -201,7 +201,7 @@ URL:https://events.humanitix.com/silk-tie-dye-transfer-1-30
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1100-scrap-rva-652987c6@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270131T110000
 DTEND;TZID=America/New_York:20270131T130000
 SUMMARY:Sashiko Inspired Visible Mending (11am session)
@@ -213,7 +213,7 @@ URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-gallery5-galleries-5a4f7ee3@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Activism in Action - Planning Your Spring Garden with Sara & Rae
@@ -252,7 +252,7 @@ URL:https://www.eventbrite.com/e/activism-in-action-planning-your-spring-ga
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-01-31-1300-scrap-rva-2bd6ec0a@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270131T130000
 DTEND;TZID=America/New_York:20270131T150000
 SUMMARY:Sashiko Inspired Visible Mending (1pm session)
@@ -264,7 +264,7 @@ URL:https://events.humanitix.com/sashiko-inspired-visible-mending-1-31
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-20-1900-1708-gallery-2821d46e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270220T190000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Cabin Fever 2027: 1708 Gallery's Annual Art Auction
@@ -279,7 +279,7 @@ URL:https://www.1708gallery.org/cabin-fever
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-0000-artworks-rva-6f3943e2@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270321
 SUMMARY:Miniature Menagerie by June Erica Vess
@@ -291,7 +291,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-0000-artworks-rva-d33202fa@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270418
 SUMMARY:Dream Home by Lou Haney
@@ -304,7 +304,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-0000-artworks-rva-1019e2c5@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270321
 SUMMARY:Rooted in Relief by Kameron Lee
@@ -316,7 +316,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-0000-artworks-rva-9524107e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270321
 SUMMARY:Homage to The Lady and the Unicorn by Caroline Garrett Hardy
@@ -328,7 +328,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-0000-artworks-rva-f5be82e8@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270319
 SUMMARY:February All Media Show
@@ -340,7 +340,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-02-26-1800-artworks-rva-a695233f@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270226T180000
 DTEND;TZID=America/New_York:20270320T200000
 SUMMARY:Recent Works by J. Camejo
@@ -352,7 +352,7 @@ URL:https://artworksrva.com/february-solo-exhibitions-and-group-shows/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-0000-artworks-rva-1f43f408@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270418
 SUMMARY:Richmond Structures and Landscapes by Jeff Morris
@@ -364,7 +364,7 @@ URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-0000-artworks-rva-166d03db@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270418
 SUMMARY:Circular Ideas by Glenda Creamer
@@ -376,7 +376,7 @@ URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-0000-artworks-rva-047f106e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270418
 SUMMARY:Casseroles and Punch Bowls: Life on Courthouse Road by Sarah France
@@ -389,7 +389,7 @@ URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-0000-artworks-rva-8aad0a14@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270418
 SUMMARY:The Reconnected Landscape by Sharon Denmark
@@ -401,7 +401,7 @@ URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-03-26-1800-artworks-rva-60fc734d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270326T180000
 DTEND;TZID=America/New_York:20270415T200000
 SUMMARY:March All Media Show
@@ -412,7 +412,7 @@ URL:https://artworksrva.com/current-year-march-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-0000-artworks-rva-e727dea9@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270523
 SUMMARY:Framed Reflections by Lena Pigareva
@@ -424,7 +424,7 @@ URL:https://artworksrva.com/current-year-april-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-0000-artworks-rva-dd5a619b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270523
 SUMMARY:Historic Richmond Plein Air
@@ -436,7 +436,7 @@ URL:https://artworksrva.com/current-year-april-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-0000-artworks-rva-a951f25c@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270502
 SUMMARY:Henrico Center for the Arts Senior Exhibit
@@ -448,7 +448,7 @@ URL:https://artworksrva.com/current-year-april-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-04-23-1800-artworks-rva-ba664cf1@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270423T180000
 DTEND;TZID=America/New_York:20270520T200000
 SUMMARY:April 2027 All Media Show
@@ -459,7 +459,7 @@ URL:https://artworksrva.com/current-year-april-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-01-0000-visarts-events-858cf0ea@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Collectors' Night (41st Annual Art Auction)
@@ -473,7 +473,7 @@ URL:https://www.visarts.org/events/collectors-night/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-07-1800-artworks-rva-d1eab701@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270507T180000
 DTEND;TZID=America/New_York:20270515T200000
 SUMMARY:Maggie Walker Governor's School Senior Art Exhibit: Opening Recepti
@@ -487,7 +487,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-0000-artworks-rva-612b44b5@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270620
 SUMMARY:On the Road by Devan Lassiter
@@ -499,7 +499,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-0000-artworks-rva-ca7ccdf0@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270620
 SUMMARY:Look Deep Inside by Dan Thompson
@@ -511,7 +511,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-0000-artworks-rva-9c3d6fb2@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270620
 SUMMARY:RVA Clay Tour Preview Exhibition
@@ -524,7 +524,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-0000-artworks-rva-083f9b3d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270620
 SUMMARY:What Holds Us Together\, curated by Felicia L. Reed
@@ -537,7 +537,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-0000-artworks-rva-b0bfdf05@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270618
 SUMMARY:May 2027 All Media Show
@@ -548,7 +548,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-05-28-1800-artworks-rva-6b9ab350@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270528T180000
 DTEND;TZID=America/New_York:20270528T200000
 SUMMARY:4th Friday at Art Works: May Opening Reception
@@ -560,7 +560,7 @@ URL:https://artworksrva.com/may-june-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-5ecc9ba3@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270718
 SUMMARY:Fragments: A Journey Through Perception and Memory by Kerstin Still
@@ -573,7 +573,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-5e7c6da1@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270718
 SUMMARY:Abstract in Line and Twine by Richard Harding
@@ -584,7 +584,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-6ab575da@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270819
 SUMMARY:Coming Together by Alfonso Pérez Acosta
@@ -597,7 +597,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-5fcd6238@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270718
 SUMMARY:Myth to Reality by Kate Brogdon
@@ -609,7 +609,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-f5ef1fb9@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270718
 SUMMARY:Gather by Elizabeth Wislar
@@ -621,7 +621,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-0000-artworks-rva-31fa5063@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:June 2027 All Media Show
@@ -633,7 +633,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-06-25-1800-artworks-rva-85f2e852@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270625T180000
 DTEND;TZID=America/New_York:20270625T200000
 SUMMARY:4th Friday at Art Works: June Opening Reception
@@ -645,7 +645,7 @@ URL:https://artworksrva.com/june-july-exhibits-at-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-0000-artworks-rva-79d2de3d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:Held/Unheld by Rachel Principe
@@ -657,7 +657,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-0000-artworks-rva-263f0c1b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270822
 SUMMARY:To Be Contin(h)ued… by Jovan Bethel
@@ -669,7 +669,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-0000-artworks-rva-c224103a@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270822
 SUMMARY:Top to Bottom by Mike Bily
@@ -681,7 +681,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-0000-artworks-rva-c6e8e067@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270819
 SUMMARY:Obscuraverse by Ken Slazyk
@@ -692,7 +692,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-0000-artworks-rva-df52e95e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270820
 SUMMARY:July 2027 All Media Show
@@ -704,7 +704,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-07-23-1800-artworks-rva-8649d7cf@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270723T180000
 DTEND;TZID=America/New_York:20270723T200000
 SUMMARY:4th Friday at Art Works: July Opening Reception
@@ -716,7 +716,7 @@ URL:https://artworksrva.com/july-2027-opening-reception-new-exhibits/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-0000-artworks-rva-a24b62fc@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270919
 SUMMARY:Navigate by Anne Chamblin
@@ -728,7 +728,7 @@ URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-0000-artworks-rva-d30c0bc1@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270919
 SUMMARY:Woodland Walk by Kathleen Tyree
@@ -740,7 +740,7 @@ URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-0000-artworks-rva-36c8800f@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270919
 SUMMARY:Urban Academy Exhibition: Orientation Day by Sherry Nguyen
@@ -753,7 +753,7 @@ URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-08-27-1800-artworks-rva-5e332ec9@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270827T180000
 DTEND;TZID=America/New_York:20270827T200000
 SUMMARY:August 2027 All Media Show
@@ -766,7 +766,7 @@ URL:https://artworksrva.com/august-september-art-exhibits-art-works-rva/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-ed6dcbd0@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271017
 SUMMARY:Grey Area by Michael Young
@@ -778,7 +778,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-21700147@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271017
 SUMMARY:Myths and Reality by Olga Rokhmanyuk
@@ -790,7 +790,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-45331575@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271114
 SUMMARY:Convergence by Erica Zoe Loustau
@@ -803,7 +803,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-92bec4df@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271017
 SUMMARY:Into the Deep by Crystal James
@@ -815,7 +815,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-9d826134@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271017
 SUMMARY:The Space Between by Safe Harbor
@@ -827,7 +827,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-0000-artworks-rva-30574d8e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20271015
 SUMMARY:September 2027 All Media Show
@@ -839,7 +839,7 @@ URL:https://artworksrva.com/september-october-exhibits-and-reception/
 END:VEVENT
 BEGIN:VEVENT
 UID:makers-2027-09-24-1800-artworks-rva-2e755929@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270924T180000
 DTEND;TZID=America/New_York:20270924T200000
 SUMMARY:4th Friday at Art Works: 24th Anniversary Reception

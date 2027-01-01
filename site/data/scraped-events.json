@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T08:18:26Z",
+  "lastUpdated": "2027-01-01T13:15:04Z",
   "hasManual": false,
   "events": [
     {
@@ -76,7 +76,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "confirmed",
+      "status": "projected",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -227,6 +227,35 @@
       "id": "film:byrd-theatre:2027-01-02:1900:f69507b0"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "USA Dance First Saturday Dance",
+      "date": "2027-01-02",
+      "startTime": "19:00",
+      "endTime": "21:30",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5–$8",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Saturday Jan 2, 7-9:30pm Beginner/Intermediate Lesson 7-7:45pm Dance 7:45-9:30pm $5 members, $8 others The Richmond Chapter of USA Dance will host their 1st Saturday Dance at The Dance Space. Note: There will be a dance lesson from 7-7:45pm and general dancing from 7:45-9:30 PM. Regular admission applies for this dance - $5 for current Members and $8 for others. Please consider bringing a snack to",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-02:1900:6f7a332f"
+    },
+    {
       "source": "tadams",
       "sourceUrl": "https://tadamsva.org/dances/",
       "title": "Williamsburg/Norge Contra Dance, Saturday, 1/2/2027",
@@ -331,7 +360,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-saturday",
@@ -458,7 +487,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner East Coast Swing",
+      "title": "Sunday Beginner Class: Beginner American Tango w/Debbie Yuhas from Rigby's Jig",
       "date": "2027-01-03",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -467,9 +496,9 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner American Tango w/Debbie Yuhas from Rigby's Jig. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "east-coast-swing"
+        "tango"
       ],
       "eventType": "class",
       "level": "beginner",
@@ -482,12 +511,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-03:1800:b5b4a256"
+      "id": "dance:dancespace:2027-01-03:1800:b81b3123"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly",
+      "title": "Sunday Beginner Class: Beginner Carolina Shag with Jerry Scaglione",
       "date": "2027-01-03",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -496,36 +525,7 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "hustle"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-03:1800:330475f7"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Waltz",
-      "date": "2027-01-03",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Carolina Shag with Jerry Scaglione. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
         "ballroom"
       ],
@@ -540,12 +540,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-03:1800:89373d92"
+      "id": "dance:dancespace:2027-01-03:1800:b73a0c6b"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner West Coast Swing",
+      "title": "Sunday Beginner Class: Beginner Cha Cha",
       "date": "2027-01-03",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -554,9 +554,9 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Cha Cha. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "west-coast-swing"
+        "ballroom"
       ],
       "eventType": "class",
       "level": "beginner",
@@ -569,7 +569,65 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-03:1800:83a9dada"
+      "id": "dance:dancespace:2027-01-03:1800:a488a6a9"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Foxtrot",
+      "date": "2027-01-03",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Foxtrot. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-03:1800:17c396e3"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Salsa",
+      "date": "2027-01-03",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Salsa. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-03:1800:9600993f"
     },
     {
       "source": "byrd-theatre",
@@ -631,6 +689,35 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Ballroom Mix with Doug McRae",
+      "date": "2027-01-03",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Ballroom Mix with Doug McRae. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-03:1900:283d3f5a"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
       "title": "Sunday Weekly Dance — California Mix with Mike Recant",
       "date": "2027-01-03",
       "startTime": "19:00",
@@ -646,7 +733,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "available",
       "recurring": true,
       "recurringSchedule": "every-sunday",
@@ -689,7 +776,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Holiday Mix with Bing Bing Brown",
+      "title": "Sunday Weekly Dance — Shag/Ballroom Mix with Jerry Scaglione",
       "date": "2027-01-03",
       "startTime": "19:00",
       "endTime": "21:00",
@@ -698,7 +785,7 @@
       "cost": "$10 (includes 6pm beginner class)",
       "costValue": 10,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "description": "Shag/Ballroom Mix with Jerry Scaglione. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
       "danceStyles": [
         "ballroom"
       ],
@@ -713,7 +800,7 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-03:1900:ce529bf7"
+      "id": "dance:dancespace:2027-01-03:1900:a9143bd1"
     },
     {
       "source": "rvaswing",
@@ -831,35 +918,6 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-06:1900:3f17f1bc"
-    },
-    {
-      "source": "parkrva-line",
-      "sourceUrl": "https://www.thepark.com/line-dancing/",
-      "title": "Line Dancing",
-      "startTime": "23:00",
-      "endTime": null,
-      "location": "The Park RVA",
-      "address": "1407 Cummings Drive, Richmond, VA 23220",
-      "cost": "Free",
-      "costValue": 0,
-      "url": "https://www.thepark.com/line-dancing/",
-      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
-      "danceStyles": [
-        "line-dancing"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "unknown",
-      "recurring": true,
-      "recurringSchedule": "every-wednesday",
-      "date": "2027-01-06",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "1407 cummings dr richmond va 23220",
-      "id": "dance:parkrva-line:2027-01-06:2300:1cb734a0"
     },
     {
       "source": "scrap-rva",
@@ -1102,6 +1160,35 @@
       "id": "film:byrd-theatre:2027-01-08:1900:8d378692"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "First Friday West Coast Swing\" with Christi & Kyla",
+      "date": "2027-01-08",
+      "startTime": "19:00",
+      "endTime": "22:30",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10–$10",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Friday Jan 8, 7-10:30pm 7-8pm Beginner Lesson 8-10:30pm Dance $10 per person RVA First Friday West Coast Swing Dance with Christi and Kyla. From 7-8pm will be a Beginner lesson from Adela Su. Then open dancing from 8-10:30pm. Lots of Dancing-Friends-Snacks-Great Music. Dance the night away in a friendly, supportive atmosphere! Snacks will be provided—including cheese & crackers, fresh fruit, desse",
+      "danceStyles": [
+        "west-coast-swing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-08:1900:53b36ebf"
+    },
+    {
       "date": "2027-01-08",
       "startTime": "19:30",
       "endTime": "20:30",
@@ -1208,7 +1295,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-friday",
@@ -1644,6 +1731,35 @@
       "id": "film:vmfa-film:2027-01-10:1300:20dfd13e"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "West Coast Swing Intermediate/Advanced Workshops",
+      "date": "2027-01-10",
+      "startTime": "13:45",
+      "endTime": "15:30",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$20",
+      "costValue": 20,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Sundays, January 10th + 31st Time: 1:45 - 3:30 pm Cost: $20 per person/class Sign Up Form: https://forms.gle/7ZSvcbdN8xBmNMWU6 Instructor Adela Su Email: adela.c.su@gmail.com | Cell: 434-996-4841 Intermediate/advanced level workshops on January 10th and January 31st. Attend either/ both dates as the content is not progressive. Registration/pre-payment is required as attendance is limited and to ma",
+      "danceStyles": [
+        "west-coast-swing"
+      ],
+      "eventType": "workshop",
+      "level": "intermediate",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-10:1345:41382583"
+    },
+    {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
       "title": "THE MUPPET MOVIE (1979)",
@@ -1703,7 +1819,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner East Coast Swing",
+      "title": "Sunday Beginner Class: Beginner American Tango w/Debbie Yuhas from Rigby's Jig",
       "date": "2027-01-10",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -1712,9 +1828,9 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner American Tango w/Debbie Yuhas from Rigby's Jig. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "east-coast-swing"
+        "tango"
       ],
       "eventType": "class",
       "level": "beginner",
@@ -1727,12 +1843,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-10:1800:350202e4"
+      "id": "dance:dancespace:2027-01-10:1800:60489f86"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly",
+      "title": "Sunday Beginner Class: Beginner Carolina Shag with Jerry Scaglione",
       "date": "2027-01-10",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -1741,36 +1857,7 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "hustle"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-10:1800:679be0c4"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Waltz",
-      "date": "2027-01-10",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Carolina Shag with Jerry Scaglione. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
         "ballroom"
       ],
@@ -1785,12 +1872,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-10:1800:ecf44cae"
+      "id": "dance:dancespace:2027-01-10:1800:406599c3"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner West Coast Swing",
+      "title": "Sunday Beginner Class: Beginner Cha Cha",
       "date": "2027-01-10",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -1799,9 +1886,9 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Cha Cha. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "west-coast-swing"
+        "ballroom"
       ],
       "eventType": "class",
       "level": "beginner",
@@ -1814,7 +1901,65 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-10:1800:05fc84a9"
+      "id": "dance:dancespace:2027-01-10:1800:18c0909c"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Foxtrot",
+      "date": "2027-01-10",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Foxtrot. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-10:1800:34941698"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Salsa",
+      "date": "2027-01-10",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Salsa. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-10:1800:465e9d02"
     },
     {
       "source": "byrd-theatre",
@@ -1872,6 +2017,35 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
       "id": "dance:dancespace:2027-01-10:1900:ffbdd3ce"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Ballroom Mix with Doug McRae",
+      "date": "2027-01-10",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Ballroom Mix with Doug McRae. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-10:1900:5ba5b12b"
     },
     {
       "source": "dancespace",
@@ -1934,7 +2108,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Holiday Mix with Bing Bing Brown",
+      "title": "Sunday Weekly Dance — Shag/Ballroom Mix with Jerry Scaglione",
       "date": "2027-01-10",
       "startTime": "19:00",
       "endTime": "21:00",
@@ -1943,7 +2117,7 @@
       "cost": "$10 (includes 6pm beginner class)",
       "costValue": 10,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "description": "Shag/Ballroom Mix with Jerry Scaglione. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
       "danceStyles": [
         "ballroom"
       ],
@@ -1958,7 +2132,7 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-10:1900:faf4d545"
+      "id": "dance:dancespace:2027-01-10:1900:1b265070"
     },
     {
       "source": "byrd-theatre",
@@ -1987,6 +2161,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-11:1900:49a4f758"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Beginner West Coast Swing 4 Class Series",
+      "date": "2027-01-11",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner West Coast Swing  4 Class Series — Mondays, Jan 11, 18, 25 & Feb 1st, 7-8:30pm",
+      "danceStyles": [
+        "west-coast-swing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-11:1900:e5cc864c"
     },
     {
       "date": "2027-01-13",
@@ -2041,35 +2244,6 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-13:1900:7b3e2213"
-    },
-    {
-      "source": "parkrva-line",
-      "sourceUrl": "https://www.thepark.com/line-dancing/",
-      "title": "Line Dancing",
-      "startTime": "23:00",
-      "endTime": null,
-      "location": "The Park RVA",
-      "address": "1407 Cummings Drive, Richmond, VA 23220",
-      "cost": "Free",
-      "costValue": 0,
-      "url": "https://www.thepark.com/line-dancing/",
-      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
-      "danceStyles": [
-        "line-dancing"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "unknown",
-      "recurring": true,
-      "recurringSchedule": "every-wednesday",
-      "date": "2027-01-13",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "1407 cummings dr richmond va 23220",
-      "id": "dance:parkrva-line:2027-01-13:2300:e267bdd0"
     },
     {
       "source": "visarts",
@@ -2370,6 +2544,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-15:1900:896f27c9"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Heavy on the West Coast\" hosted by Beth & Doug",
+      "date": "2027-01-15",
+      "startTime": "19:00",
+      "endTime": "22:30",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Friday Jan 15, 7-10:30pm Intermediate Lesson 7pm Dance 8-10:30pm Cost: $10 per person Join us for a great night of dancing and community at The Dance Space. There will be an intermediate lesson with Patricia Lambert followed by dancing from 8-10:30pm to the fantastic tunes (heavy on the WCS) of DJs Beth and Doug!",
+      "danceStyles": [
+        "west-coast-swing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-15:1900:64fe72ae"
     },
     {
       "source": "bridge9-theater",
@@ -2684,7 +2887,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner East Coast Swing",
+      "title": "Sunday Beginner Class: Beginner American Tango w/Debbie Yuhas from Rigby's Jig",
       "date": "2027-01-17",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -2693,13 +2896,13 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner American Tango w/Debbie Yuhas from Rigby's Jig. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "east-coast-swing"
+        "tango"
       ],
       "eventType": "class",
       "level": "beginner",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "available",
       "recurring": true,
       "recurringSchedule": "every-sunday",
@@ -2708,12 +2911,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-17:1800:6ed9ea49"
+      "id": "dance:dancespace:2027-01-17:1800:f8b8ae8c"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly",
+      "title": "Sunday Beginner Class: Beginner Carolina Shag with Jerry Scaglione",
       "date": "2027-01-17",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -2722,36 +2925,7 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
-      "danceStyles": [
-        "hustle"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "projected",
-      "registrationStatus": "available",
-      "recurring": true,
-      "recurringSchedule": "every-sunday",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-17:1800:3ee17a4b"
-    },
-    {
-      "source": "dancespace",
-      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner Waltz",
-      "date": "2027-01-17",
-      "startTime": "18:00",
-      "endTime": "19:00",
-      "location": "The Dance Space",
-      "address": "6004 West Broad St, Richmond, VA 23230",
-      "cost": "$5",
-      "costValue": 5,
-      "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Carolina Shag with Jerry Scaglione. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
         "ballroom"
       ],
@@ -2766,12 +2940,12 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-17:1800:438cbf20"
+      "id": "dance:dancespace:2027-01-17:1800:6410d661"
     },
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Beginner Class: Beginner West Coast Swing",
+      "title": "Sunday Beginner Class: Beginner Cha Cha",
       "date": "2027-01-17",
       "startTime": "18:00",
       "endTime": "19:00",
@@ -2780,9 +2954,9 @@
       "cost": "$5",
       "costValue": 5,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "description": "Beginner Cha Cha. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
       "danceStyles": [
-        "west-coast-swing"
+        "ballroom"
       ],
       "eventType": "class",
       "level": "beginner",
@@ -2795,7 +2969,65 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-17:1800:1cec278e"
+      "id": "dance:dancespace:2027-01-17:1800:709c4e98"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Foxtrot",
+      "date": "2027-01-17",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Foxtrot. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-17:1800:742e9a7c"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Salsa",
+      "date": "2027-01-17",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Salsa. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-17:1800:d14383f1"
     },
     {
       "source": "sparkdazzle-entertainment",
@@ -2883,6 +3115,35 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Ballroom Mix with Doug McRae",
+      "date": "2027-01-17",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Ballroom Mix with Doug McRae. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-17:1900:f7a619ed"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
       "title": "Sunday Weekly Dance — California Mix with Mike Recant",
       "date": "2027-01-17",
       "startTime": "19:00",
@@ -2927,7 +3188,7 @@
       ],
       "eventType": "social",
       "level": "all-levels",
-      "status": "projected",
+      "status": "confirmed",
       "registrationStatus": "available",
       "recurring": true,
       "recurringSchedule": "every-sunday",
@@ -2941,7 +3202,7 @@
     {
       "source": "dancespace",
       "sourceUrl": "https://sites.google.com/view/thedancespace/home",
-      "title": "Sunday Weekly Dance — Holiday Mix with Bing Bing Brown",
+      "title": "Sunday Weekly Dance — Shag/Ballroom Mix with Jerry Scaglione",
       "date": "2027-01-17",
       "startTime": "19:00",
       "endTime": "21:00",
@@ -2950,7 +3211,7 @@
       "cost": "$10 (includes 6pm beginner class)",
       "costValue": 10,
       "url": "https://sites.google.com/view/thedancespace/home",
-      "description": "Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "description": "Shag/Ballroom Mix with Jerry Scaglione. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
       "danceStyles": [
         "ballroom"
       ],
@@ -2965,7 +3226,7 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6004 w broad st richmond va 23230",
-      "id": "dance:dancespace:2027-01-17:1900:874daeb7"
+      "id": "dance:dancespace:2027-01-17:1900:f98cfe38"
     },
     {
       "source": "scrap-rva",
@@ -3023,35 +3284,6 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-20:1900:193575f0"
-    },
-    {
-      "source": "parkrva-line",
-      "sourceUrl": "https://www.thepark.com/line-dancing/",
-      "title": "Line Dancing",
-      "startTime": "23:00",
-      "endTime": null,
-      "location": "The Park RVA",
-      "address": "1407 Cummings Drive, Richmond, VA 23220",
-      "cost": "Free",
-      "costValue": 0,
-      "url": "https://www.thepark.com/line-dancing/",
-      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
-      "danceStyles": [
-        "line-dancing"
-      ],
-      "eventType": "social",
-      "level": "all-levels",
-      "status": "projected",
-      "registrationStatus": "unknown",
-      "recurring": true,
-      "recurringSchedule": "every-wednesday",
-      "date": "2027-01-20",
-      "endDate": null,
-      "scene": "dance",
-      "sceneLabel": "Social Dance",
-      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "venueKey": "1407 cummings dr richmond va 23220",
-      "id": "dance:parkrva-line:2027-01-20:2300:2f259725"
     },
     {
       "source": "visarts",
@@ -3253,22 +3485,22 @@
       "id": "makers:artworks-rva:2027-01-22:0000:193571ae"
     },
     {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "Pours and Pasties Burlesque and Variety Show!",
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Pours and Pasties Burlesque and Variety Show",
       "date": "2027-01-22",
       "startTime": null,
       "endTime": null,
-      "location": "Strangeways Brewing - Scott's Addition",
+      "location": "Strangeways Brewing (Scott's Addition)",
       "address": "Richmond, VA",
       "cost": "",
       "costValue": null,
       "url": "https://buytickets.at/burlesquerightmeowllc/2602026",
-      "description": "Burlesque and variety show at Strangeways Brewing in Scott's Addition. The ticket page was blocked by a bot check, so no time or price was available.",
+      "description": "Burlesque and variety show at Strangeways Brewing in Scott's Addition.",
       "tags": [
         "variety",
-        "adult",
-        "recurring"
+        "recurring",
+        "adult"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -3278,7 +3510,7 @@
       "sceneLabel": "Burlesque",
       "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
       "venueKey": "richmond va",
-      "id": "burlesque:brm-linktree:2027-01-22:0000:3dd32011"
+      "id": "burlesque:burlesque-right-meow:2027-01-22:0000:58cfef77"
     },
     {
       "source": "artworks-rva",
@@ -3539,6 +3771,35 @@
       "id": "comedy:csz-richmond:2027-01-23:1900:793e2783"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Disco at The Dance Space",
+      "date": "2027-01-23",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Disco at The Dance Space — Saturday Jan 23, 7-9pm",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-23:1900:9a5d0ca5"
+    },
+    {
       "source": "tadams",
       "sourceUrl": "https://tadamsva.org/dances/",
       "title": "Saturday Contra Dance 1/23/2027 (WEB)",
@@ -3566,6 +3827,35 @@
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "2300 john rolfe pkwy henrico va 23233",
       "id": "dance:tadams:2027-01-23:1930:ceda45fd"
+    },
+    {
+      "source": "rvadance-saturdays",
+      "sourceUrl": "https://www.rvadance.net/saturdays",
+      "title": "RVA Dance Studio LLC",
+      "date": "2027-01-23",
+      "startTime": "20:30",
+      "endTime": "00:00",
+      "location": "ALOFT Richmond",
+      "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+      "cost": "$7",
+      "costValue": 7,
+      "url": "https://www.rvadance.net/saturdays",
+      "description": "• Saturdays 8:30pm-12am\n• Playing Salsa, Bachata, Merengue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-saturday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3939 duckling dr glen allen va 23060",
+      "id": "dance:rvadance-saturdays:2027-01-23:2030:58c84877"
     },
     {
       "source": "byrd-theatre",
@@ -3652,6 +3942,151 @@
       "id": "comedy:cultureworks-comedy:2027-01-24:1800:3fc10765"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner American Tango w/Debbie Yuhas from Rigby's Jig",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner American Tango w/Debbie Yuhas from Rigby's Jig. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "tango"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1800:c3eefa17"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Carolina Shag with Jerry Scaglione",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Carolina Shag with Jerry Scaglione. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1800:7f7ee90b"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Cha Cha",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Cha Cha. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1800:b243e13c"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Foxtrot",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Foxtrot. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1800:6d3c8ced"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Salsa",
+      "date": "2027-01-24",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Salsa. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1800:5e8883ad"
+    },
+    {
       "date": "2027-01-24",
       "startTime": "19:00",
       "endTime": "23:00",
@@ -3704,6 +4139,151 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-24:1900:9c8285e4"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Ballroom Mix with Bill Irwin",
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1900:eed4e66f"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Ballroom Mix with Doug McRae",
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Ballroom Mix with Doug McRae. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1900:38c5d1b3"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — California Mix with Mike Recant",
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "California Mix with Mike Recant. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1900:8f4c805f"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Country Mix with Becky Feuerborn",
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Country Mix with Becky Feuerborn. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "two-step"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1900:3d9d93c7"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Shag/Ballroom Mix with Jerry Scaglione",
+      "date": "2027-01-24",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Shag/Ballroom Mix with Jerry Scaglione. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-24:1900:decf4324"
     },
     {
       "source": "rva-public-library-lit",
@@ -3793,7 +4373,7 @@
     {
       "source": "rvaswing",
       "sourceUrl": "https://rvaswing.blogspot.com/",
-      "title": "Intro to Swing Dancing: Lindy Hop",
+      "title": "Intro to Swing Dancing: Lindy Hopfilling up!",
       "date": "2027-01-27",
       "startTime": "20:15",
       "endTime": null,
@@ -3802,7 +4382,7 @@
       "cost": "See website",
       "costValue": null,
       "url": "https://rvaswing.blogspot.com/p/swing-intro-series.html",
-      "description": "🌻Intro to Swing Dancing: Lindy Hop🌻 6 week beginner-level partnered series Wednesdays at 8:15pm starting Jan 27th no dance experience or partner needed Class Info & Registration",
+      "description": "🌻Intro to Swing Dancing: Lindy Hop🌻filling up! 6 week beginner-level partnered series Wednesdays at 8:15pm starting Jan 27th no dance experience or partner needed Class Info & Registration",
       "danceStyles": [
         "lindy-hop",
         "east-coast-swing"
@@ -3818,7 +4398,7 @@
       "sceneLabel": "Social Dance",
       "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
       "venueKey": "6114 lakeside ave ste c henrico va 23228",
-      "id": "dance:rvaswing:2027-01-27:2015:897d74ab"
+      "id": "dance:rvaswing:2027-01-27:2015:e9e79973"
     },
     {
       "source": "visarts",
@@ -3962,6 +4542,62 @@
       "id": "comedy:bridge9-theater:2027-01-28:1930:bb3f1e8a"
     },
     {
+      "source": "rigbysjig",
+      "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
+      "title": "$5 Dance Party",
+      "date": "2027-01-28",
+      "startTime": "19:30",
+      "endTime": "21:00",
+      "location": "Rigby's Jig Dance Studio",
+      "address": "2880 Mountain Road, Glen Allen, Virginia 23060",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://rigbysjig.com/pages/calendar.php",
+      "description": "$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance Studio",
+      "danceStyles": [
+        "other"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-thursday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "2880 mountain rd glen allen va 23060",
+      "id": "dance:rigbysjig:2027-01-28:1930:c88b6438"
+    },
+    {
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "The Reveal Revue: A Night Of Budding Burlesque Performances",
+      "date": "2027-01-29",
+      "startTime": null,
+      "endTime": null,
+      "location": "Basic City Beer",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.scarletstarletrva.com/",
+      "description": "A night of budding burlesque performances at Basic City Beer in Richmond.",
+      "tags": [
+        "immersive",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:burlesque-right-meow:2027-01-29:0000:0ad77492"
+    },
+    {
       "source": "cultureworks-drag",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "OZ Presented by SOUL Aerial & Performing Arts Center",
@@ -4046,6 +4682,36 @@
       "id": "film:byrd-theatre:2027-01-29:1900:6ab43a96"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Country Dance with Becky",
+      "date": "2027-01-29",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Friday Jan 29, 7-9pm No lesson Open dancing 7-9pm Cost: $10 per person Join us for line, couples, and pattern partner dancing! One end of the floor is reserved for line dancing. This event is still evolving. If you have any questions or suggestions, you can email dancingbecky@yahoo.com. Line dance requests are welcome. If you'd like to see the dance start earlier or run later, let me know!",
+      "danceStyles": [
+        "two-step",
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-29:1900:c00ccd97"
+    },
+    {
       "source": "basic-city",
       "sourceUrl": "https://basiccityrva.com/",
       "title": "Burlesque Right Meow",
@@ -4071,6 +4737,35 @@
       "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
       "venueKey": "212 w 6th st richmond va 23224",
       "id": "burlesque:basic-city:2027-01-29:1930:692ce757"
+    },
+    {
+      "source": "rvadance-fridays",
+      "sourceUrl": "https://www.rvadance.net/fridays",
+      "title": "RVA Dance Studio LLC",
+      "date": "2027-01-29",
+      "startTime": "20:30",
+      "endTime": "00:00",
+      "location": "ALOFT Richmond",
+      "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+      "cost": "$7",
+      "costValue": 7,
+      "url": "https://www.rvadance.net/fridays",
+      "description": "• Fridays 8:30pm-12am\n• Playing Bachata, Salsa, Merengue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060",
+      "danceStyles": [
+        "salsa"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "projected",
+      "registrationStatus": "unknown",
+      "recurring": true,
+      "recurringSchedule": "every-friday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3939 duckling dr glen allen va 23060",
+      "id": "dance:rvadance-fridays:2027-01-29:2030:f0d607e3"
     },
     {
       "date": "2027-01-29",
@@ -4338,6 +5033,64 @@
       "id": "film:byrd-theatre:2027-01-31:1400:02243efe"
     },
     {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Carolina Shag Night at TDS",
+      "date": "2027-01-31",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "See website",
+      "costValue": null,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Carolina Shag Night at TDS — Sunday Jan 31, 6-9pm",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-31:1800:2ec91ae5"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Beginner Class: Beginner Carolina Shag with Jerry Scaglione",
+      "date": "2027-01-31",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$5",
+      "costValue": 5,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Beginner Carolina Shag with Jerry Scaglione. $5 Beginner Level 1 Ballroom/Latin/Swing drop-in class at The Dance Space.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "class",
+      "level": "beginner",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-31:1800:721476a5"
+    },
+    {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
       "title": "WILD HORSE NINE (2026)",
@@ -4364,6 +5117,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "2908 w cary st richmond va 23221",
       "id": "film:byrd-theatre:2027-01-31:1900:4addd067"
+    },
+    {
+      "source": "dancespace",
+      "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+      "title": "Sunday Weekly Dance — Shag/Ballroom Mix with Jerry Scaglione",
+      "date": "2027-01-31",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "The Dance Space",
+      "address": "6004 West Broad St, Richmond, VA 23230",
+      "cost": "$10 (includes 6pm beginner class)",
+      "costValue": 10,
+      "url": "https://sites.google.com/view/thedancespace/home",
+      "description": "Shag/Ballroom Mix with Jerry Scaglione. Weekly Sunday social dance at The Dance Space, 7pm–9pm.",
+      "danceStyles": [
+        "ballroom"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "recurring": true,
+      "recurringSchedule": "every-sunday",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "6004 w broad st richmond va 23230",
+      "id": "dance:dancespace:2027-01-31:1900:4eb9ce1c"
     },
     {
       "source": "bridge9-theater",
@@ -5239,6 +6021,33 @@
       "id": "drag-circus:rtriangle-drag:2027-02-13:2000:478a6c56"
     },
     {
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Pours and Pasties RVA: Valentine's Edition",
+      "date": "2027-02-14",
+      "startTime": null,
+      "endTime": null,
+      "location": "Basic City Beer",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.scarletstarletrva.com/",
+      "description": "Valentine's edition of Pours and Pasties at Basic City Beer in Richmond.",
+      "tags": [
+        "themed",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:burlesque-right-meow:2027-02-14:0000:e7137a4d"
+    },
+    {
       "source": "byrd-theatre",
       "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
       "title": "THE TAMING OF THE SHREW (1967)",
@@ -5432,6 +6241,32 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "1300 altamont ave richmond va",
       "id": "drag-circus:rtriangle-drag:2027-02-18:2000:906a8d5d"
+    },
+    {
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Fiercely Feminine: A Burlesque Celebration of Badass Femininity",
+      "date": "2027-02-19",
+      "startTime": null,
+      "endTime": null,
+      "location": "Firehouse Theatre",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.scarletstarletrva.com/",
+      "description": "Burlesque celebration of femininity at Firehouse Theatre in Richmond.",
+      "tags": [
+        "themed"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:burlesque-right-meow:2027-02-19:0000:156952bf"
     },
     {
       "source": "visarts",
@@ -6724,6 +7559,35 @@
       "id": "drag-circus:rtriangle-drag:2027-03-13:2000:bc2e99c4"
     },
     {
+      "source": "tadams",
+      "sourceUrl": "https://tadamsva.org/dances/",
+      "title": "Sunday Contra Dance 3/14/2027 (LGRA)",
+      "date": "2027-03-14",
+      "startTime": "14:30",
+      "endTime": "17:30",
+      "location": "Lewis Ginter Recreation Association",
+      "address": "3421 Hawthorne Ave, Richmond, VA, 23222",
+      "cost": "$10 members/students, $15 non-members, 14 & under free",
+      "costValue": 10,
+      "url": "https://tadamsva.org/dance/sunday-contra-dance-3-14-2027-lgra/",
+      "description": "<p>Lesson: 2pm, newcomers are always welcome! Location: Lewis Ginter Recreation Association Music: TBA Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Role Terms: Larks and Robins</p>\\n",
+      "danceStyles": [
+        "contra"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": false,
+      "recurringSchedule": null,
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "3421 hawthorne ave richmond va 23222",
+      "id": "dance:tadams:2027-03-14:1430:136a74b6"
+    },
+    {
       "source": "rtriangle-drag",
       "sourceUrl": "https://rtriangle.org/tickets/",
       "title": "Ginger Minj, Tymisha Harris and Annie Daynow: \"Licked: For Gay\"",
@@ -6893,6 +7757,33 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "320 hull st richmond va 23224",
       "id": "makers:artworks-rva:2027-03-26:1800:36997bbc"
+    },
+    {
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Dazzling Debuts: A Burlesque Student Showcase",
+      "date": "2027-03-27",
+      "startTime": null,
+      "endTime": null,
+      "location": "Basic City Beer Co",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.scarletstarletrva.com/",
+      "description": "Burlesque student showcase at Basic City Beer Co in Richmond.",
+      "tags": [
+        "immersive",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null,
+      "scene": "burlesque",
+      "sceneLabel": "Burlesque",
+      "verticalUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
+      "venueKey": "richmond va",
+      "id": "burlesque:burlesque-right-meow:2027-03-27:0000:f5c6e445"
     },
     {
       "source": "vmfa",
@@ -8246,6 +9137,35 @@
       "id": "makers:artworks-rva:2027-08-27:1800:132dfb59"
     },
     {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": false,
+      "recurringSchedule": "every-wednesday",
+      "date": "2027-09-16",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2027-09-16:2300:fcfb79f5"
+    },
+    {
       "source": "rva-burlesque-festival",
       "sourceUrl": "https://rvaburlesquefestival.com/",
       "title": "RVA Burlesque Festival 2027 (Thursday, September 23 – Saturday, September 25)",
@@ -8467,6 +9387,35 @@
       "verticalUrl": "https://rva-arts-hub.netlify.app/",
       "venueKey": "320 hull st richmond va 23224",
       "id": "makers:artworks-rva:2027-09-24:1800:97209314"
+    },
+    {
+      "source": "parkrva-line",
+      "sourceUrl": "https://www.thepark.com/line-dancing/",
+      "title": "Line Dancing",
+      "startTime": "23:00",
+      "endTime": null,
+      "location": "The Park RVA",
+      "address": "1407 Cummings Drive, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://www.thepark.com/line-dancing/",
+      "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
+      "danceStyles": [
+        "line-dancing"
+      ],
+      "eventType": "social",
+      "level": "all-levels",
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "recurring": false,
+      "recurringSchedule": "every-wednesday",
+      "date": "2027-09-30",
+      "endDate": null,
+      "scene": "dance",
+      "sceneLabel": "Social Dance",
+      "verticalUrl": "https://seanperkins.github.io/rva-dance-calendar/",
+      "venueKey": "1407 cummings dr richmond va 23220",
+      "id": "dance:parkrva-line:2027-09-30:2300:f6f8a063"
     }
   ]
 }

@@ -6,7 +6,7 @@
   <description>Indie arts events across Richmond, VA.</description>
   <atom:link href="https://rva-arts-hub.netlify.app/data/feed-burlesque.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Fri, 01 Jan 2027 08:18:26 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 13:15:04 +0000</lastBuildDate>
   <item>
     <title>Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening</title>
     <link>https://firehousetheatre.ludus.com/200560922</link>
@@ -46,14 +46,23 @@
     <category>adult</category>
   </item>
   <item>
-    <title>Pours and Pasties Burlesque and Variety Show!</title>
+    <title>Pours and Pasties Burlesque and Variety Show</title>
     <link>https://buytickets.at/burlesquerightmeowllc/2602026</link>
-    <guid isPermaLink="false">burlesque-2027-01-22-0000-brm-linktree-ba4f1b91@rva-arts-hub</guid>
+    <guid isPermaLink="false">burlesque-2027-01-22-0000-burlesque-right-meow-a687bcc4@rva-arts-hub</guid>
     <pubDate>Fri, 22 Jan 2027 05:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Strangeways Brewing - Scott&#x27;s Addition, Richmond, VA</p><p>Burlesque and variety show at Strangeways Brewing in Scott&#x27;s Addition. The ticket page was blocked by a bot check, so no time or price was available.</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 22, 2027</p><p><strong>Where:</strong> Strangeways Brewing (Scott&#x27;s Addition), Richmond, VA</p><p>Burlesque and variety show at Strangeways Brewing in Scott&#x27;s Addition.</p>]]></description>
     <category>variety</category>
-    <category>adult</category>
     <category>recurring</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>The Reveal Revue: A Night Of Budding Burlesque Performances</title>
+    <link>https://www.scarletstarletrva.com/</link>
+    <guid isPermaLink="false">burlesque-2027-01-29-0000-burlesque-right-meow-d9a6df23@rva-arts-hub</guid>
+    <pubDate>Fri, 29 Jan 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027</p><p><strong>Where:</strong> Basic City Beer, Richmond, VA</p><p>A night of budding burlesque performances at Basic City Beer in Richmond.</p>]]></description>
+    <category>immersive</category>
+    <category>adult</category>
   </item>
   <item>
     <title>Burlesque Right Meow</title>
@@ -74,6 +83,23 @@
     <category>immersive</category>
   </item>
   <item>
+    <title>Pours and Pasties RVA: Valentine's Edition</title>
+    <link>https://www.scarletstarletrva.com/</link>
+    <guid isPermaLink="false">burlesque-2027-02-14-0000-burlesque-right-meow-ee32fad1@rva-arts-hub</guid>
+    <pubDate>Sun, 14 Feb 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, February 14, 2027</p><p><strong>Where:</strong> Basic City Beer, Richmond, VA</p><p>Valentine&#x27;s edition of Pours and Pasties at Basic City Beer in Richmond.</p>]]></description>
+    <category>themed</category>
+    <category>recurring</category>
+  </item>
+  <item>
+    <title>Fiercely Feminine: A Burlesque Celebration of Badass Femininity</title>
+    <link>https://www.scarletstarletrva.com/</link>
+    <guid isPermaLink="false">burlesque-2027-02-19-0000-burlesque-right-meow-6dc6fa05@rva-arts-hub</guid>
+    <pubDate>Fri, 19 Feb 2027 05:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, February 19, 2027</p><p><strong>Where:</strong> Firehouse Theatre, Richmond, VA</p><p>Burlesque celebration of femininity at Firehouse Theatre in Richmond.</p>]]></description>
+    <category>themed</category>
+  </item>
+  <item>
     <title>RVA Burlesque Bingo</title>
     <link>https://calendar.richmondcultureworks.org/events/rva-burlesque-bingo/</link>
     <guid isPermaLink="false">burlesque-2027-03-05-2000-richmond-cultureworks-ca10b7f7@rva-arts-hub</guid>
@@ -82,6 +108,15 @@
     <category>bingo</category>
     <category>adult</category>
     <category>immersive</category>
+  </item>
+  <item>
+    <title>Dazzling Debuts: A Burlesque Student Showcase</title>
+    <link>https://www.scarletstarletrva.com/</link>
+    <guid isPermaLink="false">burlesque-2027-03-27-0000-burlesque-right-meow-648f74b3@rva-arts-hub</guid>
+    <pubDate>Sat, 27 Mar 2027 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, March 27, 2027</p><p><strong>Where:</strong> Basic City Beer Co, Richmond, VA</p><p>Burlesque student showcase at Basic City Beer Co in Richmond.</p>]]></description>
+    <category>immersive</category>
+    <category>adult</category>
   </item>
   <item>
     <title>RVA Burlesque Festival 2027 (Thursday, September 23 – Saturday, September 25)</title>

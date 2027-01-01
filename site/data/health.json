@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2027-01-01T08:18:26Z",
+  "lastUpdated": "2027-01-01T13:15:04Z",
   "scenes": {
     "burlesque": {
       "label": "Burlesque",
       "siteUrl": "https://seanperkins.github.io/rva-burlesque-calendar/",
-      "lastUpdated": "2026-12-29T13:00:05Z",
-      "eventCount": 9,
+      "lastUpdated": "2027-01-01T13:00:04Z",
+      "eventCount": 13,
       "status": "ok",
-      "lastSuccessAt": "2026-12-29T13:00:05Z",
+      "lastSuccessAt": "2027-01-01T13:00:04Z",
       "quarantined": 0,
       "sources": [
         {
@@ -40,17 +40,16 @@
           "source": "brm-linktree",
           "scene": "burlesque",
           "status": "ok",
-          "eventCount": 1,
+          "eventCount": 0,
           "lastSuccessAt": "2026-12-29T13:00:05Z"
         },
         {
           "id": "burlesque-right-meow",
           "source": "burlesque-right-meow",
           "scene": "burlesque",
-          "status": "failed",
-          "eventCount": 1,
-          "lastSuccessAt": "2026-12-08T13:01:22Z",
-          "error": "scrape failed (ScrapeError)"
+          "status": "ok",
+          "eventCount": 6,
+          "lastSuccessAt": "2027-01-01T13:00:04Z"
         },
         {
           "id": "crescent-collective",
@@ -180,10 +179,9 @@
           "id": "reveler",
           "source": "reveler",
           "scene": "burlesque",
-          "status": "failed",
+          "status": "empty",
           "eventCount": 1,
-          "lastSuccessAt": "2026-12-08T13:04:17Z",
-          "error": "scrape failed (ScrapeError)"
+          "lastSuccessAt": "2027-01-01T13:00:04Z"
         },
         {
           "id": "richmond-cultureworks",
@@ -289,10 +287,10 @@
     "dance": {
       "label": "Social Dance",
       "siteUrl": "https://seanperkins.github.io/rva-dance-calendar/",
-      "lastUpdated": "2026-12-25T13:15:05Z",
-      "eventCount": 52,
+      "lastUpdated": "2027-01-01T13:15:04Z",
+      "eventCount": 81,
       "status": "ok",
-      "lastSuccessAt": "2026-12-25T13:15:05Z",
+      "lastSuccessAt": "2027-01-01T13:15:04Z",
       "quarantined": 0,
       "sources": [
         {
@@ -300,16 +298,16 @@
           "source": "arthurmurray",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 3,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "eventCount": 0,
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "dancespace",
           "source": "dancespace",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 32,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "eventCount": 50,
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "eventbrite",
@@ -325,8 +323,8 @@
           "source": "parkrva-line",
           "scene": "dance",
           "status": "ok",
-          "eventCount": 5,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "eventCount": 2,
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "parkrva-salsa",
@@ -343,7 +341,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 4,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "rvadance-fridays",
@@ -351,7 +349,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 5,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "rvadance-saturdays",
@@ -359,7 +357,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 4,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "rvaswing",
@@ -367,7 +365,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 6,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "tadams",
@@ -375,7 +373,7 @@
           "scene": "dance",
           "status": "ok",
           "eventCount": 10,
-          "lastSuccessAt": "2026-12-25T13:15:05Z"
+          "lastSuccessAt": "2027-01-01T13:15:04Z"
         },
         {
           "id": "westendballroom",

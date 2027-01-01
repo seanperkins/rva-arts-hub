@@ -25,7 +25,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270101T231500
 DTEND;TZID=America/New_York:20270102T011500
 SUMMARY:Freaky Friday Drag Show at Godfrey's
@@ -38,7 +38,7 @@ URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270104
 SUMMARY:The Green Light: A Gatsby Holiday Speakeasy
@@ -54,7 +54,7 @@ URL:https://calendar.richmondcultureworks.org/events/the-green-light-a-gats
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-02-2315-godfreys-rva-3a6dc5c0@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270102T231500
 DTEND;TZID=America/New_York:20270103T011500
 SUMMARY:First Saturday of 2027 Cabaret Show at Godfrey's
@@ -67,7 +67,7 @@ URL:https://godfreysva.com/nightlife/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-08-2000-cultureworks-drag-7a0d3eb6@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270108T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Scott Wichmann in Mr. Showtime: Man of the Hour
@@ -83,7 +83,7 @@ URL:https://www.onthestage.tickets/show/richmond-triangle-players/6a1c9b2b6
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-08-2000-rtriangle-drag-31daabbb@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270108T200000
 DTEND;TZID=America/New_York:20270108T220000
 SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
@@ -95,7 +95,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-09-2000-rtriangle-drag-c55f52f6@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Scott Wichmann: Mr. Showtime - Man of the Hour!
@@ -107,7 +107,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-01-29-1030-cultureworks-drag-20e4d1dc@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270129T103000
 DTEND;TZID=America/New_York:20270131T235959
 SUMMARY:OZ Presented by SOUL Aerial & Performing Arts Center
@@ -122,7 +122,7 @@ URL:https://calendar.richmondcultureworks.org/events/oz-presented-by-soul-a
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-10-2000-rtriangle-drag-1c916854@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270210T200000
 DTEND;TZID=America/New_York:20270210T220000
 SUMMARY:Messy White Gays
@@ -134,7 +134,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-11-2000-rtriangle-drag-d9f93b9b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270211T200000
 DTEND;TZID=America/New_York:20270211T220000
 SUMMARY:Messy White Gays
@@ -146,7 +146,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-12-2000-rtriangle-drag-8aae1e1f@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270212T200000
 DTEND;TZID=America/New_York:20270212T220000
 SUMMARY:Messy White Gays
@@ -158,7 +158,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-13-2000-rtriangle-drag-27fbdf07@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270213T200000
 DTEND;TZID=America/New_York:20270213T220000
 SUMMARY:Messy White Gays
@@ -170,7 +170,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-18-2000-rtriangle-drag-d065f659@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270218T200000
 DTEND;TZID=America/New_York:20270218T220000
 SUMMARY:Messy White Gays
@@ -182,7 +182,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-19-2000-rtriangle-drag-a07b1e1b@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270219T200000
 DTEND;TZID=America/New_York:20270219T220000
 SUMMARY:Messy White Gays
@@ -194,7 +194,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-20-2000-rtriangle-drag-d57e9407@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270220T200000
 DTEND;TZID=America/New_York:20270220T220000
 SUMMARY:Messy White Gays
@@ -206,7 +206,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-21-1600-rtriangle-drag-62330980@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270221T160000
 DTEND;TZID=America/New_York:20270221T180000
 SUMMARY:Messy White Gays
@@ -218,7 +218,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-25-2000-rtriangle-drag-0fa760aa@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270225T200000
 DTEND;TZID=America/New_York:20270225T220000
 SUMMARY:Messy White Gays
@@ -230,7 +230,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-26-2000-rtriangle-drag-7db9fe07@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270226T200000
 DTEND;TZID=America/New_York:20270226T220000
 SUMMARY:Messy White Gays
@@ -242,7 +242,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-27-2000-rtriangle-drag-10bcf5e8@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270227T200000
 DTEND;TZID=America/New_York:20270227T220000
 SUMMARY:Messy White Gays
@@ -254,7 +254,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-28-1600-rtriangle-drag-7d5d1cbc@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270228T160000
 DTEND;TZID=America/New_York:20270228T180000
 SUMMARY:Messy White Gays
@@ -266,7 +266,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-02-28-2000-cultureworks-drag-075ca42d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270228T200000
 DTEND;TZID=America/New_York:20270228T220000
 SUMMARY:Bianca Del Rio: It Gets Bitter - World Comedy Tour
@@ -280,7 +280,7 @@ URL:https://calendar.richmondcultureworks.org/events/bianca-del-rio-it-gets
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-03-2000-rtriangle-drag-9c318fbb@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270303T200000
 DTEND;TZID=America/New_York:20270303T220000
 SUMMARY:Messy White Gays
@@ -292,7 +292,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-04-2000-rtriangle-drag-0a017598@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270304T200000
 DTEND;TZID=America/New_York:20270304T220000
 SUMMARY:Messy White Gays
@@ -304,7 +304,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-05-2000-rtriangle-drag-c454f7bd@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270305T200000
 DTEND;TZID=America/New_York:20270305T220000
 SUMMARY:Messy White Gays
@@ -316,7 +316,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-06-2000-rtriangle-drag-38846210@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270306T200000
 DTEND;TZID=America/New_York:20270306T220000
 SUMMARY:Messy White Gays
@@ -328,7 +328,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-12-2000-rtriangle-drag-d834ee4f@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270312T200000
 DTEND;TZID=America/New_York:20270312T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -340,7 +340,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-13-2000-rtriangle-drag-2287b474@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270313T200000
 DTEND;TZID=America/New_York:20270313T220000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -352,7 +352,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-03-14-1900-rtriangle-drag-8344b041@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270314T190000
 DTEND;TZID=America/New_York:20270314T210000
 SUMMARY:Ginger Minj\, Tymisha Harris and Annie Daynow: "Licked: For Gay"
@@ -364,7 +364,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-21-2000-rtriangle-drag-8e71ba22@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270421T200000
 DTEND;TZID=America/New_York:20270421T220000
 SUMMARY:Indecent
@@ -376,7 +376,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-22-2000-rtriangle-drag-fd45e6cc@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270422T200000
 DTEND;TZID=America/New_York:20270422T220000
 SUMMARY:Indecent
@@ -388,7 +388,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-23-2000-rtriangle-drag-5bb03eac@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270423T200000
 DTEND;TZID=America/New_York:20270423T220000
 SUMMARY:Indecent
@@ -400,7 +400,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-24-2000-rtriangle-drag-2e10f3ab@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270424T200000
 DTEND;TZID=America/New_York:20270424T220000
 SUMMARY:Indecent
@@ -412,7 +412,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-29-2000-rtriangle-drag-2c45a6d8@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270429T200000
 DTEND;TZID=America/New_York:20270429T220000
 SUMMARY:Indecent
@@ -424,7 +424,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-04-30-2000-rtriangle-drag-528c990d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270430T200000
 DTEND;TZID=America/New_York:20270430T220000
 SUMMARY:Indecent
@@ -436,7 +436,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-01-2000-rtriangle-drag-38f5aa3a@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270501T200000
 DTEND;TZID=America/New_York:20270501T220000
 SUMMARY:Indecent
@@ -448,7 +448,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-02-1600-rtriangle-drag-dd1a7124@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270502T160000
 DTEND;TZID=America/New_York:20270502T180000
 SUMMARY:Indecent
@@ -460,7 +460,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-06-2000-rtriangle-drag-c9adb769@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270506T200000
 DTEND;TZID=America/New_York:20270506T220000
 SUMMARY:Indecent
@@ -472,7 +472,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-07-2000-rtriangle-drag-3e88def1@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270507T200000
 DTEND;TZID=America/New_York:20270507T220000
 SUMMARY:Indecent
@@ -484,7 +484,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-08-2000-rtriangle-drag-fc523f92@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270508T200000
 DTEND;TZID=America/New_York:20270508T220000
 SUMMARY:Indecent
@@ -496,7 +496,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-09-1600-rtriangle-drag-1fd0621d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270509T160000
 DTEND;TZID=America/New_York:20270509T180000
 SUMMARY:Indecent
@@ -508,7 +508,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-12-2000-rtriangle-drag-614a089a@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270512T200000
 DTEND;TZID=America/New_York:20270512T220000
 SUMMARY:Indecent
@@ -520,7 +520,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-13-2000-rtriangle-drag-f94e1b5d@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270513T200000
 DTEND;TZID=America/New_York:20270513T220000
 SUMMARY:Indecent
@@ -532,7 +532,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-14-2000-rtriangle-drag-efdea455@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270514T200000
 DTEND;TZID=America/New_York:20270514T220000
 SUMMARY:Indecent
@@ -544,7 +544,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-05-15-2000-rtriangle-drag-11127772@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270515T200000
 DTEND;TZID=America/New_York:20270515T220000
 SUMMARY:Indecent
@@ -556,7 +556,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-06-04-2000-rtriangle-drag-c3f8344e@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270604T200000
 DTEND;TZID=America/New_York:20270604T220000
 SUMMARY:Julie Fulcher-Davis: Songs for the Journey
@@ -567,7 +567,7 @@ URL:https://rtriangle.org/tickets/
 END:VEVENT
 BEGIN:VEVENT
 UID:drag-circus-2027-06-05-2000-rtriangle-drag-5ac26309@rva-arts-hub
-DTSTAMP:20270101T081826Z
+DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270605T200000
 DTEND;TZID=America/New_York:20270605T220000
 SUMMARY:Julie Fulcher-Davis: Songs for the Journey
