@@ -24,19 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T231500
-DTEND;TZID=America/New_York:20270102T011500
-SUMMARY:Freaky Friday Drag Show at Godfrey's
-LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Alvion Arnell Davenport hosts a drag show featuring Mr. Godfrey
- 's Zyon Starr and Monica Ova King\, with DJ Ricky Rick. Happy hour at 8PM\
- , drag show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, $7 after\n\nMore 
- info: https://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
-END:VEVENT
-BEGIN:VEVENT
 UID:drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub
 DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270102

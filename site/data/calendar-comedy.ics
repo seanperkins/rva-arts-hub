@@ -24,21 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T183000
-DTEND;TZID=America/New_York:20270101T193000
-SUMMARY:Improv Jam
-LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
-  23294
-DESCRIPTION:Featured stand-up set followed by an open improv jam for perfor
- mers of all experience levels. Ages 18+.\n\nCost: $12 (includes $1 fee)\n\
- nMore info: https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=7391
- 47b2-8d9f-4b88-9790-eb5d29ca2307
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=739147b2-8d9f
- -4b88-9790-eb5d29ca2307
-END:VEVENT
-BEGIN:VEVENT
 UID:comedy-2027-01-02-1900-csz-richmond-9d544ac2@rva-arts-hub
 DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270102T190000

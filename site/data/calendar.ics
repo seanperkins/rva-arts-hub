@@ -24,62 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T183000
-DTEND;TZID=America/New_York:20270101T193000
-SUMMARY:Improv Jam
-LOCATION:CSz Richmond Theater\, 8906 W Broad Street\, Ste H\, Richmond\, VA
-  23294
-DESCRIPTION:Featured stand-up set followed by an open improv jam for perfor
- mers of all experience levels. Ages 18+.\n\nCost: $12 (includes $1 fee)\n\
- nMore info: https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=7391
- 47b2-8d9f-4b88-9790-eb5d29ca2307
-URL:https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=739147b2-8d9f
- -4b88-9790-eb5d29ca2307
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T190000
-DTEND;TZID=America/New_York:20270101T210000
-SUMMARY:GODZILLA (2014)
-LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:PG-13\, 2h 3m. Doors 6:30 PM\; Mighty Wurlitzer performance bef
- ore the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-found
- ation-3179.vivenushop.com/event/godzilla-2014-j5t7wf
-URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-
- 2014-j5t7wf
-END:VEVENT
-BEGIN:VEVENT
-UID:dance-2027-01-01-2030-rvadance-fridays-b55ef226@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T203000
-DTEND;TZID=America/New_York:20270102T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
-  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
- ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
- n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
- ww.rvadance.net/fridays
-URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:drag-circus-2027-01-01-2315-godfreys-rva-5ecd8cef@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T231500
-DTEND;TZID=America/New_York:20270102T011500
-SUMMARY:Freaky Friday Drag Show at Godfrey's
-LOCATION:Godfrey's\, 308 E Grace St\, Richmond\, VA 23219
-DESCRIPTION:Alvion Arnell Davenport hosts a drag show featuring Mr. Godfrey
- 's Zyon Starr and Monica Ova King\, with DJ Ricky Rick. Happy hour at 8PM\
- , drag show at 11:15PM. 21+.\n\nCost: FREE before 10PM\, $7 after\n\nMore 
- info: https://godfreysva.com/nightlife/
-URL:https://godfreysva.com/nightlife/
-END:VEVENT
-BEGIN:VEVENT
 UID:drag-circus-2027-01-02-0000-cultureworks-drag-936792ff@rva-arts-hub
 DTSTAMP:20270101T131504Z
 DTSTART;VALUE=DATE:20270102

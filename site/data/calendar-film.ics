@@ -24,19 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T190000
-DTEND;TZID=America/New_York:20270101T210000
-SUMMARY:GODZILLA (2014)
-LOCATION:The Byrd Theatre\, 2908 W Cary Street\, Richmond\, VA 23221
-DESCRIPTION:PG-13\, 2h 3m. Doors 6:30 PM\; Mighty Wurlitzer performance bef
- ore the film.\n\nCost: $10.43\n\nMore info: https://the-byrd-theatre-found
- ation-3179.vivenushop.com/event/godzilla-2014-j5t7wf
-URL:https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-
- 2014-j5t7wf
-END:VEVENT
-BEGIN:VEVENT
 UID:film-2027-01-02-1000-byrd-theatre-075268d8@rva-arts-hub
 DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270102T100000

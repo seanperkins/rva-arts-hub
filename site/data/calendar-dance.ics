@@ -24,21 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:dance-2027-01-01-2030-rvadance-fridays-b55ef226@rva-arts-hub
-DTSTAMP:20270101T131504Z
-DTSTART;TZID=America/New_York:20270101T203000
-DTEND;TZID=America/New_York:20270102T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
-  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
- ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
- n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
- ww.rvadance.net/fridays
-URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
 UID:dance-2027-01-02-1900-dancespace-a36d41fb@rva-arts-hub
 DTSTAMP:20270101T131504Z
 DTSTART;TZID=America/New_York:20270102T190000

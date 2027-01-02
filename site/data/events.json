@@ -26,14 +26,14 @@
       "label": "Indie Film",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
       "lastUpdated": "2027-01-01T08:00:06Z",
-      "eventCount": 63,
+      "eventCount": 62,
       "status": "ok"
     },
     "comedy": {
       "label": "Comedy & Improv",
       "siteUrl": "https://rva-arts-hub.netlify.app/",
       "lastUpdated": "2027-01-01T08:05:08Z",
-      "eventCount": 40,
+      "eventCount": 39,
       "status": "ok"
     },
     "makers": {
@@ -59,66 +59,6 @@
     }
   },
   "events": [
-    {
-      "source": "csz-richmond",
-      "sourceUrl": "https://cszrichmond.vbotickets.com/events",
-      "title": "Improv Jam",
-      "date": "2027-01-01",
-      "startTime": "18:30",
-      "endTime": "19:30",
-      "location": "CSz Richmond Theater",
-      "address": "8906 W Broad Street, Ste H, Richmond, VA 23294",
-      "cost": "$12 (includes $1 fee)",
-      "costValue": 12,
-      "url": "https://plugin.vbotickets.com/v5.0/event.asp?eid=216331&s=739147b2-8d9f-4b88-9790-eb5d29ca2307",
-      "description": "Featured stand-up set followed by an open improv jam for performers of all experience levels. Ages 18+.",
-      "tags": [
-        "improv",
-        "comedy",
-        "18+"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "comedy",
-      "sceneLabel": "Comedy & Improv",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "8906 w broad st ste h richmond va 23294",
-      "id": "comedy:csz-richmond:2027-01-01:1830:c9d7c3db",
-      "neighborhood": "greater-rva",
-      "uid": "comedy-2027-01-01-1830-csz-richmond-752d32d1@rva-arts-hub"
-    },
-    {
-      "source": "byrd-theatre",
-      "sourceUrl": "https://the-byrd-theatre-foundation-3179.vivenushop.com/",
-      "title": "GODZILLA (2014)",
-      "date": "2027-01-01",
-      "startTime": "19:00",
-      "endTime": null,
-      "location": "The Byrd Theatre",
-      "address": "2908 W Cary Street, Richmond, VA 23221",
-      "cost": "$10.43",
-      "costValue": 10.43,
-      "url": "https://the-byrd-theatre-foundation-3179.vivenushop.com/event/godzilla-2014-j5t7wf",
-      "description": "PG-13, 2h 3m. Doors 6:30 PM; Mighty Wurlitzer performance before the film.",
-      "tags": [
-        "film",
-        "action",
-        "sci-fi"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null,
-      "scene": "film",
-      "sceneLabel": "Indie Film",
-      "verticalUrl": "https://rva-arts-hub.netlify.app/",
-      "venueKey": "2908 w cary st richmond va 23221",
-      "id": "film:byrd-theatre:2027-01-01:1900:9e40cba5",
-      "neighborhood": "carytown",
-      "uid": "film-2027-01-01-1900-byrd-theatre-85a1a19b@rva-arts-hub"
-    },
     {
       "source": "rvadance-fridays",
       "sourceUrl": "https://www.rvadance.net/fridays",
